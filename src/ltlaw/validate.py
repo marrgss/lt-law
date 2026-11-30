@@ -79,8 +79,11 @@ def compare(act: str, ours: Act, etar: Act) -> Report:
                               f"text-equal {[x == y for x, y in zip(ao, ae)]}")
     r.variants_ours = sum(len(a.variants) for a in o.articles)
     r.variants_etar = sum(len(a.variants) for a in e.articles)
-    ho = [(h.kind, h.num, norm(h.title)) for h in o.headings]
-    he = [(h.kind, h.num, norm(h.title)) for h in e.headings]
+    # e-tar's HTML of some rules prints the kind word again before the title ("I SKYRIUS" / "SKYRIUS BENDROSIOS
+    # NUOSTATOS": KKKVSA, MBSDSMTA 2026-11-30); the open data's heading has the title alone: compare the titles without it
+    kw = lambda h: re.sub(rf"^{h.kind}\s*", "", norm(h.title)) if h.kind in ("skyrius", "skirsnis") else norm(h.title)  # noqa: E731
+    ho = [(h.kind, h.num, kw(h)) for h in o.headings]
+    he = [(h.kind, h.num, kw(h)) for h in e.headings]
     if ho != he:
         for i, (x, y) in enumerate(zip(ho, he)):
             if x != y:

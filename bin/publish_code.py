@@ -121,12 +121,14 @@ def main() -> int:
         return 1
     run("git", "add", "-A", cwd=WORK)
     if not run("git", "status", "--porcelain", cwd=WORK):
-        print("nothing changed since the last publication")
-        return 0
-    run("git", "-c", f"user.name={name}", "-c", f"user.email={mail}", "commit", "-q", "-m", message, cwd=WORK)
-    files = len(run("git", "ls-files", cwd=WORK).splitlines())
-    print(f"committed in {WORK.relative_to(ROOT)}: {run('git', 'log', '--format=%h %an <%ae> %s', '-1', cwd=WORK)} ({files} files, "
-          f"{len(run('git', 'rev-list', 'HEAD', cwd=WORK).splitlines())} commits)")
+        print("nothing changed since the last commit in", WORK.relative_to(ROOT))
+        if not a.push:  # a commit from a run without --push may still wait here: --push sends it
+            return 0
+    else:
+        run("git", "-c", f"user.name={name}", "-c", f"user.email={mail}", "commit", "-q", "-m", message, cwd=WORK)
+        files = len(run("git", "ls-files", cwd=WORK).splitlines())
+        print(f"committed in {WORK.relative_to(ROOT)}: {run('git', 'log', '--format=%h %an <%ae> %s', '-1', cwd=WORK)} ({files} files, "
+              f"{len(run('git', 'rev-list', 'HEAD', cwd=WORK).splitlines())} commits)")
     if a.push:
         subprocess.run(["git", "-c", "credential.helper=", "-c", "credential.helper=!gh auth git-credential",  # gh's login
                         "push", "-q", remote, "main"], cwd=WORK, check=True)
