@@ -28,7 +28,7 @@ def scan(text: str) -> list[str]:
     pats, hits = publish_code.patterns(), []
     for n, line in enumerate(text.splitlines(), 1):
         where = "\t".join(line.split("\t")[:2]) if line.count("\t") >= 2 else f"line {n}"
-        body = line.split("\t", 2)[-1].replace("/home/runner/", "<runner>/")  # GitHub's own machine, not ours
+        body = line.split("\t", 2)[-1]
         found = [why for rx, why in pats if rx.search(body)]
         found += [f"a mail address" for m in publish_code.MAIL.findall(body) if not publish_code.MAIL_OK.search(m)]
         found += ["a workers.dev address"] if WORKERS_DEV.search(body) else []

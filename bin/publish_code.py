@@ -17,6 +17,7 @@ Without --push nothing leaves this machine: the commit waits in out/public/ to b
 from __future__ import annotations
 
 import argparse
+import hashlib
 import datetime as dt
 import json
 import pathlib
@@ -29,11 +30,13 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 WORK = ROOT / "out" / "public"
 PRIVATE_PATTERNS = ROOT / "private" / "public_scan.txt"
 SKIP = {"uv.lock", "deploy/package-lock.json"}
+# binary files looked at by hand (pixels and metadata), by their SHA-256: a changed file stops the run again
+CHECKED = {"src/ltlaw/templates/og.png": "7bcee8950fd4dbbc41a58404f623955b5e40318f6381ee64e81cec714ef341f6"}
 # mail addresses that are public on purpose: the project's, sources' and examples'
 MAIL_OK = re.compile(r"@(atviri-teises-aktai\.lt|example\.com|users\.noreply\.github\.com|stat\.gov\.lt|vssa\.lt|eso\.lt)$|"
                      r"<name>@<project>|\.iam\.gserviceaccount\.com$", re.I)
 BUILT_IN = [
-    (r"(?-i:/home/[a-z][\w.-]*/|/Users/[\w.-]+/|[A-Z]:\\Users\\)", "a local path"),
+    (r"(?-i:/home/(?!runner/)[a-z][\w.-]*/|/Users/[\w.-]+/|[A-Z]:\\Users\\)", "a local path"),
     (r"\bthe owner\b|\bowner's (call|word|focus|areas|question|priorit|employer|decision|permission)|\(owner[ ,:]|\bowner:|\bowner,? \d{4}-", "who asked (say what was decided)"),
     (r"\bemployer\b(?! or\b)(?!;)", "an employer"),
     (r"proceed as you see fit|side-activity", "working conversation"),
@@ -66,7 +69,8 @@ def scan(root: pathlib.Path, message: str) -> list[str]:
         try:
             texts.append((rel, f.read_text(encoding="utf-8")))
         except UnicodeDecodeError:
-            hits.append(f"{rel}: not text (look at it by hand)")
+            if CHECKED.get(rel) != hashlib.sha256(f.read_bytes()).hexdigest():
+                hits.append(f"{rel}: not text (look at it by hand, then add its SHA-256 to CHECKED)")
     for rel, text in texts:
         for n, line in enumerate(text.splitlines(), 1):
             for rx, why in pats:
