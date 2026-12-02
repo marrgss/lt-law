@@ -54,6 +54,9 @@ def test_check_act_gate():
     assert "lost" in nightly.check_act(b, prev, set())
     assert nightly.check_act(dict(b, rewrites=["2026-11-20"]), prev, set()) is None  # whole-act rewrite
     assert nightly.check_act(b, prev, {"X"}) is None                                 # accepted by hand
+    # a rule set restated whole by a later order (the stamp above its title; HIN 27 -> 22 points, 2026-12-01)
+    assert nightly.check_act(dict(b, restated=["2026-11-20"]), prev, set()) is None
+    assert "lost" in nightly.check_act(dict(b, restated=["2022-03-22"]), prev, set())  # an older restatement: no excuse
     assert "backwards" in nightly.check_act(dict(b, n=100, consolidation_valid_from="2026-01-01"), prev, set())
     # a closed slice prepared before the old version is not a step back (CK 2027-01-01..2027-10-31 before 2027-11-01, B62)
     ck_prev = {"articles": 100, "version_from": "2027-11-01"}

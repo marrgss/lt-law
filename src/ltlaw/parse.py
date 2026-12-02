@@ -150,6 +150,10 @@ class Act:
     segments: list[Segment]
     amendments: list[dict]          # act-level "Pakeitimai:" list (nr, adopted, title, ...)
     rewrites: list[tuple[str, str]] = field(default_factory=list)  # "Nauja redakcija nuo D: Nr. X" (whole act replaced)
+    # the adoption days of orders that restated an approved document whole, from the stamp above its title ("(… 2026 m.
+    # lapkričio 27 d. įsakymo Nr. V-1065 redakcija)"): only the nightly's lost-points guard reads them, never the labels
+    # (an adoption day isn't the day the wording applies)
+    restated: list[str] = field(default_factory=list)
     expires: str | None = None      # header "Įstatymas netenka galios 2027-01-01:" (the whole act is repealed)
     header_notes: list[str] = field(default_factory=list)  # act-level notes before the version line (TAR pastaba …)
     prepared: str | None = None     # when the Chancellery prepared this consolidation, if known (Suvestine; set by callers)

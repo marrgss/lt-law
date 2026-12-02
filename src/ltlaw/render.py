@@ -1352,7 +1352,7 @@ class Site:
                 **({"kind": scope_act.get("kind", "Nutarimas"), "issuer": scope_act["issuer"]} if scope_act.get("issuer") else {}),
                 "consolidation_valid_from": act.version_from, "consolidation_valid_to": act.version_to,
                 "eu_implemented": len(eu_list), "fetched": fetched, "alias": self.base + f"/{alias}/",
-                "expires": st.expires, "unexplained": st.unexplained, "rewrites": [w for w, _ in act.rewrites],
+                "expires": st.expires, "unexplained": st.unexplained, "rewrites": [w for w, _ in act.rewrites], "restated": act.restated,
                 "labels": [x.label for x in arts], "pages": len(art_json), "api_chunks": api_chunks,
                 "origin": origin["origin"], "instead_of": origin.get("instead_of"), "pages_dir": str(self.out / base_path.strip("/")), "today_only": len(today_only),
                 "notices": st.notices, "tail_lines": sum(len(sg.tail) for sg in act.segments),

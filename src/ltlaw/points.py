@@ -188,7 +188,7 @@ def doc_matches(title: str, selector: str) -> bool:
 
 
 def parse_points(text: str, document: str | None = None):
-    from .parse import (REF, RE_HEAD, RE_VERSION, Act, Annex, Article, Block, Heading, Note, Ref, Segment, _heading,
+    from .parse import (MONTHS, REF, RE_HEAD, RE_VERSION, Act, Annex, Article, Block, Heading, Note, Ref, Segment, _heading,
                         _annex_num, _lines, _parse_amendment_list, _titleish)
     # a point numbered with a real superscript ("22¹. Daugiabučio …", PŠKVSPA) reads as e-tar's "22-1." (B60)
     sup = "⁰¹²³⁴⁵⁶⁷⁸⁹"
@@ -210,6 +210,11 @@ def parse_points(text: str, document: str | None = None):
             break
     rewrites = [(m.group(1), ref_key(m.group(2), m.group(3))) for m in re.finditer(
         r"Nauja (?:(?:nutarimo|įsakymo) )?redakcija nuo (\d{4}-\d{2}-\d{2}):\s*\nNr\.\s*([^,\s]+),\s*(\d{4}-\d{2}-\d{2})", "\n".join(lines[:30]))]
+    # "(Lietuvos Respublikos sveikatos apsaugos ministro 2026 m. lapkričio 27 d. įsakymo Nr. V-1065 redakcija)" above the
+    # document's title: restated whole by that order (HIN 27 -> 22 points, 2026-12-01, held by the nightly's guard)
+    restated = [f"{m.group(1)}-{MONTHS[m.group(2)]:02d}-{int(m.group(3)):02d}" for m in re.finditer(
+        r"(\d{4}) m\. (\w+) (\d{1,2}) d\.\s+(?:įsakymo|nutarimo)\s+Nr\.\s*\S+\s+redakcija\)", "\n".join(lines[:150]))
+        if m.group(2) in MONTHS]
 
     title_lines: list[str] = []
     header_notes: list[str] = []
@@ -564,6 +569,7 @@ def parse_points(text: str, document: str | None = None):
     title = approval.title or (main.title if main else "")
     act = Act(vfrom, vto, published, title, segments, amend)
     act.rewrites = rewrites
+    act.restated = restated
     act.header_notes = header_notes
     act.documents = _document_titles(lines)
     act.unit = "punktas"  # (validate.dropped_lines, render)
