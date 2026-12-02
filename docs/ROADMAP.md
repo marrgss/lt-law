@@ -4,8 +4,8 @@ What isn't built yet, in order. How the current system works is in [ARCHITECTURE
 
 ## Where we are (2026-11-25)
 - **Public since 2026-10-23** (D-031); repository private. Served by two Workers as static assets (D-032, D-051: the main
-  Worker `lt-law-mcp` with the MCP/REST code, `lt-law-site-2` for `/ta/1*`), Workers Paid. A build every second day, or
-  sooner when a label changes (D-050), to stay within the $5 Actions cap.
+  Worker `lt-law-mcp` with the MCP/REST code, `lt-law-site-2` for `/ta/1*`), Workers Paid. A build every third day, or
+  sooner when a label changes (D-050, D-062), to stay within the $5 Actions cap.
 - **2,210 acts** (2,108 live from the 2026-12-01 build, 102 more with the next release): the Constitution, every code and the
   laws and statutes (531 in all); 1,508 sets of rules approved by Government resolutions, ministers' orders and the energy regulator (D-025, D-033,
   D-034, D-052); 171 EU acts from EUR-Lex (D-037). Energy in depth first: `/sritis/energetika/` (every cited rule set the

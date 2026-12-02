@@ -34,11 +34,11 @@
   }
 
   // 3. A page copied, cached or left behind by a stopped build: say so when its status day is old (builds come at least every
-  //    second day, D-050, so more than 2 days means something stopped).
+  //    third day, D-050/D-062, so more than 3 days means something stopped).
   try {
     var day = document.body.getAttribute("data-day");
     var today = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Vilnius" });
-    if (day && (Date.parse(today) - Date.parse(day)) / 864e5 > 2 && !document.querySelector(".box-stale")) {
+    if (day && (Date.parse(today) - Date.parse(day)) / 864e5 > 3 && !document.querySelector(".box-stale")) {
       var w = document.createElement("div"); w.className = "box box-stale"; w.setAttribute("role", "alert");
       w.innerHTML = "<strong>Šio puslapio žymos nustatytos " + day + ".</strong> Nuo tada tekstas galėjo pasikeisti – tikrinkite <a href=\"https://www.e-tar.lt\">e-tar.lt</a>.";
       var m = document.querySelector("main"); if (m) m.insertBefore(w, m.firstChild);

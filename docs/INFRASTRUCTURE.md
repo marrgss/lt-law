@@ -81,7 +81,7 @@ No server of our own, no database, no personal computer in production (D-006).
 | R2 | 10 GB, 10 M reads/month free | the article history | alerts at 5 M reads |
 | Bulk Redirects | 10,000 entries account-wide | 397 (2026-11-26: the aliases the Workers' own `_redirects` don't hold) | not soon |
 | Pages (fallback) | 20,000 files | exceeded since 2026-10-26: the fallback keeps the newest site that fit | — |
-| GitHub Actions | 2,000 min/month free (private repo) | a build every second day (D-050) | the $5 budget, then stop |
+| GitHub Actions | 2,000 min/month free (private repo) | a build every third day (D-050, D-062) | the $5 budget, then stop |
 | GitHub release asset | 2 GB per file | ~165 MB | not soon |
 | data.gov.lt | no published limit; often slow | one request at a time, budgets | an outage: rebuild from cache, banner after 2 days |
 

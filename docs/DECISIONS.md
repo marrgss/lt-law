@@ -1194,3 +1194,14 @@ or revert the merge.
   for installation elsewhere. If the official sources offer the same, the site points there and retires (unchanged).
 - **Stays:** the access promise above. Anything that would put a step between a reader (or an agent) and the text is
   out, including for any future way to support the project.
+
+## D-062 (2026-12-02): A build every third day
+- **Why:** builds grew from ~60 minutes (1,300 acts, mid-November) to ~95 (2,210 acts); at a build every second day December
+  would end near 1,800 of the 2,000 free minutes, with no room for a retry or a manual run.
+- **What:** the plan job's `EVERY` goes from 2 to 3 days. Nights with a label change still build (D-050), so articles change
+  state on time. app.js's "labels set more than N days ago" box moves from 2 to 3 days first (released before the switch,
+  so no page shows it on a normal third day). /apie/ and the skill say "at least every third day".
+- **What it costs readers:** a newly published amendment appears up to a day later than before (up to three days after
+  the previous build). Pages already say the day their labels were set.
+- **Expected:** ~11 builds a month instead of ~15: about 1,200-1,300 minutes. Builds in the public repository (free
+  minutes) would allow a build every night again.

@@ -107,7 +107,7 @@ Scheduled at 22:10 UTC (00:10 winter, 01:10 summer time in Vilnius) with a backu
 
 **Deploy (D-032, D-051):** the site is static files on two Workers: `lt-law-site-2` (files only) has the route `/ta/1*`, the main Worker `lt-law-mcp` everything else and the MCP/REST code; `bin/split_site.py` splits the build by the routes.
 
-**Plan job (D-050):** a scheduled run builds only when the live site is two days old (or its day can't be read), or when `api/v1/upcoming.json` has a label change after the live day and by today; otherwise it pings the heartbeat and stops (~10 s). So a build at least every second day: app.js's box for labels more than 2 days old stays off unless a build failed.
+**Plan job (D-050):** a scheduled run builds only when the live site is `EVERY` days old (3 since D-062) (or its day can't be read), or when `api/v1/upcoming.json` has a label change after the live day and by today; otherwise it pings the heartbeat and stops (~10 s). So a build at least every third day: app.js's box for labels more than 3 days old stays off unless a build failed.
 
 **Build job:**
 1. Restore the state (the `state` release asset, about 165 MB).
@@ -141,7 +141,7 @@ Operating it: [OPERATIONS.md](OPERATIONS.md). Accounts, data locations and limit
 ## 7. Limits and cost
 - Worker static assets (Workers Paid): 100,000 files per version per Worker (the site has ~117k over two Workers, D-051), 25 MiB per file; requests for static files are free. A third Worker is a route and a config away (`bin/split_site.py`).
 - The Worker's own requests (MCP, REST, dated pages, unmatched paths): 10 million a month included; a CPU cap of 50 ms a request; a rate limit (50 requests per 10 s per address) and a firewall rule keeping crawlers off `/kaip-buvo/`.
-- GitHub Actions: 2,000 free minutes a month (private repository), budget $5 with a stop; a build every second day (D-050).
+- GitHub Actions: 2,000 free minutes a month (private repository), budget $5 with a stop; a build every third day (D-050, D-062).
 - Cost: the domain (about €10 a year) and Workers Paid ($5/month); usage alerts on Workers requests, CPU and R2 reads.
 
 ## 8. Seimas votes (D-054; MCP tools, released 2026-11-15)

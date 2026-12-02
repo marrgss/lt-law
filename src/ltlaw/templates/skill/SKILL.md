@@ -33,5 +33,5 @@ The site mirrors the Seimas Chancellery's open data: the text of each article un
 - Acts are named by abbreviation ("DK", "CK", "EEĮ", "KET", "BDAR"), key, TAR code, CELEX number ("32016R0679") or name ("darbo kodeksas").
 - EU law is here too, in Lithuanian from EUR-Lex: GDPR (BDAR), NIS2 and its implementing regulation, the AI Act, the Data Act, the Cyber Resilience Act, eIDAS, the electricity market regulation and directive, the electricity cyber security network code and the metering-data regulation. "Taikomas nuo D" on an EU article: the act is in force, that article applies from D. A directive binds the Member States: read the Lithuanian act that transposes it (its page lists them; `related` shows the Lithuanian articles citing an EU article).
 - Rules approved by the Government, a minister or the regulator are made of points: "KET 3.2" is point 3, sub-point 3.2.
-- Every answer carries `status_day` and `data_checked`: the labels are recomputed at least every second day and for every day a label changes; `status_day` is the day they are for.
+- Every answer carries `status_day` and `data_checked`: the labels are recomputed at least every third day and for every day a label changes; `status_day` is the day they are for.
 - The regulator's price tables are annexes on e-tar.lt only; the decisions here link to them.
