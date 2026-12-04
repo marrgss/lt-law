@@ -1688,7 +1688,7 @@ class Site:
                 "## Guidelines for AI agents", "",
                 "- Check the status before relying on a text: 'Galioja šiandien' = applies today; 'Įsigalios <date>' = adopted, not yet "
                 "in force; 'Gali būti pasenęs' = an amendment in force isn't in this text yet; 'Neaišku, ar galioja' = could not be "
-                "established; 'Neteko galios' = repealed. Statuses are recomputed every night.",
+                "established; 'Neteko galios' = repealed. Statuses are recomputed at least every third night and on every night a label changes.",
                 "- Prefer the JSON (data.json, articles.json), the REST API or the MCP server below to scraping the HTML.",
                 "- Reliability (measured, see /apie/): every act's text is identical to e-tar.lt's version of the same date; "
                 "labels are checked nightly and against e-tar.lt; texts are never consolidated or rewritten by us.",
@@ -1718,7 +1718,10 @@ class Site:
                 "'Ankstesnio laikotarpio' = its period is over; 'Vėliau priimtas tos pačios srities sprendimas' = replaced in a "
                 "recurring price series; otherwise the register's status. The price tables are annexes on e-tar.lt only.",
                 "- Every answer carries the notice, the status day and the newest publication in the open data.",
-                "- Programs: please send a User-Agent header that names your program.", "",
+                "- Programs: please send a User-Agent header that names your program.",
+                "- Official statistics and other Lithuanian open data: the Lithuanian Data Portal's own MCP server, "
+                "https://api.dataportal.gov.lt/mcp (no key). Its legal-register documents are as published, not consolidated "
+                "and not split into articles: for the text that applies today, use this site.", "",
                 "## Acts", "",
                 f"- {len(acts)} acts. The list with every act's address, alias and JSON: {self.base}/llms-full.txt; as JSON: {self.base}/index.json",
                 "", "## About", "", f"- [Method, sources, validation]({self.base}/apie/)",

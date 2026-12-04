@@ -57,7 +57,7 @@ jobs:
           SCHEDULED_INPUT: ${{ github.event.inputs.scheduled || '' }}
           SITE_URL: ${{ vars.SITE_URL || 'https://atviri-teises-aktai.lt' }}
           DEPLOY: ${{ vars.DEPLOY }}
-          EVERY: ${{ vars.EVERY || '2' }}   # days: a build at least every second day (1 in the public repository, free minutes), so app.js's "labels set N days ago" box (> 2) stays off
+          EVERY: ${{ vars.EVERY || '3' }}   # days: a build at least every third day (D-062; 1 in the public repository, free minutes), so app.js's "labels set N days ago" box (> 3) stays off
         run: |
           today=$(date +%F)
           out() { echo "build=$1" >> "$GITHUB_OUTPUT"; echo "plan: build=$1 ($2)"; }

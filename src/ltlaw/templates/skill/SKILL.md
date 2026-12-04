@@ -35,3 +35,4 @@ The site mirrors the Seimas Chancellery's open data: the text of each article un
 - Rules approved by the Government, a minister or the regulator are made of points: "KET 3.2" is point 3, sub-point 3.2.
 - Every answer carries `status_day` and `data_checked`: the labels are recomputed at least every third day and for every day a label changes; `status_day` is the day they are for.
 - The regulator's price tables are annexes on e-tar.lt only; the decisions here link to them.
+- For official statistics and other Lithuanian open data, use the Lithuanian Data Portal's own MCP server (https://api.dataportal.gov.lt/mcp, no key). Its legal-register documents are the texts as published (an amending order, a code as adopted), not the consolidated text in force: for that, use this site.

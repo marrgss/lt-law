@@ -1199,7 +1199,9 @@ async function rpc(env, msg) {
                        "label and the e-tar.lt link; a label other than \"Galioja šiandien\" means: check the official text. " +
                        "To research a question: search_law with two or three Lithuanian wordings; find_definition for the key terms " +
                        "(meanings differ between acts); read the hits with one get_articles call; related on the key articles for the " +
-                       "rules, laws and regulator decisions that apply or rely on them. The prompt research_lithuanian_law has the full recipe." });
+                       "rules, laws and regulator decisions that apply or rely on them. The prompt research_lithuanian_law has the full recipe. " +
+                       "For official statistics and other Lithuanian open data, use the Lithuanian Data Portal's own MCP server " +
+                       "(https://api.dataportal.gov.lt/mcp); its legal-register documents are as published, not consolidated." });
     }
     case "ping": return reply({});
     case "prompts/list":
