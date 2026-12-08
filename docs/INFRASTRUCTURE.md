@@ -50,6 +50,7 @@ No server of our own, no database, no personal computer in production (D-006).
    ├─ save state ──► release asset "state" (weekly dated copies kept)
    └─ deploy job ──► Worker lt-law-mcp: code + static assets + route /*;
                      Worker lt-law-site-2: static assets for /ta/1* (bin/split_site.py, D-051)
+                     Worker lt-law-site-3: static assets for /ta/0*, /ta/2013*–/ta/2020* (D-064)
  Readers and bots ──► Cloudflare: static files (no code runs, free)
  /mcp, /api/*, /kaip-buvo/, unmatched paths ──► the Worker's code (R2 history for past versions)
 ```

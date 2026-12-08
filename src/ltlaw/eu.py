@@ -82,6 +82,19 @@ class Implemented:
     entry: str         # the annex entry text (title of the EU act as given)
 
 
+INSTRUMENT = re.compile(r"(direktyv|reglament|sprendim|rekomendacij|konvencij|susitarim|protokol|pozicij)\w*", re.I)
+EU_BODY = re.compile(r"Europos|Tarybos|Komisijos|Bendrij|Euratom", re.I)
+DATED = re.compile(r"\b(?:19[5-9]\d|20\d\d)\s*m\.")
+
+
+def looks_like_instrument(entry: str) -> bool:
+    """An annex line without a CELEX number is an EU instrument only if it reads like one: dated near its start
+    ("1998 m. birželio 4 d. Tarybos rekomendacija 98/376/EB …"), naming an instrument of an EU body. Annexes whose title
+    merely mentions the EU ("Europos Sąjungos tipo tyrimo tvarka") or table rows numbered "3.4." are not (2026-12-08:
+    37 acts showed "įgyvendina 262 ES teisės aktus" for such rows)."""
+    return bool(DATED.search(entry[:70]) and INSTRUMENT.search(entry) and EU_BODY.search(entry))
+
+
 def implemented(act: Act) -> list[Implemented]:
     """EU acts listed in the act's 'ĮGYVENDINAMI EUROPOS SĄJUNGOS TEISĖS AKTAI' annex(es)."""
     out, seen = [], set()
@@ -95,9 +108,9 @@ def implemented(act: Act) -> list[Implemented]:
                 continue
             refs = find(entry)
             if not refs:
-                if numbered:  # an EU-related instrument without a standard CELEX number
+                if numbered and looks_like_instrument(entry):  # an EU-related instrument without a standard CELEX number
                     out.append(Implemented(None, entry))
-                continue      # unnumbered lines without an EU act are headings/explanations
+                continue      # other lines are headings, explanations or another annex's table rows
             first = refs[0]  # the entry's own act; later refs are "with amendments made by ..."
             if first.celex not in seen:
                 seen.add(first.celex)

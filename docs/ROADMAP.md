@@ -3,8 +3,8 @@
 What isn't built yet, in order. How the current system works is in [ARCHITECTURE.md](ARCHITECTURE.md); why, in [DECISIONS.md](DECISIONS.md).
 
 ## Where we are (2026-11-25)
-- **Public since 2026-10-23** (D-031); repository private. Served by two Workers as static assets (D-032, D-051: the main
-  Worker `lt-law-mcp` with the MCP/REST code, `lt-law-site-2` for `/ta/1*`), Workers Paid. A build every third day, or
+- **Public since 2026-10-23** (D-031); repository private. Served by Workers as static assets (D-032, D-051, D-064: the main
+  Worker `lt-law-mcp` with the MCP/REST code, `lt-law-site-2` for `/ta/1*`, `lt-law-site-3` for `/ta/0*` and `/ta/2013*`–`/ta/2020*`), Workers Paid. A build every third day, or
   sooner when a label changes (D-050, D-062), to stay within the $5 Actions cap.
 - **2,543 acts** (2,210 live from the 2026-12-03 build, 333 more with the next release): the Constitution, every code and the
   laws and statutes (531 in all); 1,508 sets of rules approved by Government resolutions, ministers' orders and the energy regulator (D-025, D-033,

@@ -1205,3 +1205,16 @@ or revert the merge.
   the previous build). Pages already say the day their labels were set.
 - **Expected:** ~11 builds a month instead of ~15: about 1,200-1,300 minutes. Builds in the public repository (free
   minutes) would allow a build every night again.
+
+## D-064 (2026-12-08): A third Worker for the site's files
+(D-063, an ontology database, lives on branch `onto` and is not on main: it ships nowhere yet.)
+- **Why:** after the 12-04 batch the main Worker held 91,336 of its 100,000 files (D-051) and the second 66,605; the next
+  batches add older acts, whose TAR codes start with "0" or "1", and every new act adds a 2026+ page on the main Worker.
+- **What:** `lt-law-site-3`, files only (no `main`), routes `/ta/0*` and `/ta/2013*` … `/ta/2020*` (nine routes: a route
+  takes a wildcard only at its end). Split on the 12-04 gate: main 50,969 files, site-2 66,605, site-3 41,173. The main
+  Worker keeps the newest acts (2021+), the EU acts, VERT and `api/v1/` (the MCP code reads it), so it has the most room
+  where most new pages appear. Nothing else changes: `bin/split_site.py`, the gate and the deploy loop read every
+  `wrangler.site<N>.toml`.
+- **Cost:** none (static asset requests are free and unlimited on Workers Paid; no script). Same token, no new rights.
+- **Way back:** delete the nine routes (dashboard) and the file; the next release deploys those files on the main Worker
+  while it fits 100,000.

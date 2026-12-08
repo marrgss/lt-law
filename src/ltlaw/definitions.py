@@ -310,7 +310,7 @@ def concepts(terms: list[Term], definitions: dict[str, str], url_of, used: dict[
         seq = _seq(definitions.get(u, ""))
         best = None
         for t in terms:
-            if url_of(t) == u or not _genus(t.stems, seq):
+            if url_of(t) == u or not _genus(t.stems, seq) or _coordinated(definitions.get(u, ""), t.stems, t.term):
                 continue
             if best is None or len(t.stems) > len(best.stems):
                 best = t
@@ -332,6 +332,57 @@ def _genus(stems: tuple, seq: list[str]) -> bool:
         except ValueError:
             return False
     return True
+
+
+_CONJ = re.compile(r"\s(?:ir|ar|arba|bei)\s|,")
+_MODIFIER = re.compile(r"(kuri\w*|kai|kur|kada|kaip|įskaitant|išskyrus|jeigu|jei|t\.|\w+(?:tas|ta|ti|tos|tą|amas|omas|ama|oma|ami|omi|amos|omos|amą|omą|ęs|usi|ąs|antis|intis|ančio|ančios|dami?s?))$", re.I)
+
+
+def _coordinated(text: str, stems: tuple, label: str = "") -> bool:
+    """The definition joins one of the term's words with something else, so the defined thing is not a kind of the
+    term (2026-12-08, an ontology audit: 5 of 15 sampled candidates wrong): "ramus ir putojantis vynas" is not a kind of
+    "ramus vynas", "draudimo ar perdraudimo įmonė" not of "draudimo įmonė", "konservavimas ir restauravimas" not of
+    "konservavimas", "cigaretės, cigarai ir cigarilės" not of "cigaretės". Extra modifiers coordinated between the term's
+    words ("… padarytos turtinės ir (ar) neturtinės žalos kompensavimas") and a participle or relative clause after it
+    (", gaminamas …", "ir suteikęs …") describe the genus. A comma the term's own name has is not a list."""
+    low = (text or "").lower()
+    toks = [(m.start(), m.end(), _word(m.group())) for m in re.finditer(r"[a-ząčęėįšųūž]{4,}", low)]
+    if not toks or toks[0][2] != stems[0]:
+        return False
+    hits, k = [0], 1
+    for w in stems[1:]:
+        hit = next((j for j in range(k, min(len(toks), len(stems) + 2)) if toks[j][2] == w), None)
+        if hit is None:
+            return False
+        hits.append(hit)
+        k = hit + 1
+    own = label.lower()
+    first = re.match(r"\s*[\"„“(]*([a-ząčęėįšųūž]+)", low)
+    own_first = re.match(r"\s*[\"„“(]*([a-ząčęėįšųūž]+)", own)
+    if first and _word(first.group(1)) != stems[0] and not (own_first and own_first.group(1) == first.group(1)):
+        return True  # "į jūros aplinką patekusios medžiagos": a preposition first, the term is not the head
+    for n in range(len(hits) - 1):
+        gap = low[toks[hits[n]][1]:toks[hits[n + 1]][0]]
+        if ("," in gap or ";" in gap) and low[toks[hits[n]][0]:toks[hits[n + 1]][1]] not in own:
+            return True  # "reklamos davėjas, reklamos paslaugų teikėjas": the term's words are in two list items
+    for n, h in enumerate(hits):
+        after = low[toks[h][1]:toks[h][1] + 120]
+        m = re.match(r"\s*(?:\(\w+\)\s*)?(,|\s(?:ir|ar|arba|bei)\s)\s*(\(?\w+\)?)?\s*([^,;:()]*)", after)
+        if not m:
+            continue
+        joiner, nxt, rest = m.group(1).strip(), (m.group(2) or "").strip("()"), m.group(3)
+        if n + 1 < len(hits) and low[toks[h][0]:toks[hits[n + 1]][1]] in own:
+            continue  # the name's own comma or conjunction ("Ginklų, ginklų priedėlių, …", "Asmens ir turto apsauga")
+        if n + 1 == len(hits) and (_MODIFIER.match(nxt) or nxt in ("ar", "ir")):
+            if not (nxt in ("ar", "ir") and joiner != ","):
+                continue  # after the term, a participle / relative clause describes the genus (inside it, any joiner joins)
+        if joiner == ",":
+            words = ([nxt] if nxt else []) + rest.split()
+            if n + 1 == len(hits) and (any(_MODIFIER.match(w) for w in words[:3]) or
+                                       not (len(words) <= 3 or any(w in ("ir", "ar", "arba", "bei") for w in words[:3]))):
+                continue  # after the term, a comma starts a description unless a short list follows
+        return True
+    return False
 
 
 def _label_key(label: str) -> tuple:

@@ -1,0 +1,30 @@
+# The third Worker of the site (D-051, D-064): files only, no script, like lt-law-site-2. On 2026-12-08 the main Worker
+# held 91,336 of its 100,000 files; this one takes the act pages whose TAR code starts with "0" (the older register
+# codes: about 10,800 files) and the e-TAR codes of 2013–2020 (about 31,000), so the main Worker keeps the
+# newest acts (2021+, where most new pages appear), the EU acts, VERT and api/v1/. Routes are more specific than the main
+# Worker's /*; bin/split_site.py moves their files from out/site into out/site-3 before the deploy job deploys this
+# Worker, then the main one.
+#
+# No `main`: requests answered from static assets are free and unlimited. Same token as the other Workers (Workers
+# Scripts Edit, Workers Routes Edit). Way back: delete these routes (dashboard: Workers Routes) and delete this file; the
+# next deploy puts the files back on the main Worker (while it fits 100,000 files).
+name = "lt-law-site-3"
+compatibility_date = "2026-10-01"
+workers_dev = false
+
+routes = [
+  { pattern = "atviri-teises-aktai.lt/ta/0*", zone_name = "atviri-teises-aktai.lt" },
+  { pattern = "atviri-teises-aktai.lt/ta/2013*", zone_name = "atviri-teises-aktai.lt" },
+  { pattern = "atviri-teises-aktai.lt/ta/2014*", zone_name = "atviri-teises-aktai.lt" },
+  { pattern = "atviri-teises-aktai.lt/ta/2015*", zone_name = "atviri-teises-aktai.lt" },
+  { pattern = "atviri-teises-aktai.lt/ta/2016*", zone_name = "atviri-teises-aktai.lt" },
+  { pattern = "atviri-teises-aktai.lt/ta/2017*", zone_name = "atviri-teises-aktai.lt" },
+  { pattern = "atviri-teises-aktai.lt/ta/2018*", zone_name = "atviri-teises-aktai.lt" },
+  { pattern = "atviri-teises-aktai.lt/ta/2019*", zone_name = "atviri-teises-aktai.lt" },
+  { pattern = "atviri-teises-aktai.lt/ta/2020*", zone_name = "atviri-teises-aktai.lt" },
+]
+
+[assets]
+directory = "../out/site-3"
+html_handling = "auto-trailing-slash"  # as the main Worker: /ta/x/str/52 -> /ta/x/str/52/
+not_found_handling = "404-page"        # its own copy of 404.html

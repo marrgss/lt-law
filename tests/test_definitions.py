@@ -115,3 +115,21 @@ def test_concepts_broader_and_used_in():
     assert rows["Pažeidžiamas vartotojas"]["broader"]["term"] == "Buitinis elektros energijos vartotojas"  # the longest
     assert rows["Pažeidžiamas vartotojas"]["used_in"] == ["2"]
     assert rows["Vartotojas"]["broader"] is None and rows["Buitinis elektros energijos vartotojas"]["broader"] is None
+
+
+def test_broader_not_taken_from_a_list_or_alternatives():
+    from ltlaw.definitions import _coordinated, _word
+    import re as _re
+    def c(defn, term):
+        return _coordinated(defn, tuple(_word(w) for w in _re.findall(r"[a-ząčęėįšųūž]{4,}", term.lower())), term)
+    assert c("cigaretės, cigarai ir cigarilės, rūkomasis tabakas, kaip tai apibrėžta šiame straipsnyje.", "Cigaretės")
+    assert c("draudimo ar perdraudimo įmonė, perduodanti savo prisiimtos rizikos dalį kitai įmonei.", "Draudimo įmonė")
+    assert c("nekilnojamosios kultūros vertybės konservavimas ir restauravimas, atliekami pagal technologijas.", "Nekilnojamosios kultūros vertybės konservavimas")
+    assert c("ramus ir putojantis vynas iš šviežių vynuogių.", "Ramus vynas")
+    assert c("į jūros aplinką patekusios medžiagos, kurios gali kelti pavojų.", "Jūros aplinka")
+    assert c("reklamos davėjas, reklamos paslaugų teikėjas.", "Reklamos paslaugų teikėjas")
+    # a description after the genus, extra modifiers between its words, and the name's own conjunction are fine
+    assert not c("etilo alkoholis, gaminamas iš žemės ūkio kilmės produktų.", "Etilo alkoholis")
+    assert not c("smurtiniu nusikaltimu padarytos turtinės ir (ar) neturtinės žalos kompensavimas iš fondo lėšų.", "Smurtiniu nusikaltimu padarytos žalos kompensavimas")
+    assert not c("asmens ir turto apsauga, kai apsaugininkas yra saugomame objekte.", "Asmens ir turto apsauga")
+    assert not c("finansų maklerio įmonė, kuri organizuoja sandorius.", "Finansų maklerio įmonė")

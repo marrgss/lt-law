@@ -29,3 +29,13 @@ def test_national_decision_not_taken_and_dedup():
 
 def test_old_regulation_without_nr():
     assert celex("Komisijos reglamentas (EEB) 3649/92 dėl supaprastinto") == ["31992R3649"]
+
+
+def test_annex_rows_are_not_eu_instruments():
+    from ltlaw.eu import looks_like_instrument
+    assert looks_like_instrument("1998 m. birželio 4 d. Tarybos rekomendacija 98/376/EB dėl neįgalių asmenų automobilių statymo kortelių.")
+    assert looks_like_instrument("Europos Parlamento 2005 m. rugsėjo 28 d. sprendimas dėl Europos Parlamento narių statuto priėmimo")
+    # table rows and procedure text in annexes that merely mention the EU (2026-12-08: up to 262 such "EU acts" per act)
+    assert not looks_like_instrument("3.4. visiškai arba iš dalies taikomų darniųjų standartų, kurių nuorodos paskelbtos Europos Sąjungos oficialiajame leidinyje")
+    assert not looks_like_instrument("Europos Sąjungos tipo tyrimo tvarkoje (toliau – Tvarka) aprašoma atitikties įvertinimo procedūros dalis, pagal kurią")
+    assert not looks_like_instrument("Studijų, mokymo programų ir kvalifikacijų registre pateikiamų suaugusiųjų tęstinio profesinio mokymo programų")

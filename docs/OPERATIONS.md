@@ -118,8 +118,10 @@ with "1". Everything else, including all of `api/v1/` that the MCP code reads, s
 - **Deploy:** `split_site.py --apply` moves those files into `out/site-2` (with copies of `404.html` and `_headers`, and the
   `_redirects` rules of those paths), deploys `lt-law-site-2` first, then the main Worker, then `--smoke` asks one page of
   each part for a 200.
-- **A third Worker:** add `worker-mcp/wrangler.site3.toml` with its own route prefix(es) and `../out/site-3`; the most specific
-  route wins (`/ta/11*` beats `/ta/1*`). Nothing else changes: the deploy loop and the gate read every `wrangler.site<N>.toml`.
+- **Third Worker (D-064):** `lt-law-site-3` (`worker-mcp/wrangler.site3.toml`) has `/ta/0*` and `/ta/2013*` … `/ta/2020*` (one
+  route per year: a wildcard only at the end). A fourth: another `wrangler.site4.toml` with its own prefixes and `../out/site-4`;
+  the most specific route wins (`/ta/11*` beats `/ta/1*`). Nothing else changes: the deploy loop and the gate read every
+  `wrangler.site<N>.toml`. Way back for site-3: delete its nine routes (dashboard) and the file, then release.
 - **Way back:** in the dashboard (Workers Routes) delete the `/ta/1*` route; those addresses fall to the main Worker, which
   has no such files until a deploy without the split (remove `wrangler.site2.toml` and release; possible while the whole
   site fits 100,000 files). `wrangler delete --name lt-law-site-2` removes the Worker.
