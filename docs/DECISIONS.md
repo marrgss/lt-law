@@ -1218,3 +1218,20 @@ or revert the merge.
 - **Cost:** none (static asset requests are free and unlimited on Workers Paid; no script). Same token, no new rights.
 - **Way back:** delete the nine routes (dashboard) and the file; the next release deploys those files on the main Worker
   while it fits 100,000.
+
+## D-065 (2026-12-09): Fetch budgets sized to the build, not the other way round
+- **What happened:** both runs of the 12-09 build were cancelled at the job's 90 minutes. Rendering was as fast as on
+  12-06 (2,581 s vs 2,565 s); the fetches took 38 minutes instead of 25: data.gov.lt was slow, two stages ran to their
+  600 s ceilings (amending resolutions; the Seimas votes process, which hung) and the 40-minute fetch budget let them.
+  12-06 already used 85 of the 90 minutes.
+- **What:** fetching gets what is left after the fixed parts: rendering (~45 min, growing with each batch) and the tail
+  after it (~18 min). The total fetch budget goes from 40 to 30 minutes; the secondary stages get smaller shares
+  (version lists and amending resolutions 300 s each, regulator decision texts 120 s, Seimas votes at most 300 s and
+  only on a night whose fetches took under 15 minutes). The act texts keep their place and share. What a stage leaves
+  undone is fetched the next night, as before.
+- **Why not a longer job:** a cancelled run costs its whole 90 minutes and retries; minutes are the plan's limited
+  resource (~500 used by 12-09). Raising the limit is a cost decision; this change costs nothing.
+- **Also:** the site artifact is zipped at compression level 1 instead of 6 (~6 minutes of the job on 12-06; it is deleted
+  once deployed, so its size costs nothing).
+- **Watch:** rendering grows ~1 s per act; at ~3,000 acts the fixed parts alone reach ~70 minutes. Before then:
+  parallel rendering, a longer limit (a cost decision), or the public-build switch (free minutes).

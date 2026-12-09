@@ -43,7 +43,8 @@ from ltlaw.render import STATIC_REDIRECTS, Site  # noqa: E402
 MAX_DROP = 0.02
 MIN_LAWS = 10_000  # the full law metadata has ~15k laws; far fewer means it's missing (fresh clone, lost state)
 TEXT_ORIGIN_OK = {"Dokumentas"}
-FETCH_BUDGET_S = 40 * 60  # all fetching together: building, checks and saving must fit the job's 90 minutes
+FETCH_BUDGET_S = 30 * 60  # all fetching together: building (~45 min) and the tail after it (~18 min: upcoming texts, votes,
+#   checks, saving) must fit the job's 90 minutes; 40 left no room on a slow night (2026-12-09: two runs cancelled at 90)
 BACKSTOP_S = 5 * 60  # unchanged texts re-fetched in full, the longest unfetched first (D-056): ~40–150 a night
 SEARCH_FLOOR = 65  # bin/search_questions.json: questions whose right act must come first (of 80)
 
@@ -227,7 +228,7 @@ def main() -> None:
         try:
             lt = [x for x in scope if not x["dokumento_id"].startswith("EU.")]
             log["steps"]["suvestine_versions_added"] = source.update_suvestine_lists(  # each act about every 4 nights: next weeks' versions known early
-                lt, refresh_days=4, per_run=max(80, len(lt) // 4 + 1))  # a quarter of the scope a night (its time budget still caps it)
+                lt, refresh_days=4, per_run=max(80, len(lt) // 4 + 1), budget_s=300)  # a quarter of the scope a night (its time budget still caps it)
         except Exception as e:  # without them fewer of today's texts are recovered; tried again next night
             warnings.append(f"Suvestine version lists not fetched: {e}")
         tick("Suvestine version lists")
@@ -237,7 +238,7 @@ def main() -> None:
             warnings.append(f"Constitutional Court rulings not backfilled: {e}")
         if source.POINT_ACTS:
             try:
-                log["steps"]["point_amenders_added"] = source.update_point_amenders()
+                log["steps"]["point_amenders_added"] = source.update_point_amenders(budget_s=300)
             except Exception as e:  # the newest-n window still brings new ones; older ones come next night
                 warnings.append(f"amending resolutions not fetched: {e}")
         try:  # amending acts the last build's texts named but the metadata lacked (D-057)
@@ -245,7 +246,7 @@ def main() -> None:
         except Exception as e:
             warnings.append(f"cited amending acts not looked up: {e}")
         tick("rulings, amending resolutions")
-        try:  # the energy regulator's decisions (D-034): new ones each night, texts fetched once (5-minute budget)
+        try:  # the energy regulator's decisions (D-034): new ones each night, texts fetched once (2-minute budget)
             log["steps"]["regulator_decisions_added"] = source.update_decisions()
             from ltlaw import decisions as regdec
             t_dec, got, left = time.time(), 0, 0
@@ -253,7 +254,7 @@ def main() -> None:
                 for x in ([d] + d["changed_by"]) if regdec.wants_text(d) else []:
                     if source.decision_text(x["dokumento_id"]) is not None:
                         continue
-                    if time.time() - t_dec > 300:
+                    if time.time() - t_dec > 120:
                         left += 1
                         continue
                     try:
@@ -269,14 +270,14 @@ def main() -> None:
         tick("regulator decisions")
         # Seimas votes (D-054): the newest term each night (~25 requests); earlier terms are closed and kept in the
         # state asset. A failure keeps yesterday's files: the acts' build never waits on the votes
-        # its own process, outside the fetch budget: 10 minutes at most (162 s on 2026-11-15), none on a night already
+        # its own process, outside the fetch budget: 5 minutes at most (162 s on 2026-11-15), none on a night already
         # slow, so a hung data.gov.lt costs the job's 90 minutes nothing it needs
-        if pathlib.Path("data/seimas").exists() and time.time() - t_start > 30 * 60:
-            warnings.append("Seimas votes not fetched (yesterday's kept): the night's fetches already took 30 minutes")
+        if pathlib.Path("data/seimas").exists() and time.time() - t_start > 15 * 60:
+            warnings.append("Seimas votes not fetched (yesterday's kept): the night's fetches already took 15 minutes")
         elif pathlib.Path("data/seimas").exists():
             try:
                 r = subprocess.run([sys.executable, "bin/fetch_votes.py", "--out", "data/seimas"], capture_output=True,
-                                   text=True, timeout=600)
+                                   text=True, timeout=300)  # ~200 s on a normal night; 600 hung on 2026-12-09
                 last = (r.stdout.strip().splitlines() or [""])[-1]
                 log["steps"]["seimas_votes"] = json.loads(last) if r.returncode == 0 and last.startswith("{") else None
                 if r.returncode:

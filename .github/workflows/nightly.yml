@@ -202,6 +202,7 @@ jobs:
           path: out/site
           include-hidden-files: true  # .well-known/mcp-registry-auth
           retention-days: 1
+          compression-level: 1  # the default 6 took ~6 of the job's 90 minutes; the artifact is deleted once deployed (D-065)
 
   deploy:
     needs: build
