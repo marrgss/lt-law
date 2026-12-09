@@ -75,7 +75,7 @@ No server of our own, no database, no personal computer in production (D-006).
 ## Limits and thresholds
 | Limit | Value | Our use | When it bites |
 |---|---|---|---|
-| Worker static assets: files per version | 100,000 per Worker (Workers Paid) | 156,799 on two Workers (2,543 acts, 2026-12-04 gate: 91,336 + 66,605 with redirects; ~62 per act; the main Worker is the closer to its cap: rebalance the split before the next batch) | a third Worker at ~3,000 acts (`bin/split_site.py`) |
+| Worker static assets: files per version | 100,000 per Worker (Workers Paid) | 165,495 on three Workers (2,813 acts, 2026-12-09 gate: main 51,978, site-2 71,719, site-3 43,798; ~59 per act; D-064) | a fourth Worker when one nears 100k (`bin/split_site.py --count`) |
 | Static asset requests | free, unlimited | all page traffic | never |
 | Worker requests | 10 M/month included, then ~$0.30/M | ~1–40 k/day (agents, dated pages, 404s) | alerts at 2 M |
 | Worker CPU | 50 ms cap per request (ours) | search is the heaviest | an oversized query is cut (300 characters, 12 words) |

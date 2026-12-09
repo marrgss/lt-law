@@ -1235,3 +1235,14 @@ or revert the merge.
   once deployed, so its size costs nothing).
 - **Watch:** rendering grows ~1 s per act; at ~3,000 acts the fixed parts alone reach ~70 minutes. Before then:
   parallel rendering, a longer limit (a cost decision), or the public-build switch (free minutes).
+
+## D-066 (2026-12-09): The build job may run 120 minutes
+- **What:** the build job's limit goes from 90 to 120 minutes. The fetch budgets of D-065 stay.
+- **Why:** the 12-08 batch takes the site to 2,813 acts. Rendering (~1 s per act, ~48 min) and the tail after it
+  (~18 min) leave about 24 minutes of the 90 for fetching, less than the 30-minute fetch budget, so an ordinary night
+  could be cancelled at the limit, and a cancelled run spends all its minutes and retries.
+- **Cost:** a run uses only the minutes it needs; the limit caps a bad night. At a build every third day (D-062) the
+  expected use is ~1,100–1,300 of the free plan's 2,000 minutes a month; the spending cap stays at its $5. Approved
+  on 2026-12-09.
+- **Watch:** job duration per build. Above ~100 minutes, the next steps are parallel rendering or the public-build
+  switch (free minutes).

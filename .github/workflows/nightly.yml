@@ -92,7 +92,7 @@ jobs:
     needs: plan
     if: ${{ needs.plan.outputs.build == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120   # D-066: 2,813 acts render in ~48 min; a run uses only the minutes it needs
     permissions:
       contents: write        # read/write the "state" release asset
     outputs:
