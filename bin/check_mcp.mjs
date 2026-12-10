@@ -40,6 +40,17 @@ async function html(q) {  // a dated page for people (D-030)
   const r = await worker.fetch(new Request("http://mcp.local" + q), env);
   return { status: r.status, text: r.status === 302 ? "" : await r.text(), location: r.headers.get("Location") };
 }
+async function findVote(args, pred) {  // an example vote for a check, searched back from the newest: new votes push
+  let to;                                 // an old example out of the first 100 (the 2026-12-10 build stopped on that)
+  for (let i = 0; i < 80; i++) {
+    const r = await call("search_votes", { ...args, limit: 100, ...(to ? { to } : {}) });
+    const hit = (r.results || []).find(pred);
+    if (hit || !r.results || r.results.length < 100) return hit;
+    const d = new Date(r.results[r.results.length - 1].at.slice(0, 10));
+    d.setUTCDate(d.getUTCDate() - 1);
+    to = d.toISOString().slice(0, 10);
+  }
+}
 async function rest(q) {
   return (await worker.fetch(new Request("http://mcp.local" + q), env)).json();
 }
@@ -51,7 +62,7 @@ if (process.argv[3]) {
 
 let failed = 0;
 const check = (what, ok, got) => {
-  console.log(`${ok ? "OK  " : "FAIL"} ${what}${ok ? "" : "  → " + JSON.stringify(got).slice(0, 300)}`);
+  console.log(`${ok ? "OK  " : "FAIL"} ${what}${ok ? "" : "  → " + String(JSON.stringify(got)).slice(0, 300)}`);
   if (!ok) failed++;
 };
 const t0 = Date.now();
@@ -248,11 +259,11 @@ if (fs.existsSync(path.join(root, "api/v1/seimas/meta.json"))) {
   check("votes: a draft's votes by its number", byDraft.total > 0 && byDraft.results.every((x) => x.draft === d.draft), byDraft);
   r = await call("search_votes", { query: "pridėtinės vertės mokesčio tarifas" });
   check("votes: words, all but one when none has all (the word named)", r.total > 0 && /left out/.test(r.matched_by), r.matched_by);
-  const withInd = (await call("search_votes", { query: "dėl šio įstatymo priėmimo", limit: 100 })).results.find((x) => /get_vote/.test(x.individual));
+  const withInd = await findVote({ query: "dėl šio įstatymo priėmimo" }, (x) => /get_vote/.test(x.individual));
   r = await call("get_vote", { id: withInd.id });
   check("votes: one vote, every MP's choice adding up to the totals",
     r.for.length === r.vote.for && r.against.length === r.vote.against && r.abstain.length === r.vote.abstain && r.not_listed, r.vote);
-  const cons = (await call("search_votes", { query: "po pateikimo", limit: 100 })).results.find((x) => /consensus/.test(x.individual));
+  const cons = await findVote({ query: "po pateikimo" }, (x) => /consensus/.test(x.individual));
   r = await call("get_vote", { id: cons.id });
   check("votes: a consensus decision says it has no individual votes", !r.for && /consensus/.test(r.vote.individual), r.vote);
   const mp = r.vote && (await call("get_vote", { id: withInd.id })).for[0];
@@ -299,11 +310,11 @@ if (fs.existsSync(path.join(root, "api/v1/seimas/meta.json"))) {
   }
   r = await call("get_vote", {});
   check("votes: get_vote without an id", /missing parameter/.test(r.error || ""), r);
-  const lowTurnout = (await call("search_votes", { query: "dėl šio įstatymo priėmimo", limit: 100 })).results.find((x) => x.verdict === "nepritarta" && x.for > x.against + x.abstain);
+  const lowTurnout = await findVote({ query: "dėl šio įstatymo priėmimo" }, (x) => x.verdict === "nepritarta" && x.for > x.against + x.abstain);
   check("votes: 'nepritarta' with most votes for explains the MPs present", lowTurnout && /present/.test(lowTurnout.reading), lowTurnout);
-  const pv = (await call("search_votes", { query: "dėl pasiūlymo", limit: 100 })).results.find((x) => x.verdict === "P" && x.for !== null && x.type === "Atviras");
+  const pv = await findVote({ query: "dėl pasiūlymo" }, (x) => x.verdict === "P" && x.for !== null && x.type === "Atviras");
   check("votes: a \"P\" result is said to be unexplained, with the arithmetic", pv && /not explained.*votes cast/.test(pv.reading), pv);
-  const bareDay = (await call("search_votes", { query: "", limit: 100 })).results.find((x) => x.note && /no agenda item/.test(x.note)).at.slice(0, 10);
+  const bareDay = (await findVote({ query: "" }, (x) => x.note && /no agenda item/.test(x.note))).at.slice(0, 10);
   r = await call("search_votes", { query: "įstatymo", from: bareDay, to: bareDay });
   check("votes: a word search says how many votes in its dates no words can find", /no agenda item/.test(r.not_findable || ""), r.not_findable);
   r = await call("mp_votes", { mp: "Mažylis", limit: 1 });

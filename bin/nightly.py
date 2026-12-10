@@ -426,7 +426,9 @@ def main() -> None:
             r = subprocess.run(["node", "bin/check_mcp.mjs", str(a.out)], capture_output=True, text=True, timeout=300)
             log["steps"]["mcp_check"] = (r.stdout.strip().splitlines() or ["?"])[-1]
             if r.returncode:
-                problems.append("agents' API check failed: " + "; ".join(l for l in r.stdout.splitlines() if l.startswith("FAIL"))[:300])
+                fails = "; ".join(l for l in r.stdout.splitlines() if l.startswith("FAIL"))
+                # no FAIL line: the check itself crashed; its error says where (2026-12-10: an empty message)
+                problems.append("agents' API check failed: " + (fails[:300] or (r.stderr.strip() or r.stdout.strip())[-300:]))
             # the search benchmark (D-044): recorded each night, a warning below the floor (69 of 80 top-1 on 2026-11-03)
             r = subprocess.run(["node", "bin/check_search_ranking.mjs", str(a.out), "--quiet"], capture_output=True, text=True, timeout=300)
             if m := re.search(r"top-1 (\d+)/(\d+), top-3 (\d+)/\d+", r.stdout):
