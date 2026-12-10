@@ -121,8 +121,15 @@ env = Environment(loader=FileSystemLoader(pathlib.Path(__file__).parent / "templ
 
 
 def act_key_of(sa: dict) -> str:
-    """An act's key in the API (`act` in definitions, search results): its slug, or its abbreviation."""
-    return sa.get("slug") or (slug("-".join(sa["name"].split())) if sa.get("no_abbr") else slug(sa["abbr"]))
+    """An act's key in the API (`act` in definitions, search results): its slug, or its abbreviation; the same string as
+    its alias (acts.json `key`, the URL, api/v1/refs/<key>.json), long names cut the same way (2026-12-10: 27 acts with
+    names over 220 bytes had their whole name here and the cut one in acts.json, so 155 definitions joined no act)."""
+    return api_key(fit_alias(sa.get("slug") or (slug("-".join(sa["name"].split())) if sa.get("no_abbr") else slug(sa["abbr"]))))
+
+
+def api_key(alias: str) -> str:
+    """acts.json `key` (api.py): the alias's last segment; an EU number in a name ("… (ES) 2021/887 …") puts a slash in it"""
+    return alias.rstrip("/").rsplit("/", 1)[-1]
 
 
 def slug(s: str) -> str:
@@ -267,7 +274,11 @@ def act_alias(seed_slug: str | None, name: str, abbr: str, tag: str | None) -> s
     A file name is at most 255 bytes (api/v1/refs/<alias>.json): a name longer than 220 (the longest kept whole) gives its
     first words and a hash of the whole (2026-11-03: rules with 250–500-byte names). Characters a file name can't hold
     on every system (GitHub's artifacts refuse them: "M 1:5 000", 2026-11-26) become a hyphen."""
-    alias = seed_slug or (slug("-".join(name.split())) if not tag else slug(abbr))
+    return fit_alias(seed_slug or (slug("-".join(name.split())) if not tag else slug(abbr)))
+
+
+def fit_alias(alias: str) -> str:
+    """An alias that fits a file name on every system (act_alias): no ["<>|*?:\\], at most 220 bytes."""
     alias = re.sub(r'-*["<>|*?:\\]+-*', "-", alias)
     if len(alias.encode()) > 220:
         cut = alias.encode()[:150].decode("utf-8", "ignore").rsplit("-", 1)[0].rstrip(",-")
@@ -977,7 +988,7 @@ class Site:
         # defined terms ("Pagrindinės … sąvokos"): listed below each article that uses them (definitions.py)
         finder = definitions.Finder(definitions.terms_of(arts), {a.label: _plain(a) for a in arts})
         act_key = act_key_of(scope_act)  # = alias below
-        assert act_key == (scope_act.get("slug") or (slug("-".join(info.name.split())) if not info.tag else slug(info.abbr)))
+        assert act_key == api_key(act_alias(scope_act.get("slug"), info.name, info.abbr, info.tag))
         own_url = self.base + base_path
         ref_aliases = self.references.aliases(b.text for a in arts for b in a.blocks[:3])
         self.terms_total = getattr(self, "terms_total", 0) + len(finder.terms)

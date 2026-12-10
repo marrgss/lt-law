@@ -40,13 +40,19 @@ def _seq(text: str) -> list[str]:
 
 
 def same(a: str, b: str, slack: int = 3) -> bool:
-    """One word, inflected: a common prefix of all but the last `slack` letters of the longer, and at least 4."""
+    """One word, inflected: a common prefix of all but the last `slack` letters of the longer, and at least 4. An agent
+    noun is not the action: "teikėjas" (provider) is not "teikimas" (provision), "tiekėjas" not "tiekiama" (12-10)."""
     n = 0
     for x, y in zip(a, b):
         if x != y:
             break
         n += 1
-    return n == len(a) == len(b) or n >= max(4, max(len(a), len(b)) - slack)
+    if n == len(a) == len(b):
+        return True
+    agent = lambda w: w[n:n + 2] == "ej" and w[n - 1:n] != "i"  # noqa: E731  -ėjas, not -ieji (taurieji) nor -ojo/-oje
+    if agent(a) != agent(b):
+        return False
+    return n >= max(4, max(len(a), len(b)) - slack)
 
 
 def terms_of(articles) -> list[Term]:
@@ -115,6 +121,9 @@ def _clean(t: str | None) -> str | None:
     return t or None
 
 
+RE_OWN_PURPOSE = re.compile(r"(?:šio\s+)?(?:įstatymo|kodekso|nutarimo|taisyklių|aprašo|nuostatų|reglamento)\s+(?:paskirtis|tikslas|tikslai)", re.I)
+
+
 def definitions_in(art) -> list[dict]:
     """The definitions one article (or point) makes, as shown today:
     - a law's definitions article ("Pagrindinės … sąvokos"): each part "N. Term (toliau – alias) – meaning";
@@ -136,7 +145,9 @@ def definitions_in(art) -> list[dict]:
                 out.append({"term": _clean(m.group("term")), "alias": _clean(m.group("short")),
                             "definition": m.group("meaning").strip(), "anchor": b.anchor, "kind": "definition"})
         return out
-    if title and 1 <= len(title.split()) <= 5:
+    # "Įstatymo paskirtis" / "Įstatymo tikslas": the act stating its own purpose, not a concept (34 acts made it look
+    # like one shared term, 2026-12-10); "Statinio paskirtis", "Baudžiamojo proceso paskirtis" stay
+    if title and 1 <= len(title.split()) <= 5 and not RE_OWN_PURPOSE.fullmatch(title):
         first = re.sub(r"^\d+(?:\.\d+)*\.\s*", "", blocks[0].text)
         tw = _seq(title)
         bw = _seq(first)[:len(tw)]
@@ -196,6 +207,24 @@ def _inflected(a: str, b: str) -> bool:
             break
         n += 1
     return n >= max(4, min(len(a), len(b)) - 3)
+
+
+RE_TITLE_CLAUSE = re.compile(r"\b(?:kuriuo|kuria|kuriais|kuriomis)\b[^;]{0,40}?\bpapildom\w*|\b(?:keičiam|panaikinam|pakeičiam)\w*", re.I)
+# where such a clause ends: the next act the sentence names as a source (in the locative: "… reglamente", "… įstatyme"),
+# an alias, a date, "vartojam…" or the end of the item
+RE_TITLE_END = re.compile(r";|\(toliau|\b\d{4} m\.|\bvartojam\w*|\bLietuvos Respublikos\b"
+                          r"|\b(?:reglament|direktyv|įstatym|kodeks|taisykl|apraš|nuostat)(?:e|oje|uose|ose|ėse)\b", re.I)
+
+
+def _title_clauses(sent: str) -> list[tuple[int, int]]:
+    """Spans of an EU act's title that list the acts it amends or repeals: "Reglamentas (ES) 2023/1542 …, kuriuo iš dalies
+    keičiama Direktyva 2008/98/EB bei Reglamentas (ES) 2019/1020 ir panaikinama Direktyva 2006/66/EB". The acts named
+    there are not where the terms are defined (12-10 audit: 8 of 109 EU sources were such)."""
+    out = []
+    for m in RE_TITLE_CLAUSE.finditer(sent):
+        e = RE_TITLE_END.search(sent, m.end())
+        out.append((m.start(), e.start() if e else len(sent)))
+    return out
 
 
 class References:
@@ -276,8 +305,9 @@ class References:
             free = lambda s, e: not any(s < he and hs < e for hs, he in spans)  # noqa: E731
             missing = [x.group(0) for x in RE_LT_NAME.finditer(sent) if free(x.start(), x.end())]
             eu_seen = set()
+            titles = _title_clauses(sent)
             for x in RE_EU.finditer(sent):  # not "… kuriuo panaikinama Direktyva 95/46/EB": that one is gone
-                if x.group(1) not in eu_seen and not re.search(r"panaikinam\w*\s*$|keičiam\w*\s*$", sent[max(0, x.start() - 40):x.start()]):
+                if x.group(1) not in eu_seen and not any(s <= x.start() < e for s, e in titles):
                     missing.append(x.group(0))
                 eu_seen.add(x.group(1))
             other = bool(RE_OTHER.search(sent))

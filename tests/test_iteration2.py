@@ -636,6 +636,22 @@ def test_a_very_long_name_gives_a_short_unique_alias():
     assert act_alias(None, "Darbo kodeksas", "DK", "DK") == "dk"
 
 
+def test_an_acts_api_key_is_its_alias_even_when_the_name_is_long():
+    # definitions.json `act` must join acts.json `key` (2026-12-10: 27 long-named acts, 155 definitions joined none,
+    # and the MCP's definitions-in-one-act found nothing for them)
+    from ltlaw.render import act_alias, act_key_of
+    long1 = "Jūrinės teritorijos naudojimo atsinaujinančius energijos išteklius naudojančių elektrinių plėtrai ir " \
+            "eksploatacijai konkurso, organizuojamo pagal Lietuvos Respublikos atsinaujinančių išteklių energetikos " \
+            "įstatymo 22-1 straipsnį, sąlygų aprašas"
+    assert act_key_of({"name": long1, "abbr": "X", "no_abbr": True}) == act_alias(None, long1, "X", None)
+    assert act_key_of({"name": "Darbo kodeksas", "abbr": "DK"}) == act_alias(None, "Darbo kodeksas", "DK", "DK") == "dk"
+    assert act_key_of({"slug": "ket", "name": "Kelių eismo taisyklės", "abbr": "KET"}) == "ket"
+    eu = ("Finansinės paramos trečiosioms šalims, teikiamos vadovaujantis 2021 m. gegužės 20 d. Europos Parlamento ir Tarybos "
+          "reglamentu (ES) 2021/887, kuriuo įsteigiamas Europos kibernetinio saugumo pramonės, technologijų ir mokslinių "
+          "tyrimų kompetencijos centras ir nacionalinių koordinavimo centrų tinklas, administravimo ir finansavimo taisyklės")
+    assert act_key_of({"name": eu, "abbr": "X", "no_abbr": True}) == act_alias(None, eu, "X", None).rsplit("/", 1)[-1]
+
+
 def test_a_ministers_order_in_the_first_person_and_letter_spaced():
     # "P a k e i č i u … 1.3. Pakeičiu VI skyrių ir jį išdėstau taip" (1-144/2025 for NGDSTVBA 28–36): the chapter rule
     # knew only the Government's "Pakeisti", so the order changed no points there; "N u s t a t a u, kad:" dates it

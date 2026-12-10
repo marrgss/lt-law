@@ -184,7 +184,12 @@ jobs:
           # data/seimas (the Seimas votes, D-054) only when present: it is the votes' on-switch (bin/state_asset.py)
           mkdir -p data/decisions && tar --zstd -cf /tmp/state.tar.zst -C data state dokumentas amending suvestine decisions \
             $(test -d data/seimas && echo seimas)
-          gh release upload state /tmp/state.tar.zst --repo "$REPO" --clobber
+          # retried: one HTTP 500 from GitHub on this upload threw away a whole build on 2026-12-10
+          for i in 1 2 3 4; do
+            if gh release upload state /tmp/state.tar.zst --repo "$REPO" --clobber; then break; fi
+            if [ "$i" = 4 ]; then echo "::error::state upload failed 4 times"; exit 1; fi
+            echo "state upload failed (try $i); again in $((i * 30)) s"; sleep $((i * 30))
+          done
           # a dated copy once a week (ISO week), the newest 12 kept: one bad night can't erase our version history
           tag="state-$(date +%G-W%V)"
           if ! gh release view "$tag" --repo "$REPO" >/dev/null 2>&1; then

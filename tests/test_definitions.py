@@ -43,6 +43,8 @@ def test_word_matching():
     assert same("darbdavys", "darbdavio") and same("sutartis", "sutarti") and same("imone", "imoniu")
     assert not same("draudejas", "draudikas") and not same("statinys", "statyba") and not same("darbdavys", "darbas")
     assert same("apmokestinamasis", "apmokestinamojo", 4) and not same("apmokestinamasis", "apmokestinamojo")
+    assert not same("teikejas", "teikimas", 4) and not same("tiekejas", "tiekiama", 4) and same("teikejas", "teikeju", 4)
+    assert same("saugusis", "saugiuju", 4) and same("viesasis", "viesieji", 4) and same("taurieji", "tauriuju", 4)  # definite adjectives
 
 
 # --- definitions by reference (feedback P10) ---
@@ -90,6 +92,26 @@ def test_reference_alias_and_own_definitions():
     assert R.find("Reglamento (ES) 2024/1309 nurodyta sąvoka „tinklas“ atitinka šio straipsnio 37 dalyje apibrėžtą sąvoką „t“.") == []
 
 
+
+def test_reference_skips_acts_named_in_a_title_as_amended():
+    """An EU act's title lists the acts it amends or repeals: those are not where the terms are defined (12-10 audit)."""
+    R = References(ACTS)
+    [r] = R.find("Kitos Apraše vartojamos sąvokos atitinka Lietuvos Respublikos energetikos įstatyme ir 2017 m. balandžio 5 d. "
+                 "Europos Parlamento ir Tarybos reglamente (ES) 2017/745 dėl medicinos priemonių, kuriuo iš dalies keičiama "
+                 "Direktyva 2001/83/EB, Reglamentas (EB) Nr. 178/2002 ir Reglamentas (EB) Nr. 1223/2009, ir kuriuo "
+                 "panaikinamos Tarybos direktyvos 90/385/EEB ir 93/42/EEB (toliau – Reglamentas), vartojamas sąvokas.")
+    assert [a["act"] for a in r["acts"]] == ["ei"] and r["not_on_site"] == ["reglamente (ES) 2017/745"]
+    [r] = R.find("Kitos sąvokos suprantamos taip, kaip jos apibrėžtos reglamente (ES) 2016/679, kuriuo panaikinama Direktyva "
+                 "95/46/EB (Bendrajame duomenų apsaugos reglamente), Reglamente (ES) 2024/1309.")
+    assert r["not_on_site"] == ["reglamente (ES) 2016/679", "Reglamente (ES) 2024/1309"]  # the list goes on after the title
+    [r] = R.find("Kitos sąvokos suprantamos taip, kaip apibrėžtos Reglamente (ES) 2023/1542 dėl baterijų, kuriuo iš dalies "
+                 "keičiama Direktyva 2008/98/EB bei Reglamentas (ES) 2019/1020 ir panaikinama Direktyva 2006/66/EB, ir "
+                 "Reglamente (ES) 2022/2554.")
+    assert r["not_on_site"] == ["Reglamente (ES) 2023/1542", "Reglamente (ES) 2022/2554"]
+    [r] = R.find("Sąvokos suprantamos taip, kaip apibrėžtos reglamente (EB) Nr. 1069/2009, kuriuo nustatomos šalutinių gyvūninių "
+                 "produktų sveikumo taisyklės ir panaikinamas Reglamentas (EB) Nr. 1774/2002 (Šalutinių gyvūninių produktų reglamentas).")
+    assert r["not_on_site"] == ["reglamente (EB) Nr. 1069/2009"]
+
 # --- the concept graph (feedback S11) ---
 GRAPH = """Suvestinė redakcija nuo 2026-01-01
 LIETUVOS RESPUBLIKOS BANDOMASIS ĮSTATYMAS
@@ -133,3 +155,12 @@ def test_broader_not_taken_from_a_list_or_alternatives():
     assert not c("smurtiniu nusikaltimu padarytos turtinės ir (ar) neturtinės žalos kompensavimas iš fondo lėšų.", "Smurtiniu nusikaltimu padarytos žalos kompensavimas")
     assert not c("asmens ir turto apsauga, kai apsaugininkas yra saugomame objekte.", "Asmens ir turto apsauga")
     assert not c("finansų maklerio įmonė, kuri organizuoja sandorius.", "Finansų maklerio įmonė")
+
+
+def test_an_acts_own_purpose_is_not_a_term():
+    from types import SimpleNamespace as NS
+    from ltlaw.definitions import definitions_in
+    blk = lambda t: NS(kind="part", text=t, anchor="d1")  # noqa: E731
+    assert definitions_in(NS(title="Įstatymo paskirtis", blocks=[blk("1. Šio įstatymo paskirtis – nustatyti …")])) == []
+    [d] = definitions_in(NS(title="Statinio paskirtis", blocks=[blk("1. Statinio paskirtis – statinio naudojimas …")]))
+    assert d["term"] == "Statinio paskirtis" and d["kind"] == "title"
