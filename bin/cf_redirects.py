@@ -102,7 +102,8 @@ def check(want: list[dict]) -> None:
             return None
     bad = 0
     for item in want[:3] + want[-2:]:
-        src = "https://" + quote(item["redirect"]["source_url"]) + "1/"   # a few aliases keep „“ and – from the name
+        # as a browser sends it: „“ and – percent-encoded, but , ( ) literal (Cloudflare matches only the literal form)
+        src = "https://" + quote(item["redirect"]["source_url"], safe="/,()") + "1/"
         exp = item["redirect"]["target_url"] + "1/"
         try:
             urllib.request.build_opener(NoRedirect).open(urllib.request.Request(src, headers={"User-Agent": "lt-law check"}), timeout=30)

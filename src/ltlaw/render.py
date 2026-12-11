@@ -709,6 +709,30 @@ def _icon_png(n: int = 512) -> bytes:
         chunk(b"IDAT", zlib.compress(bytes(raw), 9)) + chunk(b"IEND", b"")
 
 
+class UndoDict(dict):
+    """A dict that remembers the values it overwrote since track(), so undo() can put them back: Site.checkpoint() for
+    lastmod (~150,000 pages) without copying it for every act (that copy was ~8 minutes of a nightly, 2026-12-11)."""
+    _log: dict | None = None
+    _GONE = object()
+
+    def __setitem__(self, k, v):
+        if self._log is not None and k not in self._log:
+            self._log[k] = self.get(k, self._GONE)
+        super().__setitem__(k, v)
+
+    def track(self) -> dict:
+        self._log = {}
+        return self._log
+
+    def undo(self, log: dict) -> None:
+        self._log = None
+        for k, v in log.items():
+            if v is self._GONE:
+                self.pop(k, None)
+            else:
+                super().__setitem__(k, v)
+
+
 class Site:
     def __init__(self, out: pathlib.Path, base_url: str, day: str, indexable: bool, laws: Laws):
         self.out, self.base, self.day, self.indexable, self.laws = out, base_url.rstrip("/"), day, indexable, laws
@@ -745,7 +769,7 @@ class Site:
         self.sources_today: dict = {}        # abbr -> where the shown texts came from, for the feeds' wording (feeds.py)
         self.ledger_totals: dict | None = None
         lm = source.STATE / "lastmod.json"   # url -> [content hash, date it last changed]
-        self.lastmod: dict[str, list[str]] = json.loads(lm.read_text()) if lm.exists() else {}
+        self.lastmod: dict[str, list[str]] = UndoDict(json.loads(lm.read_text()) if lm.exists() else {})
 
     def prepare(self, scope_acts: list[dict]) -> None:
         """Read each act's TAR code first: links between acts, and the sidebar's entry for each."""
@@ -826,14 +850,14 @@ class Site:
         """State before building one act, so a rejected build can be undone (bin/nightly.py)."""
         return {"sitemap": len(self.sitemap), "redirects": len(self.redirects), "items": len(self.search_items),
                 "acts": len(self.search_acts), "aliases": dict(self.aliases), "alias_of": dict(self.alias_of),
-                "upcoming": len(self.upcoming), "refs": len(self.refs),
-                "lastmod": {k: list(v) for k, v in self.lastmod.items()}}
+                "upcoming": len(self.upcoming), "refs": len(self.refs), "lastmod": self.lastmod.track()}
 
     def rollback(self, cp: dict, act_dir: pathlib.Path | None) -> None:
         del self.sitemap[cp["sitemap"]:], self.redirects[cp["redirects"]:]
         del self.search_items[cp["items"]:], self.search_acts[cp["acts"]:], self.upcoming[cp["upcoming"]:]
         del self.search_stems[cp["items"]:], self.refs[cp["refs"]:]
-        self.aliases, self.alias_of, self.lastmod = cp["aliases"], cp["alias_of"], cp["lastmod"]
+        self.aliases, self.alias_of = cp["aliases"], cp["alias_of"]
+        self.lastmod.undo(cp["lastmod"])
         if act_dir and act_dir.exists():
             import shutil
             shutil.rmtree(act_dir)

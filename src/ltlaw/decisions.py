@@ -159,7 +159,8 @@ def build(rows: list[dict], day: str) -> list[dict]:
     # taikymo tvarkos, visuomeninių … kainų … bei …" with "… persiuntimo paslaugos kainų ir jų taikymo tvarkos", O3-398)
     plain = {k for k in keys.values() if RECURRING.search(k)}
     for kk, k in keys.items():
-        heads = [s for s in plain if s != k and re.match(re.escape(s) + r"(?:,| bei | ir )", k)]
+        # str ops, not re.match(re.escape(s) + …): a pattern per pair overflowed re's cache, 7 of a nightly's minutes
+        heads = [s for s in plain if s != k and k.startswith(s) and k[len(s):].startswith((",", " bei ", " ir "))]
         if heads:
             keys[kk] = max(heads, key=len)
     series: dict[str, list[dict]] = {}

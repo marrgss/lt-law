@@ -823,6 +823,19 @@ def _may_redate(law: AmendingLaw, title: str) -> bool:
     return not m or not law.entry_articles or bool(set(_own_nums(m.group(1))) & law.entry_articles)
 
 
+_TITLES: dict[str, tuple[str, str, bool]] = {}
+
+
+def _title_forms(title: str) -> tuple[str, str, bool]:
+    """A law's title lowercased, the same without „…“ (another act's title quoted in it), and whether it amends
+    (pakeitimo / papildymo / pripažinimo). Once per title: _candidate_laws reads every law's title for every act."""
+    f = _TITLES.get(title)
+    if f is None:
+        tl = title.lower()
+        f = _TITLES[title] = (tl, re.sub(r"„[^“”]*[“”]", " ", tl), bool(re.search(r"pakeitimo|papildymo|pripažinimo", tl)))
+    return f
+
+
 def _candidate_laws(act: Act, scope_act: dict, laws: Laws, day: str, seen: str | None = None) -> list:
     """Laws naming this act (by title) that can matter for `day`:
     - published in the year before min(S, day) or later (the consolidation may lag behind them), or
@@ -844,7 +857,9 @@ def _candidate_laws(act: Act, scope_act: dict, laws: Laws, day: str, seen: str |
             continue  # rulings: _rulings
         if born and (d.get("priimtas") or "9999") < born:
             continue
-        tl = (d.get("pavadinimas") or "").lower()
+        tl, tn, amending = _title_forms(d.get("pavadinimas") or "")
+        if not amending:
+            continue
         # "Lietuvos Respublikos energetikos įstatymo", not "... elektros energetikos įstatymo"
         # by number only if the number isn't that of the approval law ("… kodekso patvirtinimo, įsigaliojimo
         # ir įgyvendinimo įstatymo Nr. XII-2603 6 straipsnio pakeitimo" amends the approval law, not DK 6)
@@ -853,9 +868,8 @@ def _candidate_laws(act: Act, scope_act: dict, laws: Laws, day: str, seen: str |
             by_num = source.names_points_act(tl, num, scope_act["adopted"], scope_act.get("kind"))
         # by name outside quotes: „…“ is another act's title ("nutarimo Nr. 496 „Dėl … darbo kodekso įgyvendinimo“
         # pakeitimo" amends that resolution, not DK; B42)
-        tn = re.sub(r"„[^“”]*[“”]", " ", tl)
         names = ((f"respublikos {gen}" in tn or tn.startswith(gen)) and ("patvirtinto" in tn or f"{gen} patvirtinimo" not in tn)) or by_num
-        if not names or not re.search(r"pakeitimo|papildymo|pripažinimo", tl):
+        if not names:
             continue
         pub = d.get("paskelbta_tar") or ""
         ent = d.get("isigalioja") or ""
