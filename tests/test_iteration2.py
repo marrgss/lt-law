@@ -292,6 +292,9 @@ def test_annex_heading_forms_and_header_lines():
 def test_titleish_lines():
     assert _titleish("k o d e k s a s") and _titleish("TEISĖS GAUTI INFORMACIJĄ IR duomenų PAKARTOTINIO NAUDOJIMO")
     assert not _titleish("Nr. VIII-940, 1998.11.24, Žin., 1998") and not _titleish("1 2 3 4")
+    # a hygiene norm's title in e-tar's broken casing (V-885) is a title; a sentence naming the norm is not
+    assert _titleish("Lietuvos higienos normA HN 121:2010 „KVAPO KONCENTRACIJOS RIBINė VERtė gyvenamosios aplinkos ore“")
+    assert not _titleish("Lietuvos higienos norma HN 121:2010 „Kvapo koncentracijos ribinė vertė gyvenamosios aplinkos ore“ taikoma")
 
 
 def test_a_date_ending_the_sentence_is_kept():

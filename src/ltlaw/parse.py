@@ -357,7 +357,10 @@ def _titleish(l: str) -> bool:
     letters = [c for c in re.sub(r"\b[IVXLC]+\b", "", l) if c.isalpha()]
     # a title in lower case but for its document type ("suskystintų … pajėgumų nustatymo  TVARKOS APRAŠAS", No. 1354)
     typed = bool(re.search(r"\b(?:APRAŠAS|TAISYKLĖS|NUOSTATAI|METODIKA|REGLAMENTAS|TVARKA|SĄLYGOS|REIKALAVIMAI)\s*$", l.strip()))
-    return _is_upper(l) or typed or bool(re.fullmatch(r"([^\W\d] ){3,}[^\W\d]", l.strip())) or \
+    # a hygiene norm's title, whatever its casing ("Lietuvos higienos normA HN 121:2010 „KVAPO … RIBINė VERtė gyvenamosios
+    # aplinkos ore“": e-tar's text of V-885): the designation and the quoted name, the whole line
+    hn = bool(re.fullmatch(r"lietuvos higienos norma\s+HN\s+[\d-]+:\d{4}\s+„[^“]+“", l.strip(), re.I))
+    return _is_upper(l) or typed or hn or bool(re.fullmatch(r"([^\W\d] ){3,}[^\W\d]", l.strip())) or \
         (len(letters) >= 8 and sum(c.isupper() for c in letters) / len(letters) >= 0.6)
 
 

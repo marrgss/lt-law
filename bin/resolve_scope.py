@@ -111,7 +111,7 @@ def main() -> None:
                         "name": s["title"][:1].upper() + s["title"][1:], "genitive": s["genitive"],
                         "number": h["atv_dok_nr"], "adopted": h["priimtas"], "dokumento_id": h["dokumento_id"],
                         **({} if s.get("unit") == "straipsnis" else {"unit": "punktas"}),  # written in articles (PORFPSDR)
-                        **({"document": s["document"], "docslug": s["docslug"]} if s.get("document") else {}),
+                        **({"document": s["document"], **({"docslug": s["docslug"]} if s.get("docslug") else {})} if s.get("document") else {}),
                         **of})
             continue
         want = " ".join(f"lietuvos respublikos {s.get('via') or s['title']}".lower().split())
