@@ -30404,6 +30404,7 @@ acts:
   kind: Įsakymas
   issuer: Lietuvos Respublikos krašto apsaugos ministro
   issuer_nom: Lietuvos Respublikos krašto apsaugos ministerija
+  name_checked: true
 - abbr: KMPPIPAA
   no_abbr: true
   name: Kompensuojamųjų medicinos pagalbos priemonių išdavimo apdraustiesiems ūkio

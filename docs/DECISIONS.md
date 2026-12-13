@@ -1246,3 +1246,19 @@ or revert the merge.
   on 2026-12-09.
 - **Watch:** job duration per build. Above ~100 minutes, the next steps are parallel rendering or the public-build
   switch (free minutes).
+
+## D-067 (2026-12-13): What cites an article is in its page; part-level dated wordings settled
+- **Why:** last week ChatGPT-User made ~9,100 requests, 95% of them single article/point pages, read without running
+  scripts. "Kur šis straipsnis minimas" was loaded by app.js on opening (D-049), so assistants never saw the rule that
+  implements an article or the provision that makes an exception to it. Measured on VMI's commentaries on the VAT and
+  income-tax laws (the provisions an expert cites beyond the one explained): links visible on the page reach 28–29% of
+  them; incoming references add 5–8 points more.
+- **So:** the page carries a capped list in its HTML: up to 10 citing provisions of other acts, 5 regulator decisions
+  and 5 of the same act (render._static_rel, from write_refs). When a list is cut, app.js still loads the longer one on
+  opening. ~17,000 pages, ~7.6 MB in all, no new files.
+- **Also:** a part's or point's older wording that a consolidation prints next to its newer one ("Straipsnio dalies
+  redakcija nuo 2025-05-01:") is dropped when the change came on or before the consolidation's first day
+  (parse.settle_part_variants). The 2026-12-13 validation found it: VPĮ 37 and 47 showed a part repealed on 2025-05-01
+  under "Galioja šiandien" (and VPGSĮ the same clause). Later-dated variants stay as printed.
+- **Not done, and why:** "see also" links by shared terms, chapter, co-citation or text similarity were tested on the
+  same commentaries: each adds 4–12 points of recall at 4–14% precision, too noisy to show.

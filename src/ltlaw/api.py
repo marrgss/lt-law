@@ -124,7 +124,7 @@ def write_site(write, acts: list[dict], search_items: list[list], upcoming: list
 
 
 def write_refs(write, base: str, acts: list[dict], search_items: list[list], search_acts: list[list] | None,
-               refs: list[tuple[str, str]], decisions: dict[str, dict]) -> None:
+               refs: list[tuple[str, str]], decisions: dict[str, dict]) -> dict[str, dict]:
     """References both ways, per act (D-036): {label: {"cites": [...], "cited_by": [...]}}; "" is the whole act (a decision
     citing the order that approved the rules). Only links the pages make: an article named with its act ("Lietuvos
     Respublikos … įstatymo 9 straipsnio", "šio kodekso 52 straipsnio", "Taisyklių 66 punkto"), so the lists are what the
@@ -153,6 +153,7 @@ def write_refs(write, base: str, acts: list[dict], search_items: list[list], sea
         return None
 
     out: dict[str, dict[str, dict[str, list]]] = {}
+    incoming: dict[str, dict] = {}  # an article page's URL -> {"act", "by": what cites it} (the page lists them, D-067)
     seen = set()
     for src, dst in refs:
         s, d = info(src), info(dst)
@@ -166,6 +167,8 @@ def write_refs(write, base: str, acts: list[dict], search_items: list[list], sea
             out.setdefault(d["act"], {}).setdefault(d["label"], {"cites": [], "cited_by": []})["cited_by"].append(
                 {k: v for k, v in dict(s, to_part=d.get("part")).items() if v is not None and k != "part"} | (
                     {"from_part": s["part"]} if s.get("part") else {}))
+            if d.get("label"):
+                incoming.setdefault(d["url"], {"act": d["act"], "by": []})["by"].append(s)
     for a in acts:  # every act has a file, so "nothing" is an answer and not a missing file
         write(f"/api/v1/refs/{key_of(a)}.json", json.dumps(out.get(key_of(a), {}), ensure_ascii=False, separators=(",", ":")))
     # how often other acts cite each act (references to its articles or to it as a whole): search ranks the law a
@@ -173,4 +176,5 @@ def write_refs(write, base: str, acts: list[dict], search_items: list[list], sea
     write("/api/v1/cited.json", json.dumps({k: n for k in out if (n := sum(1 for v in out[k].values() for x in v["cited_by"]
                                                                          if x.get("act") and x["act"] != k))},
                                            separators=(",", ":")))
+    return incoming
 

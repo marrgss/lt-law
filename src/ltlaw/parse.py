@@ -208,6 +208,53 @@ RE_PART = re.compile(r"^(\d+(?:-\d+)?)\.\s+(.*)$")
 RE_POINT = re.compile(r"^(\d+(?:-\d+)?)\)\s+(.*)$")
 RE_SUB = re.compile(r"^([a-zščž])\)\s+(.*)$")
 RE_VERSION = re.compile(r"^Suvestinė redakcija nuo (\d{4}-\d{2}-\d{2})(?: iki (\d{4}-\d{2}-\d{2}))?")
+# a part's or point's dated wording inside one consolidation: "11. <old>" / "Straipsnio dalies redakcija nuo 2025-05-01:" /
+# "11. Netenka galios nuo 2025-05-01." (VPĮ 37, e-tar 2026-11); rules: "Punkto redakcija iki 2019-12-31:" <old> then
+# "Punkto redakcija nuo 2020-01-01:" <new> (KET annex 1)
+RE_PART_VARIANT = re.compile(r"^(?:Straipsnio dalies|Dalies|Straipsnio punkto|Punkto|Papunkčio) redakcija (nuo|iki) (\d{4}-\d{2}-\d{2}):\s*$")
+
+
+def settle_part_variants(text: str) -> str:
+    """Drops a part's or point's wording that no day of this consolidation can show: an older wording replaced on or
+    before the consolidation's first day ("redakcija nuo D:" with D ≤ its "Suvestinė redakcija nuo"), or one that ended
+    before it ("redakcija iki D:" with D < it); the newer wording and its notes stay. The parser has no per-part dates,
+    so a page showed both wordings under "Galioja šiandien" (2026-12-13 validation: VPĮ 37 and 47, part 11 repealed
+    2025-05-01). Later-dated variants are left as printed: both wordings are real on some day of the consolidation."""
+    lines = text.split("\n")
+    head = next((m for l in lines[:40] if (m := RE_VERSION.match(l.strip()))), None)
+    if not head:
+        return text
+    start, drop = head.group(1), set()
+    blank = lambda s: not s.replace("\xa0", "").strip()  # noqa: E731
+    for i, l in enumerate(lines):
+        m = RE_PART_VARIANT.match(l.strip())
+        if not m:
+            continue
+        kind, day = m.groups()
+        if kind == "nuo" and day <= start:
+            new = next((x.strip() for x in lines[i + 1:i + 4] if not blank(x)), "")
+            num = re.match(r"^(\d+(?:\.\d+)*(?:-\d+)?)[.)]\s", new)
+            if not num:
+                continue
+            # the old wording: the nearest line before that opens with the same number, with nothing but its own
+            # text and blank lines in between (another numbered line, a heading or an article stops the search)
+            j = i - 1
+            while j >= 0 and blank(lines[j]):
+                j -= 1
+            k = j
+            while k >= 0 and not lines[k].strip().startswith(num.group(1) + new[len(num.group(1))]):
+                if re.match(r"^(?:\d+(?:\.\d+)*(?:-\d+)?[.)]\s|\d+ straipsnis|[IVXLC]+ SKYRIUS)", lines[k].strip()) or i - k > 12:
+                    k = -1
+                    break
+                k -= 1
+            if k >= 0:
+                drop.update(range(k, i + 1))
+        elif kind == "iki" and day < start:
+            # "Punkto redakcija iki D:" + the old wording, up to the "… redakcija nuo …" line that follows
+            end = next((x for x in range(i + 1, min(i + 12, len(lines))) if RE_PART_VARIANT.match(lines[x].strip())), None)
+            if end is not None:
+                drop.update(range(i, end + 1))
+    return "\n".join(l for i, l in enumerate(lines) if i not in drop) if drop else text
 RE_APPROVED = re.compile(r"^PATVIRTINT(A|AS|I|OS)$")
 RE_ANNEX = re.compile(r"^(?:(?:įstatymo|kodekso|statuto) )?(?:(\d+(?:-\d+)?|[IVXLC]+(?:\.?[A-Z])?|[A-Z]) )?(?:priedas|priedėlis)$", re.I)  # "I PRIEDAS": EU  # GPMĮ: "… įstatymo priedas"
 
@@ -494,6 +541,7 @@ def _tail_to_preamble(seg: "Segment", stamped: set, pending: dict, qualified: se
 def parse(text: str, document: str | None = None) -> Act:
     """`document`: for a resolution approving several documents, the one to read (its title's first words, scope
     `document:`); the others are left out (D-027)."""
+    text = settle_part_variants(text)
     lines = _bare_articles(_lines(text))
     from .points import implied_stamp, is_points, parse_points
     if is_points(lines):  # a Government resolution approving rules made of points (KET)

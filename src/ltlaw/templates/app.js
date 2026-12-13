@@ -70,7 +70,9 @@
       if (!rel.open || rel.dataset.done) return;
       rel.dataset.done = "1";
       var div = rel.querySelector("div"), say = function (t) { var p = document.createElement("p"); p.className = "aka"; p.textContent = t; div.appendChild(p); };
-      say("Ieškoma…");
+      // the page's own (cut) list stays until the longer one arrives, and comes back if it doesn't (D-067)
+      var had = div.cloneNode(true);
+      if (!div.children.length) say("Ieškoma…");
       fetch("/api/related?limit=40&act=" + encodeURIComponent(rel.dataset.relAct) + "&n=" + encodeURIComponent(rel.dataset.relN)).then(function (r) {
         if (!r.ok) throw new Error("status " + r.status);
         return r.json();
@@ -95,7 +97,10 @@
         group("Šis tekstas mini", d.cites, c.cites);
         if (!div.children.length) say("Nuorodų neradome.");
         say("Pagal teisės aktų tekstuose esančias nuorodas į šiame puslapyje esančius aktus; kitaip suformuluotų nuorodų sąraše nėra.");
-      }).catch(function () { div.textContent = ""; say("Nepavyko įkelti. Bandykite vėliau."); });
+      }).catch(function () {
+        if (had.children.length) { div.replaceWith(had); div = had; say("Ilgesnio sąrašo įkelti nepavyko; rodomas šio puslapio sąrašas."); }
+        else { div.textContent = ""; say("Nepavyko įkelti. Bandykite vėliau."); }
+      });
     });
   }
 

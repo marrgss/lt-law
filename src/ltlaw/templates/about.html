@@ -23,7 +23,7 @@
 
 <h2>Patikrinimai</h2>
 {% if validation %}
-<p>Paskutinis patikrinimas {{ validation.day }}. Tekstas lygintas su e-tar.lt tos pačios redakcijos tekstu; žymos – su e-tar.lt tą dieną galiojančiu tekstu.</p>
+<p>Paskutinis patikrinimas {{ validation.day }}: {{ validation.acts_checked }} iš {{ validation.acts_total }} svetainės teisės aktų (kiti dar netikrinti). Tekstas lygintas su e-tar.lt tos pačios redakcijos tekstu; žymos – su e-tar.lt tą dieną galiojančiu tekstu.</p>
 <table>
   <thead><tr><th>Aktas</th><th>Straipsniai</th><th>Teksto skirtumai</th><th>Galioja šiandien (patvirtinta)</th><th>Pažymėti kitaip</th><th>Klaidingos žymos</th></tr></thead>
   <tbody>

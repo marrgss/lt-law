@@ -13,8 +13,9 @@ from .parse import Act, Article, Segment, spaces
 
 
 def norm(s: str) -> str:
-    """Compare letters and digits only: quotes, dashes and spacing differ between the two renderings."""
-    return re.sub(r"[^0-9a-ząčęėįšųūž]+", "", s.lower())
+    """Compare letters and digits only: quotes, dashes and spacing differ between the two renderings. A repeal note
+    reads "Netenka galios nuo D" in the consolidation and "Neteko galios nuo D" on e-tar once D has passed: the same."""
+    return re.sub(r"[^0-9a-ząčęėįšųūž]+", "", re.sub(r"\bnetenka\s+galios\b", "neteko galios", s.lower()))
 
 
 def article_text(a: Article) -> str:

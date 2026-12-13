@@ -1,5 +1,5 @@
 {
- "day": "2026-11-02",
+ "day": "2026-12-13",
  "answer_key": "e-tar.lt version in force on day",
  "acts": {
   "Konstitucija": {
@@ -23,65 +23,71 @@
   "CK": {
    "articles": 2012,
    "silent_errors": 0,
-   "current_ok": 1983,
-   "flagged": 29,
+   "current_ok": 1992,
+   "flagged": 20,
    "false_alarms": 0,
    "false_alarm_list": [],
-   "etar_version": "2026-09-27..2026-12-08"
-  },
-  "BK": {
-   "articles": 400,
-   "silent_errors": 0,
-   "current_ok": 388,
-   "flagged": 12,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-07-03.."
-  },
-  "ANK": {
-   "articles": 793,
-   "silent_errors": 0,
-   "current_ok": 761,
-   "flagged": 32,
-   "false_alarms": 1,
-   "false_alarm_list": [
-    [
-     "314-1",
-     "unknown",
-     "pagal TAR pastabą dalis nuostatų įsigalioja tik įvykus sąlygai: Straipsnio nuostatos taikomos nuo tos dienos, kurią Europos Komisija pagal 2019 m. balandžio 17 d. Europos Parlamento ir Tarybos reglame"
-    ]
-   ],
-   "etar_version": "2026-11-01..2026-12-31"
+   "etar_version": "2026-12-09..2026-12-31"
   },
   "CPK": {
    "articles": 872,
    "silent_errors": 0,
    "current_ok": 826,
    "flagged": 46,
-   "false_alarms": 1,
+   "false_alarms": 10,
    "false_alarm_list": [
+    [
+     "82",
+     "unknown",
+     "XIV-2317: įsigaliojimo datas keitė ar keičia XV-1028"
+    ],
     [
      "108",
      "outdated",
      "Nuo 2024-04-01 galioja jį keičiantis įstatymas Nr. XIV-2317, kurio šiame tekste dar nėra"
+    ],
+    [
+     "601",
+     "unknown",
+     "XIV-2317: įsigaliojimo datas keitė ar keičia XV-1028"
+    ],
+    [
+     "609",
+     "unknown",
+     "XIV-2317: įsigaliojimo datas keitė ar keičia XV-1028"
+    ],
+    [
+     "610",
+     "unknown",
+     "XIV-2317: įsigaliojimo datas keitė ar keičia XV-1028"
+    ],
+    [
+     "611",
+     "unknown",
+     "XIV-2317: įsigaliojimo datas keitė ar keičia XV-1028"
+    ],
+    [
+     "634",
+     "unknown",
+     "XIV-2317: įsigaliojimo datas keitė ar keičia XV-1028"
+    ],
+    [
+     "656",
+     "unknown",
+     "XIV-2317: įsigaliojimo datas keitė ar keičia XV-1028"
+    ],
+    [
+     "732",
+     "unknown",
+     "XIV-2317: įsigaliojimo datas keitė ar keičia XV-1028"
+    ],
+    [
+     "753",
+     "unknown",
+     "XIV-2317: įsigaliojimo datas keitė ar keičia XV-1028"
     ]
    ],
    "etar_version": "2026-09-01..2026-12-31"
-  },
-  "BPK": {
-   "articles": 499,
-   "silent_errors": 0,
-   "current_ok": 488,
-   "flagged": 11,
-   "false_alarms": 1,
-   "false_alarm_list": [
-    [
-     "8-2",
-     "outdated",
-     "Nuo 2026-09-01 galioja jį keičiantis įstatymas Nr. XV-1090, kurio šiame tekste dar nėra"
-    ]
-   ],
-   "etar_version": "2026-09-01.."
   },
   "ABTĮ": {
    "articles": 191,
@@ -123,160 +129,14 @@
    ],
    "etar_version": "2026-06-30.."
   },
-  "PVMĮ": {
-   "articles": 177,
-   "silent_errors": 0,
-   "current_ok": 152,
-   "flagged": 25,
-   "false_alarms": 1,
-   "false_alarm_list": [
-    [
-     "50-1",
-     "unknown",
-     "pagal TAR pastabą įsigaliojimas priklauso nuo sąlygos: Straipsnis nelaimių aukoms, nukentėjusioms dėl Rusijos Federacijos 2022 m. vasario 24 d. pradėtos vykdyti karinės agresijos prieš Ukraino…"
-    ]
-   ],
-   "etar_version": "2026-07-01..2026-12-31"
-  },
-  "GPMĮ": {
-   "articles": 43,
-   "silent_errors": 0,
-   "current_ok": 41,
-   "flagged": 2,
-   "false_alarms": 2,
-   "false_alarm_list": [
-    [
-     "17",
-     "unknown",
-     "X-1543: nežinoma įsigaliojimo data"
-    ],
-    [
-     "20",
-     "unknown",
-     "X-1543: nežinoma įsigaliojimo data"
-    ]
-   ],
-   "etar_version": "2026-06-11..2026-12-31"
-  },
-  "PMĮ": {
-   "articles": 76,
-   "silent_errors": 0,
-   "current_ok": 60,
-   "flagged": 16,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-05-19..2026-12-31"
-  },
-  "MAĮ": {
-   "articles": 186,
-   "silent_errors": 0,
-   "current_ok": 176,
-   "flagged": 10,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-07-01.."
-  },
-  "NTMĮ": {
-   "articles": 14,
-   "silent_errors": 0,
-   "current_ok": 12,
-   "flagged": 2,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-05-01..2030-12-31"
-  },
-  "AKĮ": {
-   "articles": 83,
-   "silent_errors": 0,
-   "current_ok": 67,
-   "flagged": 16,
-   "false_alarms": 1,
-   "false_alarm_list": [
-    [
-     "43",
-     "unknown",
-     "XV-83: dalis įsigalioja pagal sąlygą (be datos)"
-    ]
-   ],
-   "etar_version": "2026-06-16..2026-12-31"
-  },
-  "ABĮ": {
-   "articles": 97,
-   "silent_errors": 0,
-   "current_ok": 96,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-11-01..2030-01-09"
-  },
-  "JANĮ": {
-   "articles": 169,
-   "silent_errors": 0,
-   "current_ok": 113,
-   "flagged": 56,
-   "false_alarms": 1,
-   "false_alarm_list": [
-    [
-     "73",
-     "pending",
-     "keičiama nuo 2027-01-01"
-    ]
-   ],
-   "etar_version": "2026-06-13..2026-12-31"
-  },
   "VPĮ": {
    "articles": 110,
-   "silent_errors": 0,
-   "current_ok": 109,
+   "silent_errors": 1,
+   "current_ok": 108,
    "flagged": 1,
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-11-01..2026-12-31"
-  },
-  "KĮ": {
-   "articles": 63,
-   "silent_errors": 0,
-   "current_ok": 59,
-   "flagged": 4,
-   "false_alarms": 1,
-   "false_alarm_list": [
-    [
-     "4-1",
-     "outdated",
-     "Nuo 2026-06-30 galioja jį keičiantis įstatymas Nr. XV-899, kurio šiame tekste dar nėra"
-    ]
-   ],
-   "etar_version": "2026-06-30.."
-  },
-  "VTAĮ": {
-   "articles": 75,
-   "silent_errors": 0,
-   "current_ok": 71,
-   "flagged": 4,
-   "false_alarms": 1,
-   "false_alarm_list": [
-    [
-     "48",
-     "unknown",
-     "šaltinio tekste šis straipsnis pateiktas 2 kartus, be datų"
-    ]
-   ],
-   "etar_version": "2026-07-31.."
-  },
-  "ADTAĮ": {
-   "articles": 40,
-   "silent_errors": 0,
-   "current_ok": 37,
-   "flagged": 3,
-   "false_alarms": 1,
-   "false_alarm_list": [
-    [
-     "19-1",
-     "unknown",
-     "pagal TAR pastabą įsigaliojimas priklauso nuo sąlygos: Įstatymo 191 straipsnio nuostatos taikomos ir asmens duomenų ir (ar) privatumo apsaugą reglamentuojančių teisės aktų pažeidimų nagrinėjim…"
-    ]
-   ],
-   "etar_version": "2026-06-30.."
   },
   "UĮ": {
    "articles": 77,
@@ -287,158 +147,6 @@
    "false_alarm_list": [],
    "etar_version": "2026-07-01.."
   },
-  "VSDĮ": {
-   "articles": 47,
-   "silent_errors": 0,
-   "current_ok": 37,
-   "flagged": 10,
-   "false_alarms": 1,
-   "false_alarm_list": [
-    [
-     "23",
-     "pending",
-     "keičiama nuo 2027-01-01"
-    ]
-   ],
-   "etar_version": "2026-07-01..2026-12-31"
-  },
-  "SDĮ": {
-   "articles": 56,
-   "silent_errors": 0,
-   "current_ok": 46,
-   "flagged": 10,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-09-01..2026-12-31"
-  },
-  "ŠĮ": {
-   "articles": 93,
-   "silent_errors": 0,
-   "current_ok": 89,
-   "flagged": 4,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-09-01..2026-12-31"
-  },
-  "ŽĮ": {
-   "articles": 76,
-   "silent_errors": 0,
-   "current_ok": 43,
-   "flagged": 33,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-08-01..2026-12-31"
-  },
-  "SĮ": {
-   "articles": 75,
-   "silent_errors": 0,
-   "current_ok": 75,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-11-01..2026-12-31"
-  },
-  "TPĮ": {
-   "articles": 51,
-   "silent_errors": 0,
-   "current_ok": 32,
-   "flagged": 19,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-07-15..2026-12-31"
-  },
-  "VSĮ": {
-   "articles": 75,
-   "silent_errors": 0,
-   "current_ok": 68,
-   "flagged": 7,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-05-01..2026-12-31"
-  },
-  "AAĮ": {
-   "articles": 190,
-   "silent_errors": 0,
-   "current_ok": 178,
-   "flagged": 12,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-11-01..2026-12-31"
-  },
-  "EĮ": {
-   "articles": 52,
-   "silent_errors": 0,
-   "current_ok": 50,
-   "flagged": 2,
-   "false_alarms": 1,
-   "false_alarm_list": [
-    [
-     "36",
-     "unknown",
-     "pagal TAR pastabą įsigaliojimas priklauso nuo sąlygos: 22 dalies 2 punktas įsigalioja 2030 m. sausio 1 d. arba dieną, kai nustoja galioti Europos Komisijos oficialiai paskelbtomis rekomendacij…"
-    ]
-   ],
-   "etar_version": "2026-11-01..2026-12-31"
-  },
-  "EEĮ": {
-   "articles": 124,
-   "silent_errors": 0,
-   "current_ok": 105,
-   "flagged": 19,
-   "false_alarms": 2,
-   "false_alarm_list": [
-    [
-     "49",
-     "unknown",
-     "XIV-1170: dalis įsigalioja pagal sąlygą (be datos)"
-    ],
-    [
-     "58",
-     "unknown",
-     "XIV-1170: dalis įsigalioja pagal sąlygą (be datos)"
-    ]
-   ],
-   "etar_version": "2026-11-01..2026-12-30"
-  },
-  "GDĮ": {
-   "articles": 72,
-   "silent_errors": 0,
-   "current_ok": 70,
-   "flagged": 2,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-05-01.."
-  },
-  "AIEĮ": {
-   "articles": 84,
-   "silent_errors": 0,
-   "current_ok": 72,
-   "flagged": 12,
-   "false_alarms": 4,
-   "false_alarm_list": [
-    [
-     "2",
-     "unknown",
-     "XIV-1001: dalis įsigalioja pagal sąlygą (be datos)"
-    ],
-    [
-     "3",
-     "unknown",
-     "XIV-1001: dalis įsigalioja pagal sąlygą (be datos)"
-    ],
-    [
-     "22-1",
-     "unknown",
-     "XIV-1698: dalis įsigalioja pagal sąlygą (be datos)"
-    ],
-    [
-     "26",
-     "unknown",
-     "XIV-1001: dalis įsigalioja pagal sąlygą (be datos)"
-    ]
-   ],
-   "etar_version": "2026-11-01..2026-12-31"
-  },
   "ŠŪĮ": {
    "articles": 43,
    "silent_errors": 0,
@@ -447,170 +155,6 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-11-01..2027-04-30"
-  },
-  "NotĮ": {
-   "articles": 88,
-   "silent_errors": 0,
-   "current_ok": 80,
-   "flagged": 8,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-03-01.."
-  },
-  "AdvĮ": {
-   "articles": 75,
-   "silent_errors": 0,
-   "current_ok": 69,
-   "flagged": 6,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-01-01.."
-  },
-  "AntĮ": {
-   "articles": 53,
-   "silent_errors": 0,
-   "current_ok": 51,
-   "flagged": 2,
-   "false_alarms": 1,
-   "false_alarm_list": [
-    [
-     "2",
-     "outdated",
-     "Nuo 2026-07-01 galioja jį keičiantis įstatymas Nr. XIV-2318, kurio šiame tekste dar nėra"
-    ]
-   ],
-   "etar_version": "2025-03-01.."
-  },
-  "GTDĮ": {
-   "articles": 13,
-   "silent_errors": 0,
-   "current_ok": 13,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-07-01.."
-  },
-  "VTĮ": {
-   "articles": 41,
-   "silent_errors": 0,
-   "current_ok": 39,
-   "flagged": 2,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-07-01.."
-  },
-  "DSSĮ": {
-   "articles": 54,
-   "silent_errors": 0,
-   "current_ok": 52,
-   "flagged": 2,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-10-01..2026-12-31"
-  },
-  "LMSDĮ": {
-   "articles": 36,
-   "silent_errors": 0,
-   "current_ok": 36,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-11-01..2026-12-31"
-  },
-  "SDPĮ": {
-   "articles": 62,
-   "silent_errors": 0,
-   "current_ok": 60,
-   "flagged": 2,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-09-01.."
-  },
-  "IVĮ": {
-   "articles": 27,
-   "silent_errors": 0,
-   "current_ok": 27,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-06-01.."
-  },
-  "KTK": {
-   "articles": 71,
-   "silent_errors": 0,
-   "current_ok": 59,
-   "flagged": 12,
-   "false_alarms": 5,
-   "false_alarm_list": [
-    [
-     "8-1",
-     "pending",
-     "keičiama nuo 2028-01-01"
-    ],
-    [
-     "11",
-     "pending",
-     "keičiama nuo 2028-01-01"
-    ],
-    [
-     "16",
-     "pending",
-     "keičiama nuo 2028-01-01"
-    ],
-    [
-     "17-1",
-     "pending",
-     "keičiama nuo 2028-01-01"
-    ],
-    [
-     "18",
-     "pending",
-     "keičiama nuo 2028-01-01"
-    ]
-   ],
-   "etar_version": "2026-09-01..2027-12-31"
-  },
-  "SEAKĮ": {
-   "articles": 44,
-   "silent_errors": 0,
-   "current_ok": 35,
-   "flagged": 9,
-   "false_alarms": 1,
-   "false_alarm_list": [
-    [
-     "12",
-     "outdated",
-     "Nuo 2023-11-01 galioja jį keičiantis įstatymas Nr. XIV-2210, kurio šiame tekste dar nėra"
-    ]
-   ],
-   "etar_version": "2026-11-01..2027-10-31"
-  },
-  "ERĮ": {
-   "articles": 100,
-   "silent_errors": 0,
-   "current_ok": 100,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-07-01.."
-  },
-  "KSĮ": {
-   "articles": 38,
-   "silent_errors": 0,
-   "current_ok": 38,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-07-04.."
-  },
-  "BĮ": {
-   "articles": 120,
-   "silent_errors": 0,
-   "current_ok": 87,
-   "flagged": 33,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-07-02..2027-01-10"
   },
   "DrĮ": {
    "articles": 241,
@@ -621,87 +165,13 @@
    "false_alarm_list": [],
    "etar_version": "2026-07-02..2030-01-09"
   },
-  "MokĮ": {
-   "articles": 98,
-   "silent_errors": 0,
-   "current_ok": 87,
-   "flagged": 11,
-   "false_alarms": 8,
-   "false_alarm_list": [
-    [
-     "30",
-     "unknown",
-     "pagal TAR pastabą dalis nuostatų įsigalioja tik įvykus sąlygai: 30 straipsnio 2 dalies 4 punktas įsigalioja praėjus 18 mėnesių nuo Europos Komisijos priimto deleguotojo teisės akto, nurodyto 2015 m. l"
-    ],
-    [
-     "31",
-     "unknown",
-     "pagal TAR pastabą dalis nuostatų įsigalioja tik įvykus sąlygai: 31 straipsnio 1 dalies 1 punktas įsigalioja praėjus 18 mėnesių nuo Europos Komisijos priimto deleguotojo teisės akto, nurodyto 2015 m. l"
-    ],
-    [
-     "32",
-     "unknown",
-     "pagal TAR pastabą dalis nuostatų įsigalioja tik įvykus sąlygai: 32 straipsnio 1 dalies 1 punktas įsigalioja praėjus 18 mėnesių nuo Europos Komisijos priimto deleguotojo teisės akto, nurodyto 2015 m. l"
-    ],
-    [
-     "58",
-     "unknown",
-     "pagal TAR pastabą dalis nuostatų įsigalioja tik įvykus sąlygai: 58 straipsnio 1 dalis įsigalioja praėjus 18 mėnesių nuo Europos Komisijos priimto deleguotojo teisės akto, nurodyto 2015 m. lapkričio 25"
-    ],
-    [
-     "61",
-     "unknown",
-     "pagal TAR pastabą dalis nuostatų įsigalioja tik įvykus sąlygai: 61 straipsnis įsigalioja praėjus 9 mėnesiams nuo Europos Komisijos priimtų deleguotųjų teisės aktų, nurodytų 2014 m. liepos 23 d. Europo"
-    ],
-    [
-     "62",
-     "unknown",
-     "pagal TAR pastabą dalis nuostatų įsigalioja tik įvykus sąlygai: 62 straipsnis įsigalioja praėjus 9 mėnesiams nuo Europos Komisijos priimtų deleguotųjų teisės aktų, nurodytų 2014 m. liepos 23 d. Europo"
-    ],
-    [
-     "63",
-     "unknown",
-     "pagal TAR pastabą dalis nuostatų įsigalioja tik įvykus sąlygai: 63 straipsnis įsigalioja praėjus 9 mėnesiams nuo Europos Komisijos priimtų deleguotųjų teisės aktų, nurodytų 2014 m. liepos 23 d. Europo"
-    ],
-    [
-     "64",
-     "unknown",
-     "pagal TAR pastabą dalis nuostatų įsigalioja tik įvykus sąlygai: 64 straipsnis įsigalioja praėjus 9 mėnesiams nuo Europos Komisijos priimtų deleguotųjų teisės aktų, nurodytų 2014 m. liepos 23 d. Europo"
-    ]
-   ],
-   "etar_version": "2026-07-02.."
-  },
   "MBĮ": {
    "articles": 35,
    "silent_errors": 0,
-   "current_ok": 34,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-01-01.."
-  },
-  "VšĮĮ": {
-   "articles": 30,
-   "silent_errors": 0,
-   "current_ok": 30,
+   "current_ok": 35,
    "flagged": 0,
    "false_alarms": 0,
    "false_alarm_list": [],
-   "etar_version": "2026-01-01.."
-  },
-  "AsĮ": {
-   "articles": 21,
-   "silent_errors": 0,
-   "current_ok": 19,
-   "flagged": 2,
-   "false_alarms": 1,
-   "false_alarm_list": [
-    [
-     "17",
-     "outdated",
-     "Nuo 2025-07-01 galioja jį keičiantis įstatymas Nr. XIV-2818, kurio šiame tekste dar nėra"
-    ]
-   ],
    "etar_version": "2026-01-01.."
   },
   "NTRĮ": {
@@ -713,81 +183,6 @@
    "false_alarm_list": [],
    "etar_version": "2024-01-01..2026-12-31"
   },
-  "MATĮ": {
-   "articles": 12,
-   "silent_errors": 0,
-   "current_ok": 7,
-   "flagged": 5,
-   "false_alarms": 1,
-   "false_alarm_list": [
-    [
-     "6",
-     "unknown",
-     "šaltinio tekste šis straipsnis pateiktas 2 kartus, be datų"
-    ]
-   ],
-   "etar_version": "2026-10-01..2026-12-31"
-  },
-  "VTAPĮ": {
-   "articles": 56,
-   "silent_errors": 0,
-   "current_ok": 56,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-05-01.."
-  },
-  "SPĮ": {
-   "articles": 45,
-   "silent_errors": 0,
-   "current_ok": 35,
-   "flagged": 10,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-07-02..2026-12-31"
-  },
-  "PSPĮ": {
-   "articles": 31,
-   "silent_errors": 0,
-   "current_ok": 11,
-   "flagged": 20,
-   "false_alarms": 1,
-   "false_alarm_list": [
-    [
-     "6",
-     "unknown",
-     "XIII-2883: dalis įsigalioja pagal sąlygą (be datos)"
-    ]
-   ],
-   "etar_version": "2026-06-01..2026-12-31"
-  },
-  "SPĮĮ": {
-   "articles": 68,
-   "silent_errors": 0,
-   "current_ok": 63,
-   "flagged": 5,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-07-01..2026-12-31"
-  },
-  "PTŽĮ": {
-   "articles": 28,
-   "silent_errors": 0,
-   "current_ok": 28,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-07-01.."
-  },
-  "FĮ": {
-   "articles": 97,
-   "silent_errors": 0,
-   "current_ok": 92,
-   "flagged": 5,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-01-01.."
-  },
   "ATGTĮ": {
    "articles": 151,
    "silent_errors": 0,
@@ -797,41 +192,14 @@
    "false_alarm_list": [],
    "etar_version": "2026-06-01.."
   },
-  "VIĮ": {
-   "articles": 66,
-   "silent_errors": 0,
-   "current_ok": 63,
-   "flagged": 3,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-06-30..2026-12-31"
-  },
-  "TGIĮ": {
-   "articles": 19,
-   "silent_errors": 0,
-   "current_ok": 15,
-   "flagged": 4,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-01-01..2026-12-31"
-  },
   "VKĮ": {
    "articles": 63,
    "silent_errors": 0,
-   "current_ok": 0,
-   "flagged": 63,
+   "current_ok": 63,
+   "flagged": 0,
    "false_alarms": 0,
    "false_alarm_list": [],
-   "etar_version": "2026-04-29..2026-11-19"
-  },
-  "NTKĮ": {
-   "articles": 62,
-   "silent_errors": 0,
-   "current_ok": 59,
-   "flagged": 3,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-06-19.."
+   "etar_version": "2026-11-20.."
   },
   "UTPĮ": {
    "articles": 213,
@@ -848,241 +216,23 @@
    ],
    "etar_version": "2026-11-01..2026-12-31"
   },
-  "MSĮ": {
-   "articles": 102,
-   "silent_errors": 0,
-   "current_ok": 76,
-   "flagged": 26,
-   "false_alarms": 17,
-   "false_alarm_list": [
-    [
-     "2",
-     "outdated",
-     "Nuo 2026-10-24 galioja jį keičiantis įstatymas Nr. XV-1219, kurio šiame tekste dar nėra"
-    ],
-    [
-     "3",
-     "outdated",
-     "Nuo 2026-10-24 galioja jį keičiantis įstatymas Nr. XV-1219, kurio šiame tekste dar nėra"
-    ],
-    [
-     "4",
-     "outdated",
-     "Nuo 2026-10-24 galioja jį keičiantis įstatymas Nr. XV-1219, kurio šiame tekste dar nėra"
-    ],
-    [
-     "8",
-     "outdated",
-     "Nuo 2026-10-24 galioja jį keičiantis įstatymas Nr. XV-1219, kurio šiame tekste dar nėra"
-    ],
-    [
-     "34",
-     "outdated",
-     "Nuo 2026-10-24 galioja jį keičiantis įstatymas Nr. XV-1219, kurio šiame tekste dar nėra"
-    ],
-    [
-     "48",
-     "outdated",
-     "Nuo 2026-10-24 galioja jį keičiantis įstatymas Nr. XV-1219, kurio šiame tekste dar nėra"
-    ],
-    [
-     "49",
-     "outdated",
-     "Nuo 2026-10-24 galioja jį keičiantis įstatymas Nr. XV-1219, kurio šiame tekste dar nėra"
-    ],
-    [
-     "57",
-     "outdated",
-     "Nuo 2026-10-24 galioja jį keičiantis įstatymas Nr. XV-1219, kurio šiame tekste dar nėra"
-    ],
-    [
-     "59",
-     "outdated",
-     "Nuo 2026-10-24 galioja jį keičiantis įstatymas Nr. XV-1219, kurio šiame tekste dar nėra"
-    ],
-    [
-     "61",
-     "outdated",
-     "Nuo 2026-10-24 galioja jį keičiantis įstatymas Nr. XV-1219, kurio šiame tekste dar nėra"
-    ],
-    [
-     "68",
-     "outdated",
-     "Nuo 2026-10-24 galioja jį keičiantis įstatymas Nr. XV-1219, kurio šiame tekste dar nėra"
-    ],
-    [
-     "76-1",
-     "outdated",
-     "Nuo 2026-10-24 galioja jį keičiantis įstatymas Nr. XV-1219, kurio šiame tekste dar nėra"
-    ],
-    [
-     "76-2",
-     "outdated",
-     "Nuo 2026-10-24 galioja jį keičiantis įstatymas Nr. XV-1219, kurio šiame tekste dar nėra"
-    ],
-    [
-     "83",
-     "outdated",
-     "Nuo 2026-10-24 galioja jį keičiantis įstatymas Nr. XV-1219, kurio šiame tekste dar nėra"
-    ],
-    [
-     "84",
-     "outdated",
-     "Nuo 2026-10-24 galioja jį keičiantis įstatymas Nr. XV-1219, kurio šiame tekste dar nėra"
-    ],
-    [
-     "85",
-     "outdated",
-     "Nuo 2026-10-24 galioja jį keičiantis įstatymas Nr. XV-1219, kurio šiame tekste dar nėra"
-    ],
-    [
-     "87",
-     "outdated",
-     "Nuo 2026-10-24 galioja jį keičiantis įstatymas Nr. XV-1219, kurio šiame tekste dar nėra"
-    ]
-   ],
-   "etar_version": "2026-05-22..2027-06-30"
-  },
-  "ATKPĮ": {
-   "articles": 11,
-   "silent_errors": 0,
-   "current_ok": 11,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-07-01.."
-  },
-  "GVDĮ": {
-   "articles": 13,
-   "silent_errors": 0,
-   "current_ok": 13,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2023-01-01.."
-  },
-  "PilĮ": {
-   "articles": 49,
-   "silent_errors": 0,
-   "current_ok": 49,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-01-01.."
-  },
-  "ProkĮ": {
-   "articles": 77,
-   "silent_errors": 0,
-   "current_ok": 75,
-   "flagged": 2,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-07-01.."
-  },
-  "TeisĮ": {
-   "articles": 155,
-   "silent_errors": 0,
-   "current_ok": 142,
-   "flagged": 13,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-09-01..2026-12-31"
-  },
-  "PolĮ": {
-   "articles": 30,
-   "silent_errors": 0,
-   "current_ok": 29,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-11-23.."
-  },
   "GŠKĮ": {
    "articles": 48,
    "silent_errors": 0,
-   "current_ok": 47,
-   "flagged": 1,
+   "current_ok": 48,
+   "flagged": 0,
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-02-01.."
   },
-  "AlkKĮ": {
-   "articles": 53,
-   "silent_errors": 0,
-   "current_ok": 52,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-06-30.."
-  },
-  "TabKĮ": {
-   "articles": 60,
-   "silent_errors": 0,
-   "current_ok": 49,
-   "flagged": 11,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-06-30..2027-04-30"
-  },
   "TurĮ": {
    "articles": 44,
    "silent_errors": 0,
-   "current_ok": 24,
-   "flagged": 20,
+   "current_ok": 44,
+   "flagged": 0,
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2025-11-01.."
-  },
-  "FAĮ": {
-   "articles": 17,
-   "silent_errors": 0,
-   "current_ok": 16,
-   "flagged": 1,
-   "false_alarms": 1,
-   "false_alarm_list": [
-    [
-     "15",
-     "unknown",
-     "pagal TAR pastabą dalis nuostatų įsigalioja tik įvykus sąlygai: 15 straipsnio 2 dalies nuostatos taikomos nuo bendros viešojo sektoriaus veiklos valdymo informacinės sistemos įdiegimo viešojo sektoria"
-    ]
-   ],
-   "etar_version": "2025-05-01.."
-  },
-  "FAAĮ": {
-   "articles": 95,
-   "silent_errors": 0,
-   "current_ok": 94,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-06-30..2030-01-09"
-  },
-  "PPTFPĮ": {
-   "articles": 62,
-   "silent_errors": 0,
-   "current_ok": 60,
-   "flagged": 2,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-06-30..2026-12-31"
-  },
-  "KPĮ": {
-   "articles": 27,
-   "silent_errors": 0,
-   "current_ok": 27,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-01-01.."
-  },
-  "VPIDĮ": {
-   "articles": 23,
-   "silent_errors": 0,
-   "current_ok": 23,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-10-24.."
   },
   "VSTĮ": {
    "articles": 27,
@@ -1091,16 +241,7 @@
    "flagged": 0,
    "false_alarms": 0,
    "false_alarm_list": [],
-   "etar_version": "2026-11-01.."
-  },
-  "VGTPĮ": {
-   "articles": 38,
-   "silent_errors": 0,
-   "current_ok": 37,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-05-07.."
+   "etar_version": "2026-11-01..2026-12-31"
   },
   "MedĮ": {
    "articles": 33,
@@ -1110,69 +251,6 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2025-01-01.."
-  },
-  "KAĮ": {
-   "articles": 51,
-   "silent_errors": 0,
-   "current_ok": 48,
-   "flagged": 3,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2017-07-01.."
-  },
-  "MuitĮ": {
-   "articles": 64,
-   "silent_errors": 0,
-   "current_ok": 60,
-   "flagged": 4,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-07-01.."
-  },
-  "ŽMĮ": {
-   "articles": 15,
-   "silent_errors": 0,
-   "current_ok": 15,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-05-01.."
-  },
-  "ASNTĮ": {
-   "articles": 33,
-   "silent_errors": 0,
-   "current_ok": 33,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-07-11.."
-  },
-  "ŠPĮ": {
-   "articles": 22,
-   "silent_errors": 0,
-   "current_ok": 22,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-07-11..2026-11-30"
-  },
-  "PŽĮ": {
-   "articles": 79,
-   "silent_errors": 0,
-   "current_ok": 65,
-   "flagged": 14,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2022-01-01..2026-12-31"
-  },
-  "PatĮ": {
-   "articles": 86,
-   "silent_errors": 0,
-   "current_ok": 77,
-   "flagged": 9,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2022-01-01..2026-12-31"
   },
   "ATĮ": {
    "articles": 105,
@@ -1202,29 +280,22 @@
   "MiškĮ": {
    "articles": 29,
    "silent_errors": 0,
-   "current_ok": 28,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
+   "current_ok": 27,
+   "flagged": 2,
+   "false_alarms": 2,
+   "false_alarm_list": [
+    [
+     "2",
+     "outdated",
+     "Nuo 2026-12-12 galioja jį keičiantis įstatymas Nr. XV-1326, kurio šiame tekste dar nėra"
+    ],
+    [
+     "4",
+     "outdated",
+     "Nuo 2026-12-12 galioja jį keičiantis įstatymas Nr. XV-1326, kurio šiame tekste dar nėra"
+    ]
+   ],
    "etar_version": "2026-09-01..2026-12-31"
-  },
-  "STĮ": {
-   "articles": 35,
-   "silent_errors": 0,
-   "current_ok": 24,
-   "flagged": 11,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-01-01..2026-12-31"
-  },
-  "VKalbĮ": {
-   "articles": 28,
-   "silent_errors": 0,
-   "current_ok": 28,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-01-01.."
   },
   "VAĮ": {
    "articles": 41,
@@ -1235,189 +306,6 @@
    "false_alarm_list": [],
    "etar_version": "2026-10-01..2026-12-31"
   },
-  "GGAĮ": {
-   "articles": 21,
-   "silent_errors": 0,
-   "current_ok": 17,
-   "flagged": 4,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-11-01..2026-12-31"
-  },
-  "LPĮ": {
-   "articles": 17,
-   "silent_errors": 0,
-   "current_ok": 16,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-01-01..2026-12-31"
-  },
-  "IĮĮ": {
-   "articles": 14,
-   "silent_errors": 0,
-   "current_ok": 12,
-   "flagged": 2,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-09-01.."
-  },
-  "KBĮ": {
-   "articles": 27,
-   "silent_errors": 0,
-   "current_ok": 27,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-07-01.."
-  },
-  "SSĮ": {
-   "articles": 103,
-   "silent_errors": 0,
-   "current_ok": 95,
-   "flagged": 8,
-   "false_alarms": 1,
-   "false_alarm_list": [
-    [
-     "59-3",
-     "unknown",
-     "XIV-1059: dalis įsigalioja pagal sąlygą (be datos)"
-    ]
-   ],
-   "etar_version": "2026-05-28..2026-12-31"
-  },
-  "RK": {
-   "articles": 197,
-   "silent_errors": 0,
-   "current_ok": 196,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-09-02..2027-08-31"
-  },
-  "Statutas": {
-   "articles": 336,
-   "silent_errors": 0,
-   "current_ok": 316,
-   "flagged": 20,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-10-20..2027-06-30"
-  },
-  "BVK": {
-   "articles": 100,
-   "silent_errors": 0,
-   "current_ok": 97,
-   "flagged": 3,
-   "false_alarms": 1,
-   "false_alarm_list": [
-    [
-     "83",
-     "outdated",
-     "Nuo 2026-06-11 galioja Konstitucinio Teismo nutarimas Nr. KT44-A-N4/2026, kuriuo šio straipsnio nuostatos (ar jų dalis) pripažintos prieštaraujančiomis Konstitucijai; šiame tekste to dar nėra"
-    ]
-   ],
-   "etar_version": "2026-06-30.."
-  },
-  "GTK": {
-   "articles": 102,
-   "silent_errors": 0,
-   "current_ok": 88,
-   "flagged": 14,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-01-01..2026-12-11"
-  },
-  "VVTK": {
-   "articles": 83,
-   "silent_errors": 0,
-   "current_ok": 73,
-   "flagged": 10,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-11-01..2027-12-31"
-  },
-  "FABĮ": {
-   "articles": 34,
-   "silent_errors": 0,
-   "current_ok": 26,
-   "flagged": 8,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-10-25..2026-12-31"
-  },
-  "DNSBĮ": {
-   "articles": 27,
-   "silent_errors": 0,
-   "current_ok": 27,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2023-03-01.."
-  },
-  "SBĮ": {
-   "articles": 33,
-   "silent_errors": 0,
-   "current_ok": 30,
-   "flagged": 3,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-01-01.."
-  },
-  "PTMĮ": {
-   "articles": 14,
-   "silent_errors": 0,
-   "current_ok": 14,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2015-01-01.."
-  },
-  "TPVCAPDĮ": {
-   "articles": 41,
-   "silent_errors": 0,
-   "current_ok": 32,
-   "flagged": 9,
-   "false_alarms": 7,
-   "false_alarm_list": [
-    [
-     "1",
-     "unknown",
-     "XIV-2388: dalis įsigalioja pagal sąlygą (be datos)"
-    ],
-    [
-     "15",
-     "unknown",
-     "XIV-2388: dalis įsigalioja pagal sąlygą (be datos)"
-    ],
-    [
-     "17",
-     "unknown",
-     "XIV-2388: dalis įsigalioja pagal sąlygą (be datos)"
-    ],
-    [
-     "18",
-     "unknown",
-     "XIV-2388: dalis įsigalioja pagal sąlygą (be datos)"
-    ],
-    [
-     "20",
-     "unknown",
-     "XIV-2388: dalis įsigalioja pagal sąlygą (be datos)"
-    ],
-    [
-     "23",
-     "unknown",
-     "XIV-2388: dalis įsigalioja pagal sąlygą (be datos)"
-    ],
-    [
-     "25",
-     "unknown",
-     "XIV-2388: dalis įsigalioja pagal sąlygą (be datos)"
-    ]
-   ],
-   "etar_version": "2025-07-24.."
-  },
   "NSDĮ": {
    "articles": 21,
    "silent_errors": 0,
@@ -1426,15 +314,6 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-07-01.."
-  },
-  "NADPLSDĮ": {
-   "articles": 33,
-   "silent_errors": 0,
-   "current_ok": 32,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-11-01.."
   },
   "PKĮ": {
    "articles": 56,
@@ -1445,60 +324,6 @@
    "false_alarm_list": [],
    "etar_version": "2026-01-01..2026-12-31"
   },
-  "ŪBĮ": {
-   "articles": 16,
-   "silent_errors": 0,
-   "current_ok": 16,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-09-01.."
-  },
-  "RekĮ": {
-   "articles": 29,
-   "silent_errors": 0,
-   "current_ok": 28,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-06-30.."
-  },
-  "ASAAĮ": {
-   "articles": 19,
-   "silent_errors": 0,
-   "current_ok": 19,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-12-31.."
-  },
-  "LGĮ": {
-   "articles": 32,
-   "silent_errors": 0,
-   "current_ok": 0,
-   "flagged": 32,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-01-02..2026-12-31"
-  },
-  "PBĮ": {
-   "articles": 31,
-   "silent_errors": 0,
-   "current_ok": 28,
-   "flagged": 3,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-01-01.."
-  },
-  "MTPRMĮ": {
-   "articles": 9,
-   "silent_errors": 0,
-   "current_ok": 9,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-01-01.."
-  },
   "ALĮ": {
    "articles": 67,
    "silent_errors": 0,
@@ -1507,30 +332,6 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-06-30..2026-12-31"
-  },
-  "ŪŪĮ": {
-   "articles": 12,
-   "silent_errors": 0,
-   "current_ok": 11,
-   "flagged": 1,
-   "false_alarms": 1,
-   "false_alarm_list": [
-    [
-     "11",
-     "unknown",
-     "XIV-1796: įsigaliojimo datas keitė ar keičia XIV-2042"
-    ]
-   ],
-   "etar_version": "2023-07-01..2026-12-31"
-  },
-  "ŽŪPŽĮĮ": {
-   "articles": 8,
-   "silent_errors": 0,
-   "current_ok": 7,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-05-02.."
   },
   "NKPAĮ": {
    "articles": 48,
@@ -1541,24 +342,6 @@
    "false_alarm_list": [],
    "etar_version": "2026-11-01..2028-06-30"
   },
-  "IVPĮ": {
-   "articles": 45,
-   "silent_errors": 0,
-   "current_ok": 44,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-06-30.."
-  },
-  "NKVVDĮ": {
-   "articles": 25,
-   "silent_errors": 0,
-   "current_ok": 25,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-09-27.."
-  },
   "NTRgĮ": {
    "articles": 14,
    "not_in_force": true,
@@ -1566,167 +349,44 @@
    "flagged": 14,
    "silent_errors": 0
   },
-  "VyrĮ": {
-   "articles": 60,
-   "silent_errors": 0,
-   "current_ok": 59,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-05-13.."
-  },
-  "KTĮ": {
-   "articles": 95,
-   "silent_errors": 0,
-   "current_ok": 94,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-06-17.."
-  },
-  "SKĮ": {
-   "articles": 33,
-   "silent_errors": 0,
-   "current_ok": 31,
-   "flagged": 2,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-08-01.."
-  },
-  "RefKĮ": {
-   "articles": 38,
-   "silent_errors": 0,
-   "current_ok": 38,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-09-01.."
-  },
   "KASOKTĮ": {
    "articles": 84,
    "silent_errors": 0,
-   "current_ok": 78,
-   "flagged": 6,
+   "current_ok": 76,
+   "flagged": 8,
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-06-01..2026-12-31"
   },
-  "KVCSĮ": {
-   "articles": 59,
-   "silent_errors": 0,
-   "current_ok": 31,
-   "flagged": 28,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-11-15..2026-12-31"
-  },
-  "BSĮ": {
-   "articles": 32,
-   "silent_errors": 0,
-   "current_ok": 31,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-02-01.."
-  },
-  "LBĮ": {
-   "articles": 80,
-   "silent_errors": 0,
-   "current_ok": 69,
-   "flagged": 11,
-   "false_alarms": 1,
-   "false_alarm_list": [
-    [
-     "21-1",
-     "unknown",
-     "XIV-1452: dalis įsigalioja pagal sąlygą (be datos)"
-    ]
-   ],
-   "etar_version": "2026-07-10..2026-12-31"
-  },
-  "KelĮ": {
-   "articles": 27,
-   "silent_errors": 0,
-   "current_ok": 25,
-   "flagged": 2,
-   "false_alarms": 1,
-   "false_alarm_list": [
-    [
-     "17",
-     "unknown",
-     "XIII-3421: įsigaliojimo datas keitė ar keičia XV-635"
-    ]
-   ],
-   "etar_version": "2026-07-01.."
-  },
-  "SŽNSĮ": {
-   "articles": 143,
-   "silent_errors": 0,
-   "current_ok": 139,
-   "flagged": 4,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-10-28..2027-02-28"
-  },
-  "VTS": {
-   "articles": 87,
-   "silent_errors": 0,
-   "current_ok": 87,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-07-01.."
-  },
-  "FPRĮ": {
-   "articles": 128,
-   "silent_errors": 0,
-   "current_ok": 125,
-   "flagged": 3,
-   "false_alarms": 1,
-   "false_alarm_list": [
-    [
-     "29-1",
-     "unknown",
-     "šaltinio tekste šis straipsnis pateiktas 2 kartus, be datų"
-    ]
-   ],
-   "etar_version": "2026-07-02..2026-12-31"
-  },
-  "KRĮ": {
-   "articles": 22,
-   "silent_errors": 0,
-   "current_ok": 21,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-07-02..2030-01-09"
-  },
-  "KUĮ": {
-   "articles": 87,
-   "silent_errors": 0,
-   "current_ok": 79,
-   "flagged": 8,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-07-01.."
-  },
-  "EPEPĮĮ": {
-   "articles": 48,
-   "silent_errors": 0,
-   "current_ok": 40,
-   "flagged": 8,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-07-01.."
-  },
   "KET": {
-   "articles": 256,
+   "articles": 258,
    "silent_errors": 0,
-   "current_ok": 245,
-   "flagged": 11,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-01-01.."
+   "current_ok": 235,
+   "flagged": 23,
+   "false_alarms": 4,
+   "false_alarm_list": [
+    [
+     "3",
+     "unknown",
+     "2B-37P/2026-11-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "178-1",
+     "unknown",
+     "2B-37P/2026-11-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "178-2",
+     "unknown",
+     "2B-37P/2026-11-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "178-3",
+     "unknown",
+     "2B-37P/2026-11-12: nežinoma įsigaliojimo data"
+    ]
+   ],
+   "etar_version": "2026-11-12..2026-12-31"
   },
   "VDUTA": {
    "articles": 8,
@@ -1735,16 +395,7 @@
    "flagged": 0,
    "false_alarms": 0,
    "false_alarm_list": [],
-   "etar_version": "2026-01-01.."
-  },
-  "PAILGA": {
-   "articles": 18,
-   "silent_errors": 0,
-   "current_ok": 16,
-   "flagged": 2,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-01-01.."
+   "etar_version": "2026-11-01.."
   },
   "PAPILA": {
    "articles": 5,
@@ -1753,7 +404,7 @@
    "flagged": 0,
    "false_alarms": 0,
    "false_alarm_list": [],
-   "etar_version": "2026-01-01.."
+   "etar_version": "2026-11-01.."
   },
   "DIENPA": {
    "articles": 14,
@@ -1779,138 +430,6 @@
    ],
    "etar_version": "2026-10-01..2027-06-30"
   },
-  "LMSDIN": {
-   "articles": 135,
-   "silent_errors": 0,
-   "current_ok": 104,
-   "flagged": 31,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-11-01..2026-12-31"
-  },
-  "IVSMN": {
-   "articles": 53,
-   "silent_errors": 0,
-   "current_ok": 45,
-   "flagged": 8,
-   "false_alarms": 3,
-   "false_alarm_list": [
-    [
-     "42",
-     "unknown",
-     "šaltinio tekste šis straipsnis pateiktas 2 kartus, be datų"
-    ],
-    [
-     "43",
-     "unknown",
-     "šaltinio tekste šis straipsnis pateiktas 2 kartus, be datų"
-    ],
-    [
-     "44",
-     "unknown",
-     "šaltinio tekste šis straipsnis pateiktas 2 kartus, be datų"
-    ]
-   ],
-   "etar_version": "2026-06-01.."
-  },
-  "NADPLIN": {
-   "articles": 79,
-   "silent_errors": 0,
-   "current_ok": 76,
-   "flagged": 3,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-09-01.."
-  },
-  "JARN": {
-   "articles": 358,
-   "silent_errors": 0,
-   "current_ok": 328,
-   "flagged": 30,
-   "false_alarms": 1,
-   "false_alarm_list": [
-    [
-     "125",
-     "unknown",
-     "šaltinio tekste šis straipsnis pateiktas 2 kartus, be datų"
-    ]
-   ],
-   "etar_version": "2026-10-15.."
-  },
-  "GRN": {
-   "articles": 64,
-   "silent_errors": 0,
-   "current_ok": 64,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-05-25.."
-  },
-  "VGON": {
-   "articles": 96,
-   "silent_errors": 0,
-   "current_ok": 0,
-   "flagged": 96,
-   "false_alarms": 11,
-   "false_alarm_list": [
-    [
-     "7",
-     "outdated",
-     "Nuo 2026-05-01 galioja nauja akto redakcija (nutarimas 260/2026-04-15), kurios šiame tekste dar nėra"
-    ],
-    [
-     "11",
-     "outdated",
-     "Nuo 2026-05-01 galioja nauja akto redakcija (nutarimas 260/2026-04-15), kurios šiame tekste dar nėra"
-    ],
-    [
-     "23",
-     "outdated",
-     "Nuo 2026-05-01 galioja nauja akto redakcija (nutarimas 260/2026-04-15), kurios šiame tekste dar nėra"
-    ],
-    [
-     "29",
-     "outdated",
-     "Nuo 2026-05-01 galioja nauja akto redakcija (nutarimas 260/2026-04-15), kurios šiame tekste dar nėra"
-    ],
-    [
-     "31",
-     "outdated",
-     "Nuo 2026-05-01 galioja nauja akto redakcija (nutarimas 260/2026-04-15), kurios šiame tekste dar nėra"
-    ],
-    [
-     "34",
-     "outdated",
-     "Nuo 2026-05-01 galioja nauja akto redakcija (nutarimas 260/2026-04-15), kurios šiame tekste dar nėra"
-    ],
-    [
-     "40",
-     "outdated",
-     "Nuo 2026-05-01 galioja nauja akto redakcija (nutarimas 260/2026-04-15), kurios šiame tekste dar nėra"
-    ],
-    [
-     "47",
-     "outdated",
-     "Nuo 2026-05-01 galioja nauja akto redakcija (nutarimas 260/2026-04-15), kurios šiame tekste dar nėra"
-    ],
-    [
-     "50",
-     "outdated",
-     "Nuo 2026-05-01 galioja nauja akto redakcija (nutarimas 260/2026-04-15), kurios šiame tekste dar nėra"
-    ],
-    [
-     "53",
-     "outdated",
-     "Nuo 2026-05-01 galioja nauja akto redakcija (nutarimas 260/2026-04-15), kurios šiame tekste dar nėra"
-    ],
-    [
-     "54",
-     "outdated",
-     "Nuo 2026-05-01 galioja nauja akto redakcija (nutarimas 260/2026-04-15), kurios šiame tekste dar nėra"
-    ]
-   ],
-   "etar_version": "2026-05-01.."
-  },
   "VZSPNT": {
    "articles": 114,
    "silent_errors": 0,
@@ -1929,15 +448,6 @@
    "false_alarm_list": [],
    "etar_version": "2024-06-28.."
   },
-  "TeisPĮ": {
-   "articles": 39,
-   "silent_errors": 0,
-   "current_ok": 37,
-   "flagged": 2,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-07-01..2026-12-31"
-  },
   "NTKadĮ": {
    "articles": 26,
    "silent_errors": 0,
@@ -1946,268 +456,6 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-08-01..2026-12-31"
-  },
-  "CBARĮ": {
-   "articles": 27,
-   "silent_errors": 0,
-   "current_ok": 25,
-   "flagged": 2,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-05-22.."
-  },
-  "EAPĮ": {
-   "articles": 29,
-   "silent_errors": 0,
-   "current_ok": 29,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-10-18.."
-  },
-  "GVTNTĮ": {
-   "articles": 42,
-   "silent_errors": 0,
-   "current_ok": 41,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-06-30.."
-  },
-  "AtmDĮ": {
-   "articles": 1,
-   "silent_errors": 0,
-   "current_ok": 0,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-07-04..2026-12-31"
-  },
-  "VPopĮ": {
-   "articles": 42,
-   "silent_errors": 0,
-   "current_ok": 38,
-   "flagged": 4,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-07-10..2028-01-09"
-  },
-  "FinĮĮ": {
-   "articles": 55,
-   "silent_errors": 0,
-   "current_ok": 54,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-07-02.."
-  },
-  "PSPKĮ": {
-   "articles": 69,
-   "silent_errors": 0,
-   "current_ok": 62,
-   "flagged": 7,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-05-02..2027-12-31"
-  },
-  "GDNĮ": {
-   "articles": 27,
-   "silent_errors": 0,
-   "current_ok": 20,
-   "flagged": 7,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-01-01.."
-  },
-  "InvĮ": {
-   "articles": 25,
-   "silent_errors": 0,
-   "current_ok": 24,
-   "flagged": 1,
-   "false_alarms": 1,
-   "false_alarm_list": [
-    [
-     "15-7",
-     "unknown",
-     "pagal TAR pastabą dalis nuostatų įsigalioja tik įvykus sąlygai: 157 straipsnio nuostatos taikomos nuo šio įstatymo įsigaliojimo dienos visiems stambiems projektams ir laisvosios ekonominės zonos įmonė"
-    ]
-   ],
-   "etar_version": "2025-11-02..2027-06-30"
-  },
-  "RinkĮ": {
-   "articles": 22,
-   "silent_errors": 0,
-   "current_ok": 22,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-07-01.."
-  },
-  "BiudĮĮ": {
-   "articles": 27,
-   "silent_errors": 0,
-   "current_ok": 23,
-   "flagged": 4,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-01-15.."
-  },
-  "ProfMĮ": {
-   "articles": 44,
-   "silent_errors": 0,
-   "current_ok": 43,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-09-01.."
-  },
-  "PŪVPAVĮ": {
-   "articles": 16,
-   "silent_errors": 0,
-   "current_ok": 16,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-02-21.."
-  },
-  "PPATĮ": {
-   "articles": 28,
-   "silent_errors": 0,
-   "current_ok": 17,
-   "flagged": 11,
-   "false_alarms": 6,
-   "false_alarm_list": [
-    [
-     "2",
-     "unknown",
-     "XV-445: įsigaliojimo datas keitė ar keičia XV-648"
-    ],
-    [
-     "6",
-     "unknown",
-     "XV-445: įsigaliojimo datas keitė ar keičia XV-648"
-    ],
-    [
-     "7-1",
-     "unknown",
-     "XV-445: įsigaliojimo datas keitė ar keičia XV-648"
-    ],
-    [
-     "7-2",
-     "unknown",
-     "XV-445: įsigaliojimo datas keitė ar keičia XV-648"
-    ],
-    [
-     "10-1",
-     "unknown",
-     "XV-445: įsigaliojimo datas keitė ar keičia XV-648"
-    ],
-    [
-     "11-2",
-     "unknown",
-     "XV-445: įsigaliojimo datas keitė ar keičia XV-648"
-    ]
-   ],
-   "etar_version": "2026-09-01.."
-  },
-  "KPirkĮ": {
-   "articles": 118,
-   "silent_errors": 0,
-   "current_ok": 116,
-   "flagged": 2,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-11-01..2026-12-31"
-  },
-  "PsSPĮ": {
-   "articles": 15,
-   "silent_errors": 0,
-   "current_ok": 15,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2023-01-01.."
-  },
-  "PGSĮ": {
-   "articles": 28,
-   "silent_errors": 0,
-   "current_ok": 28,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2019-01-01.."
-  },
-  "NPMKĮ": {
-   "articles": 44,
-   "silent_errors": 0,
-   "current_ok": 44,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-11-01.."
-  },
-  "LobVĮ": {
-   "articles": 18,
-   "silent_errors": 0,
-   "current_ok": 18,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-06-30.."
-  },
-  "NVOPĮ": {
-   "articles": 12,
-   "silent_errors": 0,
-   "current_ok": 12,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-08-01.."
-  },
-  "SavVĮ": {
-   "articles": 14,
-   "silent_errors": 0,
-   "current_ok": 14,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-06-17.."
-  },
-  "SportĮ": {
-   "articles": 29,
-   "silent_errors": 0,
-   "current_ok": 19,
-   "flagged": 10,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-06-30.."
-  },
-  "ŽPLĮ": {
-   "articles": 39,
-   "silent_errors": 0,
-   "current_ok": 37,
-   "flagged": 2,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-07-01.."
-  },
-  "SPMokĮ": {
-   "articles": 19,
-   "silent_errors": 0,
-   "current_ok": 19,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-01-01.."
-  },
-  "MVLGĮ": {
-   "articles": 22,
-   "silent_errors": 0,
-   "current_ok": 22,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-12-31.."
   },
   "ADegĮ": {
    "articles": 43,
@@ -2218,768 +466,6 @@
    "false_alarm_list": [],
    "etar_version": "2026-10-01..2029-12-31"
   },
-  "VPensĮ": {
-   "articles": 27,
-   "silent_errors": 0,
-   "current_ok": 27,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-07-01.."
-  },
-  "TKompĮ": {
-   "articles": 15,
-   "silent_errors": 0,
-   "current_ok": 14,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-05-22.."
-  },
-  "SNŽKĮ": {
-   "articles": 21,
-   "silent_errors": 0,
-   "current_ok": 21,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-01-01.."
-  },
-  "BĮDAĮ": {
-   "articles": 12,
-   "silent_errors": 0,
-   "current_ok": 12,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-11-01.."
-  },
-  "ŽULPKĮ": {
-   "articles": 46,
-   "silent_errors": 0,
-   "current_ok": 43,
-   "flagged": 3,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-01-01.."
-  },
-  "ASPPĮ": {
-   "articles": 14,
-   "silent_errors": 0,
-   "current_ok": 14,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-01-01..2026-12-31"
-  },
-  "VetĮ": {
-   "articles": 22,
-   "silent_errors": 0,
-   "current_ok": 17,
-   "flagged": 5,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-01-01..2026-12-31"
-  },
-  "PaštoĮ": {
-   "articles": 29,
-   "silent_errors": 0,
-   "current_ok": 26,
-   "flagged": 3,
-   "false_alarms": 1,
-   "false_alarm_list": [
-    [
-     "18",
-     "pending",
-     "keičiama nuo 2027-01-01"
-    ]
-   ],
-   "etar_version": "2026-08-01..2026-12-31"
-  },
-  "MokĮstĮ": {
-   "articles": 42,
-   "silent_errors": 0,
-   "current_ok": 33,
-   "flagged": 9,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-07-01.."
-  },
-  "KISĮ": {
-   "articles": 175,
-   "silent_errors": 0,
-   "current_ok": 172,
-   "flagged": 3,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-07-01..2026-12-31"
-  },
-  "AKISVĮ": {
-   "articles": 65,
-   "silent_errors": 0,
-   "current_ok": 57,
-   "flagged": 8,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-07-01.."
-  },
-  "IIKISĮ": {
-   "articles": 67,
-   "silent_errors": 0,
-   "current_ok": 66,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-07-01..2026-12-31"
-  },
-  "MPĮNVDĮ": {
-   "articles": 19,
-   "silent_errors": 0,
-   "current_ok": 19,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-06-30.."
-  },
-  "NPPŽŪĮ": {
-   "articles": 25,
-   "silent_errors": 0,
-   "current_ok": 24,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-06-30.."
-  },
-  "ArchĮ": {
-   "articles": 21,
-   "silent_errors": 0,
-   "current_ok": 14,
-   "flagged": 7,
-   "false_alarms": 7,
-   "false_alarm_list": [
-    [
-     "7",
-     "unknown",
-     "XIV-2416: įsigaliojimo datas keitė ar keičia XIV-2525"
-    ],
-    [
-     "10",
-     "unknown",
-     "XIV-2416: įsigaliojimo datas keitė ar keičia XIV-2525"
-    ],
-    [
-     "11",
-     "unknown",
-     "XIV-2416: įsigaliojimo datas keitė ar keičia XIV-2525"
-    ],
-    [
-     "13",
-     "unknown",
-     "XIV-2416: įsigaliojimo datas keitė ar keičia XIV-2525"
-    ],
-    [
-     "15",
-     "unknown",
-     "XIV-2416: įsigaliojimo datas keitė ar keičia XIV-2525"
-    ],
-    [
-     "17",
-     "unknown",
-     "XIV-2416: įsigaliojimo datas keitė ar keičia XIV-2525"
-    ],
-    [
-     "18",
-     "unknown",
-     "XIV-2416: įsigaliojimo datas keitė ar keičia XIV-2525"
-    ]
-   ],
-   "etar_version": "2024-05-01.."
-  },
-  "TPSVPĮ": {
-   "articles": 38,
-   "silent_errors": 0,
-   "current_ok": 27,
-   "flagged": 11,
-   "false_alarms": 1,
-   "false_alarm_list": [
-    [
-     "1",
-     "outdated",
-     "Nuo 2026-10-28 galioja jį keičiantis įstatymas Nr. XV-1231, kurio šiame tekste dar nėra"
-    ]
-   ],
-   "etar_version": "2026-11-01..2026-12-31"
-  },
-  "ŽPVPĮ": {
-   "articles": 16,
-   "silent_errors": 0,
-   "current_ok": 16,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-08-01.."
-  },
-  "PNTAĮ": {
-   "articles": 22,
-   "silent_errors": 0,
-   "current_ok": 22,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-01-01.."
-  },
-  "ŽRefĮ": {
-   "articles": 22,
-   "silent_errors": 0,
-   "current_ok": 14,
-   "flagged": 8,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-08-01..2026-12-31"
-  },
-  "ŽelĮ": {
-   "articles": 30,
-   "silent_errors": 0,
-   "current_ok": 30,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-01-01.."
-  },
-  "LGĮst": {
-   "articles": 35,
-   "silent_errors": 0,
-   "current_ok": 34,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-01-01..2026-12-31"
-  },
-  "ŽuvĮ": {
-   "articles": 79,
-   "silent_errors": 0,
-   "current_ok": 75,
-   "flagged": 4,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-06-30..2026-12-31"
-  },
-  "PKanĮ": {
-   "articles": 26,
-   "silent_errors": 0,
-   "current_ok": 26,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-07-01.."
-  },
-  "ŽŪMŪKPĮ": {
-   "articles": 15,
-   "silent_errors": 0,
-   "current_ok": 12,
-   "flagged": 3,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-01-01..2026-12-31"
-  },
-  "VKontrĮ": {
-   "articles": 31,
-   "silent_errors": 0,
-   "current_ok": 22,
-   "flagged": 9,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-01-01.."
-  },
-  "VSAĮ": {
-   "articles": 20,
-   "silent_errors": 0,
-   "current_ok": 12,
-   "flagged": 8,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-02-01.."
-  },
-  "VIIVĮ": {
-   "articles": 47,
-   "silent_errors": 0,
-   "current_ok": 29,
-   "flagged": 18,
-   "false_alarms": 1,
-   "false_alarm_list": [
-    [
-     "13",
-     "outdated",
-     "Nuo 2024-01-01 galioja jį keičiantis įstatymas Nr. XIV-2440, kurio šiame tekste dar nėra"
-    ]
-   ],
-   "etar_version": "2026-01-01.."
-  },
-  "GKĮ": {
-   "articles": 35,
-   "silent_errors": 0,
-   "current_ok": 0,
-   "flagged": 35,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-08-01..2026-12-31"
-  },
-  "LRTĮ": {
-   "articles": 23,
-   "silent_errors": 0,
-   "current_ok": 19,
-   "flagged": 4,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-06-13..2026-12-31"
-  },
-  "RPĮ": {
-   "articles": 30,
-   "silent_errors": 0,
-   "current_ok": 28,
-   "flagged": 2,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-01-15.."
-  },
-  "AviacĮ": {
-   "articles": 63,
-   "silent_errors": 0,
-   "current_ok": 58,
-   "flagged": 5,
-   "false_alarms": 1,
-   "false_alarm_list": [
-    [
-     "53",
-     "unknown",
-     "XV-567: skyrių keitęs įstatymas įsigalioja dalimis (2025-12-05, 2026-12-31); neaišku, kuri dalis taikoma šiam straipsniui"
-    ]
-   ],
-   "etar_version": "2026-06-01..2026-12-30"
-  },
-  "TVPĮ": {
-   "articles": 30,
-   "silent_errors": 0,
-   "current_ok": 30,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-06-30..2027-12-31"
-  },
-  "STTĮ": {
-   "articles": 68,
-   "silent_errors": 0,
-   "current_ok": 65,
-   "flagged": 3,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-07-01.."
-  },
-  "MedPĮ": {
-   "articles": 13,
-   "silent_errors": 0,
-   "current_ok": 11,
-   "flagged": 2,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-01-01..2026-12-31"
-  },
-  "VSPĮ": {
-   "articles": 49,
-   "silent_errors": 0,
-   "current_ok": 38,
-   "flagged": 11,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-07-01..2026-12-31"
-  },
-  "OPBPPĮ": {
-   "articles": 13,
-   "silent_errors": 0,
-   "current_ok": 11,
-   "flagged": 2,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-03-01..2026-12-31"
-  },
-  "SPAPĮ": {
-   "articles": 17,
-   "silent_errors": 0,
-   "current_ok": 17,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-05-01.."
-  },
-  "ŽALODTĮ": {
-   "articles": 16,
-   "silent_errors": 0,
-   "current_ok": 16,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2019-07-01..2026-12-31"
-  },
-  "PApvĮ": {
-   "articles": 18,
-   "silent_errors": 0,
-   "current_ok": 18,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-04-10.."
-  },
-  "BTEĮ": {
-   "articles": 29,
-   "silent_errors": 0,
-   "current_ok": 29,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2023-09-01.."
-  },
-  "KDĮ": {
-   "articles": 18,
-   "silent_errors": 0,
-   "current_ok": 14,
-   "flagged": 4,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2018-01-01..2026-12-31"
-  },
-  "PASPĮ": {
-   "articles": 25,
-   "silent_errors": 0,
-   "current_ok": 25,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-01-01..2026-12-31"
-  },
-  "ŽMNKBĮ": {
-   "articles": 18,
-   "silent_errors": 0,
-   "current_ok": 16,
-   "flagged": 2,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2023-12-30..2026-12-31"
-  },
-  "VIIĮ": {
-   "articles": 16,
-   "silent_errors": 0,
-   "current_ok": 15,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-07-01.."
-  },
-  "VAIĮ": {
-   "articles": 9,
-   "silent_errors": 0,
-   "current_ok": 9,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2023-01-01.."
-  },
-  "ŠKĮ": {
-   "articles": 8,
-   "silent_errors": 0,
-   "current_ok": 8,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2020-01-01.."
-  },
-  "ŠeimynĮ": {
-   "articles": 22,
-   "silent_errors": 0,
-   "current_ok": 22,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-05-01.."
-  },
-  "ŠSĮ": {
-   "articles": 16,
-   "silent_errors": 0,
-   "current_ok": 16,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-12-31.."
-  },
-  "VMVPĮ": {
-   "articles": 32,
-   "silent_errors": 0,
-   "current_ok": 32,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2023-04-01.."
-  },
-  "VTAKĮ": {
-   "articles": 28,
-   "silent_errors": 0,
-   "current_ok": 28,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-01-01.."
-  },
-  "PMAĮ": {
-   "articles": 14,
-   "silent_errors": 0,
-   "current_ok": 12,
-   "flagged": 2,
-   "false_alarms": 1,
-   "false_alarm_list": [
-    [
-     "10",
-     "unknown",
-     "pagal TAR pastabą dalis nuostatų įsigalioja tik įvykus sąlygai: 1 dalies nuostatos pradedamos taikyti, kai 2023 m. naujai išrinktos savivaldybių tarybos susirenka į pirmuosius posėdžius. Iki pirmųjų 2"
-    ]
-   ],
-   "etar_version": "2026-05-22.."
-  },
-  "PPKĮ": {
-   "articles": 67,
-   "silent_errors": 0,
-   "current_ok": 63,
-   "flagged": 4,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-07-02..2030-01-09"
-  },
-  "PKVPĮ": {
-   "articles": 19,
-   "silent_errors": 0,
-   "current_ok": 16,
-   "flagged": 3,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-01-01.."
-  },
-  "VKTLĮ": {
-   "articles": 9,
-   "silent_errors": 0,
-   "current_ok": 9,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-06-01.."
-  },
-  "SAIARBĮ": {
-   "articles": 7,
-   "silent_errors": 0,
-   "current_ok": 7,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-12-12.."
-  },
-  "VPDNAMĮ": {
-   "articles": 10,
-   "silent_errors": 0,
-   "current_ok": 6,
-   "flagged": 4,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-06-01.."
-  },
-  "FPPBĮJĮ": {
-   "articles": 9,
-   "silent_errors": 0,
-   "current_ok": 9,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-01-01.."
-  },
-  "KPTAĮ": {
-   "articles": 11,
-   "original_only": true,
-   "current_ok": 0,
-   "flagged": 0,
-   "silent_errors": 0
-  },
-  "MAKSVPĮ": {
-   "articles": 10,
-   "silent_errors": 0,
-   "current_ok": 10,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2017-07-01.."
-  },
-  "AGPRĮ": {
-   "articles": 8,
-   "original_only": true,
-   "current_ok": 0,
-   "flagged": 0,
-   "silent_errors": 0
-  },
-  "ĮĮGAĮ": {
-   "articles": 42,
-   "silent_errors": 0,
-   "current_ok": 41,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-04-16.."
-  },
-  "SVVPĮ": {
-   "articles": 9,
-   "silent_errors": 0,
-   "current_ok": 9,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-07-01.."
-  },
-  "VSĮĮ": {
-   "articles": 27,
-   "silent_errors": 0,
-   "current_ok": 27,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-07-01.."
-  },
-  "KoncĮ": {
-   "articles": 81,
-   "silent_errors": 0,
-   "current_ok": 80,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-10-01.."
-  },
-  "LPFĮ": {
-   "articles": 27,
-   "silent_errors": 0,
-   "current_ok": 27,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-01-01.."
-  },
-  "MecenĮ": {
-   "articles": 8,
-   "silent_errors": 0,
-   "current_ok": 8,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-01-01.."
-  },
-  "IĮIDĮ": {
-   "articles": 49,
-   "silent_errors": 0,
-   "current_ok": 36,
-   "flagged": 13,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-07-03.."
-  },
-  "KAKPĮ": {
-   "articles": 36,
-   "silent_errors": 0,
-   "current_ok": 36,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-04-29..2026-11-19"
-  },
-  "PTVVĮ": {
-   "articles": 14,
-   "original_only": true,
-   "current_ok": 0,
-   "flagged": 0,
-   "silent_errors": 0
-  },
-  "PaslĮ": {
-   "articles": 29,
-   "silent_errors": 0,
-   "current_ok": 29,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-11-01..2027-10-31"
-  },
-  "ProdSĮ": {
-   "articles": 24,
-   "silent_errors": 0,
-   "current_ok": 23,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-06-30.."
-  },
-  "VKVAĮ": {
-   "articles": 13,
-   "silent_errors": 0,
-   "current_ok": 13,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-01-01.."
-  },
-  "LotĮ": {
-   "articles": 40,
-   "silent_errors": 0,
-   "current_ok": 39,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-05-01.."
-  },
-  "LLMĮ": {
-   "articles": 9,
-   "silent_errors": 0,
-   "current_ok": 9,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-01-01.."
-  },
-  "MVGIĮ": {
-   "articles": 11,
-   "silent_errors": 0,
-   "current_ok": 11,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-01-01.."
-  },
-  "PranĮ": {
-   "articles": 17,
-   "silent_errors": 0,
-   "current_ok": 17,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-05-21.."
-  },
-  "SusirĮ": {
-   "articles": 14,
-   "silent_errors": 0,
-   "current_ok": 14,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2023-04-01.."
-  },
-  "POĮ": {
-   "articles": 39,
-   "silent_errors": 0,
-   "current_ok": 39,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-04-01.."
-  },
   "RBBĮ": {
    "articles": 21,
    "silent_errors": 0,
@@ -2989,60 +475,137 @@
    "false_alarm_list": [],
    "etar_version": "2023-05-01.."
   },
-  "TMĮ": {
-   "articles": 16,
-   "original_only": true,
-   "current_ok": 0,
-   "flagged": 0,
-   "silent_errors": 0
-  },
-  "DAĮ": {
-   "articles": 24,
+  "MetrĮ": {
+   "articles": 38,
    "silent_errors": 0,
-   "current_ok": 23,
-   "flagged": 1,
+   "current_ok": 34,
+   "flagged": 4,
    "false_alarms": 0,
    "false_alarm_list": [],
-   "etar_version": "2024-01-01.."
+   "etar_version": "2026-06-30..2026-12-31"
   },
-  "ŽAVINVĮ": {
+  "PSĮ": {
+   "articles": 25,
+   "silent_errors": 0,
+   "current_ok": 12,
+   "flagged": 13,
+   "false_alarms": 13,
+   "false_alarm_list": [
+    [
+     "1",
+     "outdated",
+     "Nuo 2013-06-28 galioja jį keičiantis įstatymas Nr. XII-364, kurio šiame tekste dar nėra"
+    ],
+    [
+     "2",
+     "outdated",
+     "Nuo 2013-06-28 galioja jį keičiantis įstatymas Nr. XII-364, kurio šiame tekste dar nėra"
+    ],
+    [
+     "3",
+     "outdated",
+     "Nuo 2013-06-28 galioja jį keičiantis įstatymas Nr. XII-364, kurio šiame tekste dar nėra"
+    ],
+    [
+     "4",
+     "outdated",
+     "Nuo 2013-06-28 galioja jį keičiantis įstatymas Nr. XII-364, kurio šiame tekste dar nėra"
+    ],
+    [
+     "8",
+     "outdated",
+     "Nuo 2013-06-28 galioja jį keičiantis įstatymas Nr. XII-364, kurio šiame tekste dar nėra"
+    ],
+    [
+     "9",
+     "outdated",
+     "Nuo 2013-06-28 galioja jį keičiantis įstatymas Nr. XII-364, kurio šiame tekste dar nėra"
+    ],
+    [
+     "13",
+     "outdated",
+     "Nuo 2013-06-28 galioja jį keičiantis įstatymas Nr. XII-364, kurio šiame tekste dar nėra"
+    ],
+    [
+     "14",
+     "outdated",
+     "Nuo 2013-06-28 galioja jį keičiantis įstatymas Nr. XII-364, kurio šiame tekste dar nėra"
+    ],
+    [
+     "15",
+     "outdated",
+     "Nuo 2013-06-28 galioja jį keičiantis įstatymas Nr. XII-364, kurio šiame tekste dar nėra"
+    ],
+    [
+     "16",
+     "outdated",
+     "Nuo 2013-06-28 galioja jį keičiantis įstatymas Nr. XII-364, kurio šiame tekste dar nėra"
+    ],
+    [
+     "17",
+     "outdated",
+     "Nuo 2013-06-28 galioja jį keičiantis įstatymas Nr. XII-364, kurio šiame tekste dar nėra"
+    ],
+    [
+     "20",
+     "outdated",
+     "Nuo 2013-06-28 galioja jį keičiantis įstatymas Nr. XII-364, kurio šiame tekste dar nėra"
+    ],
+    [
+     "21",
+     "outdated",
+     "Nuo 2013-06-28 galioja jį keičiantis įstatymas Nr. XII-364, kurio šiame tekste dar nėra"
+    ]
+   ],
+   "etar_version": "2013-06-28.."
+  },
+  "CKUĮ": {
+   "articles": 71,
+   "silent_errors": 0,
+   "current_ok": 68,
+   "flagged": 3,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-11-16.."
+  },
+  "LŠSĮ": {
+   "articles": 59,
+   "silent_errors": 0,
+   "current_ok": 53,
+   "flagged": 6,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-01-01..2026-12-31"
+  },
+  "NPBĮ": {
+   "articles": 35,
+   "silent_errors": 0,
+   "current_ok": 0,
+   "flagged": 35,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-02-01..2026-12-31"
+  },
+  "DPTARIĮ": {
+   "articles": 8,
+   "silent_errors": 0,
+   "current_ok": 8,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-06-21.."
+  },
+  "BOPĮ": {
    "articles": 10,
    "silent_errors": 0,
    "current_ok": 10,
    "flagged": 0,
    "false_alarms": 0,
    "false_alarm_list": [],
-   "etar_version": "2025-07-01.."
+   "etar_version": "2020-09-01.."
   },
-  "IAGNTĮ": {
-   "articles": 24,
-   "silent_errors": 0,
-   "current_ok": 24,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-01-01.."
-  },
-  "TEĮ": {
-   "articles": 29,
-   "silent_errors": 0,
-   "current_ok": 29,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-01-01.."
-  },
-  "ProbĮ": {
+  "ST2Į": {
    "articles": 33,
-   "silent_errors": 0,
-   "current_ok": 32,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-05-14.."
-  },
-  "PNVNAĮ": {
-   "articles": 15,
    "original_only": true,
    "current_ok": 0,
    "flagged": 0,
@@ -3057,316 +620,6 @@
    "false_alarm_list": [],
    "etar_version": "2020-07-01.."
   },
-  "KPAKATĮ": {
-   "articles": 42,
-   "silent_errors": 0,
-   "current_ok": 42,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-01-01.."
-  },
-  "NPĮ": {
-   "articles": 34,
-   "silent_errors": 0,
-   "current_ok": 34,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-01-01.."
-  },
-  "VTEKĮ": {
-   "articles": 33,
-   "silent_errors": 0,
-   "current_ok": 33,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-07-04.."
-  },
-  "VDIĮ": {
-   "articles": 22,
-   "silent_errors": 0,
-   "current_ok": 21,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-07-01.."
-  },
-  "GRĮ": {
-   "articles": 17,
-   "silent_errors": 0,
-   "current_ok": 14,
-   "flagged": 3,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-06-01.."
-  },
-  "STSRĮ": {
-   "articles": 8,
-   "silent_errors": 0,
-   "current_ok": 8,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2022-01-01.."
-  },
-  "JARĮ": {
-   "articles": 9,
-   "silent_errors": 0,
-   "current_ok": 9,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-04-29..2028-01-09"
-  },
-  "AVPRDĮ": {
-   "articles": 6,
-   "original_only": true,
-   "current_ok": 0,
-   "flagged": 0,
-   "silent_errors": 0
-  },
-  "TSĮ": {
-   "articles": 22,
-   "silent_errors": 0,
-   "current_ok": 21,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-06-30.."
-  },
-  "AOAĮ": {
-   "articles": 25,
-   "silent_errors": 0,
-   "current_ok": 24,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-05-01.."
-  },
-  "VandĮ": {
-   "articles": 29,
-   "silent_errors": 0,
-   "current_ok": 28,
-   "flagged": 1,
-   "false_alarms": 1,
-   "false_alarm_list": [
-    [
-     "15",
-     "outdated",
-     "Nuo 2026-01-01 galioja jį keičiantis įstatymas Nr. XIV-1280, kurio šiame tekste dar nėra"
-    ]
-   ],
-   "etar_version": "2025-01-01.."
-  },
-  "ŽGĮ": {
-   "articles": 34,
-   "silent_errors": 0,
-   "current_ok": 34,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-07-01.."
-  },
-  "MedžĮ": {
-   "articles": 26,
-   "silent_errors": 0,
-   "current_ok": 24,
-   "flagged": 2,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-01-01.."
-  },
-  "MŽĮ": {
-   "articles": 14,
-   "silent_errors": 0,
-   "current_ok": 13,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-05-01.."
-  },
-  "KKVĮ": {
-   "articles": 31,
-   "silent_errors": 0,
-   "current_ok": 30,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-06-30..2026-12-31"
-  },
-  "TVĮ": {
-   "articles": 35,
-   "silent_errors": 0,
-   "current_ok": 29,
-   "flagged": 6,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2023-01-02.."
-  },
-  "PJĮ": {
-   "articles": 11,
-   "silent_errors": 0,
-   "current_ok": 10,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-11-01.."
-  },
-  "MeliorĮ": {
-   "articles": 10,
-   "silent_errors": 0,
-   "current_ok": 6,
-   "flagged": 4,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-11-01.."
-  },
-  "MaistoĮ": {
-   "articles": 26,
-   "silent_errors": 0,
-   "current_ok": 25,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-06-30.."
-  },
-  "EVEDĮ": {
-   "articles": 24,
-   "silent_errors": 0,
-   "current_ok": 0,
-   "flagged": 24,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-10-01.."
-  },
-  "BEnĮ": {
-   "articles": 54,
-   "silent_errors": 0,
-   "current_ok": 48,
-   "flagged": 6,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-06-02..2026-12-31"
-  },
-  "BSaugĮ": {
-   "articles": 56,
-   "silent_errors": 0,
-   "current_ok": 55,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-12-01..2026-12-31"
-  },
-  "RadSĮ": {
-   "articles": 34,
-   "silent_errors": 0,
-   "current_ok": 34,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-01-01..2026-12-31"
-  },
-  "RATĮ": {
-   "articles": 27,
-   "silent_errors": 0,
-   "current_ok": 26,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-12-01.."
-  },
-  "BAEĮ": {
-   "articles": 17,
-   "silent_errors": 0,
-   "current_ok": 17,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2018-03-01.."
-  },
-  "IAENĮ": {
-   "articles": 4,
-   "silent_errors": 0,
-   "current_ok": 2,
-   "flagged": 2,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2021-01-01.."
-  },
-  "IAEDGĮ": {
-   "articles": 13,
-   "silent_errors": 0,
-   "current_ok": 12,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-07-01.."
-  },
-  "NBEGĮ": {
-   "articles": 6,
-   "silent_errors": 0,
-   "current_ok": 6,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2021-12-04.."
-  },
-  "EIRĮ": {
-   "articles": 28,
-   "silent_errors": 0,
-   "current_ok": 22,
-   "flagged": 6,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-11-01.."
-  },
-  "SinchrĮ": {
-   "articles": 17,
-   "silent_errors": 0,
-   "current_ok": 17,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-01-17.."
-  },
-  "SGDTĮ": {
-   "articles": 14,
-   "silent_errors": 0,
-   "current_ok": 13,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2023-01-02.."
-  },
-  "NPAĮ": {
-   "articles": 26,
-   "silent_errors": 0,
-   "current_ok": 24,
-   "flagged": 2,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2023-01-01.."
-  },
-  "AIMĮ": {
-   "articles": 12,
-   "silent_errors": 0,
-   "current_ok": 10,
-   "flagged": 2,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2023-01-01.."
-  },
-  "CO2GSĮ": {
-   "articles": 21,
-   "silent_errors": 0,
-   "current_ok": 21,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2018-07-01.."
-  },
   "PPĮPĮ": {
    "articles": 12,
    "silent_errors": 0,
@@ -3377,114 +630,21 @@
    "etar_version": "2020-05-01..2026-12-31"
   },
   "EETNT": {
-   "articles": 216,
+   "articles": 218,
    "silent_errors": 0,
-   "current_ok": 212,
+   "current_ok": 214,
    "flagged": 4,
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-10-07.."
   },
-  "EĮPTA": {
-   "articles": 175,
+  "ŠTVT": {
+   "articles": 250,
    "silent_errors": 0,
-   "current_ok": 145,
-   "flagged": 30,
-   "false_alarms": 4,
-   "false_alarm_list": [
-    [
-     "16-1",
-     "unknown",
-     "1-285/2025-12-23: nežinoma įsigaliojimo data"
-    ],
-    [
-     "46",
-     "unknown",
-     "1-285/2025-12-23: nežinoma įsigaliojimo data"
-    ],
-    [
-     "56",
-     "unknown",
-     "1-285/2025-12-23: nežinoma įsigaliojimo data"
-    ],
-    [
-     "67",
-     "unknown",
-     "šaltinio tekste šis straipsnis pateiktas 2 kartus, be datų"
-    ]
-   ],
-   "etar_version": "2026-05-01..2026-12-31"
-  },
-  "ETNauT": {
-   "articles": 103,
-   "silent_errors": 0,
-   "current_ok": 102,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2023-07-01.."
-  },
-  "EĮĮBT": {
-   "articles": 380,
-   "silent_errors": 0,
-   "current_ok": 375,
-   "flagged": 5,
+   "current_ok": 219,
+   "flagged": 31,
    "false_alarms": 1,
    "false_alarm_list": [
-    [
-     "282",
-     "unknown",
-     "šaltinio tekste šis straipsnis pateiktas 2 kartus, be datų"
-    ]
-   ],
-   "etar_version": "2025-12-24.."
-  },
-  "SEEĮT": {
-   "articles": 249,
-   "silent_errors": 0,
-   "current_ok": 247,
-   "flagged": 2,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-05-25.."
-  },
-  "ŠTVT": {
-   "articles": 249,
-   "silent_errors": 0,
-   "current_ok": 207,
-   "flagged": 42,
-   "false_alarms": 7,
-   "false_alarm_list": [
-    [
-     "104",
-     "unknown",
-     "I-858-13-14/2014-10-31: nežinoma įsigaliojimo data"
-    ],
-    [
-     "105",
-     "unknown",
-     "I-858-13-14/2014-10-31: nežinoma įsigaliojimo data"
-    ],
-    [
-     "106",
-     "unknown",
-     "I-858-13-14/2014-10-31: nežinoma įsigaliojimo data"
-    ],
-    [
-     "107",
-     "unknown",
-     "I-858-13-14/2014-10-31: nežinoma įsigaliojimo data"
-    ],
-    [
-     "108",
-     "unknown",
-     "I-858-13-14/2014-10-31: nežinoma įsigaliojimo data"
-    ],
-    [
-     "124",
-     "unknown",
-     "I-858-13-14/2014-10-31: nežinoma įsigaliojimo data"
-    ],
     [
      "132",
      "outdated",
@@ -3492,33 +652,6 @@
     ]
    ],
    "etar_version": "2026-10-01..2027-04-30"
-  },
-  "BVSSA": {
-   "articles": 48,
-   "silent_errors": 0,
-   "current_ok": 48,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-06-01.."
-  },
-  "VERTKM": {
-   "articles": 151,
-   "silent_errors": 0,
-   "current_ok": 146,
-   "flagged": 5,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-09-05.."
-  },
-  "PEPTA": {
-   "articles": 268,
-   "silent_errors": 0,
-   "current_ok": 268,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-08-15.."
   },
   "PESTA": {
    "articles": 324,
@@ -3529,382 +662,14 @@
    "false_alarm_list": [],
    "etar_version": "2026-07-25.."
   },
-  "ESOLPTA": {
-   "articles": 67,
-   "original_only": true,
-   "current_ok": 0,
-   "flagged": 0,
-   "silent_errors": 0
-  },
-  "ESOEDPA": {
-   "articles": 95,
-   "original_only": true,
-   "current_ok": 0,
-   "flagged": 0,
-   "silent_errors": 0
-  },
-  "EEPPKRA": {
-   "articles": 33,
-   "silent_errors": 0,
-   "current_ok": 20,
-   "flagged": 13,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-06-26..2026-12-31"
-  },
-  "VEELIT": {
-   "articles": 93,
-   "silent_errors": 0,
-   "current_ok": 93,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-11-24.."
-  },
-  "EETEKT": {
-   "articles": 1692,
-   "silent_errors": 0,
-   "current_ok": 1690,
-   "flagged": 2,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-01-01.."
-  },
-  "ETAT": {
-   "articles": 38,
-   "silent_errors": 0,
-   "current_ok": 28,
-   "flagged": 10,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2022-07-23.."
-  },
-  "GDLT": {
-   "articles": 62,
-   "silent_errors": 0,
-   "current_ok": 0,
-   "flagged": 62,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2018-01-23.."
-  },
-  "EPĮNM": {
-   "articles": 66,
-   "silent_errors": 0,
-   "current_ok": 66,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-05-01.."
-  },
-  "GDPĮNM": {
-   "articles": 44,
-   "silent_errors": 0,
-   "current_ok": 28,
-   "flagged": 16,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-05-01.."
-  },
-  "AIEKATA": {
-   "articles": 10,
-   "original_only": true,
-   "current_ok": 0,
-   "flagged": 0,
-   "silent_errors": 0
-  },
-  "PEEDPT": {
-   "articles": 62,
-   "silent_errors": 0,
-   "current_ok": 0,
-   "flagged": 62,
-   "false_alarms": 2,
-   "false_alarm_list": [
-    [
-     "1",
-     "outdated",
-     "Nuo 2024-08-30 galioja nauja akto redakcija (nutarimas O3E-1122/2024-08-29), kurios šiame tekste dar nėra"
-    ],
-    [
-     "2",
-     "outdated",
-     "Nuo 2024-08-30 galioja nauja akto redakcija (nutarimas O3E-1122/2024-08-29), kurios šiame tekste dar nėra"
-    ]
-   ],
-   "etar_version": "2024-08-30.."
-  },
-  "EEĮAARA": {
-   "articles": 64,
-   "silent_errors": 0,
-   "current_ok": 61,
-   "flagged": 3,
-   "false_alarms": 3,
-   "false_alarm_list": [
-    [
-     "45",
-     "unknown",
-     "O3E-468/2018-12-21: nežinoma įsigaliojimo data"
-    ],
-    [
-     "47",
-     "unknown",
-     "O3E-468/2018-12-21: nežinoma įsigaliojimo data"
-    ],
-    [
-     "48",
-     "unknown",
-     "O3E-468/2018-12-21: nežinoma įsigaliojimo data"
-    ]
-   ],
-   "etar_version": "2024-09-14.."
-  },
-  "EĮIVDA": {
-   "articles": 122,
-   "silent_errors": 0,
-   "current_ok": 122,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-09-01.."
-  },
-  "EVKTA": {
-   "articles": 47,
-   "silent_errors": 0,
-   "current_ok": 45,
-   "flagged": 2,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-05-23.."
-  },
-  "EĮAT": {
-   "articles": 53,
-   "silent_errors": 0,
-   "current_ok": 53,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-02-27.."
-  },
-  "VSNVT": {
-   "articles": 56,
-   "silent_errors": 0,
-   "current_ok": 56,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2022-09-22.."
-  },
-  "VIAPTA": {
-   "articles": 41,
-   "silent_errors": 0,
-   "current_ok": 34,
-   "flagged": 7,
-   "false_alarms": 3,
-   "false_alarm_list": [
-    [
-     "7",
-     "outdated",
-     "Nuo 2026-10-30 galioja jį keičiantis nutarimas 813/2026-10-28, kurio šiame tekste dar nėra"
-    ],
-    [
-     "8",
-     "outdated",
-     "Nuo 2026-10-30 galioja jį keičiantis nutarimas 813/2026-10-28, kurio šiame tekste dar nėra"
-    ],
-    [
-     "18",
-     "outdated",
-     "Nuo 2026-10-30 galioja jį keičiantis nutarimas 813/2026-10-28, kurio šiame tekste dar nėra"
-    ]
-   ],
-   "etar_version": "2023-01-18.."
-  },
-  "VIAPLA": {
-   "articles": 86,
-   "silent_errors": 0,
-   "current_ok": 81,
-   "flagged": 5,
-   "false_alarms": 5,
-   "false_alarm_list": [
-    [
-     "4",
-     "outdated",
-     "Nuo 2026-10-30 galioja jį keičiantis nutarimas 812/2026-10-28, kurio šiame tekste dar nėra"
-    ],
-    [
-     "19",
-     "outdated",
-     "Nuo 2026-10-30 galioja jį keičiantis nutarimas 812/2026-10-28, kurio šiame tekste dar nėra"
-    ],
-    [
-     "26",
-     "outdated",
-     "Nuo 2026-10-30 galioja jį keičiantis nutarimas 812/2026-10-28, kurio šiame tekste dar nėra"
-    ],
-    [
-     "49",
-     "outdated",
-     "Nuo 2026-10-30 galioja jį keičiantis nutarimas 812/2026-10-28, kurio šiame tekste dar nėra"
-    ],
-    [
-     "57",
-     "outdated",
-     "Nuo 2026-10-30 galioja jį keičiantis nutarimas 812/2026-10-28, kurio šiame tekste dar nėra"
-    ]
-   ],
-   "etar_version": "2024-09-27.."
-  },
-  "AIEPSA": {
-   "articles": 53,
-   "silent_errors": 0,
-   "current_ok": 53,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2023-12-14.."
-  },
-  "GDTDA": {
-   "articles": 61,
-   "silent_errors": 0,
-   "current_ok": 59,
-   "flagged": 2,
-   "false_alarms": 1,
-   "false_alarm_list": [
-    [
-     "2",
-     "outdated",
-     "Nuo 2022-01-01 galioja jį keičiantis nutarimas 966/2021-11-17, kurio šiame tekste dar nėra"
-    ]
-   ],
-   "etar_version": "2022-01-01.."
-  },
-  "GDTSUA": {
-   "articles": 25,
-   "silent_errors": 0,
-   "current_ok": 25,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2022-08-05..2027-01-31"
-  },
-  "NPVAT": {
-   "articles": 44,
-   "silent_errors": 0,
-   "current_ok": 44,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2020-12-10.."
-  },
-  "ŠTLT": {
-   "articles": 52,
-   "silent_errors": 0,
-   "current_ok": 0,
-   "flagged": 52,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-11-01.."
-  },
-  "VAEEPA": {
-   "articles": 40,
-   "silent_errors": 0,
-   "current_ok": 40,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2023-05-27.."
-  },
-  "PGDT": {
-   "articles": 51,
-   "silent_errors": 0,
-   "current_ok": 46,
-   "flagged": 5,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2020-03-28.."
-  },
-  "GDATA": {
-   "articles": 99,
-   "silent_errors": 0,
-   "current_ok": 98,
-   "flagged": 1,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-05-01.."
-  },
-  "GDKR": {
-   "articles": 8,
-   "silent_errors": 0,
-   "current_ok": 8,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-12-10.."
-  },
-  "GDSVSET": {
-   "articles": 139,
-   "silent_errors": 0,
-   "current_ok": 137,
-   "flagged": 2,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-05-23.."
-  },
-  "GDSPTA": {
-   "articles": 69,
-   "silent_errors": 0,
-   "current_ok": 69,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-05-01.."
-  },
-  "PNPT": {
-   "articles": 81,
-   "silent_errors": 0,
-   "current_ok": 81,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-01-01.."
-  },
-  "LPNPIT": {
-   "articles": 83,
-   "silent_errors": 0,
-   "current_ok": 80,
-   "flagged": 3,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-01-01.."
-  },
   "PŠKVSPA": {
-   "articles": 35,
+   "articles": 36,
    "silent_errors": 0,
-   "current_ok": 29,
-   "flagged": 6,
+   "current_ok": 36,
+   "flagged": 0,
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2023-10-01.."
-  },
-  "EDATA": {
-   "articles": 42,
-   "silent_errors": 0,
-   "current_ok": 40,
-   "flagged": 2,
-   "false_alarms": 2,
-   "false_alarm_list": [
-    [
-     "1",
-     "outdated",
-     "Nuo 2024-05-30 galioja jį keičiantis įsakymas 1-110/2024-05-29, kurio šiame tekste dar nėra"
-    ],
-    [
-     "2",
-     "outdated",
-     "Nuo 2024-05-30 galioja jį keičiantis įsakymas 1-110/2024-05-29, kurio šiame tekste dar nėra"
-    ]
-   ],
-   "etar_version": "2024-05-30.."
   },
   "NPKR": {
    "articles": 51,
@@ -3915,19 +680,10 @@
    "false_alarm_list": [],
    "etar_version": "2024-11-30.."
   },
-  "STR10703": {
-   "articles": 133,
-   "silent_errors": 0,
-   "current_ok": 133,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-11-02.."
-  },
   "STR10501": {
    "articles": 184,
-   "silent_errors": 0,
-   "current_ok": 172,
+   "silent_errors": 1,
+   "current_ok": 171,
    "flagged": 12,
    "false_alarms": 1,
    "false_alarm_list": [
@@ -3960,16 +716,10 @@
   "STR10601": {
    "articles": 119,
    "silent_errors": 0,
-   "current_ok": 110,
-   "flagged": 9,
-   "false_alarms": 1,
-   "false_alarm_list": [
-    [
-     "81",
-     "outdated",
-     "Nuo 2024-12-11 galioja jį keičiantis įsakymas D1-447/2024-12-10, kurio šiame tekste dar nėra"
-    ]
-   ],
+   "current_ok": 119,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
    "etar_version": "2025-05-01.."
   },
   "STR20209": {
@@ -3988,15 +738,6 @@
    "flagged": 171,
    "silent_errors": 0
   },
-  "STR10108": {
-   "articles": 22,
-   "silent_errors": 0,
-   "current_ok": 18,
-   "flagged": 4,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-11-01.."
-  },
   "STR20102": {
    "articles": 77,
    "silent_errors": 0,
@@ -4006,72 +747,6 @@
    "false_alarm_list": [],
    "etar_version": "2026-01-01.."
   },
-  "NSUSOAĮ": {
-   "articles": 25,
-   "silent_errors": 0,
-   "current_ok": 25,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2024-10-18..2026-12-31"
-  },
-  "VTPĮ": {
-   "articles": 51,
-   "silent_errors": 0,
-   "current_ok": 51,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-06-01.."
-  },
-  "ENSAR": {
-   "articles": 38,
-   "silent_errors": 0,
-   "current_ok": 38,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2025-06-01.."
-  },
-  "KSSAPTA": {
-   "articles": 62,
-   "original_only": true,
-   "current_ok": 0,
-   "flagged": 0,
-   "silent_errors": 0
-  },
-  "KSAAM": {
-   "articles": 42,
-   "original_only": true,
-   "current_ok": 0,
-   "flagged": 0,
-   "silent_errors": 0
-  },
-  "KSMTA": {
-   "articles": 11,
-   "silent_errors": 0,
-   "current_ok": 11,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2026-01-27.."
-  },
-  "PDAVS": {
-   "articles": 10,
-   "original_only": true,
-   "current_ok": 0,
-   "flagged": 0,
-   "silent_errors": 0
-  },
-  "PADSPA": {
-   "articles": 12,
-   "silent_errors": 0,
-   "current_ok": 12,
-   "flagged": 0,
-   "false_alarms": 0,
-   "false_alarm_list": [],
-   "etar_version": "2018-08-30.."
-  },
   "SSADTS": {
    "articles": 45,
    "original_only": true,
@@ -4079,52 +754,2670 @@
    "flagged": 0,
    "silent_errors": 0
   },
-  "ABADPA": {
-   "articles": 55,
+  "MAĮN": {
+   "articles": 38,
    "silent_errors": 0,
-   "current_ok": 55,
+   "current_ok": 35,
+   "flagged": 3,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2021-07-01.."
+  },
+  "VIKDPSDN": {
+   "articles": 28,
+   "silent_errors": 0,
+   "current_ok": 28,
    "flagged": 0,
    "false_alarms": 0,
    "false_alarm_list": [],
-   "etar_version": "2022-07-01.."
+   "etar_version": "2026-07-01.."
   },
-  "KSRA": {
-   "articles": 72,
+  "NDKDNT": {
+   "articles": 391,
    "silent_errors": 0,
-   "current_ok": 70,
+   "current_ok": 389,
    "flagged": 2,
    "false_alarms": 0,
    "false_alarm_list": [],
-   "etar_version": "2026-06-27..2026-12-31"
+   "etar_version": "2026-08-01.."
   },
-  "KSSIM": {
-   "articles": 18,
+  "VVPPĮA": {
+   "articles": 54,
    "silent_errors": 0,
-   "current_ok": 18,
+   "current_ok": 54,
    "flagged": 0,
    "false_alarms": 0,
    "false_alarm_list": [],
-   "etar_version": "2026-06-27..2026-12-31"
+   "etar_version": "2023-04-29.."
   },
-  "VUPTA": {
+  "ŠTŠVĮPET": {
+   "articles": 517,
+   "silent_errors": 0,
+   "current_ok": 517,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-01-01.."
+  },
+  "DNŠKVSPR": {
    "articles": 7,
    "silent_errors": 0,
    "current_ok": 7,
    "flagged": 0,
    "false_alarms": 0,
    "false_alarm_list": [],
-   "etar_version": "2026-06-27..2026-12-31"
+   "etar_version": "2022-07-14.."
   },
-  "NKIVP": {
+  "IEEIVAAM": {
+   "articles": 134,
+   "original_only": true,
+   "current_ok": 0,
+   "flagged": 0,
+   "silent_errors": 0
+  },
+  "DIAEIAV3A": {
+   "articles": 73,
+   "silent_errors": 0,
+   "current_ok": 73,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-07-01.."
+  },
+  "GVETPISA": {
+   "articles": 45,
+   "original_only": true,
+   "current_ok": 0,
+   "flagged": 0,
+   "silent_errors": 0
+  },
+  "RATCBADA": {
+   "articles": 55,
+   "original_only": true,
+   "current_ok": 0,
+   "flagged": 0,
+   "silent_errors": 0
+  },
+  "NVMSPT": {
+   "articles": 25,
+   "silent_errors": 0,
+   "current_ok": 25,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2012-03-09.."
+  },
+  "SGNA": {
+   "articles": 25,
+   "silent_errors": 0,
+   "current_ok": 25,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-12-11.."
+  },
+  "DAAAPN": {
+   "articles": 17,
+   "silent_errors": 0,
+   "current_ok": 17,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-11-01.."
+  },
+  "MSTARA": {
+   "articles": 47,
+   "silent_errors": 0,
+   "current_ok": 40,
+   "flagged": 7,
+   "false_alarms": 2,
+   "false_alarm_list": [
+    [
+     "2-1",
+     "outdated",
+     "Nuo 2025-08-01 galioja jį keičiantis įsakymas D1-115/3D-401/2025-07-31, kurio šiame tekste dar nėra"
+    ],
+    [
+     "31",
+     "outdated",
+     "Nuo 2025-08-01 galioja jį keičiantis įsakymas D1-115/3D-401/2025-07-31, kurio šiame tekste dar nėra"
+    ]
+   ],
+   "etar_version": "2026-06-09..2029-12-31"
+  },
+  "GVTNTINT": {
+   "articles": 74,
+   "silent_errors": 0,
+   "current_ok": 74,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-01-18.."
+  },
+  "TPTPRTPA": {
+   "articles": 47,
+   "silent_errors": 0,
+   "current_ok": 47,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-05-01.."
+  },
+  "RŽNTKŽŠA": {
+   "articles": 101,
+   "silent_errors": 0,
+   "current_ok": 42,
+   "flagged": 59,
+   "false_alarms": 48,
+   "false_alarm_list": [
+    [
+     "3-1",
+     "outdated",
+     "Nuo 2026-12-09 galioja jį keičiantis įsakymas D1-217/2026-12-08, kurio šiame tekste dar nėra"
+    ],
+    [
+     "4",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "9",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "10",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "13",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "14",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "15",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "16",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "17",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "18",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "19",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "27",
+     "outdated",
+     "Nuo 2026-12-09 galioja jį keičiantis įsakymas D1-217/2026-12-08, kurio šiame tekste dar nėra"
+    ],
+    [
+     "29",
+     "outdated",
+     "Nuo 2026-12-09 galioja jį keičiantis įsakymas D1-217/2026-12-08, kurio šiame tekste dar nėra"
+    ],
+    [
+     "32",
+     "outdated",
+     "Nuo 2026-12-09 galioja jį keičiantis įsakymas D1-217/2026-12-08, kurio šiame tekste dar nėra"
+    ],
+    [
+     "28-1",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "28-3",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "28-5",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "34",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "36",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "43",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "48",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "50",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "51",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "52",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "54",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "55",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "56",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "56-1",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "56-2",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "57",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "57-2",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "61",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "62",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "63",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "64",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "65",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "67",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "68",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "70",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "73",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "74",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "76",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "80",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "82",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "83",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "84",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "85",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ],
+    [
+     "87",
+     "unknown",
+     "D1-188/2026-10-19: skyrių keitęs įsakymas įsigalioja dalimis (2026-10-20, 2027-01-01); neaišku, kuri dalis taikoma šiam straipsniui"
+    ]
+   ],
+   "etar_version": "2026-12-09.."
+  },
+  "SPNNPAA": {
+   "articles": 18,
+   "silent_errors": 0,
+   "current_ok": 18,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2022-07-13.."
+  },
+  "EETSUPA": {
+   "articles": 29,
+   "original_only": true,
+   "current_ok": 0,
+   "flagged": 0,
+   "silent_errors": 0
+  },
+  "DPAPLTTA": {
+   "articles": 105,
+   "silent_errors": 0,
+   "current_ok": 105,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-05-01.."
+  },
+  "PNTR": {
+   "articles": 36,
+   "silent_errors": 0,
+   "current_ok": 32,
+   "flagged": 4,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-05-01.."
+  },
+  "MANADIPT": {
+   "articles": 34,
+   "silent_errors": 0,
+   "current_ok": 32,
+   "flagged": 2,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2022-05-01.."
+  },
+  "ASĮEUPPT": {
+   "articles": 110,
+   "silent_errors": 0,
+   "current_ok": 102,
+   "flagged": 8,
+   "false_alarms": 1,
+   "false_alarm_list": [
+    [
+     "1",
+     "unknown",
+     "šaltinio tekste šis straipsnis pateiktas 3 kartus, be datų"
+    ]
+   ],
+   "etar_version": "2025-11-08.."
+  },
+  "TAARN": {
+   "articles": 85,
+   "silent_errors": 0,
+   "current_ok": 85,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-01-06..2026-12-31"
+  },
+  "GIRT": {
+   "articles": 27,
+   "silent_errors": 0,
+   "current_ok": 25,
+   "flagged": 2,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-08-14..2026-12-31"
+  },
+  "NTRISN": {
+   "articles": 271,
+   "silent_errors": 0,
+   "current_ok": 270,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-03-04.."
+  },
+  "GSNŽŪVST": {
+   "articles": 21,
+   "silent_errors": 0,
+   "current_ok": 21,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-05-01.."
+  },
+  "APPDFA": {
+   "articles": 31,
+   "silent_errors": 0,
+   "current_ok": 30,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-05-01..2026-12-31"
+  },
+  "GKN": {
+   "articles": 65,
+   "silent_errors": 0,
+   "current_ok": 65,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-04-23.."
+  },
+  "TSŽŪMPRT": {
+   "articles": 62,
+   "silent_errors": 0,
+   "current_ok": 61,
+   "flagged": 1,
+   "false_alarms": 1,
+   "false_alarm_list": [
+    [
+     "54",
+     "unknown",
+     "pagal TAR pastabą dalis nuostatų įsigalioja tik įvykus sąlygai: 54 punktas įsigalioja praėjus vienam mėnesiui po šių taisyklių įsigaliojimo…"
+    ]
+   ],
+   "etar_version": "2026-09-24..2027-03-31"
+  },
+  "AAKTVŽPA": {
+   "articles": 14,
+   "silent_errors": 0,
+   "current_ok": 14,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-05-11.."
+  },
+  "AMNMMTNT": {
+   "articles": 49,
+   "silent_errors": 0,
+   "current_ok": 49,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-07-01.."
+  },
+  "HN109": {
+   "articles": 73,
+   "silent_errors": 0,
+   "current_ok": 71,
+   "flagged": 2,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-04-08.."
+  },
+  "HN117": {
+   "articles": 68,
+   "silent_errors": 0,
+   "current_ok": 62,
+   "flagged": 6,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2022-01-04.."
+  },
+  "HN15": {
+   "articles": 52,
+   "silent_errors": 0,
+   "current_ok": 52,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-05-13.."
+  },
+  "HN21": {
+   "articles": 77,
+   "silent_errors": 0,
+   "current_ok": 75,
+   "flagged": 2,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-11-01.."
+  },
+  "HN33": {
+   "articles": 20,
+   "silent_errors": 0,
+   "current_ok": 20,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-02-13..2027-12-31"
+  },
+  "HN47A": {
+   "articles": 160,
+   "silent_errors": 0,
+   "current_ok": 160,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-11-01..2028-04-30"
+  },
+  "STR10209": {
+   "articles": 70,
+   "silent_errors": 0,
+   "current_ok": 67,
+   "flagged": 3,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-09-01.."
+  },
+  "STR11206": {
+   "articles": 9,
+   "silent_errors": 0,
+   "current_ok": 9,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2003-01-30.."
+  },
+  "STR20107": {
+   "articles": 25,
+   "silent_errors": 0,
+   "current_ok": 25,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-11-01.."
+  },
+  "STR20202": {
+   "articles": 108,
+   "silent_errors": 0,
+   "current_ok": 107,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2022-02-25..2026-12-31"
+  },
+  "STR20301": {
+   "articles": 82,
+   "silent_errors": 0,
+   "current_ok": 82,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-06-09.."
+  },
+  "STR20302": {
+   "articles": 118,
+   "silent_errors": 0,
+   "current_ok": 118,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2017-08-25..2026-12-31"
+  },
+  "STR20401": {
+   "articles": 120,
+   "silent_errors": 0,
+   "current_ok": 119,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-11-27.."
+  },
+  "STR20604": {
+   "articles": 257,
+   "silent_errors": 0,
+   "current_ok": 228,
+   "flagged": 29,
+   "false_alarms": 5,
+   "false_alarm_list": [
+    [
+     "41",
+     "outdated",
+     "Nuo 2026-06-02 galioja jį keičiantis įsakymas D1-97/2026-06-01, kurio šiame tekste dar nėra"
+    ],
+    [
+     "107-6",
+     "pending",
+     "keičiama nuo 2029-01-01"
+    ],
+    [
+     "107-7",
+     "pending",
+     "keičiama nuo 2029-01-01"
+    ],
+    [
+     "107-8",
+     "pending",
+     "keičiama nuo 2029-01-01"
+    ],
+    [
+     "107-9",
+     "pending",
+     "keičiama nuo 2029-01-01"
+    ]
+   ],
+   "etar_version": "2026-06-02..2028-12-31"
+  },
+  "SĮKTBGVA": {
+   "articles": 20,
+   "original_only": true,
+   "current_ok": 0,
+   "flagged": 0,
+   "silent_errors": 0
+  },
+  "TPIVVBPA": {
+   "articles": 47,
+   "original_only": true,
+   "current_ok": 0,
+   "flagged": 0,
+   "silent_errors": 0
+  },
+  "HN124": {
+   "articles": 69,
+   "silent_errors": 0,
+   "current_ok": 69,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-11-01.."
+  },
+  "HN47": {
+   "articles": 48,
+   "silent_errors": 0,
+   "current_ok": 48,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-05-01.."
+  },
+  "HN60": {
+   "articles": 17,
+   "silent_errors": 0,
+   "current_ok": 17,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2016-05-01.."
+  },
+  "STR20702": {
+   "articles": 194,
+   "original_only": true,
+   "current_ok": 0,
+   "flagged": 0,
+   "silent_errors": 0
+  },
+  "ŽNBTA": {
+   "articles": 29,
+   "original_only": true,
+   "current_ok": 0,
+   "flagged": 0,
+   "silent_errors": 0
+  },
+  "ŠPVMRTTT": {
+   "articles": 31,
+   "silent_errors": 0,
+   "current_ok": 31,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2017-08-01.."
+  },
+  "VPĮPPNVA": {
+   "articles": 23,
+   "silent_errors": 0,
+   "current_ok": 23,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-09-12.."
+  },
+  "LHPIT": {
+   "articles": 70,
+   "silent_errors": 0,
+   "current_ok": 60,
+   "flagged": 10,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-01-09.."
+  },
+  "PŪVOPPEA": {
+   "articles": 43,
+   "silent_errors": 0,
+   "current_ok": 42,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-05-01.."
+  },
+  "VMOA": {
+   "articles": 52,
+   "silent_errors": 0,
+   "current_ok": 52,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-09-01.."
+  },
+  "AVPVSA": {
+   "articles": 12,
+   "silent_errors": 0,
+   "current_ok": 12,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2021-08-28.."
+  },
+  "AAPPIPGA": {
+   "articles": 45,
+   "silent_errors": 0,
+   "current_ok": 44,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2018-12-28.."
+  },
+  "AMAA": {
+   "articles": 38,
+   "silent_errors": 0,
+   "current_ok": 38,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-11-01.."
+  },
+  "BKVPVPTT": {
+   "articles": 190,
+   "silent_errors": 0,
+   "current_ok": 184,
+   "flagged": 6,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-08-23.."
+  },
+  "PAEĮTBPA": {
+   "articles": 33,
+   "silent_errors": 0,
+   "current_ok": 33,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-11-24.."
+  },
+  "TAPĮKĮEA": {
+   "articles": 37,
+   "original_only": true,
+   "current_ok": 0,
+   "flagged": 0,
+   "silent_errors": 0
+  },
+  "PVTTRA": {
+   "articles": 61,
+   "silent_errors": 0,
+   "current_ok": 48,
+   "flagged": 13,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-04-27..2026-12-31"
+  },
+  "STR201015": {
+   "articles": 20,
+   "original_only": true,
+   "current_ok": 0,
+   "flagged": 0,
+   "silent_errors": 0
+  },
+  "VĮKSDTDĮ": {
+   "articles": 8,
+   "silent_errors": 0,
+   "current_ok": 8,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-06-07.."
+  },
+  "MTPPRT": {
+   "articles": 105,
+   "silent_errors": 0,
+   "current_ok": 105,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-10-01.."
+  },
+  "PBAIA": {
+   "articles": 119,
+   "silent_errors": 0,
+   "current_ok": 119,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-05-16.."
+  },
+  "ASPPAA": {
+   "articles": 16,
+   "silent_errors": 0,
+   "current_ok": 16,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-07-01.."
+  },
+  "LRSAN": {
+   "articles": 23,
+   "silent_errors": 0,
+   "current_ok": 20,
+   "flagged": 3,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-06-09..2026-12-31"
+  },
+  "DSPTIAA": {
+   "articles": 19,
+   "silent_errors": 0,
+   "current_ok": 18,
+   "flagged": 1,
+   "false_alarms": 1,
+   "false_alarm_list": [
+    [
+     "2",
+     "outdated",
+     "Nuo 2024-04-30 galioja jį keičiantis įsakymas V-477/2024-04-29, kurio šiame tekste dar nėra"
+    ]
+   ],
+   "etar_version": "2024-07-23.."
+  },
+  "ASPNTRŠA": {
+   "articles": 52,
+   "silent_errors": 0,
+   "current_ok": 0,
+   "flagged": 52,
+   "false_alarms": 1,
+   "false_alarm_list": [
+    [
+     "3",
+     "pending",
+     "keičiama nuo 2027-01-01"
+    ]
+   ],
+   "etar_version": "2026-07-01..2026-12-31"
+  },
+  "NLNKA": {
+   "articles": 66,
+   "silent_errors": 0,
+   "current_ok": 65,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-08-20.."
+  },
+  "SDUĮIIGA": {
+   "articles": 128,
+   "silent_errors": 0,
+   "current_ok": 126,
+   "flagged": 2,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-01-10.."
+  },
+  "LLGLRUIA": {
+   "articles": 184,
+   "silent_errors": 0,
+   "current_ok": 168,
+   "flagged": 16,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-10-13.."
+  },
+  "LŽŪKP22T": {
+   "articles": 287,
+   "silent_errors": 0,
+   "current_ok": 279,
+   "flagged": 8,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-10-27.."
+  },
+  "VVPĮT": {
+   "articles": 94,
+   "silent_errors": 0,
+   "current_ok": 92,
+   "flagged": 2,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-11-07..2026-12-31"
+  },
+  "SPLT": {
+   "articles": 78,
+   "silent_errors": 0,
+   "current_ok": 68,
+   "flagged": 10,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-05-10.."
+  },
+  "KVSŠĮIAA": {
+   "articles": 53,
+   "silent_errors": 0,
+   "current_ok": 49,
+   "flagged": 4,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-09-01.."
+  },
+  "ACPTRA": {
+   "articles": 18,
+   "silent_errors": 0,
+   "current_ok": 17,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-07-25.."
+  },
+  "VPRT": {
+   "articles": 78,
+   "silent_errors": 0,
+   "current_ok": 77,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2022-05-01.."
+  },
+  "LRVVTPRT": {
+   "articles": 78,
+   "silent_errors": 0,
+   "current_ok": 78,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2022-12-16.."
+  },
+  "IPSLLSBA": {
+   "articles": 19,
+   "silent_errors": 0,
+   "current_ok": 19,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-11-01.."
+  },
+  "MTPVESA": {
+   "articles": 58,
+   "silent_errors": 0,
+   "current_ok": 41,
+   "flagged": 17,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-11-05..2027-03-31"
+  },
+  "VNNTAA": {
+   "articles": 27,
+   "silent_errors": 0,
+   "current_ok": 26,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-12-06.."
+  },
+  "PRTJSKRA": {
+   "articles": 133,
+   "silent_errors": 0,
+   "current_ok": 128,
+   "flagged": 5,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2022-09-01.."
+  },
+  "NMPPOVA": {
+   "articles": 59,
+   "silent_errors": 0,
+   "current_ok": 55,
+   "flagged": 4,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-09-03.."
+  },
+  "SASVBLAA": {
+   "articles": 30,
+   "silent_errors": 0,
+   "current_ok": 27,
+   "flagged": 3,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-12-25.."
+  },
+  "ŠGPĮT": {
+   "articles": 47,
+   "silent_errors": 0,
+   "current_ok": 47,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-06-23.."
+  },
+  "AŽŪNPNA": {
+   "articles": 31,
+   "silent_errors": 0,
+   "current_ok": 31,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-04-22.."
+  },
+  "PUA": {
+   "articles": 34,
+   "silent_errors": 0,
+   "current_ok": 34,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-06-10.."
+  },
+  "VBSTDSSA": {
+   "articles": 39,
+   "silent_errors": 0,
+   "current_ok": 38,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-03-13.."
+  },
+  "MPMSIPAN": {
+   "articles": 97,
+   "silent_errors": 0,
+   "current_ok": 93,
+   "flagged": 4,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-09-01.."
+  },
+  "TIAOAATA": {
+   "articles": 24,
+   "silent_errors": 0,
+   "current_ok": 23,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-09-14.."
+  },
+  "VNTPMIST": {
+   "articles": 71,
+   "silent_errors": 0,
+   "current_ok": 66,
+   "flagged": 5,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-05-07.."
+  },
+  "SCPSPPTA": {
+   "articles": 40,
+   "silent_errors": 0,
+   "current_ok": 32,
+   "flagged": 8,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-11-17..2026-12-31"
+  },
+  "PMDPTFIA": {
+   "articles": 49,
+   "silent_errors": 0,
+   "current_ok": 49,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-07-31.."
+  },
+  "KLRDTOA": {
+   "articles": 60,
+   "silent_errors": 0,
+   "current_ok": 60,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-10-13.."
+  },
+  "KKPLNA": {
+   "articles": 142,
+   "silent_errors": 0,
+   "current_ok": 132,
+   "flagged": 10,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-03-20.."
+  },
+  "VPSĮT": {
+   "articles": 115,
+   "silent_errors": 0,
+   "current_ok": 115,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-10-13.."
+  },
+  "LŽŪKP2211T": {
+   "articles": 66,
+   "silent_errors": 0,
+   "current_ok": 66,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-01-24.."
+  },
+  "LŽŪKP2213T": {
+   "articles": 57,
+   "silent_errors": 0,
+   "current_ok": 57,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-07-10.."
+  },
+  "PVMPŽMMA": {
+   "articles": 74,
+   "silent_errors": 0,
+   "current_ok": 74,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-09-11.."
+  },
+  "BRVSIĮIA": {
+   "articles": 62,
+   "silent_errors": 0,
+   "current_ok": 62,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-03-01.."
+  },
+  "PTPTAAA": {
+   "articles": 54,
+   "silent_errors": 0,
+   "current_ok": 54,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-11-01.."
+  },
+  "VPPSIPTA": {
+   "articles": 22,
+   "silent_errors": 0,
+   "current_ok": 19,
+   "flagged": 3,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-04-08.."
+  },
+  "PKTNKIPA": {
    "articles": 24,
    "silent_errors": 0,
    "current_ok": 24,
    "flagged": 0,
    "false_alarms": 0,
    "false_alarm_list": [],
-   "etar_version": "2026-06-27..2026-12-31"
+   "etar_version": "2024-08-29.."
+  },
+  "ŽIVPIMVA": {
+   "articles": 11,
+   "silent_errors": 0,
+   "current_ok": 11,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2022-07-01.."
+  },
+  "PŽKNT": {
+   "articles": 35,
+   "silent_errors": 0,
+   "current_ok": 34,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2021-05-25.."
+  },
+  "ASPPVTPR": {
+   "articles": 21,
+   "silent_errors": 0,
+   "current_ok": 21,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-08-12.."
+  },
+  "LŽŪKP222T": {
+   "articles": 78,
+   "silent_errors": 0,
+   "current_ok": 78,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-06-30.."
+  },
+  "MRASGPSA": {
+   "articles": 50,
+   "silent_errors": 0,
+   "current_ok": 50,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-05-26.."
+  },
+  "SRSARSSA": {
+   "articles": 21,
+   "silent_errors": 0,
+   "current_ok": 21,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-04-09.."
+  },
+  "PGPSSPTA": {
+   "articles": 33,
+   "silent_errors": 0,
+   "current_ok": 33,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-01-21.."
+  },
+  "KŠĮT": {
+   "articles": 127,
+   "silent_errors": 0,
+   "current_ok": 127,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-11-01.."
+  },
+  "LRGPN": {
+   "articles": 17,
+   "silent_errors": 0,
+   "current_ok": 17,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-01-01..2026-12-31"
+  },
+  "SLSDUŠRA": {
+   "articles": 67,
+   "silent_errors": 0,
+   "current_ok": 67,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-07-04.."
+  },
+  "LŽŪKP2220T": {
+   "articles": 78,
+   "silent_errors": 0,
+   "current_ok": 78,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-10-01.."
+  },
+  "DCPTAPSA": {
+   "articles": 43,
+   "silent_errors": 0,
+   "current_ok": 38,
+   "flagged": 5,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-07-23..2026-12-31"
+  },
+  "VPPSPPTA": {
+   "articles": 80,
+   "silent_errors": 0,
+   "current_ok": 80,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-01-23.."
+  },
+  "DLNKTPJA": {
+   "articles": 29,
+   "silent_errors": 0,
+   "current_ok": 29,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-01-30.."
+  },
+  "AŠGTNDIT": {
+   "articles": 49,
+   "silent_errors": 0,
+   "current_ok": 49,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-07-01.."
+  },
+  "LRIGLGEA": {
+   "articles": 131,
+   "silent_errors": 0,
+   "current_ok": 128,
+   "flagged": 3,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-04-05.."
+  },
+  "PPKAJVA": {
+   "articles": 88,
+   "silent_errors": 0,
+   "current_ok": 88,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-11-30.."
+  },
+  "EEKPISTA": {
+   "articles": 65,
+   "silent_errors": 0,
+   "current_ok": 64,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-12-20.."
+  },
+  "GCVA": {
+   "articles": 103,
+   "silent_errors": 0,
+   "current_ok": 103,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-08-20.."
+  },
+  "AASPPTVA": {
+   "articles": 66,
+   "silent_errors": 0,
+   "current_ok": 66,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-08-01.."
+  },
+  "SPFSPKTA": {
+   "articles": 47,
+   "silent_errors": 0,
+   "current_ok": 47,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-09-23.."
+  },
+  "KPŽPRT": {
+   "articles": 105,
+   "silent_errors": 0,
+   "current_ok": 91,
+   "flagged": 14,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-07-01..2026-12-31"
+  },
+  "MRSORSPA": {
+   "articles": 31,
+   "silent_errors": 0,
+   "current_ok": 31,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-01-26..2026-12-31"
+  },
+  "SPŠNLLNA": {
+   "articles": 79,
+   "silent_errors": 0,
+   "current_ok": 79,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-04-05.."
+  },
+  "PBNBVĮBT": {
+   "articles": 66,
+   "silent_errors": 0,
+   "current_ok": 66,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2022-11-16.."
+  },
+  "MTEPPPVA": {
+   "articles": 133,
+   "silent_errors": 0,
+   "current_ok": 130,
+   "flagged": 3,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-04-08.."
+  },
+  "MPNA": {
+   "articles": 51,
+   "silent_errors": 0,
+   "current_ok": 51,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-05-26..2027-05-25"
+  },
+  "PVPRPVPA": {
+   "articles": 9,
+   "silent_errors": 0,
+   "current_ok": 9,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-02-05.."
+  },
+  "VUUPPĮA": {
+   "articles": 18,
+   "silent_errors": 0,
+   "current_ok": 18,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-09-01.."
+  },
+  "MRRMRN": {
+   "articles": 59,
+   "silent_errors": 0,
+   "current_ok": 59,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-10-12..2026-12-31"
+  },
+  "PSDFBLKA": {
+   "articles": 18,
+   "silent_errors": 0,
+   "current_ok": 18,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-09-10.."
+  },
+  "VUGSTVIA": {
+   "articles": 35,
+   "silent_errors": 0,
+   "current_ok": 34,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-08-15.."
+  },
+  "RĮAMTPPA": {
+   "articles": 60,
+   "silent_errors": 0,
+   "current_ok": 53,
+   "flagged": 7,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-09-02.."
+  },
+  "NAPĮFVBA": {
+   "articles": 11,
+   "silent_errors": 0,
+   "current_ok": 11,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-12-31.."
+  },
+  "KTŠPSSPA": {
+   "articles": 18,
+   "silent_errors": 0,
+   "current_ok": 18,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-05-29.."
+  },
+  "KLKSTUŠT": {
+   "articles": 24,
+   "silent_errors": 0,
+   "current_ok": 23,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-01-01.."
+  },
+  "SPMRFA": {
+   "articles": 8,
+   "silent_errors": 0,
+   "current_ok": 8,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-05-07.."
+  },
+  "SRADGVKA": {
+   "articles": 17,
+   "silent_errors": 0,
+   "current_ok": 16,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-07-18.."
+  },
+  "NOVPDFIN": {
+   "articles": 37,
+   "silent_errors": 0,
+   "current_ok": 36,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-04-15.."
+  },
+  "PRR": {
+   "articles": 36,
+   "silent_errors": 0,
+   "current_ok": 36,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-06-06.."
+  },
+  "MŽAODASA": {
+   "articles": 72,
+   "silent_errors": 0,
+   "current_ok": 72,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-09-30.."
+  },
+  "MSUPVUPA": {
+   "articles": 45,
+   "silent_errors": 1,
+   "current_ok": 28,
+   "flagged": 17,
+   "false_alarms": 1,
+   "false_alarm_list": [
+    [
+     "3",
+     "outdated",
+     "Nuo 2026-12-01 galioja jį keičiantis įsakymas V-906/2026-11-30, kurio šiame tekste dar nėra"
+    ]
+   ],
+   "etar_version": "2026-12-01.."
+  },
+  "GTVL22MA": {
+   "articles": 85,
+   "silent_errors": 0,
+   "current_ok": 84,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-08-15.."
+  },
+  "LŽŪKP2227T": {
+   "articles": 79,
+   "silent_errors": 0,
+   "current_ok": 79,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-07-15.."
+  },
+  "LŽŪKP2228T": {
+   "articles": 74,
+   "silent_errors": 0,
+   "current_ok": 74,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-10-09.."
+  },
+  "DPNADPLM": {
+   "articles": 20,
+   "silent_errors": 0,
+   "current_ok": 18,
+   "flagged": 2,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-09-30.."
+  },
+  "SST": {
+   "articles": 15,
+   "silent_errors": 0,
+   "current_ok": 15,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-03-14.."
+  },
+  "NGKKDPSM": {
+   "articles": 15,
+   "silent_errors": 0,
+   "current_ok": 15,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-06-01.."
+  },
+  "PIUNSA": {
+   "articles": 16,
+   "silent_errors": 0,
+   "current_ok": 15,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-04-07.."
+  },
+  "MFŠPIAMA": {
+   "articles": 22,
+   "silent_errors": 0,
+   "current_ok": 22,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-09-01.."
+  },
+  "TLNGLRPA": {
+   "articles": 87,
+   "silent_errors": 0,
+   "current_ok": 81,
+   "flagged": 6,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-08-08.."
+  },
+  "PASPĮVLT": {
+   "articles": 43,
+   "silent_errors": 0,
+   "current_ok": 43,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-11-22.."
+  },
+  "ASPPKTNA": {
+   "articles": 20,
+   "silent_errors": 0,
+   "current_ok": 20,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-07-01.."
+  },
+  "PMĮAATDA": {
+   "articles": 11,
+   "silent_errors": 0,
+   "current_ok": 11,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-05-01.."
+  },
+  "DPPKPIGA": {
+   "articles": 31,
+   "silent_errors": 0,
+   "current_ok": 31,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-01-02.."
+  },
+  "UVDAKĮTN": {
+   "articles": 28,
+   "silent_errors": 0,
+   "current_ok": 28,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-05-13.."
+  },
+  "SPPTKNAA": {
+   "articles": 14,
+   "silent_errors": 0,
+   "current_ok": 14,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-03-28.."
+  },
+  "TPPŽNA": {
+   "articles": 11,
+   "silent_errors": 0,
+   "current_ok": 11,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-01-01.."
+  },
+  "LOPLAGKA": {
+   "articles": 12,
+   "silent_errors": 0,
+   "current_ok": 12,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-06-20.."
+  },
+  "DGNKPPSA": {
+   "articles": 19,
+   "silent_errors": 0,
+   "current_ok": 19,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-03-07.."
+  },
+  "SVUVTOŠA": {
+   "articles": 29,
+   "silent_errors": 0,
+   "current_ok": 29,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2022-06-17.."
+  },
+  "IPVPTRA": {
+   "articles": 16,
+   "silent_errors": 0,
+   "current_ok": 16,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2022-06-24.."
+  },
+  "GLPŠPA": {
+   "articles": 23,
+   "silent_errors": 0,
+   "current_ok": 23,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-05-01.."
+  },
+  "GAVPPKVT": {
+   "articles": 28,
+   "silent_errors": 0,
+   "current_ok": 28,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-07-01.."
+  },
+  "KKGAOT": {
+   "articles": 18,
+   "silent_errors": 0,
+   "current_ok": 18,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-01-01.."
+  },
+  "PVAGKIKA": {
+   "articles": 29,
+   "silent_errors": 0,
+   "current_ok": 28,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2021-07-31.."
+  },
+  "VPĮR": {
+   "articles": 32,
+   "silent_errors": 0,
+   "current_ok": 31,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2021-08-04.."
+  },
+  "BKPSBRPA": {
+   "articles": 23,
+   "silent_errors": 0,
+   "current_ok": 23,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2021-04-01.."
+  },
+  "PRTGKKDA": {
+   "articles": 15,
+   "silent_errors": 0,
+   "current_ok": 13,
+   "flagged": 2,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2020-10-20.."
+  },
+  "IPNAGKVA": {
+   "articles": 14,
+   "silent_errors": 0,
+   "current_ok": 0,
+   "flagged": 14,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-12-08.."
+  },
+  "VVPŽŽIAA": {
+   "articles": 25,
+   "silent_errors": 0,
+   "current_ok": 25,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2020-09-08.."
+  },
+  "VSNTPVĮA": {
+   "articles": 25,
+   "silent_errors": 0,
+   "current_ok": 25,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2019-04-20.."
+  },
+  "VV4Į": {
+   "articles": 26,
+   "silent_errors": 0,
+   "current_ok": 26,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-12-01..2026-12-31"
+  },
+  "VFRĮNA": {
+   "articles": 31,
+   "silent_errors": 0,
+   "current_ok": 31,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-09-03.."
+  },
+  "NGGAGPPR": {
+   "articles": 28,
+   "silent_errors": 0,
+   "current_ok": 28,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2021-12-06.."
+  },
+  "AGRJAUJT": {
+   "articles": 6,
+   "silent_errors": 0,
+   "current_ok": 6,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2012-09-20.."
+  },
+  "GIKLRVRA": {
+   "articles": 19,
+   "silent_errors": 0,
+   "current_ok": 19,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-08-06.."
+  },
+  "GGPĮLA": {
+   "articles": 26,
+   "silent_errors": 0,
+   "current_ok": 0,
+   "flagged": 26,
+   "false_alarms": 2,
+   "false_alarm_list": [
+    [
+     "3",
+     "outdated",
+     "Nuo 2026-11-10 galioja nauja akto redakcija (įsakymas D1-203/2026-11-09), kurios šiame tekste dar nėra"
+    ],
+    [
+     "6",
+     "outdated",
+     "Nuo 2026-11-10 galioja nauja akto redakcija (įsakymas D1-203/2026-11-09), kurios šiame tekste dar nėra"
+    ]
+   ],
+   "etar_version": "2026-11-10.."
+  },
+  "IBATT": {
+   "articles": 45,
+   "silent_errors": 0,
+   "current_ok": 45,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2018-07-01.."
+  },
+  "VBLVINAA": {
+   "articles": 19,
+   "silent_errors": 0,
+   "current_ok": 18,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-02-15.."
+  },
+  "MSKSA": {
+   "articles": 19,
+   "silent_errors": 0,
+   "current_ok": 19,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2018-07-01.."
+  },
+  "DANAKRN": {
+   "articles": 49,
+   "silent_errors": 0,
+   "current_ok": 49,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-10-01.."
+  },
+  "DGMDRTAA": {
+   "articles": 19,
+   "silent_errors": 0,
+   "current_ok": 19,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-05-14.."
+  },
+  "NOFIVBLA": {
+   "articles": 144,
+   "silent_errors": 0,
+   "current_ok": 144,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-05-08.."
+  },
+  "SPPTVMA": {
+   "articles": 19,
+   "silent_errors": 0,
+   "current_ok": 19,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-09-01.."
+  },
+  "ĮUOMSMFA": {
+   "articles": 28,
+   "silent_errors": 0,
+   "current_ok": 28,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-09-04.."
+  },
+  "AVGTPIAA": {
+   "articles": 25,
+   "silent_errors": 0,
+   "current_ok": 25,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-01-01.."
+  },
+  "VBHPFVA": {
+   "articles": 35,
+   "silent_errors": 0,
+   "current_ok": 35,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-05-05.."
+  },
+  "MKĮNA": {
+   "articles": 31,
+   "silent_errors": 0,
+   "current_ok": 31,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-07-18.."
+  },
+  "VSIVKVTA": {
+   "articles": 53,
+   "silent_errors": 0,
+   "current_ok": 53,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-01-29.."
+  },
+  "MMSKGA": {
+   "articles": 82,
+   "silent_errors": 0,
+   "current_ok": 82,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-02-15.."
+  },
+  "MPAIDA": {
+   "articles": 13,
+   "silent_errors": 0,
+   "current_ok": 13,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2022-07-27.."
+  },
+  "DGNTPTAM": {
+   "articles": 11,
+   "silent_errors": 0,
+   "current_ok": 11,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-04-01.."
+  },
+  "NVIA": {
+   "articles": 71,
+   "silent_errors": 0,
+   "current_ok": 70,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-11-21.."
+  },
+  "JLSJKPDA": {
+   "articles": 126,
+   "silent_errors": 0,
+   "current_ok": 126,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-11-27.."
+  },
+  "PPTA": {
+   "articles": 20,
+   "silent_errors": 0,
+   "current_ok": 20,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-10-08.."
+  },
+  "SIPT": {
+   "articles": 81,
+   "silent_errors": 0,
+   "current_ok": 81,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-11-06.."
+  },
+  "VSRRVSRN": {
+   "articles": 108,
+   "silent_errors": 0,
+   "current_ok": 108,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-01-01.."
+  },
+  "SPPTAA": {
+   "articles": 18,
+   "silent_errors": 0,
+   "current_ok": 18,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-01-14.."
+  },
+  "PSGPATA": {
+   "articles": 64,
+   "silent_errors": 0,
+   "current_ok": 64,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-07-01.."
+  },
+  "DSSKBN": {
+   "articles": 24,
+   "silent_errors": 0,
+   "current_ok": 24,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-10-01.."
+  },
+  "NFSUPVFT": {
+   "articles": 76,
+   "silent_errors": 0,
+   "current_ok": 76,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-01-28.."
+  },
+  "AKAGPPTR": {
+   "articles": 52,
+   "silent_errors": 0,
+   "current_ok": 52,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-05-01.."
+  },
+  "AMPĮA": {
+   "articles": 16,
+   "silent_errors": 0,
+   "current_ok": 16,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-09-01.."
+  },
+  "LŽS22MP2T": {
+   "articles": 286,
+   "silent_errors": 0,
+   "current_ok": 285,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-12-24.."
+  },
+  "VKKIA": {
+   "articles": 24,
+   "silent_errors": 0,
+   "current_ok": 24,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-01-01.."
+  },
+  "PŽNPBNKA": {
+   "articles": 22,
+   "silent_errors": 0,
+   "current_ok": 18,
+   "flagged": 4,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-07-01.."
+  },
+  "VLKSAMSA": {
+   "articles": 16,
+   "silent_errors": 0,
+   "current_ok": 16,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-05-01.."
+  },
+  "RBSSMA": {
+   "articles": 28,
+   "silent_errors": 0,
+   "current_ok": 28,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-05-27.."
+  },
+  "ŪLSILRAM": {
+   "articles": 12,
+   "silent_errors": 0,
+   "current_ok": 12,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-01-01.."
+  },
+  "KDVĮKĮKA": {
+   "articles": 10,
+   "silent_errors": 0,
+   "current_ok": 10,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-03-21.."
+  },
+  "NIVA": {
+   "articles": 12,
+   "silent_errors": 0,
+   "current_ok": 12,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-04-16.."
+  },
+  "AVGTPTMT": {
+   "articles": 60,
+   "silent_errors": 0,
+   "current_ok": 59,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-09-01.."
+  },
+  "PTPMAN": {
+   "articles": 41,
+   "silent_errors": 0,
+   "current_ok": 41,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-06-24.."
+  },
+  "LRDAUVLA": {
+   "articles": 104,
+   "silent_errors": 0,
+   "current_ok": 104,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-06-11.."
+  },
+  "ŠŠKSAGKA": {
+   "articles": 22,
+   "silent_errors": 0,
+   "current_ok": 22,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-02-11.."
+  },
+  "PPPAMKTA": {
+   "articles": 24,
+   "silent_errors": 0,
+   "current_ok": 24,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2022-09-22.."
+  },
+  "LTLRBBCA": {
+   "articles": 4,
+   "silent_errors": 0,
+   "current_ok": 4,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-06-02.."
+  },
+  "VVSŠĮIAA": {
+   "articles": 60,
+   "silent_errors": 0,
+   "current_ok": 60,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-01-01.."
+  },
+  "PGOAAT": {
+   "articles": 28,
+   "silent_errors": 0,
+   "current_ok": 28,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-01-03.."
+  },
+  "TEKETALN": {
+   "articles": 77,
+   "silent_errors": 0,
+   "current_ok": 77,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-01-01.."
+  },
+  "PIASVVPT": {
+   "articles": 139,
+   "silent_errors": 0,
+   "current_ok": 139,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-06-28.."
+  },
+  "ŽPAUT": {
+   "articles": 26,
+   "silent_errors": 0,
+   "current_ok": 26,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-01-10.."
+  },
+  "MTVVVKVA": {
+   "articles": 37,
+   "silent_errors": 0,
+   "current_ok": 37,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-06-16.."
+  },
+  "LSPKVJUA": {
+   "articles": 10,
+   "silent_errors": 0,
+   "current_ok": 10,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-05-09.."
+  },
+  "NMPPUPPA": {
+   "articles": 26,
+   "silent_errors": 0,
+   "current_ok": 26,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-12-01.."
+  },
+  "LVŽKDIPA": {
+   "articles": 29,
+   "silent_errors": 0,
+   "current_ok": 29,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-10-01.."
+  },
+  "TMBPĮŽA": {
+   "articles": 32,
+   "silent_errors": 0,
+   "current_ok": 32,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-11-20.."
+  },
+  "CDTHDGVA": {
+   "articles": 29,
+   "silent_errors": 0,
+   "current_ok": 29,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-01-01.."
+  },
+  "VMPLRPNA": {
+   "articles": 19,
+   "silent_errors": 0,
+   "current_ok": 19,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-01-24.."
+  },
+  "GSPTOKAA": {
+   "articles": 27,
+   "silent_errors": 0,
+   "current_ok": 27,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-02-06.."
+  },
+  "LSPVŽKVM": {
+   "articles": 16,
+   "silent_errors": 0,
+   "current_ok": 16,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-12-02.."
+  },
+  "22MESFL3T": {
+   "articles": 39,
+   "silent_errors": 0,
+   "current_ok": 39,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-01-01.."
+  },
+  "AAPĮVT": {
+   "articles": 48,
+   "silent_errors": 0,
+   "current_ok": 47,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-08-21.."
+  },
+  "DASNŽŪNM": {
+   "articles": 16,
+   "silent_errors": 0,
+   "current_ok": 16,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-05-01.."
+  },
+  "DPOSANSA": {
+   "articles": 18,
+   "silent_errors": 0,
+   "current_ok": 18,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-03-28.."
+  },
+  "AATLOPTA": {
+   "articles": 26,
+   "silent_errors": 0,
+   "current_ok": 26,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-11-01.."
+  },
+  "PMFPMPPA": {
+   "articles": 59,
+   "silent_errors": 0,
+   "current_ok": 59,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-01-21.."
+  },
+  "ŽAATUASN": {
+   "articles": 20,
+   "silent_errors": 0,
+   "current_ok": 20,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-08-07.."
+  },
+  "DDGVKĮIA": {
+   "articles": 27,
+   "silent_errors": 0,
+   "current_ok": 27,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-07-15.."
+  },
+  "ŽŪŽMPPRT": {
+   "articles": 65,
+   "silent_errors": 0,
+   "current_ok": 65,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-02-09.."
+  },
+  "IVMŠPTST": {
+   "articles": 37,
+   "silent_errors": 0,
+   "current_ok": 34,
+   "flagged": 3,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-09-01.."
+  },
+  "LRĮJATJA": {
+   "articles": 24,
+   "silent_errors": 0,
+   "current_ok": 24,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-10-12.."
+  },
+  "GDPDCTVA": {
+   "articles": 17,
+   "silent_errors": 0,
+   "current_ok": 17,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-10-09.."
+  },
+  "LKĮODES2A": {
+   "articles": 62,
+   "silent_errors": 0,
+   "current_ok": 61,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-01-01..2026-12-31"
+  },
+  "SPIELLŽT": {
+   "articles": 19,
+   "silent_errors": 0,
+   "current_ok": 19,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-11-18.."
+  },
+  "AKTAVGTT": {
+   "articles": 25,
+   "silent_errors": 0,
+   "current_ok": 25,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-12-03.."
+  },
+  "ODGVKĮIA": {
+   "articles": 18,
+   "silent_errors": 0,
+   "current_ok": 18,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-06-28.."
+  },
+  "PMPULPKA": {
+   "articles": 14,
+   "silent_errors": 0,
+   "current_ok": 12,
+   "flagged": 2,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2022-07-01.."
+  },
+  "SMPKSSUA": {
+   "articles": 41,
+   "silent_errors": 0,
+   "current_ok": 41,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-05-03.."
+  },
+  "MRVTN": {
+   "articles": 134,
+   "silent_errors": 0,
+   "current_ok": 133,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-10-13.."
+  },
+  "PIVM": {
+   "articles": 16,
+   "silent_errors": 0,
+   "current_ok": 15,
+   "flagged": 1,
+   "false_alarms": 1,
+   "false_alarm_list": [
+    [
+     "1",
+     "unknown",
+     "šaltinio tekste šis straipsnis pateiktas 2 kartus, be datų"
+    ]
+   ],
+   "etar_version": "2026-10-31.."
+  },
+  "SLLGLRIA": {
+   "articles": 10,
+   "silent_errors": 0,
+   "current_ok": 10,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-11-09.."
+  },
+  "TMBAA": {
+   "articles": 12,
+   "silent_errors": 0,
+   "current_ok": 12,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2019-01-16.."
   }
  },
- "silent_errors": 0,
+ "silent_errors": 3,
  "unverified": []
 }

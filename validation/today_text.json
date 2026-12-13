@@ -1,5 +1,5 @@
 {
- "day": "2026-11-02",
+ "day": "2026-12-13",
  "acts": {
   "DK": {
    "flagged": 4,
@@ -8,21 +8,9 @@
    "wrong": 0
   },
   "CK": {
-   "flagged": 29,
-   "found": 10,
-   "ok": 10,
-   "wrong": 0
-  },
-  "BK": {
-   "flagged": 12,
+   "flagged": 20,
    "found": 1,
    "ok": 1,
-   "wrong": 0
-  },
-  "ANK": {
-   "flagged": 32,
-   "found": 9,
-   "ok": 9,
    "wrong": 0
   },
   "CPK": {
@@ -31,64 +19,10 @@
    "ok": 0,
    "wrong": 0
   },
-  "BPK": {
-   "flagged": 11,
-   "found": 1,
-   "ok": 1,
-   "wrong": 0
-  },
   "ABTĮ": {
    "flagged": 7,
    "found": 0,
    "ok": 0,
-   "wrong": 0
-  },
-  "PVMĮ": {
-   "flagged": 25,
-   "found": 12,
-   "ok": 12,
-   "wrong": 0
-  },
-  "GPMĮ": {
-   "flagged": 2,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "PMĮ": {
-   "flagged": 16,
-   "found": 13,
-   "ok": 13,
-   "wrong": 0
-  },
-  "MAĮ": {
-   "flagged": 10,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "NTMĮ": {
-   "flagged": 2,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "AKĮ": {
-   "flagged": 16,
-   "found": 14,
-   "ok": 14,
-   "wrong": 0
-  },
-  "ABĮ": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "JANĮ": {
-   "flagged": 56,
-   "found": 53,
-   "ok": 53,
    "wrong": 0
   },
   "VPĮ": {
@@ -97,148 +31,10 @@
    "ok": 0,
    "wrong": 0
   },
-  "KĮ": {
-   "flagged": 4,
-   "found": 3,
-   "ok": 3,
-   "wrong": 0
-  },
-  "VTAĮ": {
-   "flagged": 4,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "ADTAĮ": {
-   "flagged": 3,
-   "found": 1,
-   "ok": 1,
-   "wrong": 0
-  },
   "UĮ": {
    "flagged": 3,
    "found": 0,
    "ok": 0,
-   "wrong": 0
-  },
-  "VSDĮ": {
-   "flagged": 10,
-   "found": 9,
-   "ok": 9,
-   "wrong": 0
-  },
-  "SDĮ": {
-   "flagged": 10,
-   "found": 4,
-   "ok": 4,
-   "wrong": 0
-  },
-  "ŠĮ": {
-   "flagged": 4,
-   "found": 2,
-   "ok": 2,
-   "wrong": 0
-  },
-  "ŽĮ": {
-   "flagged": 33,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "TPĮ": {
-   "flagged": 19,
-   "found": 19,
-   "ok": 19,
-   "wrong": 0
-  },
-  "VSĮ": {
-   "flagged": 7,
-   "found": 6,
-   "ok": 6,
-   "wrong": 0
-  },
-  "AAĮ": {
-   "flagged": 12,
-   "found": 3,
-   "ok": 3,
-   "wrong": 0
-  },
-  "EĮ": {
-   "flagged": 2,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "EEĮ": {
-   "flagged": 19,
-   "found": 8,
-   "ok": 8,
-   "wrong": 0
-  },
-  "GDĮ": {
-   "flagged": 2,
-   "found": 1,
-   "ok": 1,
-   "wrong": 0
-  },
-  "AIEĮ": {
-   "flagged": 12,
-   "found": 1,
-   "ok": 1,
-   "wrong": 0
-  },
-  "NotĮ": {
-   "flagged": 8,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "AdvĮ": {
-   "flagged": 6,
-   "found": 5,
-   "ok": 5,
-   "wrong": 0
-  },
-  "AntĮ": {
-   "flagged": 2,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "VTĮ": {
-   "flagged": 2,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "DSSĮ": {
-   "flagged": 2,
-   "found": 1,
-   "ok": 1,
-   "wrong": 0
-  },
-  "SDPĮ": {
-   "flagged": 2,
-   "found": 2,
-   "ok": 2,
-   "wrong": 0
-  },
-  "KTK": {
-   "flagged": 12,
-   "found": 7,
-   "ok": 7,
-   "wrong": 0
-  },
-  "SEAKĮ": {
-   "flagged": 9,
-   "found": 7,
-   "ok": 7,
-   "wrong": 0
-  },
-  "BĮ": {
-   "flagged": 33,
-   "found": 3,
-   "ok": 3,
    "wrong": 0
   },
   "DrĮ": {
@@ -247,178 +43,10 @@
    "ok": 0,
    "wrong": 0
   },
-  "MokĮ": {
-   "flagged": 11,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "MBĮ": {
-   "flagged": 1,
-   "found": 1,
-   "ok": 1,
-   "wrong": 0
-  },
-  "AsĮ": {
-   "flagged": 2,
-   "found": 2,
-   "ok": 2,
-   "wrong": 0
-  },
-  "MATĮ": {
-   "flagged": 5,
-   "found": 4,
-   "ok": 4,
-   "wrong": 0
-  },
-  "SPĮ": {
-   "flagged": 10,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "PSPĮ": {
-   "flagged": 20,
-   "found": 10,
-   "ok": 10,
-   "wrong": 0
-  },
-  "SPĮĮ": {
-   "flagged": 5,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "FĮ": {
-   "flagged": 5,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "VIĮ": {
-   "flagged": 3,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "TGIĮ": {
-   "flagged": 4,
-   "found": 4,
-   "ok": 4,
-   "wrong": 0
-  },
-  "VKĮ": {
-   "flagged": 63,
-   "found": 32,
-   "ok": 32,
-   "wrong": 0
-  },
-  "NTKĮ": {
-   "flagged": 3,
-   "found": 1,
-   "ok": 1,
-   "wrong": 0
-  },
   "UTPĮ": {
    "flagged": 30,
    "found": 0,
    "ok": 0,
-   "wrong": 0
-  },
-  "MSĮ": {
-   "flagged": 26,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "ProkĮ": {
-   "flagged": 2,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "TeisĮ": {
-   "flagged": 13,
-   "found": 1,
-   "ok": 1,
-   "wrong": 0
-  },
-  "PolĮ": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "GŠKĮ": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "AlkKĮ": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "TabKĮ": {
-   "flagged": 11,
-   "found": 9,
-   "ok": 9,
-   "wrong": 0
-  },
-  "TurĮ": {
-   "flagged": 20,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "FAĮ": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "FAAĮ": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "PPTFPĮ": {
-   "flagged": 2,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "VGTPĮ": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "KAĮ": {
-   "flagged": 3,
-   "found": 3,
-   "ok": 3,
-   "wrong": 0
-  },
-  "MuitĮ": {
-   "flagged": 4,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "PŽĮ": {
-   "flagged": 14,
-   "found": 14,
-   "ok": 14,
-   "wrong": 0
-  },
-  "PatĮ": {
-   "flagged": 9,
-   "found": 9,
-   "ok": 9,
    "wrong": 0
   },
   "ATĮ": {
@@ -428,93 +56,15 @@
    "wrong": 0
   },
   "MiškĮ": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "STĮ": {
-   "flagged": 11,
+   "flagged": 2,
    "found": 0,
    "ok": 0,
    "wrong": 0
   },
   "VAĮ": {
    "flagged": 3,
-   "found": 1,
-   "ok": 1,
-   "wrong": 0
-  },
-  "GGAĮ": {
-   "flagged": 4,
-   "found": 4,
-   "ok": 4,
-   "wrong": 0
-  },
-  "LPĮ": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "IĮĮ": {
-   "flagged": 2,
-   "found": 2,
-   "ok": 2,
-   "wrong": 0
-  },
-  "SSĮ": {
-   "flagged": 8,
-   "found": 2,
-   "ok": 2,
-   "wrong": 0
-  },
-  "RK": {
-   "flagged": 1,
-   "found": 1,
-   "ok": 1,
-   "wrong": 0
-  },
-  "Statutas": {
-   "flagged": 20,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "BVK": {
-   "flagged": 2,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "GTK": {
-   "flagged": 14,
-   "found": 2,
-   "ok": 2,
-   "wrong": 0
-  },
-  "VVTK": {
-   "flagged": 10,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "FABĮ": {
-   "flagged": 8,
-   "found": 8,
-   "ok": 8,
-   "wrong": 0
-  },
-  "SBĮ": {
-   "flagged": 3,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "TPVCAPDĮ": {
-   "flagged": 9,
-   "found": 0,
-   "ok": 0,
+   "found": 3,
+   "ok": 3,
    "wrong": 0
   },
   "NSDĮ": {
@@ -523,34 +73,10 @@
    "ok": 0,
    "wrong": 0
   },
-  "NADPLSDĮ": {
-   "flagged": 1,
-   "found": 1,
-   "ok": 1,
-   "wrong": 0
-  },
   "PKĮ": {
    "flagged": 14,
-   "found": 1,
-   "ok": 1,
-   "wrong": 0
-  },
-  "RekĮ": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "LGĮ": {
-   "flagged": 32,
-   "found": 24,
-   "ok": 24,
-   "wrong": 0
-  },
-  "PBĮ": {
-   "flagged": 3,
-   "found": 0,
-   "ok": 0,
+   "found": 11,
+   "ok": 11,
    "wrong": 0
   },
   "ALĮ": {
@@ -559,112 +85,16 @@
    "ok": 7,
    "wrong": 0
   },
-  "ŪŪĮ": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "ŽŪPŽĮĮ": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "IVPĮ": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "VyrĮ": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "KTĮ": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "SKĮ": {
-   "flagged": 2,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
   "KASOKTĮ": {
-   "flagged": 6,
-   "found": 4,
-   "ok": 4,
-   "wrong": 0
-  },
-  "KVCSĮ": {
-   "flagged": 28,
-   "found": 26,
-   "ok": 26,
-   "wrong": 0
-  },
-  "BSĮ": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "LBĮ": {
-   "flagged": 11,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "KelĮ": {
-   "flagged": 2,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "SŽNSĮ": {
-   "flagged": 4,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "FPRĮ": {
-   "flagged": 3,
-   "found": 1,
-   "ok": 1,
-   "wrong": 0
-  },
-  "KRĮ": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "KUĮ": {
    "flagged": 8,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "EPEPĮĮ": {
-   "flagged": 8,
-   "found": 0,
-   "ok": 0,
+   "found": 6,
+   "ok": 6,
    "wrong": 0
   },
   "KET": {
-   "flagged": 11,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "PAILGA": {
-   "flagged": 2,
-   "found": 2,
-   "ok": 2,
+   "flagged": 23,
+   "found": 7,
+   "ok": 7,
    "wrong": 0
   },
   "DIENPA": {
@@ -679,36 +109,6 @@
    "ok": 0,
    "wrong": 0
   },
-  "LMSDIN": {
-   "flagged": 31,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "IVSMN": {
-   "flagged": 8,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "NADPLIN": {
-   "flagged": 3,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "JARN": {
-   "flagged": 30,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "VGON": {
-   "flagged": 96,
-   "found": 94,
-   "ok": 94,
-   "wrong": 0
-  },
   "VZSPNT": {
    "flagged": 1,
    "found": 0,
@@ -721,478 +121,46 @@
    "ok": 0,
    "wrong": 0
   },
-  "TeisPĮ": {
-   "flagged": 2,
-   "found": 1,
-   "ok": 1,
-   "wrong": 0
-  },
   "NTKadĮ": {
    "flagged": 26,
-   "found": 18,
-   "ok": 18,
-   "wrong": 0
-  },
-  "CBARĮ": {
-   "flagged": 2,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "GVTNTĮ": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "AtmDĮ": {
-   "flagged": 1,
-   "found": 1,
-   "ok": 1,
-   "wrong": 0
-  },
-  "VPopĮ": {
-   "flagged": 4,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "FinĮĮ": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "PSPKĮ": {
-   "flagged": 7,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "GDNĮ": {
-   "flagged": 7,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "InvĮ": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "BiudĮĮ": {
-   "flagged": 4,
-   "found": 4,
-   "ok": 4,
-   "wrong": 0
-  },
-  "ProfMĮ": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "PPATĮ": {
-   "flagged": 11,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "KPirkĮ": {
-   "flagged": 2,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "SportĮ": {
-   "flagged": 10,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "ŽPLĮ": {
-   "flagged": 2,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "ADegĮ": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "TKompĮ": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "ŽULPKĮ": {
-   "flagged": 3,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "VetĮ": {
-   "flagged": 5,
-   "found": 4,
-   "ok": 4,
-   "wrong": 0
-  },
-  "PaštoĮ": {
-   "flagged": 3,
-   "found": 2,
-   "ok": 2,
-   "wrong": 0
-  },
-  "MokĮstĮ": {
-   "flagged": 9,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "KISĮ": {
-   "flagged": 3,
-   "found": 1,
-   "ok": 1,
-   "wrong": 0
-  },
-  "AKISVĮ": {
-   "flagged": 8,
-   "found": 8,
-   "ok": 8,
-   "wrong": 0
-  },
-  "IIKISĮ": {
-   "flagged": 1,
-   "found": 1,
-   "ok": 1,
-   "wrong": 0
-  },
-  "NPPŽŪĮ": {
-   "flagged": 1,
-   "found": 1,
-   "ok": 1,
-   "wrong": 0
-  },
-  "ArchĮ": {
-   "flagged": 7,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "TPSVPĮ": {
-   "flagged": 11,
-   "found": 6,
-   "ok": 6,
-   "wrong": 0
-  },
-  "ŽRefĮ": {
-   "flagged": 8,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "LGĮst": {
-   "flagged": 1,
-   "found": 1,
-   "ok": 1,
-   "wrong": 0
-  },
-  "ŽuvĮ": {
-   "flagged": 4,
-   "found": 4,
-   "ok": 4,
-   "wrong": 0
-  },
-  "ŽŪMŪKPĮ": {
-   "flagged": 3,
-   "found": 3,
-   "ok": 3,
-   "wrong": 0
-  },
-  "VKontrĮ": {
-   "flagged": 9,
-   "found": 8,
-   "ok": 8,
-   "wrong": 0
-  },
-  "VSAĮ": {
-   "flagged": 8,
-   "found": 7,
-   "ok": 7,
-   "wrong": 0
-  },
-  "VIIVĮ": {
-   "flagged": 18,
-   "found": 17,
-   "ok": 17,
-   "wrong": 0
-  },
-  "GKĮ": {
-   "flagged": 35,
-   "found": 33,
-   "ok": 33,
-   "wrong": 0
-  },
-  "LRTĮ": {
-   "flagged": 4,
-   "found": 2,
-   "ok": 2,
-   "wrong": 0
-  },
-  "RPĮ": {
-   "flagged": 2,
-   "found": 1,
-   "ok": 1,
-   "wrong": 0
-  },
-  "AviacĮ": {
-   "flagged": 5,
-   "found": 2,
-   "ok": 2,
-   "wrong": 0
-  },
-  "STTĮ": {
-   "flagged": 3,
-   "found": 2,
-   "ok": 2,
-   "wrong": 0
-  },
-  "MedPĮ": {
-   "flagged": 2,
-   "found": 2,
-   "ok": 2,
-   "wrong": 0
-  },
-  "VSPĮ": {
-   "flagged": 11,
-   "found": 3,
-   "ok": 3,
-   "wrong": 0
-  },
-  "OPBPPĮ": {
-   "flagged": 2,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "KDĮ": {
-   "flagged": 4,
-   "found": 2,
-   "ok": 2,
-   "wrong": 0
-  },
-  "ŽMNKBĮ": {
-   "flagged": 2,
-   "found": 1,
-   "ok": 1,
-   "wrong": 0
-  },
-  "VIIĮ": {
-   "flagged": 1,
-   "found": 1,
-   "ok": 1,
-   "wrong": 0
-  },
-  "PMAĮ": {
-   "flagged": 2,
-   "found": 1,
-   "ok": 1,
-   "wrong": 0
-  },
-  "PPKĮ": {
-   "flagged": 4,
-   "found": 4,
-   "ok": 4,
-   "wrong": 0
-  },
-  "PKVPĮ": {
-   "flagged": 3,
-   "found": 3,
-   "ok": 3,
-   "wrong": 0
-  },
-  "VPDNAMĮ": {
-   "flagged": 4,
-   "found": 3,
-   "ok": 3,
-   "wrong": 0
-  },
-  "ĮĮGAĮ": {
-   "flagged": 1,
-   "found": 1,
-   "ok": 1,
-   "wrong": 0
-  },
-  "KoncĮ": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "IĮIDĮ": {
-   "flagged": 13,
-   "found": 8,
-   "ok": 8,
-   "wrong": 0
-  },
-  "ProdSĮ": {
-   "flagged": 1,
-   "found": 1,
-   "ok": 1,
-   "wrong": 0
-  },
-  "LotĮ": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "DAĮ": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "ProbĮ": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "VDIĮ": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "GRĮ": {
-   "flagged": 3,
-   "found": 2,
-   "ok": 2,
-   "wrong": 0
-  },
-  "TSĮ": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "AOAĮ": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "VandĮ": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "MedžĮ": {
-   "flagged": 2,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "MŽĮ": {
-   "flagged": 1,
-   "found": 1,
-   "ok": 1,
-   "wrong": 0
-  },
-  "KKVĮ": {
-   "flagged": 1,
-   "found": 1,
-   "ok": 1,
-   "wrong": 0
-  },
-  "TVĮ": {
-   "flagged": 6,
-   "found": 3,
-   "ok": 3,
-   "wrong": 0
-  },
-  "PJĮ": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "MeliorĮ": {
-   "flagged": 4,
-   "found": 4,
-   "ok": 4,
-   "wrong": 0
-  },
-  "MaistoĮ": {
-   "flagged": 1,
-   "found": 1,
-   "ok": 1,
-   "wrong": 0
-  },
-  "EVEDĮ": {
-   "flagged": 24,
    "found": 22,
    "ok": 22,
    "wrong": 0
   },
-  "BEnĮ": {
-   "flagged": 6,
-   "found": 3,
-   "ok": 3,
-   "wrong": 0
-  },
-  "BSaugĮ": {
+  "ADegĮ": {
    "flagged": 1,
    "found": 1,
    "ok": 1,
    "wrong": 0
   },
-  "RATĮ": {
-   "flagged": 1,
+  "MetrĮ": {
+   "flagged": 4,
+   "found": 4,
+   "ok": 4,
+   "wrong": 0
+  },
+  "PSĮ": {
+   "flagged": 13,
    "found": 0,
    "ok": 0,
    "wrong": 0
   },
-  "IAENĮ": {
-   "flagged": 2,
-   "found": 2,
-   "ok": 2,
-   "wrong": 0
-  },
-  "IAEDGĮ": {
-   "flagged": 1,
+  "CKUĮ": {
+   "flagged": 3,
    "found": 0,
    "ok": 0,
    "wrong": 0
   },
-  "EIRĮ": {
+  "LŠSĮ": {
    "flagged": 6,
    "found": 5,
    "ok": 5,
    "wrong": 0
   },
-  "SGDTĮ": {
-   "flagged": 1,
-   "found": 1,
-   "ok": 1,
-   "wrong": 0
-  },
-  "NPAĮ": {
-   "flagged": 2,
-   "found": 2,
-   "ok": 2,
-   "wrong": 0
-  },
-  "AIMĮ": {
-   "flagged": 2,
-   "found": 2,
-   "ok": 2,
+  "NPBĮ": {
+   "flagged": 35,
+   "found": 22,
+   "ok": 22,
    "wrong": 0
   },
   "PPĮPĮ": {
@@ -1207,152 +175,8 @@
    "ok": 0,
    "wrong": 0
   },
-  "EĮPTA": {
-   "flagged": 30,
-   "found": 18,
-   "ok": 18,
-   "wrong": 0
-  },
-  "ETNauT": {
-   "flagged": 1,
-   "found": 1,
-   "ok": 1,
-   "wrong": 0
-  },
-  "EĮĮBT": {
-   "flagged": 5,
-   "found": 2,
-   "ok": 2,
-   "wrong": 0
-  },
-  "SEEĮT": {
-   "flagged": 2,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
   "ŠTVT": {
-   "flagged": 42,
-   "found": 8,
-   "ok": 8,
-   "wrong": 0
-  },
-  "VERTKM": {
-   "flagged": 5,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "EEPPKRA": {
-   "flagged": 13,
-   "found": 4,
-   "ok": 4,
-   "wrong": 0
-  },
-  "EETEKT": {
-   "flagged": 2,
-   "found": 2,
-   "ok": 2,
-   "wrong": 0
-  },
-  "ETAT": {
-   "flagged": 10,
-   "found": 9,
-   "ok": 9,
-   "wrong": 0
-  },
-  "GDLT": {
-   "flagged": 62,
-   "found": 51,
-   "ok": 51,
-   "wrong": 0
-  },
-  "GDPĮNM": {
-   "flagged": 16,
-   "found": 13,
-   "ok": 13,
-   "wrong": 0
-  },
-  "PEEDPT": {
-   "flagged": 62,
-   "found": 58,
-   "ok": 58,
-   "wrong": 0
-  },
-  "EEĮAARA": {
-   "flagged": 3,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "EVKTA": {
-   "flagged": 2,
-   "found": 2,
-   "ok": 2,
-   "wrong": 0
-  },
-  "VIAPTA": {
-   "flagged": 7,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "VIAPLA": {
-   "flagged": 5,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "GDTDA": {
-   "flagged": 2,
-   "found": 1,
-   "ok": 1,
-   "wrong": 0
-  },
-  "ŠTLT": {
-   "flagged": 52,
-   "found": 37,
-   "ok": 37,
-   "wrong": 0
-  },
-  "PGDT": {
-   "flagged": 5,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "GDATA": {
-   "flagged": 1,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "GDSVSET": {
-   "flagged": 2,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "LPNPIT": {
-   "flagged": 3,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "PŠKVSPA": {
-   "flagged": 6,
-   "found": 0,
-   "ok": 0,
-   "wrong": 0
-  },
-  "EDATA": {
-   "flagged": 2,
-   "found": 2,
-   "ok": 2,
-   "wrong": 0
-  },
-  "NPKR": {
-   "flagged": 13,
+   "flagged": 31,
    "found": 0,
    "ok": 0,
    "wrong": 0
@@ -1375,35 +199,491 @@
    "ok": 3,
    "wrong": 0
   },
-  "STR10601": {
-   "flagged": 9,
-   "found": 9,
-   "ok": 9,
-   "wrong": 0
-  },
   "STR20209": {
    "flagged": 8,
    "found": 0,
    "ok": 0,
    "wrong": 0
   },
-  "STR10108": {
+  "MAĮN": {
+   "flagged": 3,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "NDKDNT": {
+   "flagged": 2,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "MSTARA": {
+   "flagged": 7,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "RŽNTKŽŠA": {
+   "flagged": 59,
+   "found": 44,
+   "ok": 44,
+   "wrong": 0
+  },
+  "PNTR": {
+   "flagged": 4,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "MANADIPT": {
+   "flagged": 2,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "ASĮEUPPT": {
+   "flagged": 8,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "GIRT": {
+   "flagged": 2,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "NTRISN": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "APPDFA": {
+   "flagged": 1,
+   "found": 1,
+   "ok": 1,
+   "wrong": 0
+  },
+  "TSŽŪMPRT": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "HN109": {
+   "flagged": 2,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "HN117": {
+   "flagged": 6,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "HN21": {
+   "flagged": 2,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "STR10209": {
+   "flagged": 3,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "STR20202": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "STR20401": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "STR20604": {
+   "flagged": 29,
+   "found": 6,
+   "ok": 6,
+   "wrong": 0
+  },
+  "LHPIT": {
+   "flagged": 10,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "PŪVOPPEA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "AAPPIPGA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "BKVPVPTT": {
+   "flagged": 6,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "PVTTRA": {
+   "flagged": 13,
+   "found": 12,
+   "ok": 12,
+   "wrong": 0
+  },
+  "LRSAN": {
+   "flagged": 3,
+   "found": 1,
+   "ok": 1,
+   "wrong": 0
+  },
+  "DSPTIAA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "ASPNTRŠA": {
+   "flagged": 52,
+   "found": 50,
+   "ok": 50,
+   "wrong": 0
+  },
+  "NLNKA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "SDUĮIIGA": {
+   "flagged": 2,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "LLGLRUIA": {
+   "flagged": 16,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "LŽŪKP22T": {
+   "flagged": 8,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "VVPĮT": {
+   "flagged": 2,
+   "found": 1,
+   "ok": 1,
+   "wrong": 0
+  },
+  "SPLT": {
+   "flagged": 10,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "KVSŠĮIAA": {
+   "flagged": 4,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "ACPTRA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "VPRT": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "MTPVESA": {
+   "flagged": 17,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "VNNTAA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "PRTJSKRA": {
    "flagged": 5,
    "found": 0,
    "ok": 0,
    "wrong": 0
   },
-  "KSRA": {
+  "NMPPOVA": {
+   "flagged": 4,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "SASVBLAA": {
+   "flagged": 3,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "VBSTDSSA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "MPMSIPAN": {
+   "flagged": 4,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "TIAOAATA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "VNTPMIST": {
+   "flagged": 5,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "SCPSPPTA": {
+   "flagged": 8,
+   "found": 4,
+   "ok": 4,
+   "wrong": 0
+  },
+  "KKPLNA": {
+   "flagged": 10,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "VPPSIPTA": {
+   "flagged": 3,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "PŽKNT": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "DCPTAPSA": {
+   "flagged": 5,
+   "found": 4,
+   "ok": 4,
+   "wrong": 0
+  },
+  "LRIGLGEA": {
+   "flagged": 3,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "EEKPISTA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "KPŽPRT": {
+   "flagged": 14,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "MTEPPPVA": {
+   "flagged": 3,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "VUGSTVIA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "RĮAMTPPA": {
+   "flagged": 7,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "KLKSTUŠT": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "SRADGVKA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "NOVPDFIN": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "MSUPVUPA": {
+   "flagged": 17,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "GTVL22MA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "DPNADPLM": {
    "flagged": 2,
-   "found": 1,
-   "ok": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "PIUNSA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "TLNGLRPA": {
+   "flagged": 6,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "PVAGKIKA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "VPĮR": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "PRTGKKDA": {
+   "flagged": 2,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "IPNAGKVA": {
+   "flagged": 14,
+   "found": 13,
+   "ok": 13,
+   "wrong": 0
+  },
+  "GGPĮLA": {
+   "flagged": 26,
+   "found": 26,
+   "ok": 26,
+   "wrong": 0
+  },
+  "VBLVINAA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "NVIA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "LŽS22MP2T": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "PŽNPBNKA": {
+   "flagged": 4,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "AVGTPTMT": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "AAPĮVT": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "IVMŠPTST": {
+   "flagged": 3,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "LKĮODES2A": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "PMPULPKA": {
+   "flagged": 2,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "MRVTN": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0
+  },
+  "PIVM": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
    "wrong": 0
   }
  },
  "total": {
-  "flagged": 1992,
-  "found": 901,
-  "ok": 901,
+  "flagged": 829,
+  "found": 262,
+  "ok": 262,
   "wrong": 0
  }
 }

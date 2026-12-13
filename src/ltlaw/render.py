@@ -23,6 +23,7 @@ from dataclasses import dataclass
 
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from markupsafe import escape
 
 import difflib
 import html as htmlmod
@@ -1539,8 +1540,53 @@ class Site:
                 "text_diffs": sum(r["text_diff"] for r in rows if isinstance(r["text_diff"], int)),
                 "silent": cur["silent_errors"]}
 
+    REL_STUB = re.compile(r'<details class="rel" hidden (data-rel-act="[^"]*" data-rel-n="[^"]*")><summary>([^<]*)</summary><div></div></details>')
+    REL_CAP = (("Mini kiti teisės aktai", 10), ("Mini reguliuotojo sprendimai", 5), ("Mini kiti šio akto straipsniai", 5))
+
+    def _static_rel(self, incoming: dict[str, dict]) -> list[str]:
+        """What cites an article, in its page's HTML (D-067): assistants read pages without running scripts, so the list
+        app.js loaded on opening (D-049) never reached them, nor the rule that implements an article or the provision
+        that makes an exception to it. A capped list (other acts first); when cut, app.js still loads the longer one."""
+        done = 0
+        for url, inc in incoming.items():
+            if not url.startswith(self.base):
+                continue
+            p = self.out / url[len(self.base):].strip("/") / "index.html"
+            try:
+                page = p.read_text()
+            except FileNotFoundError:
+                continue
+            m = self.REL_STUB.search(page)
+            if not m:
+                continue
+            by = inc["by"]
+            groups = [[x for x in by if x.get("act") and x["act"] != inc["act"]], [x for x in by if x.get("kind") == "decision"],
+                      [x for x in by if x.get("act") == inc["act"]]]
+            body, cut = [], False
+            for (title, cap), items in zip(self.REL_CAP, groups):
+                if not items:
+                    continue
+                cut = cut or len(items) > cap
+                def text(x: dict) -> str:  # a rule set's citation form may be its whole name: 160 characters at most
+                    t = x["title"] if x.get("kind") == "decision" else " ".join(
+                        filter(None, [x.get("cite"), x.get("number") or x.get("label")])) + (". " + x["title"] if x.get("title") else "")
+                    return t if len(t) <= 160 else t[:159].rsplit(" ", 1)[0] + " …"
+                li = "".join(f'<li><a href="{escape(x["url"])}">{escape(text(x))}</a></li>' for x in items[:cap])
+                more = f'<p class="aka">Rodoma {cap} iš {len(items)}.</p>' if len(items) > cap else ""
+                body.append(f"<p><strong>{title} ({len(items)})</strong></p><ul>{li}</ul>{more}")
+            if not body:
+                continue
+            body.append('<p class="aka">Pagal teisės aktų tekstuose esančias nuorodas į šiame puslapyje esančius aktus; '
+                        "kitaip suformuluotų nuorodų sąraše nėra.</p>")
+            new = f'<details class="rel" {m.group(1)}{"" if cut else " data-done=\"1\""}><summary>{m.group(2)}</summary><div>{"".join(body)}</div></details>'
+            p.write_text(page[:m.start()] + new + page[m.end():])
+            done += 1
+        return [] if done else ["no article page got its static 'cited by' list (D-067): the placeholder may have changed"]
+
     def finish(self, acts: list[dict]) -> None:
         v = self._validation()
+        if v:  # say what the check covered: it is run on some acts, not on every build (2026-12-13 review, R1)
+            v["acts_checked"], v["acts_total"] = (f"{n:,}".replace(",", " ") for n in (len(v["rows"]), len(acts)))
         groups = _area_groups(acts)
         # a resolution approving several documents in scope (D-027): /ta/<TAR>/ lists them
         by_res: dict[str, list[dict]] = {}
@@ -1674,7 +1720,8 @@ class Site:
                         "titles": {"path": "/api/v1/titles/", "common": titles["common"]},
                         "validation": {k: v[k] for k in ("day", "compared", "text_diffs", "silent") if v and k in v} if v else None},
                        self.search_acts)
-        api.write_refs(self.write, self.base, acts, self.search_items, self.search_acts, self.refs, self.decision_info)
+        incoming = api.write_refs(self.write, self.base, acts, self.search_items, self.search_acts, self.refs, self.decision_info)
+        self.soft_warnings += self._static_rel(incoming)
         # a research recipe any agent can load (an Agent Skill; the MCP server's prompt says the same, D-036)
         self.write(SKILL_PATH, (pathlib.Path(__file__).parent / "templates" / "skill" / "SKILL.md").read_text().replace("{{BASE}}", self.base))
         self.write(f"/{INDEXNOW_KEY}.txt", INDEXNOW_KEY)
