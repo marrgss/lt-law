@@ -32076,3 +32076,723 @@ acts:
   kind: Įsakymas
   issuer: Lietuvos Respublikos finansų ministro
   issuer_nom: Lietuvos Respublikos finansų ministerija
+- abbr: PATLPDSR1
+  no_abbr: true
+  name: Psichiatrijos dienos stacionaro paslaugų suaugusiesiems teikimo ir jų išlaidų
+    apmokėjimo tvarkos aprašas
+  genitive: psichiatrijos dienos stacionaro paslaugų suaugusiesiems teikimo ir jų
+    išlaidų apmokėjimo tvarkos aprašo
+  number: '256'
+  adopted: '1999-05-27'
+  dokumento_id: TAR.708E05C91768
+  unit: punktas
+  document: psichiatrijos dienos stacionaro paslaugų suaugusiesiems teikimo ir jų
+    išlaidų apmokėjimo tvarkos aprašas
+  docslug: psichiatrijos-dienos-stacionaras
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: PATLPDSR2
+  no_abbr: true
+  name: Psichiatrijos antrinio ir tretinio lygių ambulatorinių paslaugų teikimo suaugusiesiems
+    reikalavimai
+  genitive: psichiatrijos antrinio ir tretinio lygių ambulatorinių paslaugų teikimo
+    suaugusiesiems reikalavimų
+  number: '256'
+  adopted: '1999-05-27'
+  dokumento_id: TAR.708E05C91768
+  unit: punktas
+  document: psichiatrijos antrinio ir tretinio lygių ambulatorinių paslaugų teikimo
+    suaugusiesiems reikalavimai
+  docslug: psichiatrijos-ambulatorines-paslaugos
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: PATLPDSR3
+  no_abbr: true
+  name: Psichiatrijos antrinio ir tretinio lygių stacionarinių paslaugų teikimo suaugusiesiems
+    reikalavimai
+  genitive: psichiatrijos antrinio ir tretinio lygių stacionarinių paslaugų teikimo
+    suaugusiesiems reikalavimų
+  number: '256'
+  adopted: '1999-05-27'
+  dokumento_id: TAR.708E05C91768
+  unit: punktas
+  document: psichiatrijos antrinio ir tretinio lygių stacionarinių paslaugų teikimo
+    suaugusiesiems reikalavimai
+  docslug: psichiatrijos-stacionarines-paslaugos
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: AVGVTRTA1
+  no_abbr: true
+  name: Administracinių vienetų ir gyvenamųjų vietovių teritorijų ribų tvarkymo planų
+    rengimo tvarkos aprašas
+  genitive: administracinių vienetų ir gyvenamųjų vietovių teritorijų ribų tvarkymo
+    planų rengimo tvarkos aprašo
+  number: 1V-80
+  adopted: '2010-02-09'
+  dokumento_id: TAR.CB4E4F90D8E7
+  unit: punktas
+  document: administracinių vienetų ir gyvenamųjų vietovių teritorijų ribų tvarkymo
+    planų rengimo tvarkos aprašas
+  docslug: teritoriju-ribu-tvarkymo-planai
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos vidaus reikalų ministro
+  issuer_nom: Lietuvos Respublikos vidaus reikalų ministerija
+- abbr: AVGVTRTA2
+  no_abbr: true
+  name: Apskrities teritoriją sudarysiančių savivaldybių sąrašo reikalavimai
+  genitive: apskrities teritoriją sudarysiančių savivaldybių sąrašo reikalavimų
+  number: 1V-80
+  adopted: '2010-02-09'
+  dokumento_id: TAR.CB4E4F90D8E7
+  unit: punktas
+  document: apskrities teritoriją sudarysiančių savivaldybių sąrašo reikalavimai
+  docslug: apskrities-savivaldybiu-sarasas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos vidaus reikalų ministro
+  issuer_nom: Lietuvos Respublikos vidaus reikalų ministerija
+- abbr: AVGVTRTA3
+  no_abbr: true
+  name: Savivaldybę sudarysiančių gyvenamųjų vietovių sąrašo reikalavimai
+  genitive: savivaldybę sudarysiančių gyvenamųjų vietovių sąrašo reikalavimų
+  number: 1V-80
+  adopted: '2010-02-09'
+  dokumento_id: TAR.CB4E4F90D8E7
+  unit: punktas
+  document: savivaldybę sudarysiančių gyvenamųjų vietovių sąrašo reikalavimai
+  docslug: savivaldybes-gyvenamuju-vietoviu-sarasas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos vidaus reikalų ministro
+  issuer_nom: Lietuvos Respublikos vidaus reikalų ministerija
+- abbr: LTŪGVPIT1
+  no_abbr: true
+  name: Leidimų teikti ūkinių gyvūnų sėklinimo paslaugas išdavimo taisyklės
+  genitive: leidimų teikti ūkinių gyvūnų sėklinimo paslaugas išdavimo taisyklių
+  number: '282'
+  adopted: '2000-10-03'
+  dokumento_id: TAR.21FF72C3961E
+  unit: punktas
+  document: leidimų teikti ūkinių gyvūnų sėklinimo paslaugas išdavimo taisyklės
+  docslug: seklinimo-paslaugos
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos žemės ūkio ministro
+  issuer_nom: Lietuvos Respublikos žemės ūkio ministerija
+- abbr: LTŪGVPIT2
+  no_abbr: true
+  name: Leidimų teikti ūkinių gyvūnų spermos, embrionų, kiaušialąsčių ėmimo, spermos
+    laikymo ir tiekimo rinkai, embrionų gamybos, kiaušialąsčių persodinimo, embrionų,
+    kiaušialąsčių saugojimo, ūkinių gyvūnų kergimo paslaugas išdavimo taisyklės
+  genitive: leidimų teikti ūkinių gyvūnų spermos, embrionų, kiaušialąsčių ėmimo, spermos
+    laikymo ir tiekimo rinkai, embrionų gamybos, kiaušialąsčių persodinimo, embrionų,
+    kiaušialąsčių saugojimo, ūkinių gyvūnų kergimo paslaugas išdavimo taisyklių
+  number: '282'
+  adopted: '2000-10-03'
+  dokumento_id: TAR.21FF72C3961E
+  unit: punktas
+  document: leidimų teikti ūkinių gyvūnų spermos embrionų kiaušialąsčių ėmimo spermos
+    laikymo ir tiekimo rinkai embrionų gamybos kiaušialąsčių persodinimo embrionų
+    kiaušialąsčių saugojimo ūkinių gyvūnų kergimo paslaugas išdavimo taisyklės
+  docslug: spermos-ir-embrionu-paslaugos
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos žemės ūkio ministro
+  issuer_nom: Lietuvos Respublikos žemės ūkio ministerija
+- abbr: LTŪGVPIT3
+  no_abbr: true
+  name: Leidimų teikti pieninių veislių gyvūnų produktyvumo tyrimų paslaugas išdavimo
+    taisyklės
+  genitive: leidimų teikti pieninių veislių gyvūnų produktyvumo tyrimų paslaugas išdavimo
+    taisyklių
+  number: '282'
+  adopted: '2000-10-03'
+  dokumento_id: TAR.21FF72C3961E
+  unit: punktas
+  document: leidimų teikti pieninių veislių gyvūnų produktyvumo tyrimų paslaugas išdavimo
+    taisyklės
+  docslug: pieniniu-veisliu-produktyvumas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos žemės ūkio ministro
+  issuer_nom: Lietuvos Respublikos žemės ūkio ministerija
+- abbr: LTŪGVPIT4
+  no_abbr: true
+  name: Leidimų teikti mėsinių veislių gyvūnų produktyvumo tyrimų paslaugas išdavimo
+    taisyklės
+  genitive: leidimų teikti mėsinių veislių gyvūnų produktyvumo tyrimų paslaugas išdavimo
+    taisyklių
+  number: '282'
+  adopted: '2000-10-03'
+  dokumento_id: TAR.21FF72C3961E
+  unit: punktas
+  document: leidimų teikti mėsinių veislių gyvūnų produktyvumo tyrimų paslaugas išdavimo
+    taisyklės
+  docslug: mesiniu-veisliu-produktyvumas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos žemės ūkio ministro
+  issuer_nom: Lietuvos Respublikos žemės ūkio ministerija
+- abbr: LTŪGVPIT5
+  no_abbr: true
+  name: Leidimų teikti ūkinių gyvūnų eksterjero vertinimo paslaugas išdavimo taisyklės
+  genitive: leidimų teikti ūkinių gyvūnų eksterjero vertinimo paslaugas išdavimo taisyklių
+  number: '282'
+  adopted: '2000-10-03'
+  dokumento_id: TAR.21FF72C3961E
+  unit: punktas
+  document: leidimų teikti ūkinių gyvūnų eksterjero vertinimo paslaugas išdavimo taisyklės
+  docslug: eksterjero-vertinimas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos žemės ūkio ministro
+  issuer_nom: Lietuvos Respublikos žemės ūkio ministerija
+- abbr: LTŪGVPIT6
+  no_abbr: true
+  name: Leidimų teikti žirgų darbingumo testavimo paslaugas išdavimo taisyklės
+  genitive: leidimų teikti žirgų darbingumo testavimo paslaugas išdavimo taisyklių
+  number: '282'
+  adopted: '2000-10-03'
+  dokumento_id: TAR.21FF72C3961E
+  unit: punktas
+  document: leidimų teikti žirgų darbingumo testavimo paslaugas išdavimo taisyklės
+  docslug: zirgu-darbingumo-testavimas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos žemės ūkio ministro
+  issuer_nom: Lietuvos Respublikos žemės ūkio ministerija
+- abbr: SVSBPPSR1
+  no_abbr: true
+  name: Savivaldybės visuomenės sveikatos biure privalomų pareigybių sąrašas
+  genitive: savivaldybės visuomenės sveikatos biure privalomų pareigybių sąrašo
+  number: V-918
+  adopted: '2007-11-15'
+  dokumento_id: TAR.7FD7531732DC
+  unit: punktas
+  document: savivaldybės visuomenės sveikatos biure privalomų pareigybių sąrašas
+  docslug: privalomos-pareigybes
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: SVSBPPSR2
+  no_abbr: true
+  name: Savivaldybės visuomenės sveikatos biuro visuomenės sveikatos specialisto,
+    vykdančio visuomenės sveikatos stebėseną, kvalifikacinių reikalavimų aprašas
+  genitive: savivaldybės visuomenės sveikatos biuro visuomenės sveikatos specialisto,
+    vykdančio visuomenės sveikatos stebėseną, kvalifikacinių reikalavimų aprašo
+  number: V-918
+  adopted: '2007-11-15'
+  dokumento_id: TAR.7FD7531732DC
+  unit: punktas
+  document: savivaldybės visuomenės sveikatos biuro visuomenės sveikatos specialisto
+    vykdančio visuomenės sveikatos stebėseną kvalifikacinių reikalavimų aprašas
+  docslug: stebesenos-specialistas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: SVSBPPSR3
+  no_abbr: true
+  name: Savivaldybės visuomenės sveikatos biuro visuomenės sveikatos specialisto,
+    vykdančio visuomenės sveikatos stiprinimą, kvalifikacinių reikalavimų aprašas
+  genitive: savivaldybės visuomenės sveikatos biuro visuomenės sveikatos specialisto,
+    vykdančio visuomenės sveikatos stiprinimą, kvalifikacinių reikalavimų aprašo
+  number: V-918
+  adopted: '2007-11-15'
+  dokumento_id: TAR.7FD7531732DC
+  unit: punktas
+  document: savivaldybės visuomenės sveikatos biuro visuomenės sveikatos specialisto
+    vykdančio visuomenės sveikatos stiprinimą kvalifikacinių reikalavimų aprašas
+  docslug: stiprinimo-specialistas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: ASPĮTŽAT1
+  no_abbr: true
+  name: Asmens sveikatos priežiūros įstaigų, teikiančių žmogaus audinių, ląstelių,
+    organų donorystės ir transplantacijos paslaugas, planinių patikrinimų atlikimo
+    taisyklės
+  genitive: asmens sveikatos priežiūros įstaigų, teikiančių žmogaus audinių, ląstelių,
+    organų donorystės ir transplantacijos paslaugas, planinių patikrinimų atlikimo
+    taisyklių
+  number: V-767
+  adopted: '2014-07-04'
+  dokumento_id: 316ce95005dd11e4b836947d492f2f50
+  unit: punktas
+  document: asmens sveikatos priežiūros įstaigų teikiančių žmogaus audinių ląstelių
+    organų donorystės ir transplantacijos paslaugas planinių patikrinimų atlikimo
+    taisyklės
+  docslug: planiniai-patikrinimai
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: ASPĮTŽAT2
+  no_abbr: true
+  name: Asmens sveikatos priežiūros įstaigų, teikiančių žmogaus audinių, ląstelių
+    ir organų donorystės ir transplantacijos paslaugas, neplaninių patikrinimų atlikimo
+    taisyklės
+  genitive: asmens sveikatos priežiūros įstaigų, teikiančių žmogaus audinių, ląstelių
+    ir organų donorystės ir transplantacijos paslaugas, neplaninių patikrinimų atlikimo
+    taisyklių
+  number: V-767
+  adopted: '2014-07-04'
+  dokumento_id: 316ce95005dd11e4b836947d492f2f50
+  unit: punktas
+  document: asmens sveikatos priežiūros įstaigų teikiančių žmogaus audinių ląstelių
+    ir organų donorystės ir transplantacijos paslaugas neplaninių patikrinimų atlikimo
+    taisyklės
+  docslug: neplaniniai-patikrinimai
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: ĮPOSSIAA1
+  no_abbr: true
+  name: Įtartinų piniginių operacijų ar sandorių sustabdymo ir informacijos apie įtartinas
+    pinigines operacijas ar sandorius pateikimo Finansinių nusikaltimų tyrimo tarnybai
+    prie Lietuvos Respublikos vidaus reikalų ministerijos tvarkos aprašas
+  genitive: įtartinų piniginių operacijų ar sandorių sustabdymo ir informacijos apie
+    įtartinas pinigines operacijas ar sandorius pateikimo Finansinių nusikaltimų tyrimo
+    tarnybai prie Lietuvos Respublikos vidaus reikalų ministerijos tvarkos aprašo
+  number: 1V-701
+  adopted: '2017-10-16'
+  dokumento_id: 143ad320b24011e7afdadfc0e4460de4
+  unit: punktas
+  document: įtartinų piniginių operacijų ar sandorių sustabdymo ir informacijos apie
+    įtartinas pinigines operacijas ar sandorius pateikimo finansinių nusikaltimų tyrimo
+    tarnybai prie lietuvos respublikos vidaus reikalų ministerijos tvarkos aprašas
+  docslug: itartinos-operacijos
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos vidaus reikalų ministro
+  issuer_nom: Lietuvos Respublikos vidaus reikalų ministerija
+- abbr: ĮPOSSIAA2
+  no_abbr: true
+  name: Informacijos apie grynųjų pinigų operacijas ar sandorius, kurių suma lygi
+    arba viršija 15 000 eurų ar ją atitinkančią sumą užsienio valiuta, pateikimo Finansinių
+    nusikaltimų tyrimo tarnybai prie Lietuvos Respublikos vidaus reikalų ministerijos
+    tvarkos aprašas
+  genitive: informacijos apie grynųjų pinigų operacijas ar sandorius, kurių suma lygi
+    arba viršija 15 000 eurų ar ją atitinkančią sumą užsienio valiuta, pateikimo Finansinių
+    nusikaltimų tyrimo tarnybai prie Lietuvos Respublikos vidaus reikalų ministerijos
+    tvarkos aprašo
+  number: 1V-701
+  adopted: '2017-10-16'
+  dokumento_id: 143ad320b24011e7afdadfc0e4460de4
+  unit: punktas
+  document: informacijos apie grynųjų pinigų operacijas ar sandorius kurių suma lygi
+    arba viršija 15 000 eurų ar ją atitinkančią sumą užsienio valiuta pateikimo finansinių
+    nusikaltimų tyrimo tarnybai prie lietuvos respublikos vidaus reikalų ministerijos
+    tvarkos aprašas
+  docslug: grynuju-pinigu-operacijos
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos vidaus reikalų ministro
+  issuer_nom: Lietuvos Respublikos vidaus reikalų ministerija
+- abbr: ADŽNPN1
+  no_abbr: true
+  name: Aukštaitijos nacionalinio parko nuostatai
+  genitive: Aukštaitijos nacionalinio parko nuostatų
+  number: '1273'
+  adopted: '1997-11-24'
+  dokumento_id: TAR.21BD4CBE4D79
+  unit: punktas
+  document: aukštaitijos nacionalinio parko nuostatai
+  docslug: aukstaitijos-nacionalinis-parkas
+- abbr: ADŽNPN2
+  no_abbr: true
+  name: Dzūkijos nacionalinio parko nuostatai
+  genitive: Dzūkijos nacionalinio parko nuostatų
+  number: '1273'
+  adopted: '1997-11-24'
+  dokumento_id: TAR.21BD4CBE4D79
+  unit: punktas
+  document: dzūkijos nacionalinio parko nuostatai
+  docslug: dzukijos-nacionalinis-parkas
+- abbr: ADŽNPN3
+  no_abbr: true
+  name: Žemaitijos nacionalinio parko nuostatai
+  genitive: Žemaitijos nacionalinio parko nuostatų
+  number: '1273'
+  adopted: '1997-11-24'
+  dokumento_id: TAR.21BD4CBE4D79
+  unit: punktas
+  document: žemaitijos nacionalinio parko nuostatai
+  docslug: zemaitijos-nacionalinis-parkas
+- abbr: SVPŠRSDA1
+  no_abbr: true
+  name: Suaugusiųjų ir vaikų pneumonijos diagnostikos ir ambulatorinio gydymo, kompensuojamo
+    iš Privalomojo sveikatos draudimo fondo biudžeto lėšų, metodika
+  genitive: suaugusiųjų ir vaikų pneumonijos diagnostikos ir ambulatorinio gydymo,
+    kompensuojamo iš Privalomojo sveikatos draudimo fondo biudžeto lėšų, metodikos
+  number: V-506
+  adopted: '2004-07-05'
+  dokumento_id: TAR.A2B68EA536B3
+  unit: punktas
+  document: suaugusiųjų ir vaikų pneumonijos diagnostikos ir ambulatorinio gydymo
+    kompensuojamo iš privalomojo sveikatos draudimo fondo biudžeto lėšų metodika
+  docslug: pneumonija
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: SVPŠRSDA2
+  no_abbr: true
+  name: Pacientų, atgaivintų po staigios mirties, diagnostikos ir ambulatorinio gydymo,
+    kompensuojamo iš Privalomojo sveikatos draudimo fondo biudžeto lėšų, metodika
+  genitive: pacientų, atgaivintų po staigios mirties, diagnostikos ir ambulatorinio
+    gydymo, kompensuojamo iš Privalomojo sveikatos draudimo fondo biudžeto lėšų, metodikos
+  number: V-506
+  adopted: '2004-07-05'
+  dokumento_id: TAR.A2B68EA536B3
+  unit: punktas
+  document: pacientų atgaivintų po staigios mirties diagnostikos ir ambulatorinio
+    gydymo kompensuojamo iš privalomojo sveikatos draudimo fondo biudžeto lėšų metodika
+  docslug: atgaivinti-po-staigios-mirties
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: SVPŠRSDA3
+  no_abbr: true
+  name: Paroksizminių tachikardijų diagnostikos ir ambulatorinio gydymo, kompensuojamo
+    iš Privalomojo sveikatos draudimo fondo biudžeto lėšų, metodika
+  genitive: paroksizminių tachikardijų diagnostikos ir ambulatorinio gydymo, kompensuojamo
+    iš Privalomojo sveikatos draudimo fondo biudžeto lėšų, metodikos
+  number: V-506
+  adopted: '2004-07-05'
+  dokumento_id: TAR.A2B68EA536B3
+  unit: punktas
+  document: paroksizminių tachikardijų diagnostikos ir ambulatorinio gydymo kompensuojamo
+    iš privalomojo sveikatos draudimo fondo biudžeto lėšų metodika
+  docslug: paroksizmines-tachikardijos
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: SVPŠRSDA4
+  no_abbr: true
+  name: Ekstrasistolijos diagnostikos ir ambulatorinio gydymo, kompensuojamo iš Privalomojo
+    sveikatos draudimo fondo biudžeto lėšų, metodika
+  genitive: ekstrasistolijos diagnostikos ir ambulatorinio gydymo, kompensuojamo iš
+    Privalomojo sveikatos draudimo fondo biudžeto lėšų, metodikos
+  number: V-506
+  adopted: '2004-07-05'
+  dokumento_id: TAR.A2B68EA536B3
+  unit: punktas
+  document: ekstrasistolijos diagnostikos ir ambulatorinio gydymo kompensuojamo iš
+    privalomojo sveikatos draudimo fondo biudžeto lėšų metodika
+  docslug: ekstrasistolija
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: SVPŠRSDA5
+  no_abbr: true
+  name: Krūtinės anginos diagnostikos ir ambulatorinio gydymo tvarkos aprašas
+  genitive: krūtinės anginos diagnostikos ir ambulatorinio gydymo tvarkos aprašo
+  number: V-506
+  adopted: '2004-07-05'
+  dokumento_id: TAR.A2B68EA536B3
+  unit: punktas
+  document: krūtinės anginos diagnostikos ir ambulatorinio gydymo tvarkos aprašas
+  docslug: krutines-angina
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: SVPŠRSDA6
+  no_abbr: true
+  name: Prieširdžių virpėjimo ir prieširdžių plazdėjimo diagnostikos ir ambulatorinio
+    gydymo tvarkos aprašas
+  genitive: prieširdžių virpėjimo ir prieširdžių plazdėjimo diagnostikos ir ambulatorinio
+    gydymo tvarkos aprašo
+  number: V-506
+  adopted: '2004-07-05'
+  dokumento_id: TAR.A2B68EA536B3
+  unit: punktas
+  document: prieširdžių virpėjimo ir prieširdžių plazdėjimo diagnostikos ir ambulatorinio
+    gydymo tvarkos aprašas
+  docslug: priesirdziu-virpejimas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: RPN1
+  no_abbr: true
+  name: Anykščių regioninio parko nuostatai
+  genitive: Anykščių regioninio parko nuostatų
+  number: '490'
+  adopted: '1999-04-29'
+  dokumento_id: TAR.47E403AE007A
+  unit: punktas
+  document: anykščių regioninio parko nuostatai
+  docslug: anyksciu-regioninis-parkas
+- abbr: RPN2
+  no_abbr: true
+  name: Asvejos regioninio parko nuostatai
+  genitive: Asvejos regioninio parko nuostatų
+  number: '490'
+  adopted: '1999-04-29'
+  dokumento_id: TAR.47E403AE007A
+  unit: punktas
+  document: asvejos regioninio parko nuostatai
+  docslug: asvejos-regioninis-parkas
+- abbr: RPN3
+  no_abbr: true
+  name: Aukštadvario regioninio parko nuostatai
+  genitive: Aukštadvario regioninio parko nuostatų
+  number: '490'
+  adopted: '1999-04-29'
+  dokumento_id: TAR.47E403AE007A
+  unit: punktas
+  document: aukštadvario regioninio parko nuostatai
+  docslug: aukstadvario-regioninis-parkas
+- abbr: RPN4
+  no_abbr: true
+  name: Biržų regioninio parko nuostatai
+  genitive: Biržų regioninio parko nuostatų
+  number: '490'
+  adopted: '1999-04-29'
+  dokumento_id: TAR.47E403AE007A
+  unit: punktas
+  document: biržų regioninio parko nuostatai
+  docslug: birzu-regioninis-parkas
+- abbr: RPN5
+  no_abbr: true
+  name: Dieveniškių istorinio regioninio parko nuostatai
+  genitive: Dieveniškių istorinio regioninio parko nuostatų
+  number: '490'
+  adopted: '1999-04-29'
+  dokumento_id: TAR.47E403AE007A
+  unit: punktas
+  document: dieveniškių istorinio regioninio parko nuostatai
+  docslug: dieveniskiu-istorinio-regioninis-parkas
+- abbr: RPN6
+  no_abbr: true
+  name: Dubysos regioninio parko nuostatai
+  genitive: Dubysos regioninio parko nuostatų
+  number: '490'
+  adopted: '1999-04-29'
+  dokumento_id: TAR.47E403AE007A
+  unit: punktas
+  document: dubysos regioninio parko nuostatai
+  docslug: dubysos-regioninis-parkas
+- abbr: RPN7
+  no_abbr: true
+  name: Gražutės regioninio parko nuostatai
+  genitive: Gražutės regioninio parko nuostatų
+  number: '490'
+  adopted: '1999-04-29'
+  dokumento_id: TAR.47E403AE007A
+  unit: punktas
+  document: gražutės regioninio parko nuostatai
+  docslug: grazutes-regioninis-parkas
+- abbr: RPN8
+  no_abbr: true
+  name: Kauno marių regioninio parko nuostatai
+  genitive: Kauno marių regioninio parko nuostatų
+  number: '490'
+  adopted: '1999-04-29'
+  dokumento_id: TAR.47E403AE007A
+  unit: punktas
+  document: kauno marių regioninio parko nuostatai
+  docslug: kauno-mariu-regioninis-parkas
+- abbr: RPN9
+  no_abbr: true
+  name: Krekenavos regioninio parko nuostatai
+  genitive: Krekenavos regioninio parko nuostatų
+  number: '490'
+  adopted: '1999-04-29'
+  dokumento_id: TAR.47E403AE007A
+  unit: punktas
+  document: krekenavos regioninio parko nuostatai
+  docslug: krekenavos-regioninis-parkas
+- abbr: RPN10
+  no_abbr: true
+  name: Kurtuvėnų regioninio parko nuostatai
+  genitive: Kurtuvėnų regioninio parko nuostatų
+  number: '490'
+  adopted: '1999-04-29'
+  dokumento_id: TAR.47E403AE007A
+  unit: punktas
+  document: kurtuvėnų regioninio parko nuostatai
+  docslug: kurtuvenu-regioninis-parkas
+- abbr: RPN11
+  no_abbr: true
+  name: Labanoro regioninio parko nuostatai
+  genitive: Labanoro regioninio parko nuostatų
+  number: '490'
+  adopted: '1999-04-29'
+  dokumento_id: TAR.47E403AE007A
+  unit: punktas
+  document: labanoro regioninio parko nuostatai
+  docslug: labanoro-regioninis-parkas
+- abbr: RPN12
+  no_abbr: true
+  name: Metelių regioninio parko nuostatai
+  genitive: Metelių regioninio parko nuostatų
+  number: '490'
+  adopted: '1999-04-29'
+  dokumento_id: TAR.47E403AE007A
+  unit: punktas
+  document: metelių regioninio parko nuostatai
+  docslug: meteliu-regioninis-parkas
+- abbr: RPN13
+  no_abbr: true
+  name: Nemuno deltos regioninio parko nuostatai
+  genitive: Nemuno deltos regioninio parko nuostatų
+  number: '490'
+  adopted: '1999-04-29'
+  dokumento_id: TAR.47E403AE007A
+  unit: punktas
+  document: nemuno deltos regioninio parko nuostatai
+  docslug: nemuno-deltos-regioninis-parkas
+- abbr: RPN14
+  no_abbr: true
+  name: Nemuno kilpų regioninio parko nuostatai
+  genitive: Nemuno kilpų regioninio parko nuostatų
+  number: '490'
+  adopted: '1999-04-29'
+  dokumento_id: TAR.47E403AE007A
+  unit: punktas
+  document: nemuno kilpų regioninio parko nuostatai
+  docslug: nemuno-kilpu-regioninis-parkas
+- abbr: RPN15
+  no_abbr: true
+  name: Neries regioninio parko nuostatai
+  genitive: Neries regioninio parko nuostatų
+  number: '490'
+  adopted: '1999-04-29'
+  dokumento_id: TAR.47E403AE007A
+  unit: punktas
+  document: neries regioninio parko nuostatai
+  docslug: neries-regioninis-parkas
+- abbr: RPN16
+  no_abbr: true
+  name: Pagramančio regioninio parko nuostatai
+  genitive: Pagramančio regioninio parko nuostatų
+  number: '490'
+  adopted: '1999-04-29'
+  dokumento_id: TAR.47E403AE007A
+  unit: punktas
+  document: pagramančio regioninio parko nuostatai
+  docslug: pagramancio-regioninis-parkas
+- abbr: RPN17
+  no_abbr: true
+  name: Pajūrio regioninio parko nuostatai
+  genitive: Pajūrio regioninio parko nuostatų
+  number: '490'
+  adopted: '1999-04-29'
+  dokumento_id: TAR.47E403AE007A
+  unit: punktas
+  document: pajūrio regioninio parko nuostatai
+  docslug: pajurio-regioninis-parkas
+- abbr: RPN18
+  no_abbr: true
+  name: Panemunių regioninio parko nuostatai
+  genitive: Panemunių regioninio parko nuostatų
+  number: '490'
+  adopted: '1999-04-29'
+  dokumento_id: TAR.47E403AE007A
+  unit: punktas
+  document: panemunių regioninio parko nuostatai
+  docslug: panemuniu-regioninis-parkas
+- abbr: RPN19
+  no_abbr: true
+  name: Rambyno regioninio parko nuostatai
+  genitive: Rambyno regioninio parko nuostatų
+  number: '490'
+  adopted: '1999-04-29'
+  dokumento_id: TAR.47E403AE007A
+  unit: punktas
+  document: rambyno regioninio parko nuostatai
+  docslug: rambyno-regioninis-parkas
+- abbr: RPN20
+  no_abbr: true
+  name: Salantų regioninio parko nuostatai
+  genitive: Salantų regioninio parko nuostatų
+  number: '490'
+  adopted: '1999-04-29'
+  dokumento_id: TAR.47E403AE007A
+  unit: punktas
+  document: salantų regioninio parko nuostatai
+  docslug: salantu-regioninis-parkas
+- abbr: RPN21
+  no_abbr: true
+  name: Sartų regioninio parko nuostatai
+  genitive: Sartų regioninio parko nuostatų
+  number: '490'
+  adopted: '1999-04-29'
+  dokumento_id: TAR.47E403AE007A
+  unit: punktas
+  document: sartų regioninio parko nuostatai
+  docslug: sartu-regioninis-parkas
+- abbr: RPN22
+  no_abbr: true
+  name: Sirvėtos regioninio parko nuostatai
+  genitive: Sirvėtos regioninio parko nuostatų
+  number: '490'
+  adopted: '1999-04-29'
+  dokumento_id: TAR.47E403AE007A
+  unit: punktas
+  document: sirvėtos regioninio parko nuostatai
+  docslug: sirvetos-regioninis-parkas
+- abbr: RPN23
+  no_abbr: true
+  name: Tytuvėnų regioninio parko nuostatai
+  genitive: Tytuvėnų regioninio parko nuostatų
+  number: '490'
+  adopted: '1999-04-29'
+  dokumento_id: TAR.47E403AE007A
+  unit: punktas
+  document: tytuvėnų regioninio parko nuostatai
+  docslug: tytuvenu-regioninis-parkas
+- abbr: RPN24
+  no_abbr: true
+  name: Varnių regioninio parko nuostatai
+  genitive: Varnių regioninio parko nuostatų
+  number: '490'
+  adopted: '1999-04-29'
+  dokumento_id: TAR.47E403AE007A
+  unit: punktas
+  document: varnių regioninio parko nuostatai
+  docslug: varniu-regioninis-parkas
+- abbr: RPN25
+  no_abbr: true
+  name: Veisiejų regioninio parko nuostatai
+  genitive: Veisiejų regioninio parko nuostatų
+  number: '490'
+  adopted: '1999-04-29'
+  dokumento_id: TAR.47E403AE007A
+  unit: punktas
+  document: veisiejų regioninio parko nuostatai
+  docslug: veisieju-regioninis-parkas
+- abbr: RPN26
+  no_abbr: true
+  name: Ventos regioninio parko nuostatai
+  genitive: Ventos regioninio parko nuostatų
+  number: '490'
+  adopted: '1999-04-29'
+  dokumento_id: TAR.47E403AE007A
+  unit: punktas
+  document: ventos regioninio parko nuostatai
+  docslug: ventos-regioninis-parkas
+- abbr: RPN27
+  no_abbr: true
+  name: Vištyčio regioninio parko nuostatai
+  genitive: Vištyčio regioninio parko nuostatų
+  number: '490'
+  adopted: '1999-04-29'
+  dokumento_id: TAR.47E403AE007A
+  unit: punktas
+  document: vištyčio regioninio parko nuostatai
+  docslug: vistycio-regioninis-parkas
+- abbr: RPN28
+  no_abbr: true
+  name: Žagarės regioninio parko nuostatai
+  genitive: Žagarės regioninio parko nuostatų
+  number: '490'
+  adopted: '1999-04-29'
+  dokumento_id: TAR.47E403AE007A
+  unit: punktas
+  document: žagarės regioninio parko nuostatai
+  docslug: zagares-regioninis-parkas
+- abbr: TPUSVIDA
+  no_abbr: true
+  name: Sunkiųjų transporto priemonių tipo patvirtinimo atsižvelgiant į išmetamųjų
+    teršalų kiekį (EURO IV ir V) tvarkos aprašas
+  genitive: sunkiųjų transporto priemonių tipo patvirtinimo atsižvelgiant į išmetamųjų
+    teršalų kiekį (EURO IV ir V) tvarkos aprašo
+  number: D1-449
+  adopted: '2006-10-09'
+  dokumento_id: TAR.88F3BB0D6722
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos aplinkos ministro
+  issuer_nom: Lietuvos Respublikos aplinkos ministerija
