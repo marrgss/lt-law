@@ -17,6 +17,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import re
+import time
 import unicodedata
 from dataclasses import dataclass, field
 
@@ -836,6 +837,52 @@ def _title_forms(title: str) -> tuple[str, str, bool]:
     return f
 
 
+def _names_act(d: dict, scope_act: dict) -> bool:
+    """An amending law's title names this act (_candidate_laws; the nightly's prefetch of recent amending texts)."""
+    gen, num = scope_act["genitive"], scope_act.get("number") or ""
+    tl, tn, amending = _title_forms(d.get("pavadinimas") or "")
+    if not amending:
+        return False
+    # "Lietuvos Respublikos energetikos įstatymo", not "... elektros energetikos įstatymo"
+    # by number only if the number isn't that of the approval law ("… kodekso patvirtinimo, įsigaliojimo
+    # ir įgyvendinimo įstatymo Nr. XII-2603 6 straipsnio pakeitimo" amends the approval law, not DK 6)
+    by_num = bool(num) and f"nr. {num.lower()} " in tl + " " and not re.search(rf"patvirtinimo[^.]{{0,80}}nr\. {re.escape(num.lower())}\b", tl)
+    if scope_act.get("adopted"):  # a resolution: numbers repeat every year, so the date must match too
+        by_num = source.names_points_act(tl, num, scope_act["adopted"], scope_act.get("kind"))
+    # by name outside quotes: „…“ is another act's title ("nutarimo Nr. 496 „Dėl … darbo kodekso įgyvendinimo“
+    # pakeitimo" amends that resolution, not DK; B42)
+    return ((f"respublikos {gen}" in tn or tn.startswith(gen)) and ("patvirtinto" in tn or f"{gen} patvirtinimo" not in tn)) or by_num
+
+
+def prefetch_amending(scope: list[dict], days: int = 90, budget_s: int = 300) -> dict:
+    """Fetch the texts of amending laws published in the last `days` that name a scope act and that we don't have, newest
+    first, before the build. Without its text a law is known by its title only and flags its whole act "Neaišku": on
+    2026-12-12 the night's fetching budget was spent before the build reached V-921, so all 169 points of the exams
+    rules were unclear for days (64 changed). Returns counts for the build log."""
+    laws = Laws()
+    laws.fetch = False
+    lo = (dt.date.today() - dt.timedelta(days=days)).isoformat()
+    recent = [(nr, d) for nr, d in laws.meta.items() if (d.get("paskelbta_tar") or "") >= lo and not source.is_ruling(d)
+              and (d.get("priimtas") or "") >= laws.TEXT_SINCE and d.get("dokumento_id")]
+    want = {}
+    for sa in scope:
+        if sa["dokumento_id"].startswith("EU."):
+            continue
+        for nr, d in recent:
+            if nr not in want and not (source.DATA / "amending" / d["dokumento_id"] / "fixed.json").exists() and _names_act(d, sa):
+                want[nr] = d
+    t0, got, failed = time.time(), [], []
+    for nr, d in sorted(want.items(), key=lambda kv: kv[1].get("paskelbta_tar") or "", reverse=True):
+        if time.time() - t0 > budget_s:
+            break
+        try:
+            source.snapshot(d["dokumento_id"], root=source.DATA / "amending", day="fixed")
+            got.append(nr)
+        except Exception as e:  # the build tries again (Laws.get), within what is left of the night's budget
+            failed.append(f"{nr}: {e}"[:120])
+    return {"missing": len(want), "fetched": len(got), "failed": failed[:10]}
+
+
 def _candidate_laws(act: Act, scope_act: dict, laws: Laws, day: str, seen: str | None = None) -> list:
     """Laws naming this act (by title) that can matter for `day`:
     - published in the year before min(S, day) or later (the consolidation may lag behind them), or
@@ -857,19 +904,7 @@ def _candidate_laws(act: Act, scope_act: dict, laws: Laws, day: str, seen: str |
             continue  # rulings: _rulings
         if born and (d.get("priimtas") or "9999") < born:
             continue
-        tl, tn, amending = _title_forms(d.get("pavadinimas") or "")
-        if not amending:
-            continue
-        # "Lietuvos Respublikos energetikos įstatymo", not "... elektros energetikos įstatymo"
-        # by number only if the number isn't that of the approval law ("… kodekso patvirtinimo, įsigaliojimo
-        # ir įgyvendinimo įstatymo Nr. XII-2603 6 straipsnio pakeitimo" amends the approval law, not DK 6)
-        by_num = bool(num) and f"nr. {num.lower()} " in tl + " " and not re.search(rf"patvirtinimo[^.]{{0,80}}nr\. {re.escape(num.lower())}\b", tl)
-        if scope_act.get("adopted"):  # a resolution: numbers repeat every year, so the date must match too
-            by_num = source.names_points_act(tl, num, scope_act["adopted"], scope_act.get("kind"))
-        # by name outside quotes: „…“ is another act's title ("nutarimo Nr. 496 „Dėl … darbo kodekso įgyvendinimo“
-        # pakeitimo" amends that resolution, not DK; B42)
-        names = ((f"respublikos {gen}" in tn or tn.startswith(gen)) and ("patvirtinto" in tn or f"{gen} patvirtinimo" not in tn)) or by_num
-        if not names:
+        if not _names_act(d, scope_act):
             continue
         pub = d.get("paskelbta_tar") or ""
         ent = d.get("isigalioja") or ""

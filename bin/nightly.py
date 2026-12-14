@@ -220,6 +220,13 @@ def main() -> None:
         except Exception as e:
             warnings.append(f"new laws not fetched: {e}")
         tick("new laws")
+        try:  # first: without its text a recent amending law flags its whole act "Neaišku" (V-921, 2026-12-12)
+            log["steps"]["amending_prefetch"] = currency.prefetch_amending(scope, budget_s=300)
+            if log["steps"]["amending_prefetch"]["failed"]:
+                warnings.append(f"amending texts not fetched before the build: {log['steps']['amending_prefetch']['failed'][:5]}")
+        except Exception as e:
+            warnings.append(f"amending texts not prefetched: {e}")
+        tick("amending texts")
         try:
             log["steps"]["law_types_backfilled"] = source.update_missing_types()
         except Exception as e:  # tried again next night
