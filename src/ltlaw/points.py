@@ -32,7 +32,7 @@ RE_PANNEX = re.compile(r"^(?P<pre>[A-ZĄČĘĖĮŠŲŪŽ][^\d]{0,80}? |(?:[A-ZĄ
 # lower case, when the header is split over several: "Energijos išteklių … / … / parengimo tvarkos aprašo 1 priedas", EIEEVSIA)
 # an older rule set's chapter: "II. SĄVOKOS, SANTRUMPOS", "XI. SIURBLINIŲ REIKALAVIMAI" (DSPĮT, ŠTTŠPĮT, EETEKT: 197 rule
 # sets); until 2026-11-11 read as the last line of the point before it, the act without chapters
-RE_RHEAD = re.compile(r"^([IVXLC]+)\.\s+(\S.{1,160})$")
+RE_RHEAD = re.compile(r"^([IVXLC]+)\.\s+(\S.{1,320})$")  # (a long chapter title in capitals: AIPŽNGLT III, 200+ letters)
 
 
 def _upperish(t: str) -> bool:
@@ -282,8 +282,12 @@ def parse_points(text: str, document: str | None = None):
                 # a note on the whole act before its title (ALKLT: "TAR pastaba. Dėl netikslaus … Nr. 530 … suvestinė
                 # redakcija nerengiama." + the act it names): shown on the act page, as for laws
                 grp = [l]
+                # (it ends where the act's own header starts: an issuer line followed by "nutarimas"/"įsakymas", a "DĖL …"
+                # title, or the stamp; a title in mixed case, "DĖL Asmens vardo …", isn't upper and was swallowed with the
+                # whole resolution, so the rules' points were read as the resolution's: AVPRATPT, 2026-12-14)
                 while i + 1 < len(lines) and not re.match(r"^(Nauja (?:(?:nutarimo|įsakymo) )?redakcija|(?:Nutarimas|Įsakymas) paskelbtas|TAR pastaba)", lines[i + 1]) \
-                        and not lines[i + 1].isupper():
+                        and not lines[i + 1].isupper() and not lines[i + 1].startswith("DĖL ") and not RE_APPROVED_DOC.match(lines[i + 1]) \
+                        and not (i + 2 < len(lines) and re.fullmatch(r"(?i)(nutarimas|įsakymas)", lines[i + 2])):
                     i += 1
                     grp.append(lines[i])
                 header_notes.append(" ".join(grp))
@@ -324,6 +328,12 @@ def parse_points(text: str, document: str | None = None):
             i += 1
             continue
         if mode == "approved":
+            if RE_RHEAD.match(l) and approved_last and not _STAMP_LINE.search(approved_last) and _roman_heading(lines, i):
+                # "I. BendrOSIOS NUOSTATOS" is the first chapter, not the title: the line before is ("Suaugusiųjų ir
+                # vaikų pneumonijos DIAGNOSTIKOS …", SVPŠRSDA1, whose document was dropped as not the one chosen)
+                main = Segment("main", approved_last)
+                mode, seg, seq, subseqs = "main", main, Sequence(), {}
+                continue  # re-read as the first chapter
             if _titleish(l) and not _heading(l):
                 main = Segment("main", l)
                 mode, seg, seq, subseqs = "main", main, Sequence(), {}
