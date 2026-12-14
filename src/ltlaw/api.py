@@ -150,7 +150,7 @@ def write_refs(write, base: str, acts: list[dict], search_items: list[list], sea
             return {"kind": "decision", "url": page, **decisions[page]}
         if page in roots:
             a = roots[page]
-            return {"act": key_of(a), "cite": a["cite"], "label": "", "title": a["name"], "url": page}
+            return {"act": key_of(a), "cite": a["cite"], "label": "", "title": a["name"], "url": page, "part": anchor or None}
         return None
 
     out: dict[str, dict[str, dict[str, list]]] = {}
@@ -165,9 +165,10 @@ def write_refs(write, base: str, acts: list[dict], search_items: list[list], sea
             out.setdefault(s["act"], {}).setdefault(s["label"], {"cites": [], "cited_by": []})["cites"].append(
                 {k: v for k, v in dict(d, from_part=s.get("part")).items() if v is not None})
         if d.get("act"):
+            basis = s.get("label") == "" and s.get("part") == "pagrindas"  # the act was adopted under this article (render)
             out.setdefault(d["act"], {}).setdefault(d["label"], {"cites": [], "cited_by": []})["cited_by"].append(
                 {k: v for k, v in dict(s, to_part=d.get("part")).items() if v is not None and k != "part"} | (
-                    {"from_part": s["part"]} if s.get("part") else {}))
+                    {"basis": True} if basis else {"from_part": s["part"]} if s.get("part") else {}))
             if d.get("label"):
                 incoming.setdefault(d["url"], {"act": d["act"], "by": []})["by"].append(s)
     for a in acts:  # every act has a file, so "nothing" is an answer and not a missing file

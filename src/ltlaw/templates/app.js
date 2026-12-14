@@ -84,13 +84,14 @@
           h.innerHTML = "<strong></strong>"; h.firstChild.textContent = title + " (" + total + ")";
           list.forEach(function (x) {
             var li = document.createElement("li"), a = document.createElement("a");
-            a.href = x.url; a.textContent = x.title && x.kind === "decision" ? x.title : (x.cite || "") + " " + (x.number || x.label || "") + (x.title ? ". " + x.title : "");
+            a.href = x.url; a.textContent = x.title && (x.kind === "decision" || x.basis) ? x.title : (x.cite || "") + " " + (x.number || x.label || "") + (x.title ? ". " + x.title : "");
             li.appendChild(a);
             ul.appendChild(li);
           });
           div.appendChild(h); div.appendChild(ul);
           if (total > list.length) say("Rodoma " + list.length + " iš " + total + ".");
         };
+        group("Priimti vadovaujantis šiuo straipsniu", d.implementing_acts, c.implementing_acts);
         group("Mini kiti teisės aktai", d.cited_by_other_acts, c.cited_by_other_acts);
         group("Mini reguliuotojo sprendimai", d.cited_by_regulator_decisions, c.cited_by_regulator_decisions);
         group("Mini kiti šio akto straipsniai", d.cited_by_same_act, c.cited_by_same_act);

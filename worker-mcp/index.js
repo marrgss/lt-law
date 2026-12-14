@@ -510,12 +510,17 @@ async function searchOne(env, { query, act, limit }, snip = true, guess = true) 
   // Fewer than 3 with every word (one article of a fee methodology happens to have all five, far apart): those first,
   // then the ones with all but one, rather than the one alone.
   let lacking = null;  // id -> the word it lacks
+  const missN = new Map();  // id -> how many of the words it lacks
   const full = ids.filter(inRange);
   if (!guessed && ((terms.length >= 3 && full.length < 3) || (terms.length === 2 && !full.length))) {
     lacking = new Map();
+    // inside one named act, also those lacking up to half the words (after the closer ones): a situation described in
+    // four words often shares only two with the article that governs it (2026-12-14 situation benchmark: the gold was
+    // missing from the first 30 in every miss)
+    const maxMiss = (range && terms.length >= 3) || terms.length >= 4 ? Math.floor(terms.length / 2) : 1;
     for (const i of new Set(textSets.flatMap((s) => [...s]))) {
       const miss = inRange(i) ? terms.filter((_, k) => !textSets[k].has(i)) : [];
-      if (miss.length === 1) lacking.set(i, miss[0]);
+      if (miss.length >= 1 && miss.length <= maxMiss) { lacking.set(i, miss[0]); missN.set(i, miss.length); }
     }
     const fullSet = new Set(full);
     ids = full.concat([...lacking.keys()]);
@@ -551,9 +556,13 @@ async function searchOne(env, { query, act, limit }, snip = true, guess = true) 
   const weight = new Map(), inTitle = new Set(titleIds);
   for (const i of ordered) {
     const k = Math.floor(i / m.items_per_file);
-    weight.set(k, (weight.get(k) || 0) + (inTitle.has(i) ? 5 : 1) + 3 * (nameOf.get(actOf(i)) || 0));
+    // an article with every word outweighs many lacking some: their blocks must be read first (2026-12-14)
+    const mn = missN.get(i) || 0;
+    weight.set(k, (weight.get(k) || 0) + ((inTitle.has(i) ? 5 : 1) + 3 * (nameOf.get(actOf(i)) || 0)) * (mn === 0 ? 20 : mn === 1 ? 4 : 1));
   }
-  const files = [...weight.entries()].sort((x, y) => y[1] - x[1]).slice(0, 8).map(([k]) => k);
+  // the blocks holding an article with every word first (a widened search must not push them out), then by weight
+  const fullBlocks = new Set(ordered.filter((i) => !missN.get(i) && !(lacking && lacking.has(i))).map((i) => Math.floor(i / m.items_per_file)));
+  const files = [...weight.entries()].sort((x, y) => fullBlocks.has(y[0]) - fullBlocks.has(x[0]) || y[1] - x[1]).slice(0, 8).map(([k]) => k);
   const blocks = await Promise.all(files.map((k) => getJSON(env, `/api/v1/items/${k}.json`)));
   const items = [], idOf = new Map();
   files.forEach((k, j) => (blocks[j] || []).forEach((it, n) => {
@@ -580,7 +589,7 @@ async function searchOne(env, { query, act, limit }, snip = true, guess = true) 
     return [qstems.filter((s) => tw.some((x) => x.startsWith(s))).length,
             3 * (nameOf.get(ak) || 0) / Math.max(1, nstems.length) + Math.log10(1 + (cited[ak] || 0)), it, closeness(tw),
             longw.filter((w) => tw.includes(w)).length];  // the very word: DK 130 "Atostoginiai" before 125 "Atostogų rūšys"
-  }).sort((x, y) => !!lacks(x[2]) - !!lacks(y[2]) || y[0] - x[0] || (y[0] > 0 && heading(y[2]) - heading(x[2])) || isAnnex(x[2]) - isAnnex(y[2]) || y[3] - x[3] || (size.get(lacks(y[2])) || 0) - (size.get(lacks(x[2])) || 0) || y[1] - x[1] || y[4] - x[4]
+  }).sort((x, y) => (missN.get(idOf.get(x[2])) || 0) - (missN.get(idOf.get(y[2])) || 0) || y[0] - x[0] || (y[0] > 0 && heading(y[2]) - heading(x[2])) || isAnnex(x[2]) - isAnnex(y[2]) || y[3] - x[3] || (size.get(lacks(y[2])) || 0) - (size.get(lacks(x[2])) || 0) || y[1] - x[1] || y[4] - x[4]
                     || (byKeyA.get(m.item_acts[y[2][0]])?.n || 0) - (byKeyA.get(m.item_acts[x[2][0]])?.n || 0))
     .map(([s, , it, c]) => [s, it, c]).slice(0, limit);  // last: the general act (more articles) before a special one
   if (!scored.length && guessed) return searchOne(env, { query, act, limit }, snip, false);
@@ -608,11 +617,12 @@ async function searchOne(env, { query, act, limit }, snip = true, guess = true) 
       const a = byKey.get(m.item_acts[it[0]]) || {};
       return { act: a.key, cite: a.cite, act_name: a.name, number: it[4], label: it[1], title: it[2], url: it[3],
                status_label: it[5], title_match: s, ...(lacking ? { lacks_word: lacks(it) } : {}),
+               ...(missN.get(idOf.get(it)) > 1 ? { lacks_words: terms.filter((_, k) => !textSets[k].has(idOf.get(it))) } : {}),
                ...(snip ? snips[j] || {} : { _words: snipWords }) };
     }),
-    more: ordered.length > items.length ? `${ordered.length} articles contain ${lacking ? "all the words or all but one" : "all the words"}; name an act to narrow` : undefined,
-    hint: lacking && full.length ? `Only ${full.length} article${full.length > 1 ? "s have" : " has"} all the words (first)${apart ? ", and they lie apart there (the law may use another term)" : ""}; then those with all but one (lacks_word). Try other wordings ("a | b").`
-      : lacking && scored.length ? "No article has all the words: these have all but one (lacks_word). Try other wordings (\"a | b\")."
+    more: ordered.length > items.length ? `${ordered.length} articles contain ${lacking ? "all the words or most of them" : "all the words"}; name an act to narrow` : undefined,
+    hint: lacking && full.length ? `Only ${full.length} article${full.length > 1 ? "s have" : " has"} all the words (first)${apart ? ", and they lie apart there (the law may use another term)" : ""}; then those lacking one word (lacks_word), then two or more (lacks_words). Try other wordings ("a | b").`
+      : lacking && scored.length ? "No article has all the words: these lack one (lacks_word), then more (lacks_words). Try other wordings (\"a | b\")."
       : lacking ? "No article has all the words or all but one: search with fewer words, the law's own terms (\"skaitiklių patikra | matavimo priemonių patikra\"), not the whole question."
       : apart ? "The words lie apart in these articles (no title or part has them all): the law may use another term. Try other wordings (\"a | b\")."
       : undefined,
@@ -673,17 +683,22 @@ export async function related(env, { act, article, n, part, limit }) {
     mine = { cites: mine.cites.filter((x) => at(x.from_part)), cited_by: mine.cited_by.filter((x) => at(x.to_part)) };
   }
   const decisions = mine.cited_by.filter((x) => x.kind === "decision").sort((x, y) => (y.adopted || "").localeCompare(x.adopted || ""));
-  const byActs = mine.cited_by.filter((x) => x.kind !== "decision");
+  // acts adopted under this article: their preamble names it as their legal basis ("Vadovaudamasi … 17 straipsnio 1 dalies
+  // 5 punktu"): the implementing rules an expert reads next (2026-12-14)
+  const basis = mine.cited_by.filter((x) => x.basis);
+  const byActs = mine.cited_by.filter((x) => x.kind !== "decision" && !x.basis);
   const other = byActs.filter((x) => x.act !== a.key), same = byActs.filter((x) => x.act === a.key);
   const cut = (xs) => xs.slice(0, limit);
   return {
     ...envelope(m), act: { key: a.key, cite: a.cite, name: a.name }, article: label || undefined, part: part || undefined,
-    cites: cut(mine.cites), cited_by_other_acts: cut(other), cited_by_same_act: cut(same), cited_by_regulator_decisions: cut(decisions),
-    counts: { cites: mine.cites.length, cited_by_other_acts: other.length, cited_by_same_act: same.length,
+    implementing_acts: cut(basis), cites: cut(mine.cites), cited_by_other_acts: cut(other), cited_by_same_act: cut(same),
+    cited_by_regulator_decisions: cut(decisions),
+    counts: { implementing_acts: basis.length, cites: mine.cites.length, cited_by_other_acts: other.length, cited_by_same_act: same.length,
               cited_by_regulator_decisions: decisions.length },
     note: "From the references the texts make with the act's name (\"Lietuvos Respublikos … įstatymo 9 straipsnio\", \"šio kodekso 52 " +
           "straipsnio\", \"Taisyklių 66 punkto\"): what is listed is cited; a reference worded otherwise (\"Įstatymo\" alone, an act not on " +
-          "this site) is not listed. Use search_law for those.",
+          "this site) is not listed. Use search_law for those. implementing_acts: acts adopted under this article (their " +
+          "preamble names it as legal basis), the rules that say how it is applied.",
   };
 }
 
@@ -1101,7 +1116,8 @@ const TOOLS = [
       "Annexes are searched too (label \"priedas-6\"): lists, forms and tables that the articles refer to.",
     inputSchema: { type: "object", properties: {
       query: { type: "string", description: "A reference or Lithuanian words (4+ letters each; all must occur; when fewer than 3 " +
-        "articles have them all, then also those with all but one, each naming the word it lacks in `lacks_word`). Up to 3 " +
+        "articles have them all, then also those with all but one (`lacks_word`) and, for 4+ words or inside a named act, those " +
+        "lacking up to half the words (`lacks_words`), after the closer ones). Up to 3 " +
         "alternative wordings separated by \"|\" are searched together: \"telefono numeris | ryšio duomenys\"" },
       act: { type: "string", description: "Optional: limit to one act (key, abbreviation or name, e.g. \"DK\")" },
       limit: { type: "integer", minimum: 1, maximum: 30, default: 10, description: "How many results, 1 to 30 (default 10)" } }, required: ["query"] } },
@@ -1140,9 +1156,10 @@ const TOOLS = [
       date: { type: "string", description: "Optional YYYY-MM-DD for all of them (as get_article's `date`)" } },
       required: ["refs"] } },
   { name: "related", run: related,
-    description: "References both ways for an article (or point, part, or a whole act): the articles it cites, and the articles of " +
-      "other acts, of the same act and the energy regulator's (VERT) decisions that cite it. E.g. which rules and decisions " +
-      "apply an article of a law. Each item has its status and URL; read them with get_articles.",
+    description: "References both ways for an article (or point, part, or a whole act): the acts adopted under it (implementing_acts: " +
+      "their preamble names it as legal basis), the articles it cites, and the articles of other acts, of the same act and the " +
+      "energy regulator's (VERT) decisions that cite it. E.g. which rules and decisions apply an article of a law. Each item has " +
+      "its status and URL; read them with get_articles.",
     inputSchema: { type: "object", properties: {
       act: { type: "string", description: "Act key, abbreviation, TAR code or name" },
       article: { type: "string", description: "Article or point number; omit for references to the act as a whole" },
@@ -1221,7 +1238,7 @@ async function rpc(env, msg) {
                        "label and the e-tar.lt link; a label other than \"Galioja šiandien\" means: check the official text. " +
                        "To research a question: search_law with two or three Lithuanian wordings; find_definition for the key terms " +
                        "(meanings differ between acts); read the hits with one get_articles call; related on the key articles for the " +
-                       "rules, laws and regulator decisions that apply or rely on them; get_act_contents for the neighbouring articles of the " +
+                       "acts adopted under them (implementing_acts) and the rules, laws and regulator decisions that apply or rely on them; get_act_contents for the neighbouring articles of the " +
                        "same chapter, which an answer often needs though the text does not cite them. The prompt research_lithuanian_law has the full recipe. " +
                        "For official statistics and other Lithuanian open data, use the Lithuanian Data Portal's own MCP server " +
                        "(https://api.dataportal.gov.lt/mcp); its legal-register documents are as published, not consolidated." });

@@ -1299,6 +1299,15 @@ class Site:
             seg = "".join(f"{slug(h.kind).replace(' ', '-')}/{h.num}/" for h in path)
             return f"{base_path}{seg}"
 
+        # the act's legal basis ("Vadovaudamasi … įstatymo 17 straipsnio 1 dalies 5 punktu"): the article it was adopted
+        # under lists it as a rule adopted under it (2026-12-14: GPMĮ 17 1 d. 5 p. did not list the business-trip rules;
+        # 30/30 such links right in a blind sample of the ontology's basedOn edges, same resolver)
+        if getattr(self, "others", None):
+            root = self.base + base_path
+            pre = [*act.main.preamble, *(l for sg in act.segments if sg.kind == "approval" for l in sg.preamble)]
+            for line in pre:
+                if re.search(r"vadovaudam|įgyvendindam|atsižvelgdam", line, re.I):
+                    self.refs += [(root + "#pagrindas", url) for *_, url in self.others.find(line) if not url.startswith(root)]
         page_list = groups(arts, 0)
         if len(page_list) == 1:
             self.page("act.html", base_path, page_title=f"{info.name}{info.paren} – aktuali redakcija {u['ins_pl']}", jsonld=None,
@@ -1543,7 +1552,8 @@ class Site:
                 "silent": cur["silent_errors"]}
 
     REL_STUB = re.compile(r'<details class="rel" hidden (data-rel-act="[^"]*" data-rel-n="[^"]*")><summary>([^<]*)</summary><div></div></details>')
-    REL_CAP = (("Mini kiti teisės aktai", 10), ("Mini reguliuotojo sprendimai", 5), ("Mini kiti šio akto straipsniai", 5))
+    REL_CAP = (("Priimti vadovaujantis šiuo straipsniu", 10), ("Mini kiti teisės aktai", 10), ("Mini reguliuotojo sprendimai", 5),
+               ("Mini kiti šio akto straipsniai", 5))
 
     def _static_rel(self, incoming: dict[str, dict]) -> list[str]:
         """What cites an article, in its page's HTML (D-067): assistants read pages without running scripts, so the list
@@ -1562,15 +1572,16 @@ class Site:
             if not m:
                 continue
             by = inc["by"]
-            groups = [[x for x in by if x.get("act") and x["act"] != inc["act"]], [x for x in by if x.get("kind") == "decision"],
-                      [x for x in by if x.get("act") == inc["act"]]]
+            basis = lambda x: x.get("label") == "" and x.get("part") == "pagrindas"  # noqa: E731  adopted under it (its preamble)
+            groups = [[x for x in by if basis(x)], [x for x in by if x.get("act") and x["act"] != inc["act"] and not basis(x)],
+                      [x for x in by if x.get("kind") == "decision"], [x for x in by if x.get("act") == inc["act"] and not basis(x)]]
             body, cut = [], False
             for (title, cap), items in zip(self.REL_CAP, groups):
                 if not items:
                     continue
                 cut = cut or len(items) > cap
                 def text(x: dict) -> str:  # a rule set's citation form may be its whole name: 160 characters at most
-                    t = x["title"] if x.get("kind") == "decision" else " ".join(
+                    t = x["title"] if x.get("kind") == "decision" or basis(x) else " ".join(
                         filter(None, [x.get("cite"), x.get("number") or x.get("label")])) + (". " + x["title"] if x.get("title") else "")
                     return t if len(t) <= 160 else t[:159].rsplit(" ", 1)[0] + " …"
                 li = "".join(f'<li><a href="{escape(x["url"])}">{escape(text(x))}</a></li>' for x in items[:cap])

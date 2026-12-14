@@ -111,7 +111,7 @@ check("an act guessed from the words but empty there: every act ('apie' names no
 r = await call("search_law", { query: "viešieji pirkimai skirstomųjų tinklų operatorius" });
 check("few articles have every word: those first, then all but one, saying which", r.results.length > 1
   && r.results.some((x) => x.lacks_word) && r.results.findIndex((x) => x.lacks_word) >= r.results.filter((x) => !x.lacks_word).length
-  && /all but one/.test(r.hint), r);
+  && /lacking one word/.test(r.hint), r);
 r = await call("search_law", { query: "energijos bendrija" });
 // (since 2026-11-03 the query names an act, the renewable-energy community status rules: their points come first)
 check("closer title words first: bendrijų before bendrieji (RfG)", (/bendrij/i.test(r.results[0].title || "") || /bendrij/i.test(r.results[0].act_name || ""))
