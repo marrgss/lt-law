@@ -45,6 +45,15 @@ def _amenders(x: dict) -> list[dict]:
             for r in n.get("refs") or [] if r.get("nr")]
 
 
+def _source(src: dict | None, st: dict) -> dict | None:
+    """Where the text comes from. A consolidation that starts after the status day, holding an article labelled current,
+    read to an agent as a contradiction (PVMĮ 71: valid from 2029-07-01, "Galioja šiandien"; 2026-12-14 answer test)."""
+    if src and st.get("state") == "current" and (src.get("consolidation_valid_from") or "") > (st.get("day") or "9999"):
+        return {**src, "note": f"The text is read from the consolidation valid from {src['consolidation_valid_from']}; this "
+                               "article's wording is the same in the text in force today, hence 'Galioja šiandien'."}
+    return src
+
+
 def _article(x: dict) -> dict:
     st = x["status"]
     refs = _amenders(x)
@@ -53,7 +62,7 @@ def _article(x: dict) -> dict:
                       for h in x.get("path") or []],
             "status": {k: st.get(k) for k in ("state", "label", "day", "label_valid_until", "reasons", "note",
                                                "future_change", "repealed_from", "applies_from") if st.get(k)},
-            "source": x.get("text"),
+            "source": _source(x.get("text"), st),
             "text": [{"anchor": b.get("anchor"), "text": b["text"]} for b in x.get("blocks") or []],
             "amended_by": sorted({r["nr"] for r in refs}),
             # the Seimas vote that adopted each amending law, where one matches (D-054 step 2; seimas.adopted_votes)

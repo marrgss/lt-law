@@ -298,7 +298,8 @@ export async function searchLaw(env, args) {
   const pre = [...new Set(fold(String(args.query || "").slice(0, 300)).split(/[^a-z]+/).filter((w) => w.length >= 4).slice(0, 12)
     .map((w) => w.slice(0, 2)))];
   for (const p of [meta(env), acts(env), getJSON(env, "/api/v1/cited.json", { keep: true }), getJSON(env, "/api/v1/topics.json", { keep: true }),
-    ...pre.flatMap((k) => [getJSON(env, `/paieska/t/${k}.json`), getJSON(env, `/api/v1/titles/${k}.json`), getJSON(env, `/api/v1/defs/${k}.json`)])])
+    ...pre.flatMap((k) => [getJSON(env, `/paieska/t/${k}.json`), getJSON(env, `/paieska/k/${k}.json`), getJSON(env, `/api/v1/titles/${k}.json`),
+                           getJSON(env, `/api/v1/defs/${k}.json`)])])
     p.catch(() => {});  // their own callers handle a failure
   const alts = String(args.query || "").split("|").map((x) => x.trim()).filter(Boolean).slice(0, 3);
   if (alts.length < 2) {
@@ -495,6 +496,12 @@ async function searchOne(env, { query, act, limit }, snip = true, guess = true) 
   const tsetsP = Promise.all(tterms.map((w) => lookup(m.titles.path, w)));
   tsetsP.catch(() => {});
   const textSets = terms.length ? await Promise.all(terms.map((w) => lookup(m.fulltext.path, w))) : [];
+  // search words written for the situations an article governs (D-068), often not in its text ("dienpinigiai" for
+  // GPMĮ 17): counted like the text's words; a result that needed them says which (via_keywords)
+  const kwSets = terms.length && m.keywords ? await Promise.all(terms.map((w) => lookup(m.keywords.path, w).catch(() => new Set()))) : [];
+  const rawSets = textSets.map((x) => new Set(x));
+  kwSets.forEach((ks, k) => { for (const i of ks) textSets[k].add(i); });
+  const viaKw = (id) => terms.filter((_, k) => !rawSets[k].has(id) && kwSets[k] && kwSets[k].has(id));
   let titleIds = [], titleAll = [];
   if (tterms.length) {
     const tsets = await tsetsP;
@@ -618,6 +625,7 @@ async function searchOne(env, { query, act, limit }, snip = true, guess = true) 
       return { act: a.key, cite: a.cite, act_name: a.name, number: it[4], label: it[1], title: it[2], url: it[3],
                status_label: it[5], title_match: s, ...(lacking ? { lacks_word: lacks(it) } : {}),
                ...(missN.get(idOf.get(it)) > 1 ? { lacks_words: terms.filter((_, k) => !textSets[k].has(idOf.get(it))) } : {}),
+               ...(viaKw(idOf.get(it)).length ? { via_keywords: viaKw(idOf.get(it)) } : {}),
                ...(snip ? snips[j] || {} : { _words: snipWords }) };
     }),
     more: ordered.length > items.length ? `${ordered.length} articles contain ${lacking ? "all the words or most of them" : "all the words"}; name an act to narrow` : undefined,

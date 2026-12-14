@@ -1262,3 +1262,17 @@ or revert the merge.
   under "Galioja šiandien" (and VPGSĮ the same clause). Later-dated variants stay as printed.
 - **Not done, and why:** "see also" links by shared terms, chapter, co-citation or text similarity were tested on the
   same commentaries: each adds 4–12 points of recall at 4–14% precision, too noisy to show.
+
+## D-068 (2026-12-14): LLM-written search words, in the search index only
+- **Why:** people and assistants name situations ("dienpinigiai", "konsignacija", "lizingas"); the law names categories
+  ("teisės aktuose nustatyto dydžio kompensacijos"). On a benchmark of 270 situations from VMI's worked examples
+  (private/eval, queries an assistant would send first), search found the governing article in the top 10 for 63–64%.
+  Search words written by an LLM for each PVMĮ and GPMĮ article, from the article's text and without seeing the
+  benchmark, raised that to 68–75% (top-1 +3–4 points); the 108-question benchmark stayed 106/108. Words from the titles
+  of citing provisions (anchor text) changed nothing.
+- **So:** scope/keywords/<act key>.json holds the words per article. The build indexes them apart (/paieska/k/) and the
+  agents' search counts them like the text's own words. A result that matched only through them carries `via_keywords`,
+  so an assistant knows the article does not literally say it. They are never shown on pages or as law text (D-007
+  stands: LLMs help with offline tooling only). Form numbers and other unverifiable specifics are dropped.
+- **Next:** the most-read acts first, each batch measured before it ships; words for an article are rewritten when its
+  text changes substantially.

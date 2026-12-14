@@ -1724,6 +1724,16 @@ class Site:
         # titles only, for the agents' search: a match in an article's title ranks first (D-028)
         titles = fulltext.write(self.out, [fulltext.stems(it[2] or "") for it in self.search_items], max_share=0.05,
                                 subdir="api/v1/titles")
+        # search words written by an LLM for the situations an article governs (D-068): their own index, so a result found
+        # only through them can say so; never shown as law text
+        kw: dict[tuple[str, str], list[str]] = {}
+        for f in sorted((SCOPE_DIR / "keywords").glob("*.json")):
+            for lab, words in json.loads(f.read_text())["articles"].items():
+                kw[(f.stem, lab)] = words
+        key_of_name = {a["name"]: a["alias"].rstrip("/").rsplit("/", 1)[-1] for a in acts}
+        kw_stems = [fulltext.stems(" ".join(kw.get((key_of_name.get(self.search_acts[it[0]][1]), it[1]), [])))
+                    for it in self.search_items]
+        kwi = fulltext.write(self.out, kw_stems, max_share=1.01, subdir="paieska/k")
         self.soft_warnings += api.write_topics(self.write, acts, SCOPE_DIR / "topics.yaml")
         api.write_site(self.write, acts, self.search_items, index["label_changes_next_30_days"],
                        {"unofficial": True, "status_day": self.day, "data_checked": checked, "notice": index["notice"],
@@ -1731,6 +1741,7 @@ class Site:
                         "register_newest_publication": index.get("register_newest_publication"),
                         "acts": len(acts), "fulltext": {"stem": fulltext.STEM, "path": "/paieska/t/", "common": self.fulltext["common"]},
                         "titles": {"path": "/api/v1/titles/", "common": titles["common"]},
+                        "keywords": {"path": "/paieska/k/", "articles": sum(1 for x in kw_stems if x), "stems": kwi["stems"]},
                         "validation": {k: v[k] for k in ("day", "compared", "text_diffs", "silent") if v and k in v} if v else None},
                        self.search_acts)
         incoming = api.write_refs(self.write, self.base, acts, self.search_items, self.search_acts, self.refs, self.decision_info)

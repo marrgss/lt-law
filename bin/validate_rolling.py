@@ -33,10 +33,13 @@ def load(name: str) -> dict:
     return d
 
 
-def pick(acts: list[dict], done: dict[str, dict], n: int) -> list[dict]:
-    """Never checked first (in scope order), then the oldest checks."""
+def pick(acts: list[dict], done: dict[str, dict], n: int, first: list[str] = ()) -> list[dict]:
+    """Never checked first, then the oldest checks; within each, the acts in `first` (e.g. the most read) first, in its
+    order, then scope order."""
     lt = [a for a in acts if not a["dokumento_id"].startswith("EU.")]  # EU acts: checked against EUR-Lex (D-037)
-    order = sorted(range(len(lt)), key=lambda i: ((done.get(lt[i]["abbr"]) or {}).get("day") or "", i))
+    rank = {abbr: k for k, abbr in enumerate(first)}
+    order = sorted(range(len(lt)), key=lambda i: ((done.get(lt[i]["abbr"]) or {}).get("day") or "",
+                                                  rank.get(lt[i]["abbr"], len(rank)), i))
     return [lt[i] for i in order[:n]]
 
 
@@ -58,10 +61,12 @@ def main() -> None:
     ap.add_argument("--acts", type=int, default=400, help="how many acts to check (default 400, ~1/7 of the scope)")
     ap.add_argument("--day", default=dt.date.today().isoformat())
     ap.add_argument("--dry-run", action="store_true", help="list the acts that would be checked, run nothing")
+    ap.add_argument("--first", help="a file of act abbreviations, one per line, to check first (e.g. the most read)")
     a = ap.parse_args()
     acts = yaml.safe_load(open(ROOT / a.scope))["acts"]
     old = {n: load(n) for n in NAMES}
-    sel = pick(acts, old["currency"]["acts"], a.acts)
+    first = [l.strip() for l in open(a.first) if l.strip()] if a.first else []
+    sel = pick(acts, old["currency"]["acts"], a.acts, first)
     never = sum(1 for x in sel if x["abbr"] not in old["currency"]["acts"])
     print(f"{len(sel)} acts: {never} never checked, {len(sel) - never} oldest "
           f"({min(((old['currency']['acts'].get(x['abbr']) or {}).get('day') or '-') for x in sel) if sel else '-'})")
