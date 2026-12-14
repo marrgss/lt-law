@@ -1525,7 +1525,7 @@ class Site:
             sc = scp["acts"].get(abbr, {})
             rows.append({"abbr": abbr, "articles": c["articles"], "text_diff": sc.get("text_diff", "–"),
                          "current_ok": c.get("current_ok", 0), "flagged": c.get("flagged", c["articles"]),
-                         "silent": c.get("silent_errors", c.get("current", 0))})  # not in force yet: all flagged, "current" are errors
+                         "silent": c.get("silent_errors", c.get("current", 0)), "day": c.get("day", cur["day"])})  # not in force yet: all flagged, "current" are errors
         bt = None
         if (vdir / "backtest_history.json").exists():
             t = json.loads((vdir / "backtest_history.json").read_text())
@@ -1536,7 +1536,9 @@ class Site:
             bt = {"period": t["period"], "situations": lt(t["totals"].get("articles", 0)), "pairs": t["totals"].get("pairs", 0),
                   "silent": wrong, "silent_pct": lt(round(100 * wrong / max(n, 1), 2)),
                   "false_pct": lt(round(100 * t["totals"].get("false_alarm", 0) / max(t["totals"].get("articles", 1), 1), 1))}
-        return {"day": cur["day"], "rows": rows, "compared": sum(r["articles"] for r in rows), "backtest": bt,
+        # rolling validation (bin/validate_rolling.py) checks a slice at a time: say the span of the checks
+        first = cur.get("first_day") or cur["day"]
+        return {"day": cur["day"], "days": cur["day"] if first == cur["day"] else f"{first}–{cur['day']}", "rows": rows, "compared": sum(r["articles"] for r in rows), "backtest": bt,
                 "text_diffs": sum(r["text_diff"] for r in rows if isinstance(r["text_diff"], int)),
                 "silent": cur["silent_errors"]}
 
@@ -1586,7 +1588,7 @@ class Site:
     def finish(self, acts: list[dict]) -> None:
         v = self._validation()
         if v:  # say what the check covered: it is run on some acts, not on every build (2026-12-13 review, R1)
-            v["acts_checked"], v["acts_total"] = (f"{n:,}".replace(",", " ") for n in (len(v["rows"]), len(acts)))
+            v["acts_checked"], v["acts_total"] = (f"{n:,}".replace(",", " ") for n in (len(v["rows"]), sum(1 for a in acts if not a.get("eu"))))  # EU acts: checked against EUR-Lex (D-037)
         groups = _area_groups(acts)
         # a resolution approving several documents in scope (D-027): /ta/<TAR>/ lists them
         by_res: dict[str, list[dict]] = {}

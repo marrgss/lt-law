@@ -24,6 +24,7 @@ from ltlaw.validate import article_text, compare  # noqa: E402
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("scope", nargs="?", default="scope/p2.yaml")
+    ap.add_argument("--out", default=None, help="directory for the result (default: validation/; bin/validate_rolling.py merges a slice)")
     ap.add_argument("--show", type=int, default=3, help="print the first N differing articles per act")
     a = ap.parse_args()
     failed = 0
@@ -70,7 +71,7 @@ def main() -> None:
             print(f"      --- {k} ours : {article_text(O[k])[:300]}")
             print(f"      --- {k} etar : {article_text(E[k])[:300]}")
         failed += not r.ok
-    out = source.VALIDATION / "scope.json"
+    out = pathlib.Path(a.out or source.VALIDATION) / "scope.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(summary, ensure_ascii=False, indent=1))
     sys.exit(1 if failed else 0)

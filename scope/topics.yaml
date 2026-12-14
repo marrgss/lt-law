@@ -94,6 +94,7 @@ topics:
   - {when: ["individual imon steig"], refs: [IĮĮ 3]}
   - {when: ["asociacij steig"], refs: [AsĮ 4, AsĮ 5]}
   - {when: ["bankrot", "nemokum proces"], refs: [JANĮ 1, JANĮ 11]}
+  - {when: ["fizin asm bankrot", "fizin asmen bankrot", "asmenin bankrot", "gyventoj bankrot"], refs: [FABĮ 1, FABĮ 4, FABĮ 6]}
   - {when: ["mazos vert pirk", "mazos vertes pirkim"], refs: [VPĮ 25]}
   - {when: ["akcinink susirink"], refs: [ABĮ 20, ABĮ 23]}
   - {when: ["kartel"], refs: [KĮ 5]}
@@ -115,6 +116,11 @@ topics:
   - {when: ["duomen saugum pazeid", "data breach"], refs: [BDAR 33, BDAR 34]}
   - {when: ["sutik tvark", "tvark sutik", "consent"], refs: [BDAR 7, BDAR 6]}
   - {when: ["vaizd steb darb", "darbuot steb", "vaizd kamer darb"], refs: [ADTAĮ 5]}
+  # 2026-12-14 (bin/search_questions misses): the law's article for words it says otherwise or among many acts
+  - {when: ["silum kain", "silum kainodar"], refs: [ŠŪĮ 32]}
+  - {when: ["pirk pardav garant", "daikt garant", "kokyb garant"], refs: [CK 6.335, CK 6.333, CK 6.338]}
+  - {when: ["peln mokesc tarif", "peln mokest tarif"], refs: [PMĮ 5]}
+  - {when: ["delspinig mokesc", "delspinig mokest"], refs: [MAĮ 96]}
   # EU everyday
   - {when: ["skrydz atsauk", "skrydz atidej", "oro kelei", "air passenger", "flight cancel"], refs: [EU04R261 5, EU04R261 7]}
   # English words agents use

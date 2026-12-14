@@ -28,6 +28,7 @@ from ltlaw.validate import article_text, norm  # noqa: E402
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("scope", nargs="?", default="scope/v1.yaml")
+    ap.add_argument("--out", default=None, help="directory for the result (default: validation/; bin/validate_rolling.py merges a slice)")
     ap.add_argument("--day", default=dt.date.today().isoformat())
     ap.add_argument("--abbr", nargs="*")
     ap.add_argument("--show", type=int, default=3)
@@ -75,7 +76,7 @@ def main() -> None:
             refs_e = {r.nr for r in t.variant_on(a.day).all_refs()} - {r.nr for r in tt.article.all_refs()}
             print(f"       {label} ({tt.origin} {tt.version_from}): e-tar extra refs {sorted(refs_e)} | diff {' '.join(d)[:220]}")
     summary["total"] = dict(total)
-    out = source.VALIDATION / "today_text.json"
+    out = pathlib.Path(a.out or source.VALIDATION) / "today_text.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(summary, ensure_ascii=False, indent=1))
     print("TOTAL", dict(total))

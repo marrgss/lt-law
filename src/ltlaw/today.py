@@ -89,6 +89,20 @@ def _issuer(scope_act: dict) -> tuple[str | None, str | None]:
     return scope_act["issuer"], ("įsakymo" if scope_act.get("kind") == "Įsakymas" else "nutarimo")
 
 
+def _faulty() -> dict[str, set[str] | None]:
+    """Official consolidations validation found faulty (scope/faulty_consolidations.yaml): suvestines_id -> the
+    articles never taken from it, or None when nothing in it is used."""
+    if "ids" not in _FAULTY:
+        import yaml
+        p = source.DATA.parent / "scope" / "faulty_consolidations.yaml"
+        d = (yaml.safe_load(p.read_text()) or {}) if p.exists() else {}
+        _FAULTY["ids"] = {k: ({str(x) for x in v["articles"]} if (v or {}).get("articles") else None) for k, v in d.items()}
+    return _FAULTY["ids"]
+
+
+_FAULTY: dict = {}
+
+
 def _suvestine_valid_on(doc: str, day: str) -> dict | None:
     """The frozen Suvestine version valid on `day`. Chosen from the compact version list
     (data/state/suvestine_scope.jsonl, from bin/compact_state.py); its text is fetched once and
@@ -97,7 +111,7 @@ def _suvestine_valid_on(doc: str, day: str) -> dict | None:
     if meta.exists():
         rows = [json.loads(l) for l in meta.open()]
         rows = [r for r in rows if r["dokumento_id"] == doc and (r["galioja_nuo"] or "")[:10] <= day
-                and (not r.get("galioja_iki") or day <= r["galioja_iki"][:10])]
+                and (not r.get("galioja_iki") or day <= r["galioja_iki"][:10]) and _faulty().get(r["suvestines_id"], ()) is not None]
         if not rows:
             return None
         rows = source.dedupe_versions(rows, "latest")  # a re-prepared range: the newer preparation (B51)
@@ -326,7 +340,7 @@ def find_today(act: Act, st: ActStatus, doc: str, scope_act: dict, laws: Laws, d
             continue
         by = {a.label: a for a in other.main.articles}
         for label in flagged:
-            if label in found or label not in by:
+            if label in found or label not in by or (origin == "Suvestine" and label in (_faulty().get(ref) or ())):
                 continue
             s = ost.articles.get(label)
             if s is None or s.state != "current":
@@ -380,7 +394,7 @@ def find_today_only(act: Act, doc: str, scope_act: dict, laws: Laws, day: str) -
         out = []
         for a in other.main.articles:
             s = ost.articles.get(a.label)
-            if a.label in stored or s is None or s.state == "repealed":
+            if a.label in stored or s is None or s.state == "repealed" or (origin == "Suvestine" and a.label in (_faulty().get(ref) or ())):
                 continue  # repealed long ago (VKĮ 22²): not an article "in force today"
             cand = a.variant_on(day)
             if s.state == "current" and (not _prepared_before_changes(cand, a.label, prepared, laws, day)

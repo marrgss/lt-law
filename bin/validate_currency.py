@@ -32,6 +32,7 @@ from ltlaw.validate import article_text, law_text, norm  # noqa: E402
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("scope", nargs="?", default="scope/p2.yaml")
+    ap.add_argument("--out", default=None, help="directory for the result (default: validation/; bin/validate_rolling.py merges a slice)")
     ap.add_argument("--day", default=dt.date.today().isoformat())
     ap.add_argument("--show", type=int, default=5)
     a = ap.parse_args()
@@ -129,7 +130,7 @@ def main() -> None:
             print(f"      SILENT {k}: refs {refs[-6:]}")
     summary["silent_errors"] = silent_total
     summary["unverified"] = unverified
-    out = source.VALIDATION / "currency.json"
+    out = pathlib.Path(a.out or source.VALIDATION) / "currency.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(summary, ensure_ascii=False, indent=1))
     sys.exit(1 if silent_total or unverified else 0)

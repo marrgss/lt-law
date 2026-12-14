@@ -1,0 +1,12 @@
+# Official consolidations (open data's Suvestine table) found faulty by validation (bin/validate_today_text.py vs
+# e-tar): never used as today's text or today's annexes. The register later replaced them on e-tar, but the open data
+# still serve the first preparation. Key: suvestines_id. Add only after reading the difference (D-002: the text is
+# never edited; a faulty source is skipped and the article keeps its honest label).
+mIafBbHJdn:
+  act: TPĮ (TAR.26B563184529)
+  valid: 2026-07-15..2026-12-31
+  found: 2026-12-14
+  why: >-
+    23 str. 8 d. and 31 str. 5 d. already read "TPS „Vartai“", which XV-825 brings in only from 2027-01-01, with no
+    note naming it; e-tar's version for the same days (QqYGTDDrsH) has the old system names
+  articles: [23, 31]  # the other 17 articles taken from it match e-tar

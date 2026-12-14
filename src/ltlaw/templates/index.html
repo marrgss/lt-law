@@ -28,7 +28,7 @@
 
 <h2>Kaip tikriname</h2>
 {% if validation %}
-<p>Paskutinis patikrinimas {{ validation.day }} ({{ validation.acts_checked }} iš {{ validation.acts_total }} svetainės teisės aktų; kiti dar netikrinti):</p>
+<p>Patikrinta {{ validation.days }} ({{ validation.acts_checked }} iš {{ validation.acts_total }} svetainės Lietuvos teisės aktų; kiti dar netikrinti):</p>
 <ul>
   <li><strong>{{ validation.compared }}</strong> straipsnių palyginta su e-tar.lt tos pačios redakcijos tekstu – <strong>{{ validation.text_diffs }}</strong> skirtumų.</li>
   <li>Žymos „Galioja šiandien“ palygintos su e-tar.lt šiandien galiojančiu tekstu – <strong>{{ validation.silent }}</strong> klaidingų žymų.</li>

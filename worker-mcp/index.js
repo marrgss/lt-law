@@ -330,7 +330,8 @@ async function topicFirst(env, args) {
     const { topics } = (await getJSON(env, "/api/v1/topics.json", { keep: true }).catch(() => null)) || {};
     let best = null, size = 0;
     for (const t of topics || []) for (const w of t.when)
-      if (w.length > size && w.every((st) => words.some((x) => x.startsWith(st)))) { best = t; size = w.length; }
+      // a stem under 3 letters is a whole word ("be draud": "be draudimo"), else "bendrijos" was "be" (2026-12-14)
+      if (w.length > size && w.every((st) => words.some((x) => (st.length < 3 ? x === st : x.startsWith(st))))) { best = t; size = w.length; }
     if (!best) return [];
     const found = (await Promise.all(best.refs.slice(0, 3).map(([act, n]) => getArticle(env, { act, article: n })))).filter((r) => !r.error);
     const all = await acts(env), byKey = new Map(all.map((a) => [a.key, a]));
@@ -407,17 +408,29 @@ async function searchOne(env, { query, act, limit }, snip = true, guess = true) 
     const ranked = all.map((a) => [hits(a), a]).sort((x, y) => y[0].length - x[0].length || (cited[y[1].key] || 0) - (cited[x[1].key] || 0));
     const whole = (h, a) => fold(a.name || "").split(/[^a-z]+/).filter((x) => x.length >= 4 && !generic.has(stemOf(x)) && !NAME_STOP.has(x))
       .every((x) => h.some((st) => x.startsWith(st)));
-    let [best, second] = ranked;
-    if (best && second && second[0].length === best[0].length) {
-      const c1 = cited[best[1].key] || 0, c2 = cited[second[1].key] || 0;
-      if ((c1 >= 10 && c1 >= 5 * c2) || (whole(...best) && !whole(...second))) second = null;
-      else if (whole(...second) && !whole(...best)) [best, second] = [second, null];
-    }
     // a narrow act whose long name happens to hold the words is no guess (the clauses of data processing contracts for
     // "asmens duomenų tvarkymas", the producers' reporting rules for "gaminantis vartotojas"): only a name that is the
     // query, or an act other acts cite
     const wholeName = (h, a) => fold(a.name || "").split(/[^a-z]+/).filter((x) => x.length >= 4 && !generic.has(stemOf(x)) && !NAME_STOP.has(x))
       .filter((x) => !h.some((st) => x.startsWith(st))).length <= 1;
+    const phrase = (h, a) => { const nw = fold(a.name || "").split(/[^a-z]+/).filter(Boolean);
+      return nw.some((x, i) => h.every((st, k) => (nw[i + k] || "").startsWith(st))); };
+    let [best, second] = ranked;
+    if (best && second && second[0].length === best[0].length) {
+      const c1 = cited[best[1].key] || 0, c2 = cited[second[1].key] || 0;
+      // a directive binds the State, not people: between it and the Lithuanian law of the same name, the law ("viešųjų
+      // pirkimų būdai": VPĮ, not Directive 2014/24/EU, 2026-12-14)
+      const directive = (a) => /^direktyva\b/.test(fold(a.name || ""));
+      if ((c1 >= 10 && c1 >= 5 * c2) || (whole(...best) && !whole(...second))) second = null;
+      else if (whole(...second) && !whole(...best)) [best, second] = [second, null];
+      else if (whole(...best) && whole(...second) && directive(second[1]) !== directive(best[1]))
+        [best, second] = [directive(best[1]) ? second : best, null];
+      // then a name that is almost only the query's words, side by side as in the query, over a long one that holds
+      // them too: "dirbtinio intelekto sistemos" is the AI Act, not the rules on "dirbtinių vandens telkinių … sistemų";
+      // "skundas administraciniam teismui" is not the courts administration's ("teismų administracijos") (2026-12-14)
+      else if (wholeName(...best) && phrase(...best) && !wholeName(...second)) second = null;
+      else if (wholeName(...second) && phrase(...second) && !wholeName(...best)) [best, second] = [second, null];
+    }
     // then an act whose whole name is in the query, if there is one: a rule set naming "pridėtinės vertės mokesčio tarifą"
     // among much else must not end the guess at the VAT law (2026-11-04)
     if (best && !wholeName(...best) && (cited[best[1].key] || 0) < 3) {
@@ -716,13 +729,16 @@ async function definedIn(env, query, only) {
   } catch { return undefined; }
 }
 
-const genericMemo = new WeakMap();  // per acts list: stems found in more than a quarter of the acts' names
+// the words that say what kind of act it is name none: once 3,000 acts were in, "įstatymas" was in 18% of the names and
+// counted as a word of the query's, so the VAT law lost to a rule on the 0% VAT rate (2026-12-14)
+const KIND_STEMS = ["istaty", "kodeks", "taisyk", "apras", "tvark", "nuosta", "reglam", "direkt", "metodi", "lietuv", "respub", "statut"];
+const genericMemo = new WeakMap();  // per acts list: those, and stems found in more than a quarter of the acts' names
 function genericNameStems(all) {
   let g = genericMemo.get(all);
   if (!g) {
     const n = new Map();
     for (const a of all) for (const s of new Set(fold(a.name || "").split(/[^a-z]+/).filter((w) => w.length >= 4).map(stemOf))) n.set(s, (n.get(s) || 0) + 1);
-    g = new Set([...n].filter(([, c]) => c * 4 > all.length).map(([s]) => s));
+    g = new Set([...KIND_STEMS, ...[...n].filter(([, c]) => c * 4 > all.length).map(([s]) => s)]);
     genericMemo.set(all, g);
   }
   return g;
