@@ -683,6 +683,20 @@
    "acts": [
     "valstybinio socialinio draudimo įstatymas"
    ]
+  },
+  {
+   "q": "ar dienpinigiai apmokestinami gyventojų pajamų mokesčiu",
+   "acts": [
+    "gyventojų pajamų mokesčio įstatymas"
+   ],
+   "article": "17"
+  },
+  {
+   "q": "nekilnojamojo turto mokesčio tarifas",
+   "acts": [
+    "nekilnojamojo turto mokesčio įstatymas"
+   ],
+   "article": "6"
   }
  ]
 }

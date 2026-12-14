@@ -56,7 +56,9 @@ async function rest(q) {
 }
 
 if (process.argv[3]) {
-  console.log(JSON.stringify(await mcp(JSON.parse(process.argv[3])), null, 1));
+  // write, then exit once flushed: process.exit() right after console.log cut a piped answer at 64 KB (GPMĮ 17)
+  const out = JSON.stringify(await mcp(JSON.parse(process.argv[3])), null, 1) + "\n";
+  await new Promise((done) => process.stdout.write(out, done));
   process.exit(0);
 }
 

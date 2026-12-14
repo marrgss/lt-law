@@ -333,10 +333,12 @@ async function topicFirst(env, args) {
       // a stem under 3 letters is a whole word ("be draud": "be draudimo"), else "bendrijos" was "be" (2026-12-14)
       if (w.length > size && w.every((st) => words.some((x) => (st.length < 3 ? x === st : x.startsWith(st))))) { best = t; size = w.length; }
     if (!best) return [];
-    const found = (await Promise.all(best.refs.slice(0, 3).map(([act, n]) => getArticle(env, { act, article: n })))).filter((r) => !r.error);
+    const refs = best.refs.slice(0, 3);
+    const got = await Promise.all(refs.map(([act, n]) => getArticle(env, { act, article: n })));
+    const found = got.map((r, j) => [r, refs[j][2]]).filter(([r]) => !r.error);
     const all = await acts(env), byKey = new Map(all.map((a) => [a.key, a]));
-    const snips = await snippets(env, found.map((r) => [byKey.get(r.act.key), r.label, words.filter((w) => w.length >= 4)]));
-    return found.map((r, j) => ({ ...summary(r), suggested: true, ...(snips[j] || {}) }));
+    const snips = await snippets(env, found.map(([r, part]) => [byKey.get(r.act.key), r.label, words.filter((w) => w.length >= 4), part]));
+    return found.map(([r], j) => ({ ...summary(r), suggested: true, ...(snips[j] || {}) }));
   } catch { return []; }  // the ordinary results still come (a failed read fails searchOne itself, as before)
 }
 
@@ -695,11 +697,15 @@ async function snippets(env, hits) {
       if (!files.has(path)) files.set(path, getJSON(env, path));
       return files.get(path);
     };
-    return await Promise.all(hits.map(async ([a, label, words]) => {
+    return await Promise.all(hits.map(async ([a, label, words, anchor]) => {
       const stems = [...new Set((words || []).map(stemOf))];
-      if (!a || !a.chunks || !stems.length) return null;
+      if (!a || !a.chunks || (!stems.length && !anchor)) return null;
       const art = ((await load(a, label)) || {})[label];
       if (!art) return null;
+      // a topic names the part that answers it (GPMĮ 17 1 d. 5 p. for per diems: the word itself is not in it)
+      const named = anchor && (art.text || []).find((b) => b.anchor === anchor);
+      if (named) return { part: anchor, snippet: named.text.slice(0, 300).trim() + (named.text.length > 300 ? "…" : "") };
+      if (!stems.length) return null;
       // the part with the most of the words; between equals, the one with the word rarest in the article ("kontaktiniai
       // duomenys": the part with "kontaktiniai", not the first of many with "duomenys")
       const has = (art.text || []).map((b) => { const f = fold(b.text); return stems.map((s) => new RegExp("(^|[^a-z])" + s).test(f)); });

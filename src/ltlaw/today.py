@@ -346,7 +346,8 @@ def find_today(act: Act, st: ActStatus, doc: str, scope_act: dict, laws: Laws, d
             if s is None or s.state != "current":
                 continue
             cand = by[label].variant_on(day)
-            if origin != "new wording" and not _no_newer_law_in_force(stored[label], cand, label, laws, day):
+            if origin != "new wording" and not _no_newer_law_in_force(stored[label], cand, label, laws, day,
+                                                                     _rewrites_held(act, other, prepared, laws)):
                 continue  # (a new wording replaces every earlier change; later ones are assess()'s, above)
             # laws our stored text is flagged for (missing, in force) must already be in the candidate
             needed = _needed(st.articles[label].reasons) | {nr for nr, _ in act_level}
@@ -361,11 +362,22 @@ def find_today(act: Act, st: ActStatus, doc: str, scope_act: dict, laws: Laws, d
     return found
 
 
-def _no_newer_law_in_force(newer: Article, older: Article, label: str, laws: Laws, day: str) -> bool:
+def _rewrites_held(act: Act, other: Act, prepared: str | None, laws: Laws) -> set[str]:
+    """Whole-act rewrites an official consolidation holds by what it is: valid from on or after the rewrite and prepared
+    after the law was published, it IS the new wording, so its article notes name only the later changes (NTMĮ 6: the
+    2026-05-01..2030-12-31 consolidation lists XV-345, not XV-344, which rewrote the act from 2026-01-01)."""
+    if not prepared or not other.version_from:
+        return set()
+    return {nr for when, nr in act.rewrites + other.rewrites
+            if when <= other.version_from[:10] and ((laws.meta.get(nr) or {}).get("paskelbta_tar") or "9999")[:10] <= prepared[:10]}
+
+
+def _no_newer_law_in_force(newer: Article, older: Article, label: str, laws: Laws, day: str, held: set[str] = frozenset()) -> bool:
     """The newer (stored) text lists every law that touched the article. Any law it lists that the
     older text lacks must take effect for this article only after `day`; otherwise the older text
-    is missing a change already in force (e.g. an omnibus law whose title doesn't name the act)."""
-    old_refs = {r.nr for r in older.all_refs()}
+    is missing a change already in force (e.g. an omnibus law whose title doesn't name the act).
+    Laws the older text holds without naming them (`held`, a whole-act rewrite) don't count."""
+    old_refs = {r.nr for r in older.all_refs()} | held
     for r in newer.all_refs():
         if r.nr in old_refs:
             continue

@@ -1863,21 +1863,10 @@
   "GPMĮ": {
    "articles": 43,
    "silent_errors": 0,
-   "current_ok": 41,
-   "flagged": 2,
-   "false_alarms": 2,
-   "false_alarm_list": [
-    [
-     "17",
-     "unknown",
-     "X-1543: nežinoma įsigaliojimo data"
-    ],
-    [
-     "20",
-     "unknown",
-     "X-1543: nežinoma įsigaliojimo data"
-    ]
-   ],
+   "current_ok": 43,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
    "etar_version": "2026-06-11..2026-12-31",
    "day": "2026-12-14"
   },

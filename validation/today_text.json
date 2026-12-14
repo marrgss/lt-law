@@ -2,8 +2,8 @@
  "day": "2026-12-14",
  "total": {
   "flagged": 1989,
-  "found": 835,
-  "ok": 835,
+  "found": 837,
+  "ok": 837,
   "wrong": 0
  },
  "first_day": "2026-12-13",
@@ -976,8 +976,8 @@
   },
   "NTMĮ": {
    "flagged": 2,
-   "found": 0,
-   "ok": 0,
+   "found": 2,
+   "ok": 2,
    "wrong": 0,
    "day": "2026-12-14"
   },

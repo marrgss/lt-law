@@ -85,10 +85,11 @@ def write_topics(write, acts: list[dict], path: pathlib.Path) -> list[str]:
         refs = []
         for r in t["refs"]:
             abbr, _, label = r.rpartition(" ")
+            label, _, part = label.partition(":")  # "GPMĮ 17:d1-p5": the part whose text the search shows
             if abbr not in by_abbr or label not in by_abbr[abbr]["labels"]:
                 problems.append(f"topics.yaml: no {r} (for “{t['when'][0]}”)")
             else:
-                refs.append([by_abbr[abbr]["alias"].rstrip("/").rsplit("/", 1)[-1], label])
+                refs.append([by_abbr[abbr]["alias"].rstrip("/").rsplit("/", 1)[-1], label] + ([part] if part else []))
         out.append({"when": [w.split() for w in t["when"]], "refs": refs})
     write("/api/v1/topics.json", json.dumps({"topics": out}, ensure_ascii=False, separators=(",", ":")))
     return problems

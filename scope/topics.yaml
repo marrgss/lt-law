@@ -121,6 +121,8 @@ topics:
   - {when: ["pirk pardav garant", "daikt garant", "kokyb garant"], refs: [CK 6.335, CK 6.333, CK 6.338]}
   - {when: ["peln mokesc tarif", "peln mokest tarif"], refs: [PMĮ 5]}
   - {when: ["delspinig mokesc", "delspinig mokest"], refs: [MAĮ 96]}
+  # per diems are "compensations of the amount set by legal acts" (GPMĮ 17 1 d. 5 p.), the word itself is in the rules
+  - {when: ["dienpinig apmokest", "dienpinig neapmokest", "dienpinig mokest", "dienpinig mokesc", "komandiruot apmokest", "komandiruot mokesc", "komandiruot sanaud"], refs: [GPMĮ 17:d1-p5, KSAIPT 3, DIENPA 2]}
   # EU everyday
   - {when: ["skrydz atsauk", "skrydz atidej", "oro kelei", "air passenger", "flight cancel"], refs: [EU04R261 5, EU04R261 7]}
   # English words agents use

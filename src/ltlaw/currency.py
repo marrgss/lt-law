@@ -1399,6 +1399,9 @@ def assess(act: Act, scope_act: dict, laws: Laws, day: str, seen: str | None = N
                 if (rd := _unsettled(_recent_redating(law, laws, since), law, laws, S)) and law.targets_article(a.label) and \
                         any(x > since for x in law.dates_for(a.label)):
                     reasons.append(f"{r.nr}: įsigaliojimo datas keitė ar keičia {', '.join(rd)}")
+            if not dates and law is not None and (gone := ((laws.meta.get(r.nr) or {}).get("negalioja") or "")[:10]) \
+                    and gone <= S:
+                continue  # entry date unread, but the law lapsed by S, so it took effect before the text (GPMĮ 17, X-1543)
             if not dates:
                 reasons.append(f"{r.nr}: nežinoma įsigaliojimo data")
             for x in dates:
