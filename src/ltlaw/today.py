@@ -115,35 +115,7 @@ def _suvestine_valid_on(doc: str, day: str) -> dict | None:
         if not rows:
             return None
         rows = source.dedupe_versions(rows, "latest")  # a re-prepared range: the newer preparation (B51)
-        r = max(rows, key=lambda r: (r["galioja_nuo"], r.get("suv_duom_atnaujinimas") or ""))
-        path = source.DATA / "suvestine" / doc / f"{r['suvestines_id']}.json"
-        if not path.exists():
-            # texts are fetched once and kept (the state); a night with many new versions spends at most
-            # FETCH_BUDGET_S on them, the rest stays flagged until the next night (the refreshed lists, B50)
-            if _FETCH["spent"] > FETCH_BUDGET_S:
-                _FETCH["skipped"] += 1
-                return None
-            t = time.time()
-            try:
-                while True:
-                    try:
-                        got = source.query("Suvestine", f'select(suvestines_id,galioja_nuo,galioja_iki,suv_duom_atnaujinimas,tekstas_lt)'
-                                                        f'&dokumento_id="{doc}"&suvestines_id="{r["suvestines_id"]}"&limit(1)')
-                        break
-                    except urllib.error.HTTPError as e:
-                        # 429 after a few big texts, for minutes: wait within the budget (2026-11-02: all 51 skipped)
-                        if e.code != 429 or _FETCH["spent"] + time.time() - t + RATE_WAIT_S > FETCH_BUDGET_S:
-                            raise
-                        time.sleep(RATE_WAIT_S)
-            except Exception:
-                _FETCH["skipped"] += 1
-                return None  # not fetched tonight: no text from it, the article stays flagged
-            finally:
-                _FETCH["spent"] += time.time() - t
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps(got[0] if got else None, ensure_ascii=False))
-        r = json.loads(path.read_text())
-        return r if r and r.get("tekstas_lt") else None
+        return _suvestine_text(doc, max(rows, key=lambda r: (r["galioja_nuo"], r.get("suv_duom_atnaujinimas") or "")))
     path = source.DATA / "suvestine" / doc / f"valid-{day}.json"
     if not path.exists():
         r = source.fetch_suvestine_newest(doc, day)
@@ -155,6 +127,53 @@ def _suvestine_valid_on(doc: str, day: str) -> dict | None:
     if not ((r["galioja_nuo"] or "")[:10] <= day and (not r.get("galioja_iki") or day <= r["galioja_iki"][:10])):
         return None  # newest Suvestine version isn't valid today: nothing to offer
     return r
+
+
+def _suvestine_before(doc: str, before: str) -> dict | None:
+    """The last frozen Suvestine version that ended before `before`: one that cannot hold a law in force only from then
+    (FKPPĮ 10: XV-851, from 2026-04-29 and 2030-01-10, is in every version from 2026-04-29 with its 2030 wording; the
+    2024-11-01..2026-04-28 version is the text without it)."""
+    meta = source.STATE / "suvestine_scope.jsonl"
+    if not meta.exists():
+        return None
+    rows = [r for l in meta.open() if (r := json.loads(l))["dokumento_id"] == doc and r.get("galioja_iki")
+            and r["galioja_iki"][:10] < before and _faulty().get(r["suvestines_id"], ()) is not None]
+    if not rows:
+        return None
+    rows = source.dedupe_versions(rows, "latest")
+    return _suvestine_text(doc, max(rows, key=lambda r: (r["galioja_nuo"], r.get("suv_duom_atnaujinimas") or "")))
+
+
+def _suvestine_text(doc: str, r: dict) -> dict | None:
+    """Version row `r` with its text: fetched once and cached by version id (the table is frozen)."""
+    path = source.DATA / "suvestine" / doc / f"{r['suvestines_id']}.json"
+    if not path.exists():
+        # texts are fetched once and kept (the state); a night with many new versions spends at most
+        # FETCH_BUDGET_S on them, the rest stays flagged until the next night (the refreshed lists, B50)
+        if _FETCH["spent"] > FETCH_BUDGET_S:
+            _FETCH["skipped"] += 1
+            return None
+        t = time.time()
+        try:
+            while True:
+                try:
+                    got = source.query("Suvestine", f'select(suvestines_id,galioja_nuo,galioja_iki,suv_duom_atnaujinimas,tekstas_lt)'
+                                                    f'&dokumento_id="{doc}"&suvestines_id="{r["suvestines_id"]}"&limit(1)')
+                    break
+                except urllib.error.HTTPError as e:
+                    # 429 after a few big texts, for minutes: wait within the budget (2026-11-02: all 51 skipped)
+                    if e.code != 429 or _FETCH["spent"] + time.time() - t + RATE_WAIT_S > FETCH_BUDGET_S:
+                        raise
+                    time.sleep(RATE_WAIT_S)
+        except Exception:
+            _FETCH["skipped"] += 1
+            return None  # not fetched tonight: no text from it, the article stays flagged
+        finally:
+            _FETCH["spent"] += time.time() - t
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(got[0] if got else None, ensure_ascii=False))
+    r = json.loads(path.read_text())
+    return r if r and r.get("tekstas_lt") else None
 
 
 def prefetch_upcoming(doc_ids: list[str], day: str, horizon_days: int = 45, budget_s: int = 300, gap_s: float = 10) -> dict:
@@ -226,8 +245,11 @@ def _new_wordings(doc: str, scope_act: dict, laws: Laws, day: str) -> list[tuple
     out = []
     for law, d in _candidate_laws(stored, scope_act, laws, day):
         w = law.rewrite_date()
-        if not w or w > day or w <= (stored.version_from or "0000"):
+        if not w or w > day or w <= (stored.version_from or "0000") and (stored.version_from or "0000") <= day:
             continue
+        if (stored.version_from or "0000") > day and w <= ((_suvestine_valid_on(doc, day) or {}).get("galioja_nuo") or "")[:10]:
+            continue  # a stored future text: the new wording counts while no consolidation valid today is newer
+            # (VŽPSVPTT: No. 962 from 2026-12-12, the open data's newest from 2025-01-01; VVPĮT: 2025-11-07 is newer)
         p = source.DATA / "amending" / (d.get("dokumento_id") or "?") / "fixed.json"
         if not p.exists():
             continue
@@ -324,6 +346,21 @@ def _consolidated(act_level: list[tuple[str, str]], origin: str, other: Act, pre
     return out
 
 
+def _before_ahead(act: Act, st: ActStatus, flagged: list[str], doc: str, scope_act: dict, laws: Laws, day: str) -> list:
+    """For articles holding a law before it applies (currency.AHEAD) and every text we hold holding it too: the last
+    official consolidation that ended before that law first took effect, which cannot hold it (FKPPĮ 10)."""
+    nrs = {m[1] for l in flagged for r in st.articles[l].reasons if AHEAD in r and (m := re.match(r"(\S+): ", r))}
+    firsts = [min((law.all_dates | {law.default}) - {None}) for nr in nrs if (law := laws.get(nr)) and (law.all_dates or law.default)]
+    if not firsts:
+        return []
+    r = _suvestine_before(doc, min(firsts))
+    if not r:
+        return []
+    a = parse(_with_header(r), scope_act.get("document"))
+    a.prepared = r.get("suv_duom_atnaujinimas")
+    return [("Suvestine", r["suvestines_id"], a, assess(a, scope_act, laws, day), r.get("suv_duom_atnaujinimas"))]
+
+
 def find_today(act: Act, st: ActStatus, doc: str, scope_act: dict, laws: Laws, day: str) -> dict[str, TodayText]:
     """For each flagged article of `act`, today's text from another official consolidation, if any."""
     # an article uncertain because a part enters into force on a condition is left flagged: an older text can't
@@ -338,7 +375,7 @@ def find_today(act: Act, st: ActStatus, doc: str, scope_act: dict, laws: Laws, d
     stored = {a.label: a for a in act.main.articles}
     act_level = [(m[1], m[2]) for f in st.act_level_flags if (m := re.match(r"(\S+) \(galioja nuo (\d{4}-\d{2}-\d{2})\)", f))]
     found: dict[str, TodayText] = {}
-    for origin, ref, other, ost, prepared in candidates_for(doc, scope_act, laws, day):
+    for origin, ref, other, ost, prepared in candidates_for(doc, scope_act, laws, day) + _before_ahead(act, st, flagged, doc, scope_act, laws, day):
         if _stale_for_today(act, other, prepared, laws, day):
             continue
         by = {a.label: a for a in other.main.articles}

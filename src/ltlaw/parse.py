@@ -304,11 +304,13 @@ def html_to_text(raw: str) -> str:
     raw = re.sub(r'<(a|span)[^>]*data-cfemail="([0-9a-fA-F]+)"[^>]*>.*?</\1>', lambda m: _cf_email(m.group(2)), raw, flags=re.S)
     raw = re.sub(r'<a[^>]*href="/cdn-cgi/l/email-protection#([0-9a-fA-F]+)"[^>]*>.*?</a>', lambda m: _cf_email(m.group(1)), raw, flags=re.S)
     # an empty superscript ("158<sup>1</sup>.<sup> </sup>", JARN; "6<sup>5</sup>.<sup>&nbsp;</sup>", EĮPTA)
-    raw = re.sub(r"<sup[^>]*>(?:\s|&nbsp;|&#160;|\xa0)*</sup>", " ", raw, flags=re.I)
+    # (also wrapping a span: "22<sup>1</sup><sup><span lang="LT"> </span></sup>.", TDGA, so "22-1 ." below)
+    raw = re.sub(r"<sup[^>]*>(?:\s|&nbsp;|&#160;|\xa0|<span[^>]*>|</span>)*</sup>", " ", raw, flags=re.I)
     raw = re.sub(r"<sup[^>]*>\s*([^<]+?)\s*</sup>", r"-\1", raw, flags=re.I)
     raw = re.sub(r"(\d-\d+)(straipsn)", r"\1 \2", raw)  # "40<sup>1</sup>straipsnis" (no space, TeisĮ on e-tar)
     raw = re.sub(r"</?(p|div|br|tr|li|h\d)[^>]*>", "\n", raw, flags=re.I)
-    return htmllib.unescape(re.sub(r"<[^>]+>", "", raw))
+    text = htmllib.unescape(re.sub(r"<[^>]+>", "", raw))
+    return re.sub(r"(?m)^([ \t]*\d+(?:-\d+)+)[ \t\xa0]+\.(?=[ \t\xa0])", r"\1.", text)  # "22-1 . Text": point 22¹
 
 
 SPACES = str.maketrans({c: " " for c in "\xa0\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u202f\u205f\u3000"})

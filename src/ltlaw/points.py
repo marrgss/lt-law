@@ -561,6 +561,17 @@ def parse_points(text: str, document: str | None = None):
                 art = last_target = dup
                 i += 1
                 continue
+            if id(art) in copies and not rest.startswith("Neteko galios") and (new_num := next((
+                    c for c in candidates(token) if c > art.num
+                    and (nxt is None or c < nxt.num) and not any(x.num == c for x in seg.articles)), None)) is not None:
+                # a point new in that run, between two printed again (RŽNTKŽŠA III's 28¹–28⁵, "28-1." as e-tar writes
+                # it): a point of its own, and the run goes on after it
+                art = last_target = Article(new_num, "", [Block("part", new_num.label(), l)], path=list(stack))
+                seg.articles.append(art)
+                copies.add(id(art))
+                subseqs = {}
+                i += 1
+                continue
             if prev is not None and not rest.startswith("Neteko galios") and \
                     all(c < prev.num for c in candidates(token)) and art is not None:
                 # numbering going back inside a point: a table's notes ("1. Skaičiuojama …" under STR 2.02.12 54's

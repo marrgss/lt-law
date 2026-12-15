@@ -382,3 +382,14 @@ def test_a_chapter_added_with_its_points_numbered_again_keeps_them_as_copies(): 
     assert not by["8"].duplicates and by["9"].blocks[0].text == "9. Devintas."
     plain = parse(head + body + "\nLITERATŪRA\n1. Autorius A. Knyga.\n2. Autorius B. Kita knyga.\n").main
     assert all(not a.duplicates for a in plain.articles if a.label != "1")
+
+
+def test_a_new_point_inside_a_run_printed_again_is_a_point():  # RŽNTKŽŠA III 28¹–28⁵ as e-tar writes them ("28-1.")
+    head = KET.split("5. Penktas.")[0]
+    added = ("III SKYRIUS\nPRIDĖTAS SKYRIUS\n5. Naujas penktas.\n6. Naujas šeštas.\n6-1. Visai naujas.\n7. Naujas septintas.\n"
+             "Papildyta skyriumi:\nNr. 2, 2020-01-08, paskelbta TAR 2020-01-09, i. k. 2020-00271\n")
+    main = parse(head + "\n".join(f"{n}. Punktas {n}." for n in range(5, 9)) + "\n" + added).main
+    by = {a.label: a for a in main.articles}
+    assert by["6-1"].blocks[0].text == "6-1. Visai naujas." and not by["6-1"].duplicates
+    assert by["7"].duplicates[0].blocks[0].text == "7. Naujas septintas."
+    assert [b.text for b in by["6"].duplicates[0].blocks] == ["6. Naujas šeštas."]

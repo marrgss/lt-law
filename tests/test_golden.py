@@ -205,3 +205,10 @@ def test_rules_of_points_whose_stamp_lacks_patvirtinta():  # IAVPNPKA (1-52), TA
         assert a.main.title == "INFORMACIJOS TEIKIMO TVARKOS APRAŠAS" and len(a.main.articles) == 9
     # an order that approves nothing attached is not read so
     assert parse("\n".join(head[:5] + ["1. Nustatau tvarką.", "Energetikos ministras Vardenis Pavardenis"] + points)).main.title != "INFORMACIJOS TEIKIMO TVARKOS APRAŠAS"
+
+
+def test_etar_html_empty_superscript_wrapping_a_span():  # TDGA 22¹ on e-tar, 2026-12-15: read into 22, a false SILENT
+    from ltlaw.parse import html_to_text
+    raw = ('<p><span lang="LT">22</span><span lang="LT">. Visais atvejais.</span></p>'
+           '<p><span lang="LT">22<sup>1</sup></span><sup><span lang="LT"> </span></sup><span lang="LT">. Trumpesnis.</span></p>')
+    assert [l.strip() for l in html_to_text(raw).splitlines() if l.strip()] == ["22. Visais atvejais.", "22-1. Trumpesnis."]
