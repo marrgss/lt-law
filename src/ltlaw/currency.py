@@ -153,6 +153,17 @@ class AmendingLaw:
         owns = [o for o, toks in self.targets.items() if any(_matches(t, label) for t in toks)]
         return any(o in self.conditional for o in owns) or (not owns and bool(self.conditional) and not self.targets)
 
+    def dated_whole(self, label: str) -> bool:
+        """Whether this law names article `label` and dates each of its own articles that change it as a whole: no
+        part dated apart, none left out of the general date without a date of its own (XV-441 8 str.: only its
+        1 dalis from 2027-11-01, so VAĮ 19 2 d. is not dated by it)."""
+        owns = [o for o, toks in self.targets.items() if any(_matches(t, label) for t in toks)]
+        # an item that only repeals it dates its end, not its text: D1-97 adds STR 2.06.04 107⁴–107¹⁰ (a range we don't
+        # spell out) from 2026-06-02 and repeals 107⁵ from 2029-01-01
+        repeals = any(re.search(r"netekusi\w* galios", (self.item_lead.get(o) or [""])[0]) for o in owns)
+        return bool(owns) and not self.unresolved and not repeals and all(
+            o not in self.partial and (o in self.whole or o not in self.exceptions) for o in owns)
+
     def targets_article(self, label: str) -> bool:
         """Also true for sibling articles (21¹ vs 21²): flattened superscripts in amending-law headings
         ("113" for 11³) are ambiguous, and an error there must not make an article look current."""
@@ -1271,6 +1282,14 @@ def _outdated_reason(items: list[tuple[str, str, str]], kinds: dict | None = Non
     return f"Galioja jį keičiantys teisės aktai {listed}, kurių šiame tekste dar nėra"
 
 
+RE_ADDED_WHOLE = re.compile(r"^Papildyta (?:nauju )?(?:punktu|straipsniu)\b")
+AHEAD = "šio pakeitimo nuostatos jau įrašytos į tekstą, nors čia jos taikomos tik nuo"  # (today.find_today)
+
+
+def _unit_word(act: Act) -> str:
+    return "punktas" if getattr(act, "unit", "") == "punktas" else "straipsnis"
+
+
 def assess(act: Act, scope_act: dict, laws: Laws, day: str, seen: str | None = None) -> ActStatus:
     S, T = act.version_from or "0000-00-00", act.version_to
     state = "future" if S > day else ("past" if T and T < day else "current")
@@ -1400,6 +1419,9 @@ def assess(act: Act, scope_act: dict, laws: Laws, day: str, seen: str | None = N
                 else:  # the Court set a later official publication (KT19-N4/2025: a year later)
                     kt_later.append((eff, nr))
         own_nrs = {r.nr for n in art.notes for r in n.refs} | {r.nr for b in art.blocks for n in b.notes for r in n.refs}
+        added_by = {r.nr for n in art.notes + [n for b in art.blocks for n in b.notes]
+                    if RE_ADDED_WHOLE.match(n.label or "") for r in n.refs}  # "Papildyta punktu/straipsniu: Nr. …"
+        ahead = []  # (date, law, whole): a change the text already holds although it applies only after the text's end
         for r in refs:
             law = laws.get(r.nr)
             if law is None:
@@ -1434,6 +1456,16 @@ def assess(act: Act, scope_act: dict, laws: Laws, day: str, seen: str | None = N
                 if (rd := _unsettled(_recent_redating(law, laws, since), law, laws, S)) and law.targets_article(a.label) and \
                         any(x > since for x in law.dates_for(a.label)):
                     reasons.append(f"{r.nr}: įsigaliojimo datas keitė ar keičia {', '.join(rd)}")
+            if law is not None and dates and r.nr in own_nrs and min(dates) > (T or max(S, day)) and law.dated_whole(a.label) \
+                    and not law.conditional_for(a.label) and (r.adopted or "") < S \
+                    and not any(v.valid_from in dates for v in a.variants) \
+                    and not any(f"redakcija nuo {x}" in b.text for b in art.blocks for x in dates):
+                # the article's own notes list a law whose every date for it falls after the text's end (or after today,
+                # for an open-ended text): the consolidation applied it early (FKPPĮ 10 d. 7, XV-851 from 2030-01-10 in
+                # the text from 2026-06-30; NPPŽŪĮ 21 str. 9 d. 6 p.; STR 2.07.01 32², 319²; CPK 82, B-text-ahead).
+                # A dated wording printed beside the old one ("Papunkčio redakcija nuo 2028-01-01", JARN 13.12) is fine
+                ahead.append((min(dates), r.nr, r.nr in added_by))
+                continue
             if not dates and law is not None and (gone := ((laws.meta.get(r.nr) or {}).get("negalioja") or "")[:10]) \
                     and gone <= S:
                 continue  # entry date unread, but the law lapsed by S, so it took effect before the text (GPMĮ 17, X-1543)
@@ -1491,10 +1523,18 @@ def assess(act: Act, scope_act: dict, laws: Laws, day: str, seen: str | None = N
         reasons += note_unknown
         if a.duplicates:
             reasons.insert(0, f"šaltinio tekste šis straipsnis pateiktas {len(a.duplicates) + 1} kartus, be datų")
+        for w, nr, whole in ahead:
+            if not whole:
+                reasons.append(f"{nr}: {AHEAD} {w}")
+        ahead_on = min((w for w, _, whole in ahead if whole), default=None)
         if outdated:
             s = Status("outdated", [_outdated_reason(outdated, {nr: laws.meta.get(nr, {}).get("rusis") for _, nr, _ in outdated})])
         elif reasons:
             s = Status("unknown", list(dict.fromkeys(reasons)))  # one article may list the same law several times
+        elif ahead_on:  # added whole by a law not in force yet, printed already: it applies from that law's date
+            nrs = ", ".join(sorted({nr for w, nr, whole in ahead if whole and w == ahead_on}))
+            s = Status("pending", [f"{nrs}: šis {_unit_word(act)} įrašytas į tekstą anksčiau, nei įsigalioja ({ahead_on})"],
+                       changes_on=ahead_on, applies_from=ahead_on)
         elif pending:
             s = Status("pending", [f"keičiama nuo {min(pending)}"], changes_on=min(pending), applies_from=max(pending))
         elif st.act_level_flags:

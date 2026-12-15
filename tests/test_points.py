@@ -364,3 +364,21 @@ def test_roman_chapters_kept_despite_annexes_signers_and_mixed_styles():  # 22 r
         ("skyrius", "I", "TAIKYMO SRITIS"), ("skyrius", "II", "NUORODOS"), ("skyrius", "III", "SĄVOKOS"),
         ("skyrius", "IV", "Bendrosios nuostatos")]
     assert [b.text for b in {a.label: a for a in mixed.articles}["4"].blocks] == ["4. Punktas 4."]
+
+
+def test_a_chapter_added_with_its_points_numbered_again_keeps_them_as_copies():  # RŽNTKŽŠA III (D1-188), 2026-12-15
+    # D1-188 added chapter III with points 20–32 although chapter II still has 20–32; until 2026-12-15 III's 21–28 were
+    # read as the text of III's 20. A bibliography or a form numbered from 1 again stays text (NFSĮAT, MŪPŽSPDT).
+    head = KET.split("5. Penktas.")[0]
+    body = "\n".join(f"{n}. Punktas {n}." for n in range(5, 9))
+    added = ("III SKYRIUS\nPRIDĖTAS SKYRIUS\n5. Naujas penktas.\n5.1. jo papunktis;\n6. Naujas šeštas.\n"
+             "7. Naujas septintas.\nPapildyta skyriumi:\nNr. 2, 2020-01-08, paskelbta TAR 2020-01-09, i. k. 2020-00271\n"
+             "IV SKYRIUS\nBAIGIAMOSIOS NUOSTATOS\n9. Devintas.\n")
+    main = parse(head + body + "\n" + added).main
+    by = {a.label: a for a in main.articles}
+    assert [a.label for a in main.articles] == [str(n) for n in range(1, 10)]
+    assert [b.text for b in by["5"].duplicates[0].blocks] == ["5. Naujas penktas.", "5.1. jo papunktis;"]
+    assert by["6"].duplicates[0].blocks[0].text == "6. Naujas šeštas." and by["7"].duplicates[0].blocks[0].text == "7. Naujas septintas."
+    assert not by["8"].duplicates and by["9"].blocks[0].text == "9. Devintas."
+    plain = parse(head + body + "\nLITERATŪRA\n1. Autorius A. Knyga.\n2. Autorius B. Kita knyga.\n").main
+    assert all(not a.duplicates for a in plain.articles if a.label != "1")

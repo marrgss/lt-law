@@ -156,3 +156,65 @@ def test_backtest_survives_a_text_it_cannot_read(monkeypatch):
     assert list(out) == ["OK"] and seen == ["OK"]                  # the other act is still compared, the unchanged one isn't
     assert len(warnings) == 1 and "BAD" in warnings[0] and "TimeoutError" in warnings[0]
 
+
+
+AHEAD_LAW = """1 straipsnis. 10 straipsnio pakeitimas
+Pakeisti 10 straipsnio 7 dalį ir ją išdėstyti taip:
+„7. Naujas tekstas.“
+2 straipsnis. Įstatymo papildymas 11 straipsniu
+Papildyti Įstatymą 11 straipsniu:
+„11 straipsnis. Naujas
+Naujas straipsnis.“
+3 straipsnis. 12 straipsnio pakeitimas
+1. Pakeisti 12 straipsnio 1 dalį ir ją išdėstyti taip:
+„1. Nauja dalis.“
+2. Pakeisti 12 straipsnio 2 dalį ir ją išdėstyti taip:
+„2. Kita nauja dalis.“
+4 straipsnis. Įstatymo įsigaliojimas
+1. Šis įstatymas, išskyrus 1, 2 straipsnius ir 3 straipsnio 1 dalį, įsigalioja 2026 m. gegužės 1 d.
+2. Šio įstatymo 1, 2 straipsniai ir 3 straipsnio 1 dalis įsigalioja 2030 m. sausio 10 d.
+"""
+
+
+def _ahead_act(frm, to=None, variant=False):
+    note = "Nr. XV-851, 2026-04-23, paskelbta TAR 2026-04-28, i. k. 2026-06960"
+    return parse(f"""Suvestinė redakcija nuo {frm}{' iki ' + to if to else ''}
+LIETUVOS RESPUBLIKOS BANDOMASIS ĮSTATYMAS
+10 straipsnis. Vidaus kontrolė
+1. Sena dalis.
+7. {'Sena septinta dalis.' + chr(10) + 'Straipsnio dalies redakcija nuo 2030-01-10:' + chr(10) + '7. ' if variant else ''}Naujas tekstas.
+Straipsnio dalies pakeitimai:
+{note}
+11 straipsnis. Naujas
+Naujas straipsnis.
+Papildyta straipsniu:
+{note}
+12 straipsnis. Dalimis
+1. Nauja dalis.
+Straipsnio dalies pakeitimai:
+{note}
+2. Kita nauja dalis.
+Straipsnio dalies pakeitimai:
+{note}
+""")
+
+
+def test_a_text_holding_a_change_before_it_applies_is_not_current():
+    # FKPPĮ 10 d. 7: XV-851 from 2030-01-10, in the register's texts from 2026-04-29 on; STR 2.07.01 32²: a point added
+    # from 2026-12-31 in the text from 2026-10-28 ("Įsigalios"); XV-441 8 str.: a law dating one part of its article
+    # apart says nothing about the article's other parts (VAĮ 19), so no doubt is raised there
+    from ltlaw.currency import AHEAD, parse_amending
+
+    class OneLaw(NoLaws):
+        def __init__(self):
+            super().__init__()
+            self._cache = {"XV-851": parse_amending("XV-851", AHEAD_LAW, "2026-05-01")}
+    sa = {"genitive": "bandomojo įstatymo", "number": "IX-0"}
+    st = assess(_ahead_act("2026-06-30"), sa, OneLaw(), "2026-12-15").articles
+    assert st["10"].state == "unknown" and any(AHEAD in r and "2030-01-10" in r for r in st["10"].reasons)
+    assert st["11"].state == "pending" and st["11"].applies_from == "2030-01-10"
+    assert st["12"].state == "current"  # 3 str. 1 d. dated apart, 2 d. from the general date: not a whole dating
+    # a wording printed with its date beside the old one is fine (JARN 13.12), as is a text whose end lies after the date
+    assert assess(_ahead_act("2026-06-30", variant=True), sa, OneLaw(), "2026-12-15").articles["10"].state == "current"
+    later = assess(_ahead_act("2030-01-10"), sa, OneLaw(), "2030-02-01").articles
+    assert later["10"].state == "current" and later["11"].state == "current"

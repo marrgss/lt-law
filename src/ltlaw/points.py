@@ -40,6 +40,20 @@ def _upperish(t: str) -> bool:
     return len(letters) >= 3 and sum(c.isupper() for c in letters) / len(letters) >= 0.8
 
 
+RE_NEXT_PART = re.compile(r"^(?:[IVXLC]+ SKYRIUS|[A-ZĄČĘĖĮŠŲŪŽ]+ SKIRSNIS)\b")
+
+
+def _added_block(lines: list[str], i: int) -> bool:
+    """Whether the chapter or section around line i ends with the register's "Papildyta skyriumi/skirsniu" note: a part
+    added by an amendment, whose points may repeat numbers already used (RŽNTKŽŠA III, D1-188)."""
+    for x in lines[i + 1:i + 3000]:
+        if x.startswith(("Papildyta skyriumi", "Papildyta skirsniu")):
+            return True
+        if RE_NEXT_PART.match(x):
+            return False
+    return False
+
+
 def _roman_heading(lines: list[str], i: int) -> tuple[int, str, str] | None:
     """"II. SĄVOKOS": its number, figure and title, if the line can be an older rule set's chapter or section: in
     capitals, or a short line (no closing punctuation) a point follows ("I. bendrosios nuostatos", DSPĮT)."""
@@ -234,6 +248,7 @@ def parse_points(text: str, document: str | None = None):
     seq = Sequence()
     subseqs: dict = {}
     stray: set[int] = set()             # points printed out of place (ids): the numbering goes on from before them
+    copies: set[int] = set()            # points printed again further on (ids): a run of them may follow
     roman_top = roman_sub = 0           # older rule sets' chapters "II. SĄVOKOS" and their sections: the last numbers
     roman: set[int] = set()             # those headings (ids)
     restarting = _restarting(lines)
@@ -533,6 +548,19 @@ def parse_points(text: str, document: str | None = None):
                 last_target = art
                 i += 1
                 continue
+            if id(art) in copies and (nxt := min((x for x in seg.articles if x.num > art.num), key=lambda x: x.num,
+                                                 default=None)) is not None and nxt.num in candidates(token):
+                # the next point of a run printed again in a chapter the register marks as added (RŽNTKŽŠA: D1-188 added
+                # chapter III numbering its points 20–32 anew, beside chapter II's 20–32): kept as that point's other
+                # text, not as text of the one before it (a bibliography or a form numbered from 1 stays text)
+                dup = Article(nxt.num, rest if rest.startswith("Neteko galios") else "", [] if rest.startswith("Neteko galios")
+                              else [Block("part", nxt.label, l)], path=list(stack))
+                nxt.duplicates.append(dup)
+                copies.add(id(dup))
+                seg.warnings.append(f"point {nxt.label} printed again further on")
+                art = last_target = dup
+                i += 1
+                continue
             if prev is not None and not rest.startswith("Neteko galios") and \
                     all(c < prev.num for c in candidates(token)) and art is not None:
                 # numbering going back inside a point: a table's notes ("1. Skaičiuojama …" under STR 2.02.12 54's
@@ -548,6 +576,8 @@ def parse_points(text: str, document: str | None = None):
                 dup = Article(num, rest if rest.startswith("Neteko galios") else "", [] if rest.startswith("Neteko galios")
                               else [Block("part", num.label(), l)], path=list(stack))
                 same.duplicates.append(dup)
+                if _added_block(lines, i):
+                    copies.add(id(dup))  # its run goes on as copies too (see below)
                 seg.warnings.append(f"point {num.label()} printed again further on")
                 art = last_target = dup
                 i += 1

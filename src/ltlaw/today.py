@@ -20,7 +20,7 @@ import urllib.error
 from dataclasses import dataclass
 
 from . import source
-from .currency import ActStatus, Laws, _candidate_laws, assess
+from .currency import AHEAD, ActStatus, Laws, _candidate_laws, assess
 from .parse import Act, Article, parse
 
 
@@ -355,7 +355,8 @@ def find_today(act: Act, st: ActStatus, doc: str, scope_act: dict, laws: Laws, d
             # laws our stored text is flagged for (missing, in force) must already be in the candidate
             # (not a law whose dates were moved: the doubt is when it applies, and the candidate's own status, current,
             # already says its stage for this article hasn't come: CPK 82, XIV-2317 moved to 2027-09-01 by XV-1028)
-            needed = _needed([r for r in st.articles[label].reasons if "įsigaliojimo datas keitė" not in r]) \
+            needed = _needed([r for r in st.articles[label].reasons if "įsigaliojimo datas keitė" not in r
+                              and AHEAD not in r]) \
                 | {nr for nr, _ in act_level}
             if origin == "new wording":
                 needed.discard(ref)  # the new wording is that law's own text: it doesn't list itself
