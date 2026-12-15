@@ -1,9 +1,9 @@
 {
- "day": "2026-12-14",
+ "day": "2026-12-15",
  "total": {
-  "flagged": 2805,
-  "found": 1062,
-  "ok": 1062,
+  "flagged": 3193,
+  "found": 1109,
+  "ok": 1109,
   "wrong": 0
  },
  "first_day": "2026-12-13",
@@ -14,6 +14,13 @@
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "AAAN": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "AAPPIPGA": {
    "flagged": 1,
@@ -35,6 +42,13 @@
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-13"
+  },
+  "AATPA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "AAĮ": {
    "flagged": 12,
@@ -113,6 +127,13 @@
    "wrong": 0,
    "day": "2026-12-13"
   },
+  "AMKŽT": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "ANGIĮ": {
    "flagged": 1,
    "found": 0,
@@ -141,6 +162,13 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "APLT": {
+   "flagged": 11,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "APPDFA": {
    "flagged": 1,
    "found": 1,
@@ -155,6 +183,13 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "ASASPPTR": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "ASPNTRŠA": {
    "flagged": 52,
    "found": 50,
@@ -162,12 +197,54 @@
    "wrong": 0,
    "day": "2026-12-13"
   },
+  "ASPPKIAM": {
+   "flagged": 15,
+   "found": 15,
+   "ok": 15,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "ASPPKTAA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "ASPPĮDŪA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "ASVN": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "ASĮEUPPT": {
    "flagged": 8,
    "found": 0,
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-13"
+  },
+  "ATKPIA": {
+   "flagged": 6,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "ATVA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "ATĮ": {
    "flagged": 14,
@@ -196,6 +273,13 @@
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "AVPKT": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "AlkKĮ": {
    "flagged": 1,
@@ -253,6 +337,13 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "BFISKJLA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "BGĮKĮETT": {
    "flagged": 1,
    "found": 0,
@@ -273,6 +364,13 @@
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-13"
+  },
+  "BPANPNBA": {
+   "flagged": 3,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "BPK": {
    "flagged": 9,
@@ -295,6 +393,13 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "BVARRT": {
+   "flagged": 2,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "BVK": {
    "flagged": 2,
    "found": 0,
@@ -309,12 +414,26 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "CAVPMPPA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "CBARĮ": {
    "flagged": 2,
    "found": 0,
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "CDMEKN": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "CK": {
    "flagged": 20,
@@ -336,6 +455,20 @@
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-13"
+  },
+  "DAEAVPGT": {
+   "flagged": 2,
+   "found": 1,
+   "ok": 1,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "DAPTT": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "DAĮ": {
    "flagged": 1,
@@ -505,6 +638,13 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "EGT": {
+   "flagged": 15,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "EIRTTT": {
    "flagged": 1,
    "found": 0,
@@ -532,6 +672,13 @@
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "EPLSAFPT": {
+   "flagged": 6,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "EPĮNM": {
    "flagged": 5,
@@ -757,6 +904,13 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "GOGOSKTA": {
+   "flagged": 3,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "GPASĮDIA": {
    "flagged": 2,
    "found": 0,
@@ -764,12 +918,26 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "GPGRPSTA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "GPMĮ": {
    "flagged": 2,
    "found": 0,
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "GPNIKA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "GRĮ": {
    "flagged": 1,
@@ -946,6 +1114,13 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "IAŽŪPPST": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "IGNNMM": {
    "flagged": 1,
    "found": 0,
@@ -994,6 +1169,13 @@
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "IRLRVIFT": {
+   "flagged": 7,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "ISEVTVST": {
    "flagged": 6,
@@ -1079,6 +1261,13 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "KBVT": {
+   "flagged": 3,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "KDĮ": {
    "flagged": 4,
    "found": 2,
@@ -1107,12 +1296,40 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "KKLRVRMN": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "KKPKIFAA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "KKPLNA": {
    "flagged": 10,
    "found": 0,
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-13"
+  },
+  "KKPPVTDA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "KKSPVFT": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "KKTALKA": {
    "flagged": 1,
@@ -1127,6 +1344,13 @@
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "KKUVDAAA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "KKVĮ": {
    "flagged": 4,
@@ -1176,6 +1400,41 @@
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-13"
+  },
+  "KPAFA": {
+   "flagged": 2,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "KPDNAMPA": {
+   "flagged": 4,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "KPMPCN": {
+   "flagged": 3,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "KPOBTT": {
+   "flagged": 8,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "KPTRA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "KPadĮ": {
    "flagged": 3,
@@ -1282,12 +1541,33 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "KŽMTKTMA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "KŽĮVŽT": {
    "flagged": 2,
    "found": 0,
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "LATPIKSA": {
+   "flagged": 2,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "LBKN": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "LBĮ": {
    "flagged": 10,
@@ -1331,6 +1611,13 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "LKVVSN": {
+   "flagged": 2,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "LKĮODES2A": {
    "flagged": 1,
    "found": 0,
@@ -1352,12 +1639,26 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "LNSSĮTSA": {
+   "flagged": 19,
+   "found": 18,
+   "ok": 18,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "LOJSNOTT": {
    "flagged": 1,
    "found": 1,
    "ok": 1,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "LPKTPRN": {
+   "flagged": 2,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "LPNPIT": {
    "flagged": 3,
@@ -1380,12 +1681,26 @@
    "wrong": 0,
    "day": "2026-12-13"
   },
+  "LRJLRT": {
+   "flagged": 2,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "LROEOT": {
    "flagged": 1,
    "found": 0,
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "LRRRTN": {
+   "flagged": 2,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "LRSAN": {
    "flagged": 3,
@@ -1394,6 +1709,13 @@
    "wrong": 0,
    "day": "2026-12-13"
   },
+  "LRTPDRIN": {
+   "flagged": 11,
+   "found": 11,
+   "ok": 11,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "LRTĮ": {
    "flagged": 4,
    "found": 2,
@@ -1401,12 +1723,33 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "LRVBLSSA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "LRVVTSLA": {
+   "flagged": 4,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "LRŽŪMN": {
    "flagged": 1,
    "found": 0,
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "LTSAN": {
+   "flagged": 1,
+   "found": 1,
+   "ok": 1,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "LotĮ": {
    "flagged": 1,
@@ -1443,12 +1786,40 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "LŽŪKP2210T": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "LŽŪKP2214T": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "LŽŪKP2222T": {
    "flagged": 2,
    "found": 0,
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "LŽŪKP223T": {
+   "flagged": 2,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "LŽŪKP224T": {
+   "flagged": 2,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "LŽŪKP22T": {
    "flagged": 8,
@@ -1485,6 +1856,13 @@
    "wrong": 0,
    "day": "2026-12-13"
   },
+  "MDN": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "MGGRTKMA": {
    "flagged": 1,
    "found": 0,
@@ -1512,6 +1890,13 @@
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "MPBSPNUA": {
+   "flagged": 5,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "MPLT": {
    "flagged": 11,
@@ -1653,6 +2038,13 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "NAN": {
+   "flagged": 4,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "NBVEĮPEA": {
    "flagged": 4,
    "found": 3,
@@ -1680,6 +2072,13 @@
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "NKEN": {
+   "flagged": 3,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "NLNKA": {
    "flagged": 1,
@@ -1793,12 +2192,26 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "NTRTA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "NVIA": {
    "flagged": 1,
    "found": 0,
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-13"
+  },
+  "NVTPT": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "NVĮTR": {
    "flagged": 1,
@@ -1828,6 +2241,13 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "OPINTASA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "OSDVĮ": {
    "flagged": 2,
    "found": 2,
@@ -1835,12 +2255,40 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "OTPMPKPA": {
+   "flagged": 3,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "PAPASKRA": {
+   "flagged": 5,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "PAPSPPTA": {
+   "flagged": 5,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "PApvĮ": {
    "flagged": 18,
    "found": 16,
    "ok": 16,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "PERORIAA": {
+   "flagged": 5,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "PESGBKPA": {
    "flagged": 1,
@@ -1877,6 +2325,13 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "PKTKKSKA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "PKĮ": {
    "flagged": 14,
    "found": 11,
@@ -1890,6 +2345,13 @@
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "PLRSPA": {
+   "flagged": 10,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "PLĮ": {
    "flagged": 14,
@@ -1911,6 +2373,27 @@
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "PMNREEĮT": {
+   "flagged": 2,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "PMOASPĮA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "PMPRRA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "PMPULPKA": {
    "flagged": 2,
@@ -1940,6 +2423,13 @@
    "wrong": 0,
    "day": "2026-12-13"
   },
+  "POPSVGSA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "PPATĮ": {
    "flagged": 11,
    "found": 0,
@@ -1947,12 +2437,26 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "PPKSVVSA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "PPKĮ": {
    "flagged": 4,
    "found": 4,
    "ok": 4,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "PPNSISN": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "PPSPAVA": {
    "flagged": 1,
@@ -1975,6 +2479,13 @@
    "wrong": 0,
    "day": "2026-12-13"
   },
+  "PRPPSTAA": {
+   "flagged": 2,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "PRTGKKDA": {
    "flagged": 2,
    "found": 0,
@@ -1989,12 +2500,33 @@
    "wrong": 0,
    "day": "2026-12-13"
   },
+  "PRTPASKA": {
+   "flagged": 5,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "PRTRSKRA": {
+   "flagged": 8,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "PRĮ": {
    "flagged": 1,
    "found": 0,
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "PSDFBSVT": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "PSNDBDPA": {
    "flagged": 2,
@@ -2101,6 +2633,20 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "PĮNT": {
+   "flagged": 8,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "PŪVADPAA": {
+   "flagged": 3,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "PŪVOPPEA": {
    "flagged": 1,
    "found": 0,
@@ -2128,6 +2674,20 @@
    "ok": 14,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "PŽŪNKPGT": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "PŽŪNKPPT": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "PŽŪNKPŪT": {
    "flagged": 2,
@@ -2171,6 +2731,13 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "RPPRM": {
+   "flagged": 9,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "RPĮ": {
    "flagged": 1,
    "found": 0,
@@ -2184,6 +2751,20 @@
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "RSUCKVA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "RTPTRAA": {
+   "flagged": 2,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "RĮAMTPPA": {
    "flagged": 7,
@@ -2205,6 +2786,13 @@
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "SASPPGIA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "SASVBLAA": {
    "flagged": 3,
@@ -2276,12 +2864,33 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "SFASLPPA": {
+   "flagged": 1,
+   "found": 1,
+   "ok": 1,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "SGGTPPTR": {
+   "flagged": 12,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "SKNPVSMT": {
    "flagged": 2,
    "found": 0,
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "SKPRPTM": {
+   "flagged": 5,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "SKVLSAVA": {
    "flagged": 1,
@@ -2318,12 +2927,26 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "SMPKROKT": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "SNDĮET": {
    "flagged": 3,
    "found": 0,
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "SNVRKVDA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "SOKATSPT": {
    "flagged": 1,
@@ -2367,12 +2990,33 @@
    "wrong": 0,
    "day": "2026-12-13"
   },
+  "SRASPĮSA": {
+   "flagged": 4,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "SRFLFNRA": {
    "flagged": 2,
    "found": 0,
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "SRFLFSBA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "SSNSPT": {
+   "flagged": 5,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "SSTT": {
    "flagged": 6,
@@ -2570,6 +3214,20 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "TKRĮRA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "TKUPSVSA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "TLIPGPT": {
    "flagged": 1,
    "found": 0,
@@ -2590,6 +3248,13 @@
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "TPISN": {
+   "flagged": 4,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "TPNRA": {
    "flagged": 1,
@@ -2618,6 +3283,13 @@
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-13"
+  },
+  "TVTPAGA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "TVVSSKR": {
    "flagged": 8,
@@ -2653,6 +3325,20 @@
    "ok": 1,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "UABŽŪPGN": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "URPĮSA": {
+   "flagged": 3,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "UTPĮ": {
    "flagged": 30,
@@ -2738,6 +3424,13 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "VERTN": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "VGPVVĮST": {
    "flagged": 1,
    "found": 0,
@@ -2794,6 +3487,13 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "VLPA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "VLSVKIPT": {
    "flagged": 6,
    "found": 0,
@@ -2836,6 +3536,20 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "VPLIT": {
+   "flagged": 13,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "VPMPPĮKA": {
+   "flagged": 9,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "VPPSIPTA": {
    "flagged": 3,
    "found": 0,
@@ -2849,6 +3563,13 @@
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "VPPVGTST": {
+   "flagged": 9,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "VPRT": {
    "flagged": 1,
@@ -2885,12 +3606,26 @@
    "wrong": 0,
    "day": "2026-12-13"
   },
+  "VPŽŪMŪŽT": {
+   "flagged": 3,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "VRGDPVPM": {
    "flagged": 11,
    "found": 0,
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "VRMPSRA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "VRĮ": {
    "flagged": 1,
@@ -2899,12 +3634,40 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "VSDRFSVN": {
+   "flagged": 2,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "VSDĮ": {
    "flagged": 10,
    "found": 9,
    "ok": 9,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "VSFBSVT": {
+   "flagged": 15,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "VSFN": {
+   "flagged": 12,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "VSKŽŪMPT": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "VSNDPVAA": {
    "flagged": 5,
@@ -2969,6 +3732,13 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "VTSPPPPA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "VTĮ": {
    "flagged": 2,
    "found": 0,
@@ -3032,6 +3802,13 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "VĮŽŪDCSA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "VšĮĮ": {
    "flagged": 3,
    "found": 3,
@@ -3046,6 +3823,13 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "VŽSPVNDA": {
+   "flagged": 5,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "VŽVVĮBDA": {
    "flagged": 1,
    "found": 0,
@@ -3059,6 +3843,13 @@
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "ĮVAIAĮVT": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "ĮVESEKKT": {
    "flagged": 14,
@@ -3130,6 +3921,13 @@
    "wrong": 0,
    "day": "2026-12-14"
   },
+  "ŪAPPPPŪA": {
+   "flagged": 8,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
   "ŪGLVRJLA": {
    "flagged": 96,
    "found": 93,
@@ -3157,6 +3955,13 @@
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "ŽKKLTPAA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "ŽMNKBĮ": {
    "flagged": 2,
@@ -3234,6 +4039,20 @@
    "ok": 3,
    "wrong": 0,
    "day": "2026-12-14"
+  },
+  "ŽŪNGAABA": {
+   "flagged": 2,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "ŽŪVŪBSGA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   }
  }
 }

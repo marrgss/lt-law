@@ -213,7 +213,7 @@ function pageOfText(out, find, offset) {
   if (from === 0 && to >= blocks.length) return out;
   return { ...out, text: blocks.slice(from, to), blocks_total: blocks.length, offset: from,
            next_offset: to < blocks.length ? to : undefined,
-           note: to < blocks.length ? `blocks ${from}–${to - 1} of ${blocks.length}: next with offset=${to}, or look something up with \`find\`` : `the last blocks, ${from}–${to - 1} of ${blocks.length}` };
+           note: to < blocks.length ? `blocks ${from}–${to - 1} of ${blocks.length}: next with offset=${to}${out.chapters ? ", a chapter's own offset (chapters)" : ""}, or look something up with \`find\`` : `the last blocks, ${from}–${to - 1} of ${blocks.length}` };
 }
 
 // One part of an article ("d107" or "107"; a rule's sub-point "p8.12" or "8.12"): its block and those under it, and the

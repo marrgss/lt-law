@@ -369,3 +369,17 @@ def test_an_act_repealed_by_another_acts_provision_is_labelled_repealed():
     st2 = ActStatus("2012-12-01", "current")  # before that day: as the register says
     st2.articles = {"1": Status("current", [])}
     assert apply_register_state(st2, row, "2012-12-01", act) == (False, False) and st2.articles["1"].state == "current"
+
+
+def test_a_future_end_in_the_register_says_netenka_galios():  # STR 2.02.02:2004 from 2027-01-01, 2026-12-15
+    from ltlaw.currency import ActStatus, Status, apply_register_state
+    st = ActStatus("2026-12-15", "current")
+    st.articles = {"1": Status("current", [])}
+    assert apply_register_state(st, {"galioj_busena": "galioja", "negalioja": "2027-01-01"}, "2026-12-15") == (False, False)
+    assert st.expires == "2027-01-01" and st.articles["1"].state == "current"
+    for row in ({"galioj_busena": "galioja", "negalioja": "9999-12-31"},  # EUR-Lex's "no end"
+                {"galioj_busena": "galioja", "negalioja": "2027-07-09", "priemusi_inst": "Europos Sąjunga"}):
+        st2 = ActStatus("2026-12-15", "current")
+        st2.articles = {"1": Status("current", [])}
+        apply_register_state(st2, row, "2026-12-15")
+        assert st2.expires is None

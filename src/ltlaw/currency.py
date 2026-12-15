@@ -1460,7 +1460,12 @@ def assess(act: Act, scope_act: dict, laws: Laws, day: str, seen: str | None = N
             amended = set(re.findall(OF_LAW, (d.get("pavadinimas") or "").lower()))
             if {n.upper() for n in amended} & ref_nrs and not law.of_law:
                 continue  # it amends an amending law that the article's notes already list (re-dating it, or another part)
-            if (rd := _unsettled(_recent_redating(law, laws, since), law, laws, S)) and any(x > since for x in law.dates_for(a.label)):
+            # (a law the text does not hold: what matters is only whether its date for this article has come, so a
+            # re-dating our copy already holds settles it, however late it came; the doubt about what the consolidators
+            # knew (_unsettled) is for a law the text holds. CPK 82 in the 2026-07-01..08-31 text: XIV-2317 1 str.,
+            # moved by XV-1028 to 2027-09-01, not in force)
+            if (rd := [n for n in _recent_redating(law, laws, since) if n not in law.entry_amended]) \
+                    and any(x > since for x in law.dates_for(a.label)):
                 reasons.append(f"{law.nr}: įsigaliojimo datas keitė ar keičia {', '.join(rd)}")
                 continue
             ds = [x for x in (law.dates_for(a.label) if law.targets_article(a.label) else chap) if x <= day]
@@ -1566,6 +1571,13 @@ def apply_register_state(st: ActStatus, row: dict, day: str, scope_act: dict | N
                 st.articles[k] = Status("pending", [f"visas teisės aktas įsigalioja {d0}"], changes_on=d0,
                                         applies_from=max(d0, v.applies_from or d0))
     gone = (row.get("negalioja") or "")[:10]
+    if row.get("galioj_busena") == "galioja" and gone and day < gone < "9999" and not st.expires \
+            and row.get("priemusi_inst") != "Europos Sąjunga":
+        # in force, its end already set in the register: STR 2.02.02:2004 and five more STRs from 2027-01-01, repealed by
+        # the order approving STR 2.02.12:2026 "Pastatai" (19 Lithuanian acts on 2026-12-15). Pages said nothing of it.
+        # Every page then says "netenka galios D", as for a header's "netenka galios" (EU acts: EUR-Lex's date may be
+        # the last day in force, not the first one out)
+        st.expires = gone
     if register_bad and row.get("galioj_busena") == "negalioja" and gone and gone <= day:
         # repealed as a whole on a known day (REMITĮR: Regulation 1348/2014, repealed by 2026/256 from 2026-04-28):
         # every article is "Neteko galios D", as when the text itself says so, not "Neaišku"

@@ -20,6 +20,7 @@ import json
 import pathlib
 import re
 from dataclasses import dataclass
+from types import SimpleNamespace
 
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -78,6 +79,45 @@ def annex_heading(x) -> str:
     if "priedėlis" in (x.header or "").lower() and re.fullmatch(r"([IVXLC]+|\d+)-([A-Z])", x.num or ""):
         return annex_label(x)
     return x.header or annex_label(x)
+
+
+ANNEX_SPLIT_CHARS = 40_000  # an annex longer than this, with chapters, gets a page per chapter too (2026-12-15)
+_ACH_ALONE = re.compile(r"^([IVXLC]+|\d+)\.?\s+(?:skyrius|SKYRIUS)\.?$")  # "XV skyrius" (its title on the next line)
+_ACH_INLINE = re.compile(r"^([IVXLC]+|\d+)\.?\s+(?:skyrius|SKYRIUS)\.?\s+(\S.{1,250})$")  # "XX SKYRIUS NEATSINAUJINANČIOS …"
+_ACH_ROMAN = re.compile(r"^([IVXLC]+)\.\s+(\S.{2,250})$")  # "II. VANDUO", in capitals
+
+
+def annex_chapters(blocks: list[Block]) -> list[tuple[int, str, str]]:
+    """A long annex's chapters: (index of the chapter's first block, its number, its title). The STR 2.01.02 energy
+    method (annex 2, 300k characters, the page ChatGPT read most in the week to 2026-12-14) has 30: a reader that
+    keeps a page's start saw chapters I–III only. Chapters must come in turn from I (or 1), one may be missing
+    (repealed), else a table's "II. …" row would start one; fewer than three: none."""
+    from .numbers import from_roman
+    out, want = [], 1
+    for i, b in enumerate(blocks):
+        t = b.text.strip()
+        if m := _ACH_INLINE.match(t):
+            num, title = m.group(1), m.group(2)
+        elif m := _ACH_ALONE.match(t):
+            nxt = blocks[i + 1].text.strip() if i + 1 < len(blocks) else ""
+            num, title = m.group(1), (nxt if len(nxt) <= 250 and not re.match(r"^\d+(\.\d+)*\.\s", nxt) else "")
+        elif (m := _ACH_ROMAN.match(t)) and _upperish(m.group(2)):
+            num, title = m.group(1), m.group(2)
+        else:
+            continue
+        try:
+            n = int(num) if num.isdigit() else from_roman(num)
+        except (KeyError, ValueError):
+            continue
+        if n in (want, want + 1):
+            out.append((i, num, title))
+            want = n + 1
+    return out if len(out) >= 3 else []
+
+
+def _upperish(t: str) -> bool:
+    letters = [c for c in t if c.isalpha()]
+    return len(letters) >= 3 and sum(c.isupper() for c in letters) / len(letters) >= 0.8
 
 
 def _easter(y: int) -> dt.date:
@@ -1344,15 +1384,33 @@ class Site:
         for x, ax in zip(annex_list, annexes):
             short = sum(1 for b in x.blocks if len(b.text) < 25)
             x.flattened = len(x.blocks) >= 10 and short / len(x.blocks) > 0.4  # a table printed one cell per line
+            a_url = self.base + f"{base_path}priedas/{annex_key[id(x)]}/"
+            chs = annex_chapters(x.blocks) if sum(len(b.text) for b in x.blocks) > ANNEX_SPLIT_CHARS else []
+            ch_list = [{"num": n, "title": t, "url": f"{a_url}skyrius/{n}/", "id": f"skyrius-{n}"} for _, n, t in chs]
+            blocks = _blocks(x.blocks, meta)
+            for (k, _, _), c in zip(chs, ch_list):
+                blocks[k]["id"] = c["id"]
             self.page("annex.html", f"{base_path}priedas/{annex_key[id(x)]}/", page_title=f"{info.name} – {ax['heading']}",
-                      description=_annex_description(ax["heading"], x), jsonld=None, annex=x, heading=ax["heading"], blocks=_blocks(x.blocks, meta), annex_today=ann_src == "Suvestine",
-                      nav=self.nav("annex", info.abbr, contents=self.base + base_path), **dict(common, version=ann_version))
+                      description=_annex_description(ax["heading"], x), jsonld=None, annex=x, heading=ax["heading"], blocks=blocks, annex_today=ann_src == "Suvestine",
+                      chapters=ch_list, nav=self.nav("annex", info.abbr, contents=self.base + base_path), **dict(common, version=ann_version))
+            for j, ((k, n, t), c) in enumerate(zip(chs, ch_list)):  # each chapter on a page of its own, the whole annex stays
+                end = chs[j + 1][0] if j + 1 < len(chs) else len(x.blocks)
+                part = x.blocks[k:end]
+                self.page("annex.html", f"{base_path}priedas/{annex_key[id(x)]}/skyrius/{n}/",
+                          page_title=f"{info.name} – {ax['heading']}, {n} skyrius" + (f". {sentence_case(t)}" if t else ""),
+                          description=_annex_description(f"{ax['heading']}, {n} skyrius", SimpleNamespace(title=t, blocks=part)), jsonld=None,
+                          annex=x, heading=ax["heading"], blocks=_blocks(part, meta), annex_today=ann_src == "Suvestine",
+                          chapter={**c, "whole": a_url, "count": len(chs), "prev": ch_list[j - 1] if j else None,
+                                   "next": ch_list[j + 1] if j + 1 < len(ch_list) else None},
+                          nav=self.nav("annex", info.abbr, contents=self.base + base_path), **dict(common, version=ann_version))
             alabel, a_path = f"priedas-{annex_key[id(x)]}", f"{base_path}priedas/{annex_key[id(x)]}/"
             annex_json.append({"label": alabel, "pretty": ax["label"], "title": x.title or x.header, "url": self.base + a_path,
                                "path": [], "status": {"state": "unknown", "label": ANNEX_LABEL, "day": self.day,
                                                       "note": ANNEX_NOTE + (" " + FLATTENED_NOTE if x.flattened else "")},
                                "text": {"consolidation_valid_from": ann_from, "consolidation_valid_to": ann_to, "source": ann_src},
                                "blocks": [{"kind": b.kind, "anchor": b.anchor, "text": display_text(b)} for b in x.blocks],
+                               **({"chapters": [{"num": n, "title": t, "offset": k, "url": c["url"]}  # an agent's `offset` (D-069)
+                                                for (k, n, t), c in zip(chs, ch_list)]} if chs else {}),
                                "cite": f"{info.cite} {ax['label']} ({info.full_title}" + (f", redakcija nuo {ann_from}" if ann_from else "") + ")."})
             self.search_items.append([self.act_index, alabel, x.title or x.header, self.base + a_path, ax["label"], ANNEX_LABEL])
             self.search_stems.append(fulltext.stems(" ".join([x.title or ""] + [b.text for b in x.blocks])))

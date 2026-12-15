@@ -1276,3 +1276,15 @@ or revert the merge.
   stands: LLMs help with offline tooling only). Form numbers and other unverifiable specifics are dropped.
 - **Next:** the most-read acts first, each batch measured before it ships; words for an article are rewritten when its
   text changes substantially.
+
+## D-069 (2026-12-15): A long annex's chapters get pages of their own; the whole annex stays
+- **Why:** in the week to 2026-12-14 the page ChatGPT read most was STR 2.01.02's annex 2, the energy-performance
+  method: 300k characters in 30 chapters on one 500 KB page. A reader that keeps only a page's start saw chapters I–III.
+  Six more of the top 30 read pages were annexes of the same two STRs.
+- **So:** an annex over 40k characters whose chapters can be told ("I skyrius", "II SKYRIUS …", "III. TITLE" in
+  capitals; in turn from I, one may be missing; three or more) lists them at its top, with a link to each chapter's own
+  page (…/priedas/<n>/skyrius/<chapter>/) and an anchor in the page. The annex's URL keeps the whole text: links, search
+  results and people's bookmarks keep working, and a reader now finds the map before the text. 241 chapter pages in 26
+  annexes on 2026-12-15. The agents' API is unchanged (its `find` already narrows a long annex).
+- **Not done:** the giant EU annexes (CLP VI, 1.2M characters) are tables with no chapters; they need row-range pages
+  or a table search, later.

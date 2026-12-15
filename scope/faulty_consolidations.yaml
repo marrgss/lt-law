@@ -10,3 +10,14 @@ mIafBbHJdn:
     23 str. 8 d. and 31 str. 5 d. already read "TPS „Vartai“", which XV-825 brings in only from 2027-01-01, with no
     note naming it; e-tar's version for the same days (QqYGTDDrsH) has the old system names
   articles: [23, 31]  # the other 17 articles taken from it match e-tar
+UlcWkLCzCC:
+  act: CPK (TAR.2E7C18F61454)
+  valid: 2026-09-01..2026-12-31
+  found: 2026-12-15
+  why: >-
+    82, 601, 609, 610, 611, 634, 656, 732 and 753 str. already read XIV-2317's new wordings (82: "Žyminio mokesčio ir
+    teismo baudų indeksavimas", no "sprendimų vykdymo išlaidų"), whose 1, 8, 10, 11, 12 (1 d.), 19, 25, 38 and 39
+    straipsniai XV-1028 (adopted 2026-06-11, in TAR 2026-06-26) moved to 2027-09-01 (XIV-2317 43 str. 4 d.). e-tar's
+    version for the same days is the same text, so validation could not see it; the version before it (2026-07-01..
+    2026-08-31) has the old wordings
+  articles: [82, 601, 609, 610, 611, 634, 656, 732, 753]  # the other articles: no XIV-2317 stage after 2026-09-01

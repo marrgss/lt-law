@@ -72,6 +72,7 @@ def _article(x: dict) -> dict:
                        "changed_parts": x["future"].get("changed_parts") or []}
             if x.get("future") else None,
             "defined_terms": x.get("defined_terms") or [],
+            **({"chapters": x["chapters"]} if x.get("chapters") else {}),  # a long annex's chapters: text offsets (D-069)
             "cite": x.get("cite")}
 
 

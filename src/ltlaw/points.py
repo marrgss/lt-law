@@ -53,6 +53,8 @@ def _roman_heading(lines: list[str], i: int) -> tuple[int, str, str] | None:
     t = m.group(2).strip()
     if t[:1].isdigit() and not _upperish(t):  # "VI. 3–35 kV ĮTAMPOS …" (EĮRAAĮT), not "II. 1. …"
         return None
+    if re.match(r"E\.\s", t):  # "L. E. SVEIKATOS APSAUGOS MINISTRO PAREIGAS …": the signer acting ("laikinai einantis"),
+        return None            # not chapter L (11 rule sets lost their chapters to it until 2026-12-15)
     nxt = lines[i + 1] if i + 1 < len(lines) else ""
     # (in ordinary case: "V. Dujinių prietaisų įrengimas" / "I. BENDRIEJI NURODYMAI", DSPĮT)
     if (_upperish(t) and not t.endswith((";", ",", ":"))) or (len(t) < 160 and not t.endswith((".", ";", ",", ":")) and (
@@ -64,9 +66,12 @@ def _roman_heading(lines: list[str], i: int) -> tuple[int, str, str] | None:
 def _restarting(lines: list[str]) -> bool:
     """Points numbered from 1 again after a chapter line "II. KVIEČIAI" (GAAPT: a standard per chapter): such chapters
     can't be told apart by point numbers yet, so none of the act's "N. TITLE" lines is read as a chapter (as before
-    2026-11-11), rather than some."""
+    2026-11-11), rather than some. Only up to the first annex: an annex's own chapters number their points from 1
+    (TIPKLIPT 3 priedas "II. VANDUO", BNTLT, GGTGINA, NTRPVM: until 2026-12-15 their rules lost every chapter)."""
     last = 0
     for k, x in enumerate(lines):
+        if last and RE_PANNEX.match(x):
+            break
         if mp := RE_PT.match(x):
             last = int(mp.group(1)) if mp.group(1).isdigit() else last
         elif last and (h := _roman_heading(lines, k)) and h[0] >= 2:  # (after "I.": the rules after the order's points)
@@ -409,9 +414,11 @@ def parse_points(text: str, document: str | None = None):
             continue
 
         if mode == "main" and not _heading(l) and (rh := _roman_heading(lines, i)) \
-                and (level := _roman_level(lines, i, rh[0], roman_top, roman_sub)) and not restarting \
-                and (roman_top or not main.articles or isinstance(last_target, Heading)) \
+                and (level := "top" if (said := re.match(r"SKYRIUS(?:\s|$)", rh[2])) else
+                     _roman_level(lines, i, rh[0], roman_top, roman_sub)) and not restarting \
+                and (roman_top or said or not main.articles or isinstance(last_target, Heading)) \
                 and not (i and lines[i - 1].endswith(":")):
+            # ("III. SKYRIUS SĄVOKOS …" says it is a chapter, in turn or not: HN 117 writes "II SKYRIUS / NUORODOS." between)
             # (chapter I comes before the first point or right after a part's heading, "ANTRA DALIS" (ŠTVT): else a
             # table's row, "I. GYVENAMOSIOS PASKIRTIES PASTATAI" in a point's table, STR 1.01.03; never right after
             # "…:", a list's item)
@@ -419,15 +426,21 @@ def parse_points(text: str, document: str | None = None):
                 roman_top, roman_sub = rh[0], 0
             else:
                 roman_sub = rh[0]
-            ttl = [re.sub(r"^SKYRIUS\s+", "", rh[2])]  # "I. SKYRIUS TAIKYMO SRITIS" (HN 117)
+            ttl = [re.sub(r"^SKYRIUS(?:\s+|$)", "", rh[2])]  # "I. SKYRIUS TAIKYMO SRITIS" (HN 117)
             while i + 1 < len(lines) and _upperish(lines[i + 1]) and not (RE_PT.match(lines[i + 1]) or _heading(lines[i + 1])
                                                                        or RE_RHEAD.match(lines[i + 1]) or RE_PANNEX.match(lines[i + 1])):
                 i += 1
                 ttl.append(lines[i])  # a title over two lines
+            if said and not " ".join(ttl).strip() and i + 1 < len(lines) and len(lines[i + 1]) < 200 \
+                    and not (RE_PT.match(lines[i + 1]) or _heading(lines[i + 1]) or RE_RHEAD.match(lines[i + 1])
+                             or RE_PANNEX.match(lines[i + 1]) or lines[i + 1].endswith(":")):
+                i += 1
+                ttl.append(lines[i])  # "I. SKYRIUS" / "Bendrosios nuostatos" (VŽVVLIGA)
             # under the act's own chapters ("1 SKYRIUS" / "I. …"), sections and their parts; else chapters and sections
             own = any(h.kind == "skyrius" and id(h) not in roman for h in main.headings)
-            kind = ("skirsnis" if level == "top" else "poskirsnis") if own else ("skyrius" if level == "top" else "skirsnis")
-            hd = Heading(kind, rh[1], " ".join(ttl))
+            kind = "skyrius" if said else ("skirsnis" if level == "top" else "poskirsnis") if own \
+                else ("skyrius" if level == "top" else "skirsnis")
+            hd = Heading(kind, rh[1], " ".join(ttl).strip())  # ("III. SKYRIUS" / its title on the next line: EETNT)
             roman.add(id(hd))
             while stack and stack[-1].rank >= hd.rank:
                 stack.pop()
@@ -453,7 +466,8 @@ def parse_points(text: str, document: str | None = None):
                 if series:  # one series with the "VI." headings: their level, kind and counters
                     level = "top" if kind == "skyrius" else "sub"
                     own = any(x.kind == "skyrius" and id(x) not in roman for x in main.headings)
-                    kind = ("skirsnis" if level == "top" else "poskirsnis") if own else ("skyrius" if level == "top" else "skirsnis")
+                    kind = "skyrius" if said else ("skirsnis" if level == "top" else "poskirsnis") if own \
+                else ("skyrius" if level == "top" else "skirsnis")
                     if level == "top":
                         roman_top, roman_sub = n, 0
                     else:

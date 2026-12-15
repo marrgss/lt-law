@@ -89,8 +89,11 @@ def main() -> None:
             elif s == "repealed":  # correct when e-tar's text in force today also has no such article in force
                 gone = t is None or _article_repealed(t.variant_on(a.day))[0] or \
                     (article_expiry(t.variant_on(a.day), art.label) or "9999") <= a.day  # "N straipsnis netenka galios D"
-                c["repealed_correct" if gone else "SILENT"] += 1
-                if not gone:
+                # the register's own repeal of the whole act (galioj_busena "negalioja" from D <= day) while e-tar's version
+                # list still runs open-ended (ASPĮIPSA, ASPĮIPS2A, ASPĮSLPA, 2026-11-26/27): the register is the answer
+                by_register = not gone and row.get("galioj_busena") == "negalioja" and st.expires and st.expires <= a.day
+                c["repealed_correct" if gone else "repealed_by_register" if by_register else "SILENT"] += 1
+                if not gone and not by_register:
                     silent.append(art.label)
             else:
                 c[f"{s}_{'false_alarm' if same else 'correct'}"] += 1

@@ -344,3 +344,23 @@ def test_document_selector_tells_apart_titles_sharing_their_start():
                        "priskiriamų konkrečių paslaugų sąrašo sudarymo tvarkOS APRAŠAS", sel)
     assert doc_matches("PAPILDOMOSIOS IR ALTERNATYVIOSIOS SVEIKATOS PRIEŽIŪROS SRIČIŲ PASLAUGŲ GRUPĖMS IR", sel)  # cut at a line
     assert doc_matches("Vidutinio darbo užmokesčio skaičiavimo tvarkos aprašas", "vidutinio darbo užmokesčio skaičiavimo tvarkos aprašas")
+
+
+def test_roman_chapters_kept_despite_annexes_signers_and_mixed_styles():  # 22 rule sets, 2026-12-15
+    head = KET.split("I SKYRIUS")[0]
+    pts = lambda a, b: "\n".join(f"{n}. Punktas {n}." for n in range(a, b))  # noqa: E731
+    body = "I. BENDROSIOS NUOSTATOS\n" + pts(1, 4) + "\nII. SĄVOKOS\n" + pts(4, 6) + "\n"
+    # an annex's own chapters number their points from 1 (TIPKLIPT 3 priedas): the rules keep theirs
+    annexed = parse(head + body + "Taisyklių\n3 priedas\nREIKALAVIMAI\nI. ORAS\n" + pts(1, 3) + "\nII. VANDUO\n" + pts(1, 3)).main
+    assert [h.num for h in annexed.headings] == ["I", "II"] and len(annexed.annexes) == 1
+    # "L. E. MINISTRO PAREIGAS …" (acting minister) signing the order: not chapter L, no restart
+    signed = head.replace("Ministras Pirmininkas Algirdas Brazauskas", "L. E. MINISTRO PIRMININKO PAREIGAS ALGIRDAS BRAZAUSKAS")
+    assert [h.num for h in parse(signed + body).main.headings] == ["I", "II"]
+    # "III. SKYRIUS" says it is a chapter after a law-style "II SKYRIUS" (HN 117); a bare one takes the next line (EETNT,
+    # VŽVVLIGA), in capitals or not
+    mixed = parse(head + "I. SKYRIUS TAIKYMO SRITIS\n" + pts(1, 3) + "\nII SKYRIUS\nNUORODOS\n" + pts(3, 5)
+                  + "\nIII. SKYRIUS SĄVOKOS\n" + pts(5, 7) + "\nIV. SKYRIUS\nBendrosios nuostatos\n" + pts(7, 9)).main
+    assert [(h.kind, h.num, h.title) for h in mixed.headings] == [
+        ("skyrius", "I", "TAIKYMO SRITIS"), ("skyrius", "II", "NUORODOS"), ("skyrius", "III", "SĄVOKOS"),
+        ("skyrius", "IV", "Bendrosios nuostatos")]
+    assert [b.text for b in {a.label: a for a in mixed.articles}["4"].blocks] == ["4. Punktas 4."]

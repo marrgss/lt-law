@@ -1,5 +1,5 @@
 {
- "day": "2026-12-14",
+ "day": "2026-12-15",
  "answer_key": "e-tar.lt, same consolidated version",
  "first_day": "2026-12-13",
  "acts": {
@@ -75,6 +75,24 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "22MSPPMT": {
+   "ok": true,
+   "version": "2025-04-04..",
+   "articles": 41,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "22MSPPPT": {
+   "ok": true,
+   "version": "2025-04-02..",
+   "articles": 42,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "AA2Į": {
    "ok": true,
    "version": "2026-06-30..",
@@ -92,6 +110,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "AAAN": {
+   "ok": true,
+   "version": "2024-12-12..",
+   "articles": 23,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "AAAPĮTAT": {
    "ok": true,
@@ -164,6 +191,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-13"
+  },
+  "AATPA": {
+   "ok": true,
+   "version": "2024-09-27..",
+   "articles": 55,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "AAVKĮ": {
    "ok": true,
@@ -321,6 +357,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "AGDDDGVA": {
+   "ok": true,
+   "version": "2026-10-09..",
+   "articles": 11,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "AGPRĮ": {
    "ok": null,
    "original_only": true,
@@ -332,6 +377,15 @@
    "original_only": true,
    "articles": 7,
    "day": "2026-12-14"
+  },
+  "AGPTSAPA": {
+   "ok": true,
+   "version": "2025-02-25..",
+   "articles": 29,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "AGRJAUJT": {
    "ok": true,
@@ -416,6 +470,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "AIPVA": {
+   "ok": true,
+   "version": "2023-08-24..",
+   "articles": 24,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "AISN": {
    "ok": null,
@@ -552,6 +615,15 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "AMKŽT": {
+   "ok": true,
+   "version": "2026-01-23..",
+   "articles": 27,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "AMNMMTNT": {
    "ok": true,
    "version": "2025-07-01..",
@@ -624,6 +696,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "ANTPNANT": {
+   "ok": true,
+   "version": "2023-04-07..",
+   "articles": 112,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "AOAĮ": {
    "ok": true,
    "version": "2026-05-01..",
@@ -669,6 +750,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "APLT": {
+   "ok": true,
+   "version": "2025-05-14..",
+   "articles": 78,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "APLVBEIA": {
    "ok": true,
    "version": "2024-01-19..",
@@ -677,6 +767,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "APOTMRRT": {
+   "ok": true,
+   "version": "2024-12-07..",
+   "articles": 16,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "APPAASPA": {
    "ok": true,
@@ -704,6 +803,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "APTOUAPA": {
+   "ok": true,
+   "version": "2026-07-30..",
+   "articles": 59,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "ARKĮA": {
    "ok": true,
@@ -750,6 +858,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "ASASPPTR": {
+   "ok": true,
+   "version": "2026-07-04..",
+   "articles": 21,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "ASBBSSTĮ": {
    "ok": true,
    "version": "2020-06-12..",
@@ -786,6 +903,33 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "ASPPAPSM": {
+   "ok": true,
+   "version": "2026-06-13..",
+   "articles": 44,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "ASPPKIAM": {
+   "ok": true,
+   "version": "2025-07-01..2026-11-25",
+   "articles": 15,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "ASPPKTAA": {
+   "ok": true,
+   "version": "2022-09-07..",
+   "articles": 28,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "ASPPKTNA": {
    "ok": true,
    "version": "2025-07-01..",
@@ -794,6 +938,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-13"
+  },
+  "ASPPTGSA": {
+   "ok": true,
+   "version": "2024-11-06..",
+   "articles": 51,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "ASPPVTPR": {
    "ok": true,
@@ -813,6 +966,24 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "ASPPĮDŪA": {
+   "ok": true,
+   "version": "2026-06-01..",
+   "articles": 14,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "ASPĮIPS2A": {
+   "ok": true,
+   "version": "2026-05-29..2026-11-26",
+   "articles": 31,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "ASPĮIPS3A": {
    "ok": true,
    "version": "2024-12-10..2026-11-26",
@@ -821,6 +992,42 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "ASPĮIPS4A": {
+   "ok": true,
+   "version": "2022-12-16..2026-11-26",
+   "articles": 6,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "ASPĮIPSA": {
+   "ok": true,
+   "version": "2024-11-21..",
+   "articles": 12,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "ASPĮSLPA": {
+   "ok": true,
+   "version": "2024-01-05..2026-11-26",
+   "articles": 15,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "ASVN": {
+   "ok": true,
+   "version": "2026-06-01..",
+   "articles": 19,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "ASĮ": {
    "ok": true,
@@ -858,6 +1065,15 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "ATKPIA": {
+   "ok": true,
+   "version": "2025-11-13..",
+   "articles": 140,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "ATKPĮ": {
    "ok": true,
    "version": "2026-07-01..",
@@ -891,6 +1107,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "ATVA": {
+   "ok": true,
+   "version": "2024-07-01..",
+   "articles": 23,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "ATVRTT": {
    "ok": true,
    "version": "2018-11-01..",
@@ -917,6 +1142,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "AVAUŽŪMT": {
+   "ok": true,
+   "version": "2025-12-24..",
+   "articles": 51,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "AVAĮ": {
    "ok": true,
@@ -953,6 +1187,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "AVPKT": {
+   "ok": true,
+   "version": "2026-07-01..",
+   "articles": 54,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "AVPRATPT": {
    "ok": true,
@@ -1068,6 +1311,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "AĮKSTAMA": {
+   "ok": true,
+   "version": "2026-01-21..",
+   "articles": 24,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "AĮKVA": {
    "ok": true,
    "version": "2026-06-30..",
@@ -1146,6 +1398,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "BASPPTTA": {
+   "ok": true,
+   "version": "2025-06-18..",
+   "articles": 5,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "BAĮT": {
    "ok": true,
    "version": "2024-06-01..",
@@ -1154,6 +1415,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "BBPASTN": {
+   "ok": true,
+   "version": "2022-07-01..",
+   "articles": 16,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "BEOSPDTA": {
    "ok": true,
@@ -1172,6 +1442,24 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "BFAN": {
+   "ok": true,
+   "version": "2026-05-28..",
+   "articles": 63,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "BFISKJLA": {
+   "ok": true,
+   "version": "2026-01-22..",
+   "articles": 74,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "BGĮKĮETT": {
    "ok": true,
@@ -1218,6 +1506,15 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "BMPTTMA": {
+   "ok": true,
+   "version": "2026-01-01..",
+   "articles": 15,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "BOPĮ": {
    "ok": true,
    "version": "2020-09-01..",
@@ -1226,6 +1523,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-13"
+  },
+  "BPANPNBA": {
+   "ok": true,
+   "version": "2026-05-01..",
+   "articles": 107,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "BPAT": {
    "ok": true,
@@ -1356,6 +1662,42 @@
    "articles": 25,
    "day": "2026-12-14"
   },
+  "BTPIAA": {
+   "ok": true,
+   "version": "2026-07-01..",
+   "articles": 25,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "BUMVSUKA": {
+   "ok": true,
+   "version": "2025-01-01..",
+   "articles": 45,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "BUTN": {
+   "ok": true,
+   "version": "2025-01-01..",
+   "articles": 27,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "BVARRT": {
+   "ok": true,
+   "version": "2026-03-24..",
+   "articles": 28,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "BVK": {
    "ok": true,
    "version": "2026-06-30..",
@@ -1419,6 +1761,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "CAVPMPPA": {
+   "ok": true,
+   "version": "2025-07-01..",
+   "articles": 23,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "CBARĮ": {
    "ok": true,
    "version": "2026-05-22..",
@@ -1427,6 +1778,24 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "CCCCDDDA": {
+   "ok": true,
+   "version": "2023-09-01..",
+   "articles": 31,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "CDMEKN": {
+   "ok": true,
+   "version": "2024-01-17..",
+   "articles": 44,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "CDTHDGVA": {
    "ok": true,
@@ -1578,6 +1947,33 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "DABCGPCT": {
+   "ok": true,
+   "version": "2026-04-21..",
+   "articles": 15,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "DAEAVPGT": {
+   "ok": true,
+   "version": "2027-01-01..",
+   "articles": 27,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "DAGAASTT": {
+   "ok": true,
+   "version": "2023-01-03..",
+   "articles": 25,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "DAGSĮ": {
    "ok": true,
    "version": "2024-01-01..",
@@ -1586,6 +1982,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "DAMGKGPT": {
+   "ok": true,
+   "version": "2024-04-06..",
+   "articles": 21,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "DAN": {
    "ok": null,
@@ -1616,6 +2021,33 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "DAPPGTT": {
+   "ok": true,
+   "version": "2026-03-07..",
+   "articles": 28,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "DAPTT": {
+   "ok": true,
+   "version": "2026-07-01..",
+   "articles": 22,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "DARRDAKN": {
+   "ok": true,
+   "version": "2024-10-01..",
+   "articles": 68,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "DASNŽŪNM": {
    "ok": true,
@@ -1947,6 +2379,24 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "DPTBRPHA": {
+   "ok": true,
+   "version": "2025-05-10..2027-09-29",
+   "articles": 127,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "DRPTSA": {
+   "ok": true,
+   "version": "2026-08-20..",
+   "articles": 73,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "DSPLA": {
    "ok": true,
    "version": "2016-06-11..",
@@ -1973,6 +2423,24 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "DSSGA": {
+   "ok": true,
+   "version": "2024-02-01..",
+   "articles": 26,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "DSSGPNM": {
+   "ok": true,
+   "version": "2025-04-01..",
+   "articles": 20,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "DSSKBN": {
    "ok": true,
@@ -2283,6 +2751,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "EGT": {
+   "ok": true,
+   "version": "2026-08-01..",
+   "articles": 119,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "EIBOLT": {
    "ok": null,
    "original_only": true,
@@ -2424,6 +2901,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "EPLSAFPT": {
+   "ok": true,
+   "version": "2022-05-26..",
+   "articles": 301,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "EPPEPFĮ": {
    "ok": null,
    "original_only": true,
@@ -2438,6 +2924,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "EPTREN1A": {
+   "ok": true,
+   "version": "2026-05-21..",
+   "articles": 23,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "EPĮNM": {
    "ok": true,
@@ -2652,6 +3147,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "EĮPKDAM": {
+   "ok": true,
+   "version": "2026-03-20..2026-12-31",
+   "articles": 10,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "EĮPTA": {
    "ok": true,
    "version": "2027-01-01..",
@@ -2715,6 +3219,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "FATIAPFA": {
+   "ok": true,
+   "version": "2026-07-10..",
+   "articles": 17,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "FAĮ": {
    "ok": true,
    "version": "2025-05-01..",
@@ -2747,6 +3260,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "FFŽŪFFSA": {
+   "ok": true,
+   "version": "2024-12-06..",
+   "articles": 13,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "FIPAFT": {
    "ok": true,
@@ -2789,6 +3311,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "FPPBĮJŠA": {
+   "ok": true,
+   "version": "2026-07-11..",
+   "articles": 92,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "FPRĮ": {
    "ok": true,
@@ -2853,6 +3384,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "FŠESDTAA": {
+   "ok": true,
+   "version": "2026-02-28..",
+   "articles": 28,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "GAAPT": {
    "ok": true,
    "version": "2011-11-18..",
@@ -2885,6 +3425,15 @@
    "original_only": true,
    "articles": 19,
    "day": "2026-12-14"
+  },
+  "GALPSUPT": {
+   "ok": true,
+   "version": "2025-07-02..",
+   "articles": 45,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "GAVPPKVT": {
    "ok": true,
@@ -3138,6 +3687,15 @@
    "articles": 35,
    "day": "2026-12-14"
   },
+  "GIOIDĮKT": {
+   "ok": true,
+   "version": "2026-05-06..",
+   "articles": 64,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "GIOVOPFA": {
    "ok": true,
    "version": "2026-01-01..",
@@ -3219,6 +3777,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "GMPPIĮGA": {
+   "ok": true,
+   "version": "2025-02-26..",
+   "articles": 21,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "GNBSBLIT": {
    "ok": true,
    "version": "2025-10-30..",
@@ -3237,6 +3804,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "GOGOSKTA": {
+   "ok": true,
+   "version": "2025-07-01..",
+   "articles": 21,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "GPASĮDIA": {
    "ok": true,
    "version": "2026-08-05..",
@@ -3246,6 +3822,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "GPGRPSTA": {
+   "ok": true,
+   "version": "2025-09-01..",
+   "articles": 46,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "GPMĮ": {
    "ok": true,
    "version": "2026-06-11..2026-12-31",
@@ -3254,6 +3839,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "GPNIKA": {
+   "ok": true,
+   "version": "2025-02-06..",
+   "articles": 21,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "GPPRĮ": {
    "ok": true,
@@ -3278,6 +3872,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "GRRGRN": {
+   "ok": true,
+   "version": "2023-04-12..",
+   "articles": 82,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "GRĮ": {
    "ok": true,
@@ -3360,6 +3963,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "GTESVSRA": {
+   "ok": true,
+   "version": "2025-05-01..",
+   "articles": 13,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "GTESĮ": {
    "ok": true,
    "version": "2027-11-01..",
@@ -3417,6 +4029,15 @@
    "articles": 45,
    "day": "2026-12-13"
   },
+  "GVGKKHVN": {
+   "ok": true,
+   "version": "2024-02-16..",
+   "articles": 23,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "GVKNNLŽĮ": {
    "ok": true,
    "version": "2023-01-01..",
@@ -3425,6 +4046,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "GVOIKTAA": {
+   "ok": true,
+   "version": "2026-03-01..",
+   "articles": 9,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "GVPN": {
    "ok": true,
@@ -4092,6 +4722,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "IAŽŪPPST": {
+   "ok": true,
+   "version": "2024-05-01..",
+   "articles": 60,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "IBATT": {
    "ok": true,
    "version": "2018-07-01..",
@@ -4106,6 +4745,15 @@
    "original_only": true,
    "articles": 134,
    "day": "2026-12-13"
+  },
+  "IFASSĮAA": {
+   "ok": true,
+   "version": "2025-09-09..",
+   "articles": 91,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "IGNNMM": {
    "ok": true,
@@ -4125,6 +4773,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "IIMTEPPA": {
+   "ok": true,
+   "version": "2026-06-17..",
+   "articles": 18,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "IIVEDNTT": {
    "ok": true,
    "version": "2024-10-26..",
@@ -4133,6 +4790,33 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "IKMOVA": {
+   "ok": true,
+   "version": "2025-07-01..",
+   "articles": 28,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "IMPSAASA": {
+   "ok": true,
+   "version": "2026-06-01..",
+   "articles": 70,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "IMPSSNSA": {
+   "ok": true,
+   "version": "2025-10-30..",
+   "articles": 39,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "IOAA": {
    "ok": true,
@@ -4158,6 +4842,15 @@
    "articles": 50,
    "day": "2026-12-14"
   },
+  "IPRISN": {
+   "ok": true,
+   "version": "2026-07-02..",
+   "articles": 61,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "IPRTRA": {
    "ok": true,
    "version": "2018-12-12..",
@@ -4175,6 +4868,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-13"
+  },
+  "IPTIKSMA": {
+   "ok": true,
+   "version": "2026-01-03..",
+   "articles": 24,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "IPTLATPA": {
    "ok": true,
@@ -4203,6 +4905,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "IRLRVIFT": {
+   "ok": true,
+   "version": "2025-10-17..",
+   "articles": 136,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "ISEVTVST": {
    "ok": true,
    "version": "2017-12-07..",
@@ -4229,6 +4940,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "ISGIUVIA": {
+   "ok": true,
+   "version": "2025-08-01..",
+   "articles": 31,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "ITIVKDĮN": {
    "ok": true,
@@ -4335,6 +5055,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "JADISN": {
+   "ok": true,
+   "version": "2026-07-28..",
+   "articles": 67,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "JANĮ": {
    "ok": true,
    "version": "2028-05-01..",
@@ -4379,6 +5108,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "JRAN": {
+   "ok": true,
+   "version": "2026-08-13..",
+   "articles": 23,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "JTNAEIN2A": {
    "ok": true,
@@ -4464,6 +5202,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "KBKPŽŪKA": {
+   "ok": true,
+   "version": "2026-07-29..",
+   "articles": 14,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "KBKR": {
    "ok": true,
    "version": "2026-11-01..",
@@ -4496,6 +5243,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "KBVT": {
+   "ok": true,
+   "version": "2026-06-01..",
+   "articles": 50,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "KBĮ": {
    "ok": true,
@@ -4539,6 +5295,15 @@
    "articles": 11,
    "day": "2026-12-14"
   },
+  "KESVNAVA": {
+   "ok": true,
+   "version": "2025-07-01..",
+   "articles": 20,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "KET": {
    "ok": true,
    "version": "2027-01-01..",
@@ -4565,6 +5330,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "KIKTPTAA": {
+   "ok": true,
+   "version": "2025-07-01..",
+   "articles": 86,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "KISĮ": {
    "ok": true,
@@ -4611,6 +5385,33 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "KKLRVRMN": {
+   "ok": true,
+   "version": "2024-12-24..",
+   "articles": 77,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "KKPKIFAA": {
+   "ok": true,
+   "version": "2023-12-28..",
+   "articles": 28,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "KKPKITFA": {
+   "ok": true,
+   "version": "2025-04-08..",
+   "articles": 39,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "KKPLNA": {
    "ok": true,
    "version": "2023-03-20..",
@@ -4619,6 +5420,42 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-13"
+  },
+  "KKPPPJAA": {
+   "ok": true,
+   "version": "2022-10-12..",
+   "articles": 61,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "KKPPVTDA": {
+   "ok": true,
+   "version": "2023-12-30..",
+   "articles": 30,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "KKSDDSTA": {
+   "ok": true,
+   "version": "2025-06-01..",
+   "articles": 33,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "KKSPVFT": {
+   "ok": true,
+   "version": "2025-10-01..",
+   "articles": 63,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "KKTALKA": {
    "ok": true,
@@ -4653,6 +5490,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "KKUVDAAA": {
+   "ok": true,
+   "version": "2026-03-01..",
+   "articles": 26,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "KKVAĮ": {
    "ok": true,
    "version": "2026-11-01..",
@@ -4661,6 +5507,24 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "KKVSBĮDA": {
+   "ok": true,
+   "version": "2022-04-26..",
+   "articles": 30,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "KKVTKRA": {
+   "ok": true,
+   "version": "2026-10-15..",
+   "articles": 43,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "KKVĮ": {
    "ok": true,
@@ -4761,6 +5625,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "KNNPN": {
+   "ok": true,
+   "version": "2026-02-06..",
+   "articles": 35,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "KOMIT": {
    "ok": true,
    "version": "2026-10-01..2027-06-30",
@@ -4788,6 +5661,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "KPAFA": {
+   "ok": true,
+   "version": "2026-02-19..2026-12-31",
+   "articles": 71,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "KPAKATĮ": {
    "ok": true,
    "version": "2026-01-01..",
@@ -4796,6 +5678,42 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "KPDNAMPA": {
+   "ok": true,
+   "version": "2024-02-22..",
+   "articles": 32,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "KPMPCN": {
+   "ok": true,
+   "version": "2025-07-22..",
+   "articles": 36,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "KPNAGKVA": {
+   "ok": true,
+   "version": "2024-02-10..",
+   "articles": 32,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "KPOBTT": {
+   "ok": true,
+   "version": "2026-05-13..",
+   "articles": 17,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "KPOVAZNT": {
    "ok": true,
@@ -4833,6 +5751,15 @@
    "articles": 11,
    "day": "2026-12-14"
   },
+  "KPTRA": {
+   "ok": true,
+   "version": "2023-04-06..",
+   "articles": 19,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "KPadĮ": {
    "ok": true,
    "version": "2027-01-01..",
@@ -4860,6 +5787,24 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "KPĮPPTKA": {
+   "ok": true,
+   "version": "2024-01-09..",
+   "articles": 25,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "KPŽPDRIT": {
+   "ok": true,
+   "version": "2024-02-02..2026-12-31",
+   "articles": 41,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "KPŽPRT": {
    "ok": true,
    "version": "2026-07-01..2026-12-31",
@@ -4868,6 +5813,24 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-13"
+  },
+  "KRKNAA": {
+   "ok": true,
+   "version": "2023-11-21..",
+   "articles": 18,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "KRVSŠĮIA": {
+   "ok": true,
+   "version": "2024-09-01..",
+   "articles": 6,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "KRĮ": {
    "ok": true,
@@ -4893,11 +5856,38 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "KSAIPT": {
+   "ok": true,
+   "version": "2023-08-31..",
+   "articles": 23,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "KSIPĮPMA": {
+   "ok": true,
+   "version": "2023-09-16..",
+   "articles": 54,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "KSKAEGŠT": {
    "ok": null,
    "original_only": true,
    "articles": 103,
    "day": "2026-12-14"
+  },
+  "KSKKSSTA": {
+   "ok": true,
+   "version": "2024-04-26..",
+   "articles": 17,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "KSMTA": {
    "ok": true,
@@ -4958,6 +5948,24 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "KTPDSĮSA": {
+   "ok": true,
+   "version": "2026-08-14..",
+   "articles": 30,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "KTPTAA": {
+   "ok": true,
+   "version": "2026-08-01..",
+   "articles": 117,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "KTVLT": {
    "ok": true,
@@ -5039,6 +6047,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "KVLSVAM": {
+   "ok": true,
+   "version": "2024-12-31..",
+   "articles": 5,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "KVLT": {
    "ok": true,
@@ -5154,6 +6171,15 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "KŽMTKTMA": {
+   "ok": true,
+   "version": "2022-09-01..",
+   "articles": 14,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "KŽĮVŽT": {
    "ok": true,
    "version": "2025-08-01..",
@@ -5162,6 +6188,24 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "LAATIA": {
+   "ok": true,
+   "version": "2026-05-01..",
+   "articles": 46,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "LABTIA": {
+   "ok": true,
+   "version": "2026-03-21..",
+   "articles": 23,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "LAGNA": {
    "ok": null,
@@ -5178,6 +6222,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "LATPIKSA": {
+   "ok": true,
+   "version": "2026-07-11..",
+   "articles": 26,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "LATŠIAIT": {
    "ok": true,
    "version": "2020-06-30..",
@@ -5193,6 +6246,24 @@
    "articles": 5,
    "day": "2026-12-14"
   },
+  "LBKN": {
+   "ok": true,
+   "version": "2024-05-18..",
+   "articles": 34,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "LBTN": {
+   "ok": true,
+   "version": "2026-04-29..",
+   "articles": 33,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "LBĮ": {
    "ok": true,
    "version": "2027-01-01..2028-01-09",
@@ -5207,6 +6278,24 @@
    "original_only": true,
    "articles": 6,
    "day": "2026-12-14"
+  },
+  "LDLRUIA": {
+   "ok": true,
+   "version": "2026-10-01..",
+   "articles": 33,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "LDPPKRSA": {
+   "ok": true,
+   "version": "2024-01-23..",
+   "articles": 6,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "LDPTRA": {
    "ok": true,
@@ -5370,6 +6459,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "LKVVSN": {
+   "ok": true,
+   "version": "2023-06-24..",
+   "articles": 34,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "LKĮODES2A": {
    "ok": true,
    "version": "2026-01-01..2026-12-31",
@@ -5378,6 +6476,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-13"
+  },
+  "LKĮODESA": {
+   "ok": true,
+   "version": "2025-01-23..",
+   "articles": 58,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "LLGLRUIA": {
    "ok": true,
@@ -5405,6 +6512,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "LMISN": {
+   "ok": true,
+   "version": "2026-07-21..",
+   "articles": 48,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "LMSDIN": {
    "ok": true,
@@ -5447,6 +6563,42 @@
    "original_only": true,
    "articles": 10,
    "day": "2026-12-14"
+  },
+  "LNSSVBĮ2A": {
+   "ok": true,
+   "version": "2026-04-23..",
+   "articles": 7,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "LNSSVBĮA": {
+   "ok": true,
+   "version": "2026-04-23..",
+   "articles": 7,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "LNSSĮTSA": {
+   "ok": true,
+   "version": "2027-01-01..",
+   "articles": 19,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "LNŠAN": {
+   "ok": true,
+   "version": "2026-07-08..",
+   "articles": 27,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "LNŠISN": {
    "ok": true,
@@ -5508,6 +6660,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "LPKTPRN": {
+   "ok": true,
+   "version": "2023-01-01..",
+   "articles": 16,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "LPNPIT": {
    "ok": true,
    "version": "2024-01-01..",
@@ -5549,6 +6710,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "LRARUVDA": {
+   "ok": true,
+   "version": "2026-10-13..",
+   "articles": 19,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "LRDAUVLA": {
    "ok": true,
@@ -5598,6 +6768,15 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "LRJLRT": {
+   "ok": true,
+   "version": "2025-09-16..",
+   "articles": 78,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "LRKDRKRĮ": {
    "ok": true,
    "version": "2008-02-05..",
@@ -5625,6 +6804,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "LRRRTN": {
+   "ok": true,
+   "version": "2025-06-28..",
+   "articles": 28,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "LRSAN": {
    "ok": true,
    "version": "2027-01-01..",
@@ -5633,6 +6821,24 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-13"
+  },
+  "LRSLSVPN": {
+   "ok": true,
+   "version": "2026-11-01..2027-04-30",
+   "articles": 56,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "LRSTVKRN": {
+   "ok": true,
+   "version": "2024-09-07..",
+   "articles": 52,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "LRTJLRIA": {
    "ok": true,
@@ -5643,6 +6849,24 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "LRTM150A": {
+   "ok": true,
+   "version": "2024-08-21..",
+   "articles": 18,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "LRTPDRIN": {
+   "ok": true,
+   "version": "2027-01-01..",
+   "articles": 61,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "LRTĮ": {
    "ok": true,
    "version": "2027-01-01..2027-12-31",
@@ -5652,6 +6876,33 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "LRVBLSIM": {
+   "ok": true,
+   "version": "2025-03-08..",
+   "articles": 14,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "LRVBLSSA": {
+   "ok": true,
+   "version": "2025-01-24..",
+   "articles": 18,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "LRVKN": {
+   "ok": true,
+   "version": "2025-10-30..",
+   "articles": 23,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "LRVVTPRT": {
    "ok": true,
    "version": "2022-12-16..",
@@ -5660,6 +6911,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-13"
+  },
+  "LRVVTSLA": {
+   "ok": true,
+   "version": "2022-12-31..",
+   "articles": 84,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "LRĮJATJA": {
    "ok": true,
@@ -5712,6 +6972,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "LSCN": {
+   "ok": true,
+   "version": "2026-06-20..",
+   "articles": 24,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "LSPKVJUA": {
    "ok": true,
    "version": "2023-05-09..",
@@ -5730,6 +6999,24 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "LSULNLŠA": {
+   "ok": true,
+   "version": "2023-11-29..",
+   "articles": 33,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "LTECN": {
+   "ok": true,
+   "version": "2025-09-01..",
+   "articles": 22,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "LTLRBBCA": {
    "ok": true,
    "version": "2026-06-02..",
@@ -5739,11 +7026,29 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "LTSAN": {
+   "ok": true,
+   "version": "2027-05-01..",
+   "articles": 20,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "LVEDAVIT": {
    "ok": null,
    "original_only": true,
    "articles": 27,
    "day": "2026-12-14"
+  },
+  "LVNŽSMTA": {
+   "ok": true,
+   "version": "2025-04-10..",
+   "articles": 33,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "LVPTĮNSA": {
    "ok": true,
@@ -5808,6 +7113,15 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "LŪGGIIPT": {
+   "ok": true,
+   "version": "2023-11-10..",
+   "articles": 38,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "LŽS22MP2T": {
    "ok": true,
    "version": "2025-12-24..",
@@ -5816,6 +7130,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-13"
+  },
+  "LŽS22MPT": {
+   "ok": true,
+   "version": "2025-12-17..",
+   "articles": 247,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "LŽVVOVLA": {
    "ok": true,
@@ -5826,6 +7149,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "LŽŪKP2210T": {
+   "ok": true,
+   "version": "2026-10-09..",
+   "articles": 86,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "LŽŪKP2211T": {
    "ok": true,
    "version": "2026-01-24..",
@@ -5834,6 +7166,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-13"
+  },
+  "LŽŪKP2212T": {
+   "ok": true,
+   "version": "2026-07-30..",
+   "articles": 51,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "LŽŪKP2213T": {
    "ok": true,
@@ -5844,6 +7185,60 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "LŽŪKP2214T": {
+   "ok": true,
+   "version": "2026-08-05..",
+   "articles": 83,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "LŽŪKP2215T": {
+   "ok": true,
+   "version": "2026-07-15..",
+   "articles": 146,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "LŽŪKP2216T": {
+   "ok": true,
+   "version": "2026-02-26..",
+   "articles": 49,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "LŽŪKP2217T": {
+   "ok": true,
+   "version": "2026-02-20..",
+   "articles": 70,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "LŽŪKP2218T": {
+   "ok": true,
+   "version": "2026-07-15..",
+   "articles": 109,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "LŽŪKP2219T": {
+   "ok": true,
+   "version": "2026-07-01..",
+   "articles": 46,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "LŽŪKP2220T": {
    "ok": true,
    "version": "2026-10-01..",
@@ -5853,6 +7248,15 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "LŽŪKP2221T": {
+   "ok": true,
+   "version": "2026-07-31..",
+   "articles": 61,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "LŽŪKP2222T": {
    "ok": true,
    "version": "2026-07-31..2026-11-30",
@@ -5861,6 +7265,42 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "LŽŪKP2223T": {
+   "ok": true,
+   "version": "2026-10-24..",
+   "articles": 54,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "LŽŪKP2224T": {
+   "ok": true,
+   "version": "2025-05-13..",
+   "articles": 53,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "LŽŪKP2225T": {
+   "ok": true,
+   "version": "2026-09-29..",
+   "articles": 61,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "LŽŪKP2226T": {
+   "ok": true,
+   "version": "2024-09-18..",
+   "articles": 102,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "LŽŪKP2227T": {
    "ok": true,
@@ -5889,6 +7329,42 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "LŽŪKP223T": {
+   "ok": true,
+   "version": "2026-04-09..",
+   "articles": 54,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "LŽŪKP224T": {
+   "ok": true,
+   "version": "2026-09-02..",
+   "articles": 55,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "LŽŪKP225T": {
+   "ok": true,
+   "version": "2025-10-31..",
+   "articles": 26,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "LŽŪKP226T": {
+   "ok": true,
+   "version": "2026-02-03..",
+   "articles": 61,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "LŽŪKP227T": {
    "ok": true,
    "version": "2025-10-29..",
@@ -5898,6 +7374,24 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "LŽŪKP228T": {
+   "ok": true,
+   "version": "2026-07-28..",
+   "articles": 79,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "LŽŪKP229T": {
+   "ok": true,
+   "version": "2025-04-09..",
+   "articles": 34,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "LŽŪKP22T": {
    "ok": true,
    "version": "2026-10-27..",
@@ -5906,6 +7400,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-13"
+  },
+  "LŽŪMPRIN": {
+   "ok": true,
+   "version": "2025-11-05..",
+   "articles": 65,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "MAKSVPĮ": {
    "ok": true,
@@ -5925,6 +7428,15 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "MAOPPPTA": {
+   "ok": true,
+   "version": "2026-10-01..",
+   "articles": 15,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "MAPVRN": {
    "ok": true,
    "version": "2019-12-19..2026-12-31",
@@ -5933,6 +7445,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "MASEMA": {
+   "ok": true,
+   "version": "2023-10-24..",
+   "articles": 41,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "MATĮ": {
    "ok": true,
@@ -5979,6 +7500,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "MDBUPMNA": {
+   "ok": true,
+   "version": "2025-07-15..",
+   "articles": 12,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "MDIITVLA": {
    "ok": true,
    "version": "2022-10-29..",
@@ -6005,6 +7535,24 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "MDN": {
+   "ok": true,
+   "version": "2024-07-01..",
+   "articles": 73,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "MDOKKRN": {
+   "ok": true,
+   "version": "2025-01-01..",
+   "articles": 63,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "MDĮT": {
    "ok": true,
@@ -6083,6 +7631,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "MKSSADA": {
+   "ok": true,
+   "version": "2024-11-01..",
+   "articles": 57,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "MKVVGĮT": {
    "ok": true,
@@ -6191,6 +7748,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "MPBSPNUA": {
+   "ok": true,
+   "version": "2026-08-01..2026-12-31",
+   "articles": 61,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "MPLT": {
    "ok": true,
@@ -6507,6 +8073,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "MVSVPĮFA": {
+   "ok": true,
+   "version": "2026-04-18..",
+   "articles": 80,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "MVTNPTĮ": {
    "ok": true,
    "version": "2023-01-01..",
@@ -6633,6 +8208,24 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "MĮAGKSUA": {
+   "ok": true,
+   "version": "2023-09-29..",
+   "articles": 57,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "MĮSAT": {
+   "ok": true,
+   "version": "2025-03-04..",
+   "articles": 49,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "MŽAODASA": {
    "ok": true,
    "version": "2026-09-30..",
@@ -6659,6 +8252,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "MŽMSAT": {
+   "ok": true,
+   "version": "2026-08-27..",
+   "articles": 19,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "MŽPKNKMA": {
    "ok": true,
@@ -6687,6 +8289,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "NABN": {
+   "ok": true,
+   "version": "2024-08-22..",
+   "articles": 27,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "NADPLIN": {
    "ok": true,
    "version": "2025-09-01..",
@@ -6714,6 +8325,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "NAN": {
+   "ok": true,
+   "version": "2025-03-01..",
+   "articles": 72,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "NAPĮFVBA": {
    "ok": true,
    "version": "2024-12-31..",
@@ -6740,6 +8360,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "NAVSSTN": {
+   "ok": true,
+   "version": "2022-12-14..",
+   "articles": 19,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "NBEGĮ": {
    "ok": true,
@@ -6876,6 +8505,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "NGTN": {
+   "ok": true,
+   "version": "2025-03-01..",
+   "articles": 59,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "NIVA": {
    "ok": true,
    "version": "2024-04-16..",
@@ -6884,6 +8522,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-13"
+  },
+  "NKEN": {
+   "ok": true,
+   "version": "2022-09-10..",
+   "articles": 42,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "NKIVP": {
    "ok": true,
@@ -6912,6 +8559,24 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "NKPOST": {
+   "ok": true,
+   "version": "2026-05-13..",
+   "articles": 18,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "NKPVTPN": {
+   "ok": true,
+   "version": "2026-05-14..",
+   "articles": 39,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "NKRSĮEKA": {
    "ok": true,
    "version": "2023-12-22..",
@@ -6920,6 +8585,24 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "NKVTDPFA": {
+   "ok": true,
+   "version": "2026-05-01..",
+   "articles": 79,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "NKVVAKA": {
+   "ok": true,
+   "version": "2023-05-01..",
+   "articles": 32,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "NKVVDĮ": {
    "ok": true,
@@ -6938,6 +8621,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-13"
+  },
+  "NLTKVPKA": {
+   "ok": true,
+   "version": "2026-01-01..",
+   "articles": 15,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "NMBUPA": {
    "ok": true,
@@ -6984,6 +8676,15 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "NMVRVIN": {
+   "ok": true,
+   "version": "2025-08-15..",
+   "articles": 20,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "NNPMJVET": {
    "ok": null,
    "original_only": true,
@@ -7007,6 +8708,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-13"
+  },
+  "NOVPKĮTN": {
+   "ok": true,
+   "version": "2025-11-18..",
+   "articles": 54,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "NPAĮ": {
    "ok": true,
@@ -7034,6 +8744,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "NPKBVTT": {
+   "ok": true,
+   "version": "2025-01-01..",
+   "articles": 87,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "NPKR": {
    "ok": true,
@@ -7071,6 +8790,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "NPNŽGDKT": {
+   "ok": true,
+   "version": "2025-01-01..",
+   "articles": 11,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "NPPŽŪĮ": {
    "ok": true,
    "version": "2026-12-02..2027-04-30",
@@ -7079,6 +8807,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "NPTVKVGA": {
+   "ok": true,
+   "version": "2026-04-10..",
+   "articles": 64,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "NPVAT": {
    "ok": true,
@@ -7103,6 +8840,15 @@
    "original_only": true,
    "articles": 116,
    "day": "2026-12-14"
+  },
+  "NPŽSSTT": {
+   "ok": true,
+   "version": "2026-06-13..",
+   "articles": 53,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "NSDĮ": {
    "ok": true,
@@ -7157,6 +8903,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "NTAKDN": {
+   "ok": true,
+   "version": "2024-10-01..",
+   "articles": 19,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "NTAĮ": {
    "ok": true,
@@ -7236,6 +8991,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "NTRTA": {
+   "ok": true,
+   "version": "2025-07-25..2027-04-30",
+   "articles": 22,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "NTRgĮ": {
    "ok": null,
    "not_in_force": true,
@@ -7287,6 +9051,15 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "NVNPIAPA": {
+   "ok": true,
+   "version": "2026-05-01..",
+   "articles": 8,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "NVOPĮ": {
    "ok": true,
    "version": "2025-08-01..",
@@ -7296,6 +9069,24 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "NVSCSAMT": {
+   "ok": true,
+   "version": "2026-08-25..",
+   "articles": 10,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "NVTPT": {
+   "ok": true,
+   "version": "2024-01-01..",
+   "articles": 27,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "NVĮTR": {
    "ok": true,
    "version": "2018-07-01..",
@@ -7304,6 +9095,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "NVŠPFAA": {
+   "ok": true,
+   "version": "2026-08-01..2027-07-31",
+   "articles": 62,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "NotĮ": {
    "ok": true,
@@ -7338,6 +9138,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "NŽŽEKAIA": {
+   "ok": true,
+   "version": "2024-11-14..",
+   "articles": 23,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "ODGVKĮIA": {
    "ok": true,
    "version": "2025-06-28..",
@@ -7346,6 +9155,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-13"
+  },
+  "ODSPTŠP2A": {
+   "ok": true,
+   "version": "2025-12-10..",
+   "articles": 18,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "ODSPTŠPA": {
    "ok": true,
@@ -7365,6 +9183,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "OLADPKCA": {
+   "ok": true,
+   "version": "2026-08-26..",
+   "articles": 18,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "ONPĮ": {
    "ok": true,
    "version": "2023-01-01..",
@@ -7382,6 +9209,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "OPINTASA": {
+   "ok": true,
+   "version": "2026-10-29..",
+   "articles": 65,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "ORĮ": {
    "ok": null,
@@ -7406,6 +9242,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "OTPMPKPA": {
+   "ok": true,
+   "version": "2026-09-25..2026-12-31",
+   "articles": 140,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "P11MODT3Į": {
    "ok": true,
@@ -7506,11 +9351,29 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "PAISN": {
+   "ok": true,
+   "version": "2026-10-17..",
+   "articles": 61,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "PAN": {
    "ok": null,
    "original_only": true,
    "articles": 78,
    "day": "2026-12-14"
+  },
+  "PAPASKRA": {
+   "ok": true,
+   "version": "2025-05-31..",
+   "articles": 103,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "PAPILA": {
    "ok": true,
@@ -7520,6 +9383,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-13"
+  },
+  "PAPSPPTA": {
+   "ok": true,
+   "version": "2025-08-12..",
+   "articles": 40,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "PAPTAPSA": {
    "ok": true,
@@ -7538,6 +9410,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "PASPSVLT": {
+   "ok": true,
+   "version": "2025-01-01..",
+   "articles": 46,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "PASPĮ": {
    "ok": true,
@@ -7626,6 +9507,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "PDPTĮAEA": {
+   "ok": true,
+   "version": "2024-04-12..",
+   "articles": 31,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "PDRNPPA": {
    "ok": null,
    "original_only": true,
@@ -7665,6 +9555,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "PEGRPTA": {
+   "ok": true,
+   "version": "2026-07-11..",
+   "articles": 28,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "PEPTA": {
    "ok": true,
    "version": "2026-08-15..",
@@ -7673,6 +9572,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "PERORIAA": {
+   "ok": true,
+   "version": "2025-05-01..",
+   "articles": 35,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "PESGBKPA": {
    "ok": true,
@@ -7715,6 +9623,15 @@
    "original_only": true,
    "articles": 1,
    "day": "2026-12-14"
+  },
+  "PFGDPVFT": {
+   "ok": true,
+   "version": "2026-10-23..",
+   "articles": 155,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "PFSIKKPA": {
    "ok": true,
@@ -7761,6 +9678,24 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "PGPTOT": {
+   "ok": true,
+   "version": "2024-09-26..",
+   "articles": 37,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "PGSPTRŠA": {
+   "ok": true,
+   "version": "2026-02-14..",
+   "articles": 30,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "PGSĮ": {
    "ok": true,
    "version": "2019-01-01..",
@@ -7779,6 +9714,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "PGUAASPT": {
+   "ok": true,
+   "version": "2022-07-01..",
+   "articles": 22,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "PGVKĮIAA": {
    "ok": true,
    "version": "2026-09-23..",
@@ -7788,6 +9732,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "PGŪGĮĮT": {
+   "ok": true,
+   "version": "2024-05-15..",
+   "articles": 47,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "PIASVVPT": {
    "ok": true,
    "version": "2025-06-28..",
@@ -7796,6 +9749,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-13"
+  },
+  "PIGTN": {
+   "ok": true,
+   "version": "2026-01-24..",
+   "articles": 41,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "PIKTPPDA": {
    "ok": true,
@@ -7833,6 +9795,51 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "PKOT": {
+   "ok": true,
+   "version": "2025-12-16..",
+   "articles": 92,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "PKPILT": {
+   "ok": true,
+   "version": "2024-01-01..",
+   "articles": 63,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "PKTKKSKA": {
+   "ok": true,
+   "version": "2025-11-11..",
+   "articles": 40,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "PKTKPPKA": {
+   "ok": true,
+   "version": "2024-02-03..",
+   "articles": 58,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "PKTKVAAA": {
+   "ok": true,
+   "version": "2025-07-25..2027-07-31",
+   "articles": 15,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "PKTNKIPA": {
    "ok": true,
    "version": "2024-08-29..",
@@ -7859,6 +9866,24 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "PKVPOA": {
+   "ok": true,
+   "version": "2024-01-26..",
+   "articles": 40,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "PKVPSMN": {
+   "ok": true,
+   "version": "2026-03-20..",
+   "articles": 38,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "PKVPĮ": {
    "ok": true,
@@ -7941,6 +9966,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "PLRSPA": {
+   "ok": true,
+   "version": "2025-09-19..",
+   "articles": 221,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "PLĮ": {
    "ok": true,
    "version": "2027-11-01..",
@@ -7995,6 +10029,42 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "PMLSVMKM": {
+   "ok": true,
+   "version": "2026-09-01..",
+   "articles": 17,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "PMNREEĮT": {
+   "ok": true,
+   "version": "2026-07-01..",
+   "articles": 57,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "PMOASPĮA": {
+   "ok": true,
+   "version": "2026-11-01..",
+   "articles": 45,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "PMPRRA": {
+   "ok": true,
+   "version": "2026-08-12..",
+   "articles": 43,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "PMPULPKA": {
    "ok": true,
    "version": "2022-07-01..",
@@ -8030,6 +10100,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-13"
+  },
+  "PMĮKPMTA": {
+   "ok": true,
+   "version": "2025-12-16..",
+   "articles": 49,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "PNDFPĮTA": {
    "ok": null,
@@ -8078,6 +10157,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "POPSVGSA": {
+   "ok": true,
+   "version": "2026-03-24..",
+   "articles": 13,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "PORFPSDR": {
    "ok": null,
@@ -8139,6 +10227,24 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "PPGSPAT": {
+   "ok": true,
+   "version": "2024-01-01..",
+   "articles": 39,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "PPISN": {
+   "ok": true,
+   "version": "2026-09-02..",
+   "articles": 59,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "PPKAJVA": {
    "ok": true,
    "version": "2024-11-30..",
@@ -8147,6 +10253,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-13"
+  },
+  "PPKSVVSA": {
+   "ok": true,
+   "version": "2025-02-11..",
+   "articles": 48,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "PPKVPMPA": {
    "ok": true,
@@ -8172,6 +10287,24 @@
    "articles": 9,
    "day": "2026-12-14"
   },
+  "PPNSISN": {
+   "ok": true,
+   "version": "2022-09-23..",
+   "articles": 45,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "PPNVKAZA": {
+   "ok": true,
+   "version": "2026-01-01..",
+   "articles": 18,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "PPPAABPA": {
    "ok": null,
    "original_only": true,
@@ -8196,6 +10329,24 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "PPPOTA": {
+   "ok": true,
+   "version": "2026-03-21..",
+   "articles": 50,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "PPPTT": {
+   "ok": true,
+   "version": "2025-09-06..",
+   "articles": 23,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "PPPŪVĮPA": {
    "ok": true,
    "version": "2024-03-04..",
@@ -8204,6 +10355,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "PPRSPRSA": {
+   "ok": true,
+   "version": "2023-12-07..",
+   "articles": 45,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "PPSPAVA": {
    "ok": true,
@@ -8232,6 +10392,15 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "PPTAPSDA": {
+   "ok": true,
+   "version": "2024-02-10..",
+   "articles": 19,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "PPTFPĮ": {
    "ok": true,
    "version": "2026-06-30..2026-12-31",
@@ -8240,6 +10409,33 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "PPTVT": {
+   "ok": true,
+   "version": "2024-04-25..",
+   "articles": 18,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "PPVSSPFA": {
+   "ok": true,
+   "version": "2022-07-01..",
+   "articles": 26,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "PPVUPA": {
+   "ok": true,
+   "version": "2026-09-01..2027-08-31",
+   "articles": 30,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "PPĮ": {
    "ok": null,
@@ -8274,6 +10470,24 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "PRASPPGA": {
+   "ok": true,
+   "version": "2025-04-15..",
+   "articles": 19,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "PRGRVA": {
+   "ok": true,
+   "version": "2023-06-27..",
+   "articles": 38,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "PRLPPPNM": {
    "ok": null,
    "original_only": true,
@@ -8288,6 +10502,24 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "PRPNKPRA": {
+   "ok": true,
+   "version": "2026-02-25..",
+   "articles": 66,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "PRPPSTAA": {
+   "ok": true,
+   "version": "2025-07-01..",
+   "articles": 36,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "PRR": {
    "ok": true,
@@ -8315,6 +10547,24 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-13"
+  },
+  "PRTPASKA": {
+   "ok": true,
+   "version": "2025-11-25..",
+   "articles": 135,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "PRTRSKRA": {
+   "ok": true,
+   "version": "2022-09-01..",
+   "articles": 108,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "PRVBN": {
    "ok": true,
@@ -8352,6 +10602,24 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "PSDFBRLA": {
+   "ok": true,
+   "version": "2025-07-01..",
+   "articles": 7,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "PSDFBSVT": {
+   "ok": true,
+   "version": "2025-07-01..",
+   "articles": 27,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "PSDNĮ": {
    "ok": true,
    "version": "2023-09-01..",
@@ -8361,6 +10629,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "PSDTN": {
+   "ok": true,
+   "version": "2025-10-23..",
+   "articles": 35,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "PSGPATA": {
    "ok": true,
    "version": "2024-07-01..",
@@ -8369,6 +10646,24 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-13"
+  },
+  "PSKAKMIT": {
+   "ok": true,
+   "version": "2026-07-08..",
+   "articles": 42,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "PSLRAMSA": {
+   "ok": true,
+   "version": "2026-09-10..",
+   "articles": 51,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "PSMĮ": {
    "ok": true,
@@ -8388,6 +10683,24 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "PSNKTKSA": {
+   "ok": true,
+   "version": "2026-03-18..",
+   "articles": 24,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "PSPBĮINA": {
+   "ok": true,
+   "version": "2026-04-14..",
+   "articles": 22,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "PSPKĮ": {
    "ok": true,
    "version": "2028-01-01..2028-01-09",
@@ -8396,6 +10709,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "PSPOTA": {
+   "ok": true,
+   "version": "2026-07-03..",
+   "articles": 49,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "PSPĮ": {
    "ok": true,
@@ -8406,6 +10728,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "PSPŽNKN": {
+   "ok": true,
+   "version": "2024-10-01..",
+   "articles": 34,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "PST": {
    "ok": true,
    "version": "2026-07-01..2029-12-31",
@@ -8414,6 +10745,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "PSVIŽŪVA": {
+   "ok": true,
+   "version": "2026-06-30..",
+   "articles": 24,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "PSĮ": {
    "ok": true,
@@ -8432,6 +10772,24 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "PTBADPPA": {
+   "ok": true,
+   "version": "2023-06-14..",
+   "articles": 25,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "PTBLPBMT": {
+   "ok": true,
+   "version": "2025-02-20..",
+   "articles": 36,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "PTDTPPIA": {
    "ok": true,
@@ -8459,6 +10817,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-13"
+  },
+  "PTPTAA": {
+   "ok": true,
+   "version": "2025-07-01..",
+   "articles": 76,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "PTPTAAA": {
    "ok": true,
@@ -8508,6 +10875,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "PUPSLAMA": {
+   "ok": true,
+   "version": "2024-09-21..",
+   "articles": 42,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "PVAGKIKA": {
    "ok": true,
    "version": "2021-07-31..",
@@ -8534,6 +10910,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "PVLTKVJT": {
+   "ok": true,
+   "version": "2024-07-13..",
+   "articles": 40,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "PVMPŽMMA": {
    "ok": true,
@@ -8585,6 +10970,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "PVTAZPAA": {
+   "ok": true,
+   "version": "2026-02-21..",
+   "articles": 12,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "PVTBNM": {
    "ok": true,
@@ -8739,6 +11133,24 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "PĮNT": {
+   "ok": true,
+   "version": "2025-01-15..",
+   "articles": 148,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "PĮŪGTT": {
+   "ok": true,
+   "version": "2024-10-24..",
+   "articles": 27,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "PŠKVSPA": {
    "ok": true,
    "version": "2023-10-01..",
@@ -8756,6 +11168,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "PŪVADPAA": {
+   "ok": true,
+   "version": "2026-02-21..",
+   "articles": 70,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "PŪVOPPEA": {
    "ok": true,
@@ -8793,6 +11214,15 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "PŽPIESĮT": {
+   "ok": true,
+   "version": "2025-10-10..",
+   "articles": 29,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "PŽĮ": {
    "ok": true,
    "version": "2027-01-01..",
@@ -8810,6 +11240,24 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "PŽŪNKPGT": {
+   "ok": true,
+   "version": "2023-01-03..",
+   "articles": 108,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "PŽŪNKPPT": {
+   "ok": true,
+   "version": "2017-01-26..",
+   "articles": 114,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "PŽŪNKPŪT": {
    "ok": true,
@@ -8916,6 +11364,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "RMKA": {
+   "ok": true,
+   "version": "2026-09-01..",
+   "articles": 21,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "RMM": {
    "ok": null,
    "original_only": true,
@@ -8982,6 +11439,24 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "RPPRM": {
+   "ok": true,
+   "version": "2024-10-23..",
+   "articles": 45,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "RPPTPTSA": {
+   "ok": true,
+   "version": "2025-07-26..",
+   "articles": 28,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "RPĮ": {
    "ok": true,
    "version": "2025-01-15..",
@@ -9008,6 +11483,51 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "RSCN": {
+   "ok": true,
+   "version": "2024-11-01..",
+   "articles": 25,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "RSPR": {
+   "ok": true,
+   "version": "2025-09-01..",
+   "articles": 78,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "RSUCKVA": {
+   "ok": true,
+   "version": "2023-09-02..",
+   "articles": 26,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "RTPTRAA": {
+   "ok": true,
+   "version": "2025-07-01..",
+   "articles": 80,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "RTSBPRA": {
+   "ok": true,
+   "version": "2024-03-29..",
+   "articles": 59,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "RTTT": {
    "ok": true,
@@ -9129,6 +11649,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "SAMESSCN": {
+   "ok": true,
+   "version": "2025-11-06..",
+   "articles": 26,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "SAPĮ": {
    "ok": true,
    "version": "2024-01-01..",
@@ -9146,6 +11675,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "SASPPGIA": {
+   "ok": true,
+   "version": "2026-07-01..",
+   "articles": 23,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "SASVBLAA": {
    "ok": true,
@@ -9315,6 +11853,24 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "SEISEĮKA": {
+   "ok": true,
+   "version": "2026-07-01..",
+   "articles": 71,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "SFASLPPA": {
+   "ok": true,
+   "version": "2027-01-01..",
+   "articles": 38,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "SGAGRĮ": {
    "ok": true,
    "version": "2024-07-01..2026-12-31",
@@ -9332,6 +11888,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "SGGTPPTR": {
+   "ok": true,
+   "version": "2026-05-30..",
+   "articles": 121,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "SGNA": {
    "ok": true,
@@ -9351,6 +11916,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "SIMTPTAA": {
+   "ok": true,
+   "version": "2025-07-01..",
+   "articles": 42,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "SIPKPNUA": {
    "ok": true,
    "version": "2024-05-01..",
@@ -9359,6 +11933,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "SIPKĮTVA": {
+   "ok": true,
+   "version": "2024-05-01..",
+   "articles": 42,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "SIPT": {
    "ok": true,
@@ -9405,6 +11988,24 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "SKPOAA": {
+   "ok": true,
+   "version": "2025-07-01..",
+   "articles": 27,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "SKPRPTM": {
+   "ok": true,
+   "version": "2023-04-25..",
+   "articles": 49,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "SKR": {
    "ok": true,
    "version": "2021-11-01..",
@@ -9413,6 +12014,24 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "SKSSĮDTA": {
+   "ok": true,
+   "version": "2026-07-02..",
+   "articles": 71,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "SKSSĮKDA": {
+   "ok": true,
+   "version": "2026-06-03..",
+   "articles": 85,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "SKVLSAVA": {
    "ok": true,
@@ -9504,6 +12123,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "SMPKROKT": {
+   "ok": true,
+   "version": "2026-04-10..",
+   "articles": 16,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "SMPKSSUA": {
    "ok": true,
    "version": "2025-05-03..",
@@ -9536,6 +12164,24 @@
    "original_only": true,
    "articles": 7,
    "day": "2026-12-14"
+  },
+  "SNTPVA": {
+   "ok": true,
+   "version": "2025-12-23..",
+   "articles": 9,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "SNVRKVDA": {
+   "ok": true,
+   "version": "2026-02-01..",
+   "articles": 31,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "SNŽKĮ": {
    "ok": true,
@@ -9669,6 +12315,15 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "SPPTASCA": {
+   "ok": true,
+   "version": "2026-02-11..",
+   "articles": 6,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "SPPTKNAA": {
    "ok": true,
    "version": "2023-03-28..",
@@ -9686,6 +12341,33 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-13"
+  },
+  "SPSDVVA": {
+   "ok": true,
+   "version": "2024-01-24..",
+   "articles": 31,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "SPSRPTM": {
+   "ok": true,
+   "version": "2026-04-13..",
+   "articles": 65,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "SPSSPPA": {
+   "ok": true,
+   "version": "2025-01-09..",
+   "articles": 13,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "SPTPEĮĮT": {
    "ok": null,
@@ -9735,6 +12417,15 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "SRASPĮSA": {
+   "ok": true,
+   "version": "2026-11-01..",
+   "articles": 68,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "SRFLFNRA": {
    "ok": true,
    "version": "2026-01-16..",
@@ -9743,6 +12434,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "SRFLFSBA": {
+   "ok": true,
+   "version": "2026-04-24..",
+   "articles": 184,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "SRISDTTA": {
    "ok": true,
@@ -9753,11 +12453,38 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "SRISN": {
+   "ok": true,
+   "version": "2024-03-21..",
+   "articles": 44,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "SRIVA": {
+   "ok": true,
+   "version": "2026-01-01..",
+   "articles": 19,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "SRNST": {
    "ok": null,
    "original_only": true,
    "articles": 58,
    "day": "2026-12-14"
+  },
+  "SRRSTSRN": {
+   "ok": true,
+   "version": "2023-01-01..",
+   "articles": 110,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "SRSARSSA": {
    "ok": true,
@@ -9773,6 +12500,24 @@
    "original_only": true,
    "articles": 45,
    "day": "2026-12-13"
+  },
+  "SSNSPT": {
+   "ok": true,
+   "version": "2026-10-09..2026-11-27",
+   "articles": 25,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "SSPSŠKLA": {
+   "ok": true,
+   "version": "2026-07-01..",
+   "articles": 21,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "SST": {
    "ok": true,
@@ -9807,6 +12552,24 @@
    "articles": 33,
    "day": "2026-12-13"
   },
+  "STANPĮLM": {
+   "ok": true,
+   "version": "2025-11-26..",
+   "articles": 18,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "STDSBLAM": {
+   "ok": true,
+   "version": "2026-03-28..",
+   "articles": 60,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "STNTĮSVA": {
    "ok": true,
    "version": "2023-09-01..",
@@ -9815,6 +12578,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "STPTA": {
+   "ok": true,
+   "version": "2026-01-01..",
+   "articles": 24,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "STR10102": {
    "ok": true,
@@ -10203,6 +12975,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "STSPRT": {
+   "ok": true,
+   "version": "2026-03-19..",
+   "articles": 57,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "STSRĮ": {
    "ok": true,
    "version": "2022-01-01..",
@@ -10256,6 +13037,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "SVPVVBSA": {
+   "ok": true,
+   "version": "2026-07-01..",
+   "articles": 16,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "SVUVTOŠA": {
    "ok": true,
@@ -10440,6 +13230,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "TAGSA": {
+   "ok": true,
+   "version": "2026-08-26..",
+   "articles": 28,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "TANPSEŽT": {
    "ok": true,
    "version": "2026-04-24..",
@@ -10509,6 +13308,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "TFILŽŪKA": {
+   "ok": true,
+   "version": "2026-04-28..",
+   "articles": 15,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "TGIĮ": {
    "ok": true,
    "version": "2026-01-01..2026-12-31",
@@ -10526,6 +13334,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-13"
+  },
+  "TIIISN": {
+   "ok": true,
+   "version": "2025-11-01..",
+   "articles": 47,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "TIPKLIPT": {
    "ok": true,
@@ -10553,6 +13370,24 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "TKRĮRA": {
+   "ok": true,
+   "version": "2026-08-22..",
+   "articles": 70,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "TKUPSVSA": {
+   "ok": true,
+   "version": "2026-07-04..",
+   "articles": 60,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "TKompĮ": {
    "ok": true,
@@ -10629,6 +13464,15 @@
    "articles": 16,
    "day": "2026-12-14"
   },
+  "TNŽADPSA": {
+   "ok": true,
+   "version": "2024-10-01..",
+   "articles": 21,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "TOPKBRĮ": {
    "ok": true,
    "version": "2023-01-05..",
@@ -10674,6 +13518,24 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "TPETNPIT": {
+   "ok": true,
+   "version": "2026-01-01..",
+   "articles": 9,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "TPISN": {
+   "ok": true,
+   "version": "2024-04-18..",
+   "articles": 53,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "TPIVVBPA": {
    "ok": null,
    "original_only": true,
@@ -10697,6 +13559,33 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "TPPIS2N": {
+   "ok": true,
+   "version": "2024-12-10..",
+   "articles": 35,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "TPPISN": {
+   "ok": true,
+   "version": "2026-05-06..",
+   "articles": 58,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "TPPKBVFT": {
+   "ok": true,
+   "version": "2026-01-15..",
+   "articles": 66,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "TPPĮ": {
    "ok": true,
@@ -10734,6 +13623,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "TPST": {
+   "ok": true,
+   "version": "2024-11-23..",
+   "articles": 22,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "TPSVPĮ": {
    "ok": true,
    "version": "2027-01-01..2027-01-01",
@@ -10752,6 +13650,15 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "TPVAA": {
+   "ok": true,
+   "version": "2024-05-01..",
+   "articles": 88,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "TPVCAPDĮ": {
    "ok": true,
    "version": "2025-07-24..",
@@ -10760,6 +13667,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "TPVFT": {
+   "ok": true,
+   "version": "2026-01-01..",
+   "articles": 66,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "TPĮ": {
    "ok": true,
@@ -10770,6 +13686,24 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "TRVVTPPA": {
+   "ok": true,
+   "version": "2026-01-13..",
+   "articles": 60,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "TRĮRSEPA": {
+   "ok": true,
+   "version": "2025-06-12..",
+   "articles": 6,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "TS2Į": {
    "ok": true,
    "version": "2015-04-01..",
@@ -10778,6 +13712,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "TSPIKA": {
+   "ok": true,
+   "version": "2026-08-27..",
+   "articles": 25,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "TSĮ": {
    "ok": true,
@@ -10805,6 +13748,24 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "TUAA": {
+   "ok": true,
+   "version": "2026-08-05..",
+   "articles": 92,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "TUKEĮĮAA": {
+   "ok": true,
+   "version": "2025-01-01..",
+   "articles": 8,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "TVP2Į": {
    "ok": true,
@@ -10838,6 +13799,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "TVTPAGA": {
+   "ok": true,
+   "version": "2025-09-01..",
+   "articles": 18,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "TVVRĮ": {
    "ok": null,
@@ -10899,6 +13869,24 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "UABŽŪPGN": {
+   "ok": true,
+   "version": "2018-10-02..",
+   "articles": 33,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "UDPRFA": {
+   "ok": true,
+   "version": "2025-05-06..",
+   "articles": 17,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "UKDALRNT": {
    "ok": true,
    "version": "2024-02-16..",
@@ -10908,6 +13896,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "ULŽPEDKA": {
+   "ok": true,
+   "version": "2025-04-23..",
+   "articles": 41,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "UPPTĮA": {
    "ok": true,
    "version": "2025-08-12..",
@@ -10916,6 +13913,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "URPĮSA": {
+   "ok": true,
+   "version": "2026-02-25..",
+   "articles": 96,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "UTPĮ": {
    "ok": true,
@@ -10934,6 +13940,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-13"
+  },
+  "UVLKT": {
+   "ok": true,
+   "version": "2025-02-05..",
+   "articles": 92,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "UVPSOPFA": {
    "ok": true,
@@ -10985,6 +14000,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "VAESIN": {
+   "ok": true,
+   "version": "2026-07-10..",
+   "articles": 22,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "VAIRDVSA": {
    "ok": null,
@@ -11052,6 +14076,24 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "VBLAPNNA": {
+   "ok": true,
+   "version": "2026-03-04..",
+   "articles": 35,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "VBLSKPTA": {
+   "ok": true,
+   "version": "2025-10-01..",
+   "articles": 41,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "VBLVINAA": {
    "ok": true,
    "version": "2025-02-15..",
@@ -11060,6 +14102,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-13"
+  },
+  "VBPDPĮA": {
+   "ok": true,
+   "version": "2022-06-10..",
+   "articles": 64,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "VBSTDSSA": {
    "ok": true,
@@ -11070,6 +14121,24 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "VBSTDSVA": {
+   "ok": true,
+   "version": "2026-07-14..",
+   "articles": 18,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "VDAN": {
+   "ok": true,
+   "version": "2024-02-27..",
+   "articles": 25,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "VDIĮ": {
    "ok": true,
    "version": "2024-07-01..",
@@ -11078,6 +14147,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "VDKMN": {
+   "ok": true,
+   "version": "2025-03-25..",
+   "articles": 43,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "VDPAFT": {
    "ok": true,
@@ -11148,6 +14226,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "VERTN": {
+   "ok": true,
+   "version": "2024-02-06..",
+   "articles": 28,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "VERTTBPA": {
    "ok": true,
    "version": "2025-11-22..",
@@ -11156,6 +14243,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "VFDVPKBA": {
+   "ok": true,
+   "version": "2023-03-17..",
+   "articles": 29,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "VFRĮNA": {
    "ok": true,
@@ -11193,6 +14289,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "VGGIIGAN": {
+   "ok": true,
+   "version": "2025-10-28..",
+   "articles": 32,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "VGMNĮ": {
    "ok": true,
    "version": "2017-01-01..",
@@ -11211,6 +14316,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "VGPAAISN": {
+   "ok": true,
+   "version": "2024-09-05..",
+   "articles": 44,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "VGPVVĮST": {
    "ok": true,
    "version": "2025-01-01..",
@@ -11228,6 +14342,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "VGTPTN": {
+   "ok": true,
+   "version": "2026-05-25..",
+   "articles": 27,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "VGTPĮ": {
    "ok": true,
@@ -11324,6 +14447,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-13"
+  },
+  "VIRSISN": {
+   "ok": true,
+   "version": "2024-01-01..",
+   "articles": 40,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "VIVKNPRA": {
    "ok": true,
@@ -11454,6 +14586,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "VKTTNNCA": {
+   "ok": true,
+   "version": "2023-02-07..",
+   "articles": 15,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "VKVAĮ": {
    "ok": true,
    "version": "2024-01-01..",
@@ -11508,6 +14649,15 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "VLPA": {
+   "ok": true,
+   "version": "2026-05-01..",
+   "articles": 58,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "VLSVKIPT": {
    "ok": true,
    "version": "2019-06-08..",
@@ -11552,6 +14702,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "VMVTN": {
+   "ok": true,
+   "version": "2025-02-07..",
+   "articles": 22,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "VMVTNRAA": {
    "ok": null,
@@ -11658,6 +14817,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "VPFĮST": {
+   "ok": true,
+   "version": "2022-05-13..",
+   "articles": 25,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "VPGGPN": {
    "ok": true,
    "version": "2022-01-31..",
@@ -11694,6 +14862,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "VPLIT": {
+   "ok": true,
+   "version": "2025-04-08..",
+   "articles": 73,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "VPLT": {
    "ok": true,
    "version": "2022-05-19..",
@@ -11702,6 +14879,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "VPMPPĮKA": {
+   "ok": true,
+   "version": "2026-05-29..",
+   "articles": 106,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "VPPSIPTA": {
    "ok": true,
@@ -11730,6 +14916,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "VPPVGTST": {
+   "ok": true,
+   "version": "2025-08-01..",
+   "articles": 84,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "VPRT": {
    "ok": true,
    "version": "2022-05-01..",
@@ -11739,6 +14934,24 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "VPSRAT": {
+   "ok": true,
+   "version": "2024-06-07..",
+   "articles": 61,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "VPSĮBIV2T": {
+   "ok": true,
+   "version": "2023-03-02..",
+   "articles": 108,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "VPSĮT": {
    "ok": true,
    "version": "2026-10-13..",
@@ -11747,6 +14960,24 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-13"
+  },
+  "VPTN": {
+   "ok": true,
+   "version": "2026-04-16..",
+   "articles": 17,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "VPVKRDN": {
+   "ok": true,
+   "version": "2025-11-07..",
+   "articles": 19,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "VPensĮ": {
    "ok": true,
@@ -11802,6 +15033,15 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "VPŠDBPTN": {
+   "ok": true,
+   "version": "2025-12-16..",
+   "articles": 46,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "VPŽP11MĮ": {
    "ok": true,
    "version": "2015-01-01..",
@@ -11810,6 +15050,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "VPŽŪMŪŽT": {
+   "ok": true,
+   "version": "2023-07-20..",
+   "articles": 101,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "VRAMVITA": {
    "ok": true,
@@ -11828,6 +15077,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "VRMPSRA": {
+   "ok": true,
+   "version": "2026-02-01..",
+   "articles": 22,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "VRSARPTA": {
    "ok": true,
@@ -11874,6 +15132,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "VSDRFSVN": {
+   "ok": true,
+   "version": "2026-05-01..",
+   "articles": 36,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "VSDRĮ": {
    "ok": true,
    "version": "2026-07-01..",
@@ -11901,6 +15168,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "VSFBSVT": {
+   "ok": true,
+   "version": "2026-07-01..2026-12-02",
+   "articles": 110,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "VSFBSĮ": {
    "ok": true,
    "version": "2024-03-01..",
@@ -11909,6 +15185,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "VSFN": {
+   "ok": true,
+   "version": "2026-09-01..",
+   "articles": 47,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "VSFPAFT": {
    "ok": true,
@@ -11936,6 +15221,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-13"
+  },
+  "VSKŽŪMPT": {
+   "ok": true,
+   "version": "2025-02-25..",
+   "articles": 55,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "VSNDPVAA": {
    "ok": true,
@@ -12063,6 +15357,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "VSŠĮIAMN": {
+   "ok": true,
+   "version": "2024-02-06..",
+   "articles": 50,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "VTAKĮ": {
    "ok": true,
    "version": "2024-01-01..",
@@ -12080,6 +15383,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "VTATN": {
+   "ok": true,
+   "version": "2023-03-11..",
+   "articles": 17,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "VTAĮ": {
    "ok": true,
@@ -12108,6 +15420,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "VTNNPVPA": {
+   "ok": true,
+   "version": "2024-08-30..2026-12-31",
+   "articles": 20,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "VTPSNĮ": {
    "ok": true,
    "version": "2022-07-08..",
@@ -12134,6 +15455,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "VTSPPPPA": {
+   "ok": true,
+   "version": "2024-02-27..",
+   "articles": 27,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "VTĮ": {
    "ok": true,
@@ -12180,6 +15510,15 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "VVDESŠEA": {
+   "ok": true,
+   "version": "2026-02-18..",
+   "articles": 16,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "VVKET": {
    "ok": true,
    "version": "2024-08-21..",
@@ -12224,6 +15563,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "VVSFOA": {
+   "ok": true,
+   "version": "2023-03-25..",
+   "articles": 63,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "VVSŠĮIAA": {
    "ok": true,
@@ -12297,6 +15645,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "VĮDPSIHA": {
+   "ok": true,
+   "version": "2025-09-01..",
+   "articles": 24,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "VĮKSDTDĮ": {
    "ok": true,
    "version": "2026-06-07..",
@@ -12314,6 +15671,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "VĮŽŪDCSA": {
+   "ok": true,
+   "version": "2026-04-15..",
+   "articles": 17,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "VšĮĮ": {
    "ok": true,
@@ -12341,6 +15707,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "VŽSPVNDA": {
+   "ok": true,
+   "version": "2025-08-15..",
+   "articles": 17,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "VŽVVĮBDA": {
    "ok": true,
@@ -12428,6 +15803,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-13"
+  },
+  "ĮVAIAĮVT": {
+   "ok": true,
+   "version": "2025-02-01..",
+   "articles": 74,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "ĮVESEKKT": {
    "ok": true,
@@ -12519,6 +15903,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "ŠISMN": {
+   "ok": true,
+   "version": "2026-07-24..",
+   "articles": 30,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "ŠJUĮ": {
    "ok": true,
    "version": "2024-07-26..",
@@ -12572,6 +15965,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "ŠPKTPTAA": {
+   "ok": true,
+   "version": "2025-07-01..",
+   "articles": 70,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "ŠPPSBŠVA": {
    "ok": true,
@@ -12641,6 +16043,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "ŠTPTRAA": {
+   "ok": true,
+   "version": "2025-07-01..",
+   "articles": 86,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "ŠTTŠPĮT": {
    "ok": true,
@@ -12726,6 +16137,15 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "ŪAPPPPŪA": {
+   "ok": true,
+   "version": "2025-09-25..2026-11-04",
+   "articles": 15,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "ŪBĮ": {
    "ok": true,
    "version": "2024-09-01..",
@@ -12743,6 +16163,24 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "ŪGRAT": {
+   "ok": true,
+   "version": "2026-11-18..",
+   "articles": 10,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "ŪGVISN": {
+   "ok": true,
+   "version": "2024-07-23..",
+   "articles": 63,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "ŪGVĮ": {
    "ok": true,
@@ -12780,6 +16218,15 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "ŪSUPŽŪPT": {
+   "ok": true,
+   "version": "2026-07-11..",
+   "articles": 62,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "ŪŪĮ": {
    "ok": true,
    "version": "2023-07-01..2026-12-31",
@@ -12788,6 +16235,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "ŪŪĮPIA": {
+   "ok": true,
+   "version": "2023-11-18..",
+   "articles": 21,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "ŽAATUASN": {
    "ok": true,
@@ -12833,6 +16289,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "ŽDTT": {
+   "ok": true,
+   "version": "2025-03-08..",
+   "articles": 34,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "ŽEPKNDĮA": {
    "ok": true,
@@ -12888,6 +16353,33 @@
    "extra": 0,
    "day": "2026-12-13"
   },
+  "ŽKKLTPAA": {
+   "ok": true,
+   "version": "2025-07-01..",
+   "articles": 24,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "ŽKPAPA": {
+   "ok": true,
+   "version": "2026-01-10..",
+   "articles": 65,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "ŽKPRĮT": {
+   "ok": true,
+   "version": "2022-07-01..",
+   "articles": 143,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "ŽKĮ": {
    "ok": true,
    "version": "2023-07-06..",
@@ -12896,6 +16388,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "ŽMKISN": {
+   "ok": true,
+   "version": "2026-10-03..",
+   "articles": 59,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "ŽMNKBĮ": {
    "ok": true,
@@ -12938,6 +16439,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "ŽPRVAIGA": {
+   "ok": true,
+   "version": "2024-11-14..",
+   "articles": 22,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "ŽPVPĮ": {
    "ok": true,
@@ -12989,6 +16499,15 @@
    "missing": 0,
    "extra": 0,
    "day": "2026-12-14"
+  },
+  "ŽSPTA": {
+   "ok": true,
+   "version": "2023-08-03..",
+   "articles": 28,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "ŽSTR": {
    "ok": true,
@@ -13062,6 +16581,24 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "ŽŪMISN": {
+   "ok": true,
+   "version": "2026-11-17..",
+   "articles": 47,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "ŽŪMPSISN": {
+   "ok": true,
+   "version": "2024-03-26..",
+   "articles": 48,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "ŽŪMPTPKĮ": {
    "ok": true,
    "version": "2025-07-01..",
@@ -13080,6 +16617,24 @@
    "extra": 0,
    "day": "2026-12-14"
   },
+  "ŽŪNGAABA": {
+   "ok": true,
+   "version": "2026-04-10..2026-11-03",
+   "articles": 16,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
+  "ŽŪPPMBKT": {
+   "ok": true,
+   "version": "2026-09-29..",
+   "articles": 77,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "ŽŪPŽĮĮ": {
    "ok": true,
    "version": "2026-05-02..",
@@ -13095,11 +16650,29 @@
    "articles": 13,
    "day": "2026-12-14"
   },
+  "ŽŪVSPDGM": {
+   "ok": true,
+   "version": "2026-08-27..",
+   "articles": 10,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
+  },
   "ŽŪVSPPVA": {
    "ok": null,
    "original_only": true,
    "articles": 31,
    "day": "2026-12-14"
+  },
+  "ŽŪVŪBSGA": {
+   "ok": true,
+   "version": "2024-09-20..",
+   "articles": 23,
+   "text_diff": 0,
+   "missing": 0,
+   "extra": 0,
+   "day": "2026-12-15"
   },
   "ŽŪŽMPPRT": {
    "ok": true,

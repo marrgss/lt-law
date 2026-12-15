@@ -281,7 +281,10 @@ def _candidates_for(doc: str, scope_act: dict, laws: Laws, day: str) -> list[tup
     out = _new_wordings(doc, scope_act, laws, day)
     snaps = sorted((source.DATA / "dokumentas" / doc).glob("[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].json"))
     seen_versions = set()
-    for p in reversed(snaps[:-1]):  # older snapshots of our own archive, newest first
+    # older snapshots of our own archive, newest first; the newest too when the stored text is a newer Suvestine
+    # consolidation (CPK: Dokumentas 2026-07-01..08-31, Suvestine 09-01..12-31 holding XIV-2317 stages moved to 2027)
+    newer_stored = source.act_text(doc)[1].get("origin") not in (None, "Dokumentas")
+    for p in reversed(snaps if newer_stored else snaps[:-1]):
         t = json.loads(p.read_text())["row"].get("tekstas_lt") or ""
         if not source.has_consolidation(t):
             continue
@@ -350,7 +353,10 @@ def find_today(act: Act, st: ActStatus, doc: str, scope_act: dict, laws: Laws, d
                                                                      _rewrites_held(act, other, prepared, laws)):
                 continue  # (a new wording replaces every earlier change; later ones are assess()'s, above)
             # laws our stored text is flagged for (missing, in force) must already be in the candidate
-            needed = _needed(st.articles[label].reasons) | {nr for nr, _ in act_level}
+            # (not a law whose dates were moved: the doubt is when it applies, and the candidate's own status, current,
+            # already says its stage for this article hasn't come: CPK 82, XIV-2317 moved to 2027-09-01 by XV-1028)
+            needed = _needed([r for r in st.articles[label].reasons if "įsigaliojimo datas keitė" not in r]) \
+                | {nr for nr, _ in act_level}
             if origin == "new wording":
                 needed.discard(ref)  # the new wording is that law's own text: it doesn't list itself
             if needed - {r.nr for r in cand.all_refs()} - _consolidated(act_level, origin, other, prepared, laws):

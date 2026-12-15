@@ -818,6 +818,25 @@ def parse(text: str, document: str | None = None) -> Act:
             i += 1
             continue
 
+        # --- a chapter "II. ĮSTAIGOS, ĮMONĖS IR ORGANIZACIJOS" right before an article (VKalbĮ, TS2Į: until 2026-12-15 the
+        # last line of the article before it, the law without chapters) --------------------------------------------
+        j = i + 1  # (its title may go on over two more lines in capitals: VPensĮ II, "… PIRMOJO IR ANTROJO" / "LAIPSNIO …")
+        while j < len(lines) and j <= i + 2 and _is_upper(lines[j]) and len(lines[j]) <= 120 and not RE_ART.match(lines[j]):
+            j += 1
+        if (art is not None or (seg is None and title_lines)) and (mr := re.match(r"^([IVXLC]+)\.\s+(\S.{2,160})$", l)) and _is_upper(mr.group(2)) \
+                and j < len(lines) and RE_ART.match(lines[j]) and not RE_ART.match(l):
+            if seg is None:  # chapter I, before the first article (as for "I SKYRIUS" below)
+                seg = new_segment("main", " ".join(t for t in title_lines if _titleish(t)))
+                seg.preamble = _preamble(title_lines)
+            hd = Heading("skyrius", mr.group(1), " ".join([mr.group(2), *lines[i + 1:j]]))
+            while stack and stack[-1].rank >= hd.rank:
+                stack.pop()
+            stack.append(hd)
+            seg.headings.append(hd)
+            art, last_target = None, hd
+            i = j
+            continue
+
         # --- headings ---------------------------------------------------------------------
         h = _heading(l)
         if h and seg is None and title_lines:  # laws (not codes): the first chapter comes before any article
