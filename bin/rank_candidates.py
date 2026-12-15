@@ -7,8 +7,9 @@ Usage: uv run bin/rank_candidates.py laws  [--min N] [--max N] [--seeds]
 laws:  laws and codes from data/raw/dokumentas.jsonl (amending, ratification, budget-indicator, entry-into-force and
        "Dėl …" laws left out), cited as "<title core> įstatym…" / "kodeks…".
 rules: Government resolutions, ministers' and VERT orders approving one set of rules ("Dėl … taisyklių / tvarkos aprašo
-       / nuostatų / metodikos … patvirtinimo"), cited by the rules' genitive name. Agencies' orders ("… prie … ministerijos")
-       are left out (resolve_scope.py takes ministers' orders only); so are titles approving two documents at once.
+       / nuostatų / metodikos … patvirtinimo"), cited by the rules' genitive name. Agencies' orders are taken only
+       from the agencies resolve_scope.py can name (ORDER_ISSUERS: VMI, NKSC, VDAI); titles approving two documents at
+       once are left out.
 --issuer keeps rules whose issuer contains TEXT ("energetikos"), cited or not.
 --by amendments (rules): rank by how many amending acts name the rule set in their title ("… įsakymo Nr. 260 „Dėl
 Motorinių transporto priemonių … taisyklių patvirtinimo“ pakeitimo"), all-time and since 2022: once every cited rule set
@@ -27,6 +28,8 @@ import json
 import re
 
 import yaml
+
+from resolve_scope import ORDER_ISSUERS  # bin/ is the script's directory
 
 # amending, ratification, budget, entry-into-force and one-off laws (a year's base pay, a reorganisation, a loan)
 LAW_SKIP = re.compile(r"(pakeitimo|papildymo|pripažinimo netekusi\w* galios|ratifikav\w*|biudžet\w* .*rodikl\w*|rodiklių patvirtinimo|"
@@ -122,7 +125,7 @@ def main() -> None:
     ap.add_argument("--max", type=int, default=10**9)
     ap.add_argument("--issuer", default="")
     ap.add_argument("--kind", dest="issuer_kind", default="",  # its own name: "kind" is the positional's (2026-11-09: every rule dropped)
-                    help="rules: only Vyriausybė, ministras or VERT (a tenth of the time for Vyriausybė)")
+                    help="rules: only Vyriausybė, ministras, VERT or agentūra (ORDER_ISSUERS in resolve_scope.py)")
     ap.add_argument("--seeds", action="store_true")
     ap.add_argument("--by", choices=["citations", "amendments"], default="citations")
     a = ap.parse_args()
@@ -154,6 +157,8 @@ def main() -> None:
                 k = "ministras"
             elif d["rusis"] == "Nutarimas" and "energetikos reguliavimo" in inst:
                 k = "VERT"
+            elif d["rusis"] == "Įsakymas" and inst.strip() in ORDER_ISSUERS:  # agencies resolve_scope can name (VMI)
+                k = "agentūra"
             else:
                 continue
             if a.issuer_kind and k != a.issuer_kind:

@@ -92,7 +92,7 @@ jobs:
     needs: plan
     if: ${{ needs.plan.outputs.build == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 120   # D-066: 2,813 acts render in ~48 min; a run uses only the minutes it needs
+    timeout-minutes: 120   # D-066; D-070 renders in 2 processes (the runner's cores); a run uses only the minutes it needs
     permissions:
       contents: write        # read/write the "state" release asset
     outputs:
@@ -100,6 +100,7 @@ jobs:
     env:
       TZ: Europe/Vilnius     # "today" for the labels is the Lithuanian date
       PYTHONUNBUFFERED: "1"  # progress reaches the log as it happens (a hung step shows where)
+      PYTHONHASHSEED: "0"    # set iteration order fixed: ~480 index files no longer reorder (and re-upload) every build
     steps:
       # the site runs the code on the `release` branch (code is released deliberately, data update nightly)
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1

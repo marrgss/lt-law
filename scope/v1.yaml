@@ -33246,3 +33246,652 @@ acts:
   kind: Įsakymas
   issuer: Lietuvos Respublikos sveikatos apsaugos ministro
   issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: KITVMIT
+  no_abbr: true
+  name: Konsultacijų ir informacijos teikimo Valstybinėje mokesčių inspekcijoje taisyklės
+  genitive: konsultacijų ir informacijos teikimo Valstybinėje mokesčių inspekcijoje
+    taisyklių
+  number: VA-66
+  adopted: '2007-10-09'
+  dokumento_id: TAR.F69101510EB5
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: IBTBĮDAT
+  no_abbr: true
+  name: Informacijos, būtinos tarptautiniams bendradarbiavimo įsipareigojimams dėl
+    automatinių informacijos apie finansines sąskaitas mainų įgyvendinti, pateikimo
+    taisyklės
+  genitive: informacijos, būtinos tarptautiniams bendradarbiavimo įsipareigojimams
+    dėl automatinių informacijos apie finansines sąskaitas mainų įgyvendinti, pateikimo
+    taisyklių
+  number: VA-102
+  adopted: '2015-11-25'
+  dokumento_id: 0bf2bd70938111e5a6f4e928c954d72b
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: SADRTSTA
+  no_abbr: true
+  name: Standartinės apskaitos duomenų rinkmenos techninės specifikacijos ir techninių
+    reikalavimų aprašas
+  genitive: standartinės apskaitos duomenų rinkmenos techninės specifikacijos ir techninių
+    reikalavimų aprašo
+  number: VA-49
+  adopted: '2015-07-21'
+  dokumento_id: 1c44f7f02f9611e5b1be8e104a145478
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: MPARĮPT
+  no_abbr: true
+  name: Mokestinių patikrinimų atlikimo, jų rezultatų įforminimo ir patvirtinimo taisyklės
+  genitive: mokestinių patikrinimų atlikimo, jų rezultatų įforminimo ir patvirtinimo
+    taisyklių
+  number: VA-87
+  adopted: '2004-05-05'
+  dokumento_id: TAR.164DB75C26CE
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: PNIAMMPT
+  no_abbr: true
+  name: Paslaptyje nelaikomos informacijos apie mokesčių mokėtoją paskleidimo tretiesiems
+    asmenims taisyklės
+  genitive: paslaptyje nelaikomos informacijos apie mokesčių mokėtoją paskleidimo
+    tretiesiems asmenims taisyklių
+  number: VA-147
+  adopted: '2004-07-29'
+  dokumento_id: TAR.98C717A27607
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: OPARĮTT
+  no_abbr: true
+  name: Operatyvių patikrinimų atlikimo, jų rezultatų įforminimo ir tvirtinimo taisyklės
+  genitive: operatyvių patikrinimų atlikimo, jų rezultatų įforminimo ir tvirtinimo
+    taisyklių
+  number: VA-128
+  adopted: '2004-06-23'
+  dokumento_id: TAR.B31CA76819D6
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: BSDSM
+  no_abbr: true
+  name: Baudų skyrimo ir delspinigių skaičiavimo metodika
+  genitive: baudų skyrimo ir delspinigių skaičiavimo metodikos
+  number: VA-25
+  adopted: '2007-03-28'
+  dokumento_id: TAR.FA35DF5167C7
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: VMIPEVAT
+  no_abbr: true
+  name: Valstybinės mokesčių inspekcijos portalo e. VMI autorizuotų elektroninių paslaugų
+    srities Mano VMI naudojimo taisyklės
+  genitive: valstybinės mokesčių inspekcijos portalo e. VMI autorizuotų elektroninių
+    paslaugų srities Mano VMI naudojimo taisyklių
+  number: VA-91
+  adopted: '2012-10-03'
+  dokumento_id: TAR.F6E8D6448511
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: MAMMSDMT
+  no_abbr: true
+  name: Mokesčių administratoriaus ir mokesčių mokėtojo susitarimo dėl mokesčio ir
+    su juo susijusių sumų dydžio pasirašymo taisyklės
+  genitive: mokesčių administratoriaus ir mokesčių mokėtojo susitarimo dėl mokesčio
+    ir su juo susijusių sumų dydžio pasirašymo taisyklių
+  number: VA-210
+  adopted: '2004-12-30'
+  dokumento_id: TAR.D1230A4A2018
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: JARMMRDT
+  no_abbr: true
+  name: Juridinio asmens registravimo Mokesčių mokėtojų registre duomenų pakeitimo
+    taisyklės
+  genitive: juridinio asmens registravimo Mokesčių mokėtojų registre duomenų pakeitimo
+    taisyklių
+  number: VA-189
+  adopted: '2004-12-15'
+  dokumento_id: TAR.B34E3F22FC25
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: VKKGDDTT
+  no_abbr: true
+  name: Važtaraščių ir kitų krovinių gabenimo dokumentų duomenų teikimo Valstybinei
+    mokesčių inspekcijai taisyklės
+  genitive: važtaraščių ir kitų krovinių gabenimo dokumentų duomenų teikimo Valstybinei
+    mokesčių inspekcijai taisyklių
+  number: VA-36
+  adopted: '2016-04-01'
+  dokumento_id: c2974f20f80111e5a52397090a2fa158
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: TDAISTST
+  no_abbr: true
+  name: Su tarptautinių dvigubo apmokestinimo išvengimo sutarčių taikymu susijusių
+    FR0021 (DAS-1), FR0022 (DAS-2), FR0023 (DAS-3) ir FR0254 (DAS-4) formų pildymo
+    taisyklės
+  genitive: su tarptautinių dvigubo apmokestinimo išvengimo sutarčių taikymu susijusių
+    FR0021 (DAS-1), FR0022 (DAS-2), FR0023 (DAS-3) ir FR0254 (DAS-4) formų pildymo
+    taisyklių
+  number: '159'
+  adopted: '2001-06-27'
+  dokumento_id: TAR.EA9C83BF3CD3
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: NTPIKEST
+  no_abbr: true
+  name: Naują transporto priemonę iš kitos Europos Sąjungos valstybės narės įsigijusio
+    fizinio asmens dokumentų pateikimo ir pridėtinės vertės mokesčio apskaičiavimo
+    taisyklės
+  genitive: naują transporto priemonę iš kitos Europos Sąjungos valstybės narės įsigijusio
+    fizinio asmens dokumentų pateikimo ir pridėtinės vertės mokesčio apskaičiavimo
+    taisyklių
+  number: VA-44
+  adopted: '2004-04-06'
+  dokumento_id: TAR.585BEA242B86
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: EPGKESVT
+  no_abbr: true
+  name: Elektroninių prašymų grąžinti kitose Europos Sąjungos valstybėse narėse sumokėtą
+    pridėtinės vertės mokestį teikimo taisyklės
+  genitive: elektroninių prašymų grąžinti kitose Europos Sąjungos valstybėse narėse
+    sumokėtą pridėtinės vertės mokestį teikimo taisyklių
+  number: VA-1
+  adopted: '2010-01-05'
+  dokumento_id: TAR.D73407FBABEC
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: PVMMTSVT
+  no_abbr: true
+  name: Pridėtinės vertės mokesčio mokėtojų, taikančių smulkiojo verslo schemą Lietuvoje,
+    pridėtinės vertės mokesčio deklaracijos PVM101 užpildymo ir pateikimo taisyklės
+  genitive: pridėtinės vertės mokesčio mokėtojų, taikančių smulkiojo verslo schemą
+    Lietuvoje, pridėtinės vertės mokesčio deklaracijos PVM101 užpildymo ir pateikimo
+    taisyklių
+  number: VA-43
+  adopted: '2025-04-24'
+  dokumento_id: 69c6b870211b11f08fdabd4950271e2c
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: PSPVMDTT
+  no_abbr: true
+  name: Pasirinkimo skaičiuoti pridėtinės vertės mokestį deklaravimo taisyklių ir
+    pasirinkimo skaičiuoti pridėtinės vertės mokestį, taikant investicinio aukso apmokestinimo
+    pridėtinės vertės mokesčiu schemą, deklaravimo taisyklės
+  genitive: pasirinkimo skaičiuoti pridėtinės vertės mokestį deklaravimo taisyklių
+    ir pasirinkimo skaičiuoti pridėtinės vertės mokestį, taikant investicinio aukso
+    apmokestinimo pridėtinės vertės mokesčiu schemą, deklaravimo taisyklių
+  number: VA-26
+  adopted: '2004-03-01'
+  dokumento_id: TAR.BADEA34E8D0C
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: PVMGUKDT
+  no_abbr: true
+  name: Pridėtinės vertės mokesčio grąžinimo užsienio keleiviui deklaracijos užpildymo
+    ir pateikimo taisyklės
+  genitive: pridėtinės vertės mokesčio grąžinimo užsienio keleiviui deklaracijos užpildymo
+    ir pateikimo taisyklių
+  number: VA-47
+  adopted: '2022-05-11'
+  dokumento_id: 1fe80650d11911ec8d9390588bf2de65
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: MATSST
+  no_abbr: true
+  name: Mokesčių administratoriaus taikos sutarties sudarymo taisyklės
+  genitive: mokesčių administratoriaus taikos sutarties sudarymo taisyklių
+  number: VA-115
+  adopted: '2025-12-03'
+  dokumento_id: 8247e3d0d03c11f08918e1adc7c5b1ec
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: MNNPVAT
+  no_abbr: true
+  name: Mokestinių ir nemokestinių nepriemokų perdavimo vykdyti antstoliams taisyklės
+  genitive: mokestinių ir nemokestinių nepriemokų perdavimo vykdyti antstoliams taisyklių
+  number: VA-76
+  adopted: '2025-08-27'
+  dokumento_id: 78a30711833911f0a8bbd1e98310677d
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: PIUPTA
+  no_abbr: true
+  name: Priverstinio išieškojimo ir užtikrinimo priemonių taikymo tvarkos aprašas
+  genitive: priverstinio išieškojimo ir užtikrinimo priemonių taikymo tvarkos aprašo
+  number: VA-60
+  adopted: '2025-06-30'
+  dokumento_id: e393fcb1557011f0b070ee7f1ceefc75
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: DAPKNTVA
+  no_abbr: true
+  name: Duomenų apie praneštinus kriptoturto naudotojus teikimo Valstybinei mokesčių
+    inspekcijai tvarkos aprašas
+  genitive: duomenų apie praneštinus kriptoturto naudotojus teikimo Valstybinei mokesčių
+    inspekcijai tvarkos aprašo
+  number: VA-119
+  adopted: '2025-12-10'
+  dokumento_id: 695c4f20d5cb11f08918e1adc7c5b1ec
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: SĮDKFJPA
+  no_abbr: true
+  name: Saugumo įnašo deklaracijos KIT725 formos, jos pildymo, tikslinimo ir pateikimo
+    tvarkos aprašas
+  genitive: saugumo įnašo deklaracijos KIT725 formos, jos pildymo, tikslinimo ir pateikimo
+    tvarkos aprašo
+  number: VA-104
+  adopted: '2025-11-19'
+  dokumento_id: a2addd70c55911f0bf10920ce8b0026c
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: AAKTLRPR
+  no_abbr: true
+  name: Apmokestinamųjų asmenų, kuriems taikomos Lietuvos Respublikos pridėtinės vertės
+    mokesčio įstatymo XII skyriaus ketvirtojo skirsnio nuostatos, apskaitai taikomi
+    papildomi reikalavimai
+  genitive: apmokestinamųjų asmenų, kuriems taikomos Lietuvos Respublikos pridėtinės
+    vertės mokesčio įstatymo XII skyriaus ketvirtojo skirsnio nuostatos, apskaitai
+    taikomi papildomi reikalavimų
+  number: VA-40
+  adopted: '2004-03-29'
+  dokumento_id: TAR.F790AB7DB604
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: AATSAŪOT
+  no_abbr: true
+  name: Asocijuotų asmenų tarpusavio sandorių arba ūkinių operacijų ataskaitos FR0528
+    formos užpildymo taisyklės
+  genitive: asocijuotų asmenų tarpusavio sandorių arba ūkinių operacijų ataskaitos
+    FR0528 formos užpildymo taisyklių
+  number: VA-27
+  adopted: '2005-03-22'
+  dokumento_id: TAR.600B2F1B6F23
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: ADFFFPUT
+  no_abbr: true
+  name: Akcizų deklaracijų FR0630 ir FR630A formų, jų priedų užpildymo ir pateikimo
+    taisyklės
+  genitive: akcizų deklaracijų FR0630 ir FR630A formų, jų priedų užpildymo ir pateikimo
+    taisyklių
+  number: VA-106
+  adopted: '2004-05-26'
+  dokumento_id: TAR.61FD45F071B4
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: APMDFFJT
+  no_abbr: true
+  name: Avansinio pelno mokesčio deklaracijos FR0430 formos užpildymo taisyklės
+  genitive: avansinio pelno mokesčio deklaracijos FR0430 formos užpildymo taisyklių
+  number: '289'
+  adopted: '2002-10-08'
+  dokumento_id: TAR.1E7107F67CD1
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: FAŠNTMDT
+  no_abbr: true
+  name: Gyventojo nekilnojamojo turto mokesčio deklaracijos KIT715 formos užpildymo
+    taisyklės
+  genitive: gyventojo nekilnojamojo turto mokesčio deklaracijos KIT715 formos užpildymo
+    taisyklių
+  number: VA-47
+  adopted: '2012-05-10'
+  dokumento_id: TAR.5F3544DCC43E
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: GIIMMTPT
+  no_abbr: true
+  name: Gyventojams išmokėtų išmokų, pagal mokesčio mokėjimo tvarką priskiriamų B
+    klasės pajamoms, pažymos FR0471 formos užpildymo ir pateikimo taisyklės
+  genitive: gyventojams išmokėtų išmokų, pagal mokesčio mokėjimo tvarką priskiriamų
+    B klasės pajamoms, pažymos FR0471 formos užpildymo ir pateikimo taisyklių
+  number: V-238
+  adopted: '2003-08-29'
+  dokumento_id: TAR.3F41ACEE71CD
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: JANTMMDT
+  no_abbr: true
+  name: Juridinio asmens nekilnojamojo turto mokesčio metinės deklaracijos FR0315
+    formos ir juridinio asmens įsigyto (prarasto) nekilnojamojo turto mokesčio deklaracijos
+    FR0316 formos pildymo taisyklės
+  genitive: juridinio asmens nekilnojamojo turto mokesčio metinės deklaracijos FR0315
+    formos ir juridinio asmens įsigyto (prarasto) nekilnojamojo turto mokesčio deklaracijos
+    FR0316 formos pildymo taisyklių
+  number: '49'
+  adopted: '2002-02-19'
+  dokumento_id: TAR.A7D6496866F3
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: MAKINIST
+  no_abbr: true
+  name: Metinės A klasės išmokų, nuo jų išskaičiuoto ir sumokėto pajamų mokesčio deklaracijos
+    FR0573 formos, jos priedų FR0573A, FR0573U formų užpildymo ir teikimo taisyklės
+  genitive: metinės A klasės išmokų, nuo jų išskaičiuoto ir sumokėto pajamų mokesčio
+    deklaracijos FR0573 formos, jos priedų FR0573A, FR0573U formų užpildymo ir teikimo
+    taisyklių
+  number: VA-145
+  adopted: '2004-07-26'
+  dokumento_id: TAR.0D467FAF7C6E
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: MANAPPAT
+  no_abbr: true
+  name: Mokesčių administratoriaus nurodymo asmeniui pateikti paaiškinimus apie turto
+    įsigijimo ir (ar) pajamų gavimo šaltinius ir juos pagrįsti FR0698 formos ir jos
+    priedo užpildymo taisyklės
+  genitive: mokesčių administratoriaus nurodymo asmeniui pateikti paaiškinimus apie
+    turto įsigijimo ir (ar) pajamų gavimo šaltinius ir juos pagrįsti FR0698 formos
+    ir jos priedo užpildymo taisyklių
+  number: VA-102
+  adopted: '2004-05-21'
+  dokumento_id: TAR.EEC964F68A28
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: MFPMDPFT
+  no_abbr: true
+  name: Metinės fiksuoto pelno mokesčio deklaracijos PLN205 formos užpildymo taisyklės
+  genitive: metinės fiksuoto pelno mokesčio deklaracijos PLN205 formos užpildymo taisyklių
+  number: VA-70
+  adopted: '2007-11-09'
+  dokumento_id: TAR.FC24B6F646C6
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: MGIIPABT
+  no_abbr: true
+  name: Metinės gyventojams išmokėtų išmokų, priskiriamų A ir B klasės pajamoms, deklaracijos
+    GPM312 formos, jos priedų GPM312L, GPM312U formų užpildymo ir pateikimo taisyklės
+  genitive: metinės gyventojams išmokėtų išmokų, priskiriamų A ir B klasės pajamoms,
+    deklaracijos GPM312 formos, jos priedų GPM312L, GPM312U formų užpildymo ir pateikimo
+    taisyklių
+  number: VA-9
+  adopted: '2018-02-06'
+  dokumento_id: 50b0ce100be911e8a5fc9d9b3a58917b
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: MNLGIVPT
+  no_abbr: true
+  name: Metinės nenuolatinio Lietuvos gyventojo individualios veiklos per nuolatinę
+    bazę Lietuvoje pajamų deklaracijos FR0531 formos ir jos priedo FR0531V formos
+    užpildymo ir teikimo taisyklės
+  genitive: metinės nenuolatinio Lietuvos gyventojo individualios veiklos per nuolatinę
+    bazę Lietuvoje pajamų deklaracijos FR0531 formos ir jos priedo FR0531V formos
+    užpildymo ir teikimo taisyklių
+  number: VA-37
+  adopted: '2004-03-22'
+  dokumento_id: TAR.3C10EC3536CE
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: MNLGPMDT
+  no_abbr: true
+  name: Metinės nenuolatinio Lietuvos gyventojo pajamų mokesčio deklaracijos GPM309
+    formos užpildymo ir pateikimo taisyklės
+  genitive: metinės nenuolatinio Lietuvos gyventojo pajamų mokesčio deklaracijos GPM309
+    formos užpildymo ir pateikimo taisyklių
+  number: VA-82
+  adopted: '2009-11-19'
+  dokumento_id: TAR.658DF24F22E2
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: MPDGFJPT
+  no_abbr: true
+  name: Metinės pajamų deklaracijos GPM308 formos ir jos priedų formų užpildymo, pateikimo
+    bei tikslinimo taisyklės
+  genitive: metinės pajamų deklaracijos GPM308 formos ir jos priedų formų užpildymo,
+    pateikimo bei tikslinimo taisyklių
+  number: VA-96
+  adopted: '2009-12-15'
+  dokumento_id: TAR.EBC3BDD66541
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: MPMDPPPT
+  no_abbr: true
+  name: Metinių pelno mokesčio deklaracijų PLN204, PLN204A, PLN204N, PLN204U formų
+    užpildymo taisyklės
+  genitive: metinių pelno mokesčio deklaracijų PLN204, PLN204A, PLN204N, PLN204U formų
+    užpildymo taisyklių
+  number: VA-2
+  adopted: '2007-01-15'
+  dokumento_id: TAR.583F7750B226
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: MPMNAKPT
+  no_abbr: true
+  name: Mėnesinės pajamų mokesčio nuo A klasės pajamų deklaracijos FR0572 formos,
+    jos FR0572A, FR0572U priedų užpildymo ir pateikimo taisyklės
+  genitive: mėnesinės pajamų mokesčio nuo A klasės pajamų deklaracijos FR0572 formos,
+    jos FR0572A, FR0572U priedų užpildymo ir pateikimo taisyklių
+  number: VA-7
+  adopted: '2004-01-15'
+  dokumento_id: TAR.11ECC4B632FF
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: NTMDKFJT
+  no_abbr: true
+  name: Nekilnojamojo turto mokesčio deklaracijos KIT711 formos užpildymo taisyklės
+  genitive: nekilnojamojo turto mokesčio deklaracijos KIT711 formos užpildymo taisyklių
+  number: VA-40
+  adopted: '2007-05-29'
+  dokumento_id: TAR.C6EB738631A6
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: PTMAFFPT
+  no_abbr: true
+  name: Paramos teikimo metinės ataskaitos FR0477 formos bei paramos gavimo ir panaudojimo
+    metinės ataskaitos FR0478 formos užpildymo taisyklės
+  genitive: paramos teikimo metinės ataskaitos FR0477 formos bei paramos gavimo ir
+    panaudojimo metinės ataskaitos FR0478 formos užpildymo taisyklių
+  number: V-103
+  adopted: '2003-04-10'
+  dokumento_id: TAR.020835014A97
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: PVMDKŠMA
+  no_abbr: true
+  name: Pridėtinės vertės mokesčio deklaracijos ir kitų su šiuo mokesčiu susijusių
+    formų užpildymo tvarkos aprašas
+  genitive: pridėtinės vertės mokesčio deklaracijos ir kitų su šiuo mokesčiu susijusių
+    formų užpildymo tvarkos aprašo
+  number: VA-29
+  adopted: '2004-03-01'
+  dokumento_id: TAR.121CF573EC0E
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: DPMDFFJT
+  no_abbr: true
+  name: Dividendų pelno mokesčio deklaracijos FR0640 formos užpildymo taisyklės
+  genitive: dividendų pelno mokesčio deklaracijos FR0640 formos užpildymo taisyklių
+  number: VA-101
+  adopted: '2004-05-20'
+  dokumento_id: TAR.C418767A273D
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: LRAAKRST
+  no_abbr: true
+  name: Lietuvos Respublikos apmokestinamųjų asmenų, kurie registruojasi smulkiojo
+    verslo schemų kitose valstybėse narėse taikymo tikslais, įregistravimo / išregistravimo,
+    identifikacinio pridėtinės vertės mokesčio numerio suteikimo bei ataskaitų teikimo
+    tvarkos aprašas
+  genitive: Lietuvos Respublikos apmokestinamųjų asmenų, kurie registruojasi smulkiojo
+    verslo schemų kitose valstybėse narėse taikymo tikslais, įregistravimo / išregistravimo,
+    identifikacinio pridėtinės vertės mokesčio numerio suteikimo bei ataskaitų teikimo
+    tvarkos aprašo
+  number: VA-5
+  adopted: '2025-01-17'
+  dokumento_id: cdcaaa11d4cd11efa5ddd96c482819f5
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: MPMDGFJA
+  no_abbr: true
+  name: Mėnesinės pajamų mokesčio deklaracijos GPM313 formos užpildymo ir pateikimo
+    tvarkos aprašas
+  genitive: mėnesinės pajamų mokesčio deklaracijos GPM313 formos užpildymo ir pateikimo
+    tvarkos aprašo
+  number: VA-121
+  adopted: '2017-12-20'
+  dokumento_id: 75345220e61e11e7acd7ea182930b17f
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: MPVMDFFT
+  no_abbr: true
+  name: Metinės pridėtinės vertės mokesčio deklaracijos FR0516 formos ir jos priedo
+    FR0516A formos užpildymo taisyklės
+  genitive: metinės pridėtinės vertės mokesčio deklaracijos FR0516 formos ir jos priedo
+    FR0516A formos užpildymo taisyklių
+  number: V-140
+  adopted: '2003-05-06'
+  dokumento_id: TAR.7E9784003060
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: NLGMPMDT
+  no_abbr: true
+  name: Nenuolatinio Lietuvos gyventojo metinės pajamų mokesčio deklaracijos GPM314
+    formos, jos priedų GPM314A, GPM314B formų užpildymo ir pateikimo taisyklės
+  genitive: nenuolatinio Lietuvos gyventojo metinės pajamų mokesčio deklaracijos GPM314
+    formos, jos priedų GPM314A, GPM314B formų užpildymo ir pateikimo taisyklių
+  number: VA-112
+  adopted: '2019-12-20'
+  dokumento_id: 10e96df0232f11eabe008ea93139d588
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+  name_checked: true

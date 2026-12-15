@@ -33,7 +33,7 @@ import time
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
 import yaml  # noqa: E402
 
-from ltlaw import currency, source  # noqa: E402
+from ltlaw import currency, pool, source  # noqa: E402
 from ltlaw.currency import Laws  # noqa: E402
 from ltlaw import feeds  # noqa: E402
 from ltlaw.ledger import Ledger  # noqa: E402
@@ -187,6 +187,8 @@ def main() -> None:
     ap.add_argument("--no-fetch", action="store_true", help="build from what is already in data/ (offline test)")
     ap.add_argument("--accept", default="", help="comma-separated act abbreviations whose big change is expected")
     ap.add_argument("--day", help="build as of this date (tests only; needs --no-fetch)")
+    ap.add_argument("--workers", type=int, default=int(os.environ.get("BUILD_WORKERS") or min(2, os.cpu_count() or 1)),
+                    help="processes rendering the acts (ltlaw.pool, D-070); default BUILD_WORKERS or 2")
     ap.add_argument("--skip-if-done", action="store_true", help="exit if today's build already succeeded (scheduled runs)")
     a = ap.parse_args()
     accept = {x.strip() for x in a.accept.split(",") if x.strip()}
@@ -321,12 +323,9 @@ def main() -> None:
     site = Site(a.out, a.base_url, day, a.indexable, Laws(fetch=not a.no_fetch))
     site.ledger_totals = dict(led.totals)
     site.prepare(scope)
-    built, fallbacks = [], []
-    tick("build starts")
-    for k, act in enumerate(scope):
-        t_act, net0 = time.time(), list(source.NET)
-        if k and k % 25 == 0:
-            tick(f"built {k} acts")
+    def one(act: dict) -> dict:
+        """Build one act; on a failed check, from its previous snapshot (runs in a build worker, ltlaw.pool)."""
+        t_act, net0, out = time.time(), list(source.NET), {"b": None, "warnings": [], "problems": [], "fallbacks": []}
         doc = act["dokumento_id"]
         act_dir = a.out / source.act_path(act, source.latest_snapshot(doc)["row"]["tar_kodas"])
         cp = site.checkpoint()
@@ -342,7 +341,7 @@ def main() -> None:
             older = snaps[-2] if len(snaps) >= 2 else None
             b2, why2 = None, "no previous snapshot"
             if older:
-                source.PINNED[doc] = older
+                source.PINNED[doc] = out["pinned"] = older  # the parent pins it too (later steps read the snapshot)
                 cp = site.checkpoint()
                 try:
                     b2 = site.act(act)
@@ -351,17 +350,26 @@ def main() -> None:
                     why2 = f"build failed: {e!r}"
             if why2 and act["abbr"] not in prev:  # not on the site yet: left out tonight, the rest goes ahead
                 site.rollback(cp, act_dir)
-                warnings.append(f"{act['abbr']}: new act not added tonight ({why})")
-                continue
+                out["warnings"].append(f"{act['abbr']}: new act not added tonight ({why})")
+                return out
             if why2:
-                problems.append(f"{act['abbr']}: {why}; previous snapshot: {why2}")
-                continue
-            fallbacks.append(f"{act['abbr']}: new text not used ({why}); showing the snapshot of {older.stem}")
+                out["problems"].append(f"{act['abbr']}: {why}; previous snapshot: {why2}")
+                return out
+            out["fallbacks"].append(f"{act['abbr']}: new text not used ({why}); showing the snapshot of {older.stem}")
             b = b2
-        built.append(b)
+        out["b"] = b
         if time.time() - t_act > 30:
             n = [x - y for x, y in zip(source.NET, net0)]  # 11-09: ANK 536 s, cause unknown
             tick(f"{act['abbr']} took {time.time() - t_act:.0f} s (data.gov.lt: {n[1]} requests, {n[0]:.0f} s, {n[2] / 1e6:.1f} MB)")
+        return out
+
+    tick(f"build starts ({a.workers} workers)")
+    results = pool.build(site, scope, one, a.workers, tick=tick, note=warnings.append)
+    built = [r["b"] for r in results if r["b"] is not None]
+    source.PINNED.update({act["dokumento_id"]: r["pinned"] for act, r in zip(scope, results) if r.get("pinned")})
+    fallbacks = [f for r in results for f in r["fallbacks"]]
+    warnings += [w for r in results for w in r["warnings"]]
+    problems += [p for r in results for p in r["problems"]]
     tick("all acts built")
     if not a.no_fetch:  # next weeks' versions, a few a night, so their first day needs no burst of downloads
         from ltlaw import today as _today
@@ -384,25 +392,29 @@ def main() -> None:
                 log["steps"]["seimas_build"] = r.stdout.strip().splitlines()[-3:]
             tick("Seimas votes built")
         bad, mismatch, contradict, leftovers = [], [], [], []
-        pages = {}
+        anchors: dict[pathlib.Path, set[str] | None] = {}  # a link target's ids (not its text: all pages were ~4 GB)
         broken = []
+
+        def ids_of(tp: pathlib.Path) -> set[str] | None:
+            if tp not in anchors:
+                anchors[tp] = set(re.findall(r'id="([^"]*)"', tp.read_text())) if tp.exists() else None
+            return anchors[tp]
         for p in [*a.out.glob("ta/*/str/*/index.html"), *a.out.glob("ta/*/p/*/index.html")]:  # articles, points
-            h = pages.setdefault(p, p.read_text())
+            h = p.read_text()
             # cross-reference links (xref.py): the target page must exist and carry the anchor. A link without one
             # (e.g. another act fell back to an older text tonight) is unwrapped: the words stay, the link goes
             def target_ok(m):
                 href = m.group(1)
                 path, _, frag = re.sub(r"^https?://[^/]+", "", href).partition("#")
-                tp = a.out / path.strip("/") / "index.html" if path else p
-                th = pages.get(tp) if tp in pages else (pages.setdefault(tp, tp.read_text()) if tp.exists() else None)
-                if th is None or (frag and f'id="{frag}"' not in th):
+                ids = ids_of(a.out / path.strip("/") / "index.html") if path else set(re.findall(r'id="([^"]*)"', h))
+                if ids is None or (frag and frag not in ids):
                     broken.append(f"{p.parent.relative_to(a.out)} → {href}")
                     return m.group(2)
                 return m.group(0)
             h2 = re.sub(r'<a class="xref" href="([^"]+)">([^<]*)</a>', target_ok, h)
             if h2 != h:
                 p.write_text(h2)
-                pages[p] = h = h2
+                h = h2
             # a point can be one table row; a repealed article has no text, labelled "repealed", or under its own
             # heading "Neteko galios" when the stored version is a past one (CVVTV2Į 5 in a text to 2026-05-31: "may be
             # outdated", as every article of that version; the gate stopped on it 2026-11-11)

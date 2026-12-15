@@ -678,7 +678,7 @@ class Laws:
                     row = source.fetch_dokumentas(d["dokumento_id"])
                     now = dt.datetime.now().astimezone().isoformat(timespec="seconds")
                     if row.get("tekstas_lt"):  # never replace a text with an empty one
-                        path.write_text(json.dumps({"fetched": now, "row": row}, ensure_ascii=False))
+                        source.write_atomic(path, json.dumps({"fetched": now, "row": row}, ensure_ascii=False))
                         REFRESHED.append(nr)
                     else:
                         FETCH_FAILED.append(f"{nr}: refetch returned no text, kept the old copy")

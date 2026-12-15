@@ -1288,3 +1288,34 @@ or revert the merge.
   annexes on 2026-12-15. The agents' API is unchanged (its `find` already narrows a long annex).
 - **Not done:** the giant EU annexes (CLP VI, 1.2M characters) are tables with no chapters; they need row-range pages
   or a table search, later.
+
+## D-070 (2026-12-15): The acts are rendered in parallel processes
+- **Why:** rendering, one act at a time on one core, was most of the build job: ~80 of its 120 minutes on the 2-core
+  runner at 3,039 acts, the ceiling for the scope's growth (D-066 named parallel rendering as the next step).
+- **So:** `ltlaw.pool` forks the nightly after `Site.prepare()` into `--workers` processes (default 2, or
+  `BUILD_WORKERS`). Each takes acts from a shared counter and records what each act added to the Site's shared state;
+  the parent applies the records in scope order, so the pages are those of one process building in that order. A
+  worker checks that an act changed no Site state the records don't carry, and the night warns if one did. A worker
+  that dies has its acts built once more in one fresh worker; a second death stops the build (the site stays as it
+  was). Cache files are written whole (`source.write_atomic`): two workers may fetch the same amending law.
+- **Also fixed:** EU acts are built after the Lithuanian ones. An EU act's page lists the Lithuanian acts that
+  transpose it, and in scope order it missed those built after it (8 links on 2026-12-15).
+- **Measured (local, 3,039 acts):** 1 process 1,973 s; 2 workers 1,073 s (rendering 1,862 → 959 s); 8 workers 372 s.
+  Output identical to the one-process build except the 8 EU pages, once lists whose order follows Python's hash
+  seed are sorted (that order differed between two one-process builds as well). The xref check after rendering kept
+  every article page's HTML in memory (~4 GB at the end of a build); it now keeps the link targets' anchors only.
+- **Cost:** none; a shorter job spends fewer Actions minutes.
+
+## D-071 (2026-12-15): The tax authority's rules join the scope
+- **Why:** tax laws are among the most-read acts, and the rules people file by are the tax authority's (VMI) orders:
+  the returns' filling rules (GPM308, GPM313, PLN204, FR0430, FR0600 and FR0516 for VAT, KIT711/KIT715), audits,
+  fines and late interest, consultations, registration, reporting (CRS, platforms). An answer test on 2026-12-14
+  missed three of them; only Government and ministers' rules could be added.
+- **So:** VMI is an issuer resolve_scope can name (ORDER_ISSUERS, "… viršininko"), and rank_candidates lists agencies'
+  rules (`--kind agentūra`). 46 rule sets were added after the usual checks and validation against e-tar. An order
+  that approves a form and its filling rules is ours as the rules, under the rules' own heading. Four are held
+  (queued_seed.yaml: a layout the parser doesn't read, a text e-tar gives only as files, eight articles worded
+  otherwise than e-tar today, a renamed order).
+- **Also:** search-index.json (the search page's index) reached the host's 25 MiB file limit at 3,080 acts; its
+  item URLs are now paths on the site (22.2 MiB at 3,085 acts). The next limit is about 350 acts further: then the
+  index is split, or the page uses the agents' item files.

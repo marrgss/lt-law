@@ -120,7 +120,7 @@ def _suvestine_valid_on(doc: str, day: str) -> dict | None:
     if not path.exists():
         r = source.fetch_suvestine_newest(doc, day)
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(r, ensure_ascii=False))
+        source.write_atomic(path, json.dumps(r, ensure_ascii=False))
     r = json.loads(path.read_text())
     if not r:
         return None
@@ -171,7 +171,7 @@ def _suvestine_text(doc: str, r: dict) -> dict | None:
         finally:
             _FETCH["spent"] += time.time() - t
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(got[0] if got else None, ensure_ascii=False))
+        source.write_atomic(path, json.dumps(got[0] if got else None, ensure_ascii=False))
     r = json.loads(path.read_text())
     return r if r and r.get("tekstas_lt") else None
 
@@ -210,7 +210,7 @@ def prefetch_upcoming(doc_ids: list[str], day: str, horizon_days: int = 45, budg
             break
         path = source.DATA / "suvestine" / r["dokumento_id"] / f"{r['suvestines_id']}.json"
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(got[0] if got else None, ensure_ascii=False))
+        source.write_atomic(path, json.dumps(got[0] if got else None, ensure_ascii=False))
         fetched += 1
         time.sleep(gap_s)
     return {"fetched": fetched, "left": len(todo) - fetched}

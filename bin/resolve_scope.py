@@ -37,7 +37,10 @@ RESOLUTION_ISSUERS = {"Valstybinė energetikos reguliavimo taryba": "Valstybinė
 # genitive in citations ("… direktoriaus 2019 m. kovo 14 d. įsakymu Nr. 1T-35 (1.12.E)")
 ORDER_ISSUERS = {"Nacionalinis kibernetinio saugumo centras prie Krašto apsaugos ministerijos":
                  "Nacionalinio kibernetinio saugumo centro prie Krašto apsaugos ministerijos direktoriaus",
-                 "Valstybinė duomenų apsaugos inspekcija": "Valstybinės duomenų apsaugos inspekcijos direktoriaus"}
+                 "Valstybinė duomenų apsaugos inspekcija": "Valstybinės duomenų apsaugos inspekcijos direktoriaus",
+                 # the tax authority (2026-12-15): its forms' rules, advance profit tax, real-estate tax (VMI's MB Q&A test)
+                 "Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos":
+                 "Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos viršininko"}
 
 
 def order_fields(h: dict) -> dict:

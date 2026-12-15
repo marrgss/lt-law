@@ -755,10 +755,13 @@ class UndoDict(dict):
     lastmod (~150,000 pages) without copying it for every act (that copy was ~8 minutes of a nightly, 2026-12-11)."""
     _log: dict | None = None
     _GONE = object()
+    journal: set | None = None  # every key written while set (ltlaw.pool: what one act changed, rollbacks included)
 
     def __setitem__(self, k, v):
         if self._log is not None and k not in self._log:
             self._log[k] = self.get(k, self._GONE)
+        if self.journal is not None:
+            self.journal.add(k)
         super().__setitem__(k, v)
 
     def track(self) -> dict:
@@ -767,6 +770,8 @@ class UndoDict(dict):
 
     def undo(self, log: dict) -> None:
         self._log = None
+        if self.journal is not None:
+            self.journal.update(log)
         for k, v in log.items():
             if v is self._GONE:
                 self.pop(k, None)
@@ -799,7 +804,7 @@ class Site:
         # the sidebar lists the areas, not every act: 897 acts on each page were 90 % of its bytes (2026-11-03), and
         # one added act changed every page of the site
         self.nav_areas: list[dict] = []
-        self.search_items: list[list] = []  # [act index, label, title, url, pretty] for /search-index.json
+        self.search_items: list[list] = []  # [act index, label, title, url, pretty, label] (/search-index.json: url as a path)
         self.search_stems: list[set] = []   # the words of each item's page, for full-text search (fulltext.py)
         self.search_acts: list[list] = []   # [abbr, name]
         self.act_index = -1
@@ -1774,7 +1779,11 @@ class Site:
         self.write("index.json", json.dumps(index, ensure_ascii=False, indent=1))
         assert len(self.search_stems) == len(self.search_items), "full-text index out of step with the search items"
         self.fulltext = fulltext.write(self.out, self.search_stems)
-        self.write("search-index.json", json.dumps({"acts": self.search_acts, "items": self.search_items,
+        # URLs without the host (the page is on the same site): ~4 MiB of the file, which the host caps at 25 MiB
+        # (2026-12-15: 3,080 acts reached it); in memory, and in the API files, they stay whole
+        rel = [[*it[:3], it[3][len(self.base):] if it[3].startswith(self.base + "/") else it[3], *it[4:]]
+               for it in self.search_items]
+        self.write("search-index.json", json.dumps({"acts": self.search_acts, "items": rel,
                                                     "fulltext": {"stem": fulltext.STEM, "path": self.base + "/paieska/t/",
                                                                  "common": self.fulltext["common"]}},
                                                     ensure_ascii=False, separators=(",", ":")))

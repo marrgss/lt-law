@@ -63,7 +63,9 @@ def seed_lines(batch: pathlib.Path) -> list[tuple[str, str, str | None]]:
         if not m:
             continue
         area = re.search(r",\s*area: ([\w-]+)", line)
-        out.append((m.group(1).strip(), "  " + re.sub(r",\s*area: [\w-]+", "", line.strip()), area.group(1) if area else None))
+        out.append((m.group(1).strip().strip("\"'"), "  " + re.sub(r",\s*area: [\w-]+", "", line.strip()), area.group(1) if area else None))
+    if not out:  # block-style YAML ("- abbr: …" over several lines) is not read: say so, never add nothing quietly
+        raise SystemExit(f"{batch}: no seed lines (one act per line: '  - {{abbr: …, title: …, resolution: …}}')")
     return out
 
 

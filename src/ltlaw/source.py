@@ -51,6 +51,14 @@ def _no_answer_seen(e: Exception) -> None:
         DOWN = f"{_no_answer[0]} attempts in a row without an answer, the last {type(e).__name__}"
 
 
+def write_atomic(path: pathlib.Path, text: str) -> None:
+    """Write a cache file whole or not at all: the nightly's build workers (ltlaw.pool) may fetch the same amending
+    law at once, and one must never read the other's half-written file."""
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    tmp.write_text(text)
+    os.replace(tmp, path)
+
+
 def _get(url: str, tries: int = 4, timeout: int = 120) -> dict:
     for i in range(tries):
         if DOWN:
@@ -210,7 +218,7 @@ def snapshot(dokumento_id: str, root: pathlib.Path = DATA / "dokumentas", day: s
     if not full and revision_unchanged(dokumento_id, revision, root):
         global REVISION_SKIPS
         REVISION_SKIPS += 1
-        (root / dokumento_id / "checked.txt").write_text(dt.datetime.now().astimezone().isoformat(timespec="seconds"))
+        write_atomic((root / dokumento_id / "checked.txt"), dt.datetime.now().astimezone().isoformat(timespec="seconds"))
         return snapshots(dokumento_id, root)[-1]
     if eurlex.is_eu(dokumento_id):
         prev = sorted(out.parent.glob("[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].json"))
@@ -223,14 +231,14 @@ def snapshot(dokumento_id: str, root: pathlib.Path = DATA / "dokumentas", day: s
     if day != "fixed" and prev:
         last = json.loads(prev[-1].read_text())
         if all(last["row"].get(k) == row.get(k) for k in ("tekstas_lt", "galioj_busena", "eu_converter")):
-            (out.parent / "checked.txt").write_text(now)  # unchanged: keep the archive small, remember the check
+            write_atomic((out.parent / "checked.txt"), now)  # unchanged: keep the archive small, remember the check
             if row.get("_revision"):
-                (out.parent / "revision.txt").write_text(f"{row['_revision']} {now}")
+                write_atomic((out.parent / "revision.txt"), f"{row['_revision']} {now}")
             return prev[-1]
-    out.write_text(json.dumps({"fetched": now, "row": row}, ensure_ascii=False))
-    (out.parent / "checked.txt").write_text(now)
+    write_atomic(out, json.dumps({"fetched": now, "row": row}, ensure_ascii=False))
+    write_atomic((out.parent / "checked.txt"), now)
     if row.get("_revision"):
-        (out.parent / "revision.txt").write_text(f"{row['_revision']} {now}")
+        write_atomic((out.parent / "revision.txt"), f"{row['_revision']} {now}")
     return out
 
 
@@ -776,7 +784,7 @@ def decision_text(dokumento_id: str, fetch: bool = False) -> str | None:
     row = fetch_dokumentas(dokumento_id, tries=1, timeout=60)  # one slow text must not overrun the step's budget
     p.parent.mkdir(parents=True, exist_ok=True)
     now = dt.datetime.now().astimezone().isoformat(timespec="seconds")
-    p.write_text(json.dumps({"fetched": now, "row": {k: row.get(k) for k in ("dokumento_id", "tekstas_lt", "galioj_busena")}}, ensure_ascii=False))
+    write_atomic(p, json.dumps({"fetched": now, "row": {k: row.get(k) for k in ("dokumento_id", "tekstas_lt", "galioj_busena")}}, ensure_ascii=False))
     return row.get("tekstas_lt") or None
 
 
@@ -840,7 +848,7 @@ def suvestine_newer_today(dokumento_id: str, text: str, day: str | None = None) 
                                      f'&dokumento_id="{dokumento_id}"&suvestines_id="{r["suvestines_id"]}"&limit(1)')
             if got and got[0].get("tekstas_lt"):
                 path(r).parent.mkdir(parents=True, exist_ok=True)
-                path(r).write_text(json.dumps(got[0], ensure_ascii=False))
+                write_atomic(path(r), json.dumps(got[0], ensure_ascii=False))
         except Exception as e:  # noqa: BLE001  the newest cached one tonight
             SUVESTINE_FAILED.append(f"{dokumento_id}: today's version not fetched ({e})")
     for r in reversed(later):
@@ -886,7 +894,7 @@ def act_text(dokumento_id: str) -> tuple[str, dict]:
             r = fetch_suvestine_newest(dokumento_id, snap["fetched"][:10])
             now = dt.datetime.now().astimezone().isoformat(timespec="seconds")
             if r or not old:  # an empty answer never replaces a text we had
-                cache.write_text(json.dumps({"fetched": now, "row": r}, ensure_ascii=False))
+                write_atomic(cache, json.dumps({"fetched": now, "row": r}, ensure_ascii=False))
             else:
                 SUVESTINE_FAILED.append(f"{dokumento_id}: empty answer, kept the cached text")
         except Exception as e:
