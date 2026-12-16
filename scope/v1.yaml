@@ -34638,3 +34638,1425 @@ acts:
   issuer: viešosios įstaigos Lietuvos Respublikos apskaitos instituto direktoriaus
   issuer_nom: Viešoji įstaiga Lietuvos Respublikos apskaitos institutas
   name_checked: true
+- abbr: VAS8
+  slug: vas-8
+  no_abbr: true
+  name: 8-asis verslo apskaitos standartas „Nuosavas kapitalas“
+  genitive: 8-ojo verslo apskaitos standarto
+  number: '1'
+  adopted: '2003-12-18'
+  dokumento_id: TAR.61E83B14A999
+  unit: punktas
+  document: 8-asis verslo apskaitos standartas
+  docslug: vas-8
+  issuer: viešosios įstaigos Lietuvos Respublikos apskaitos instituto standartų tarybos
+  issuer_nom: Viešoji įstaiga Lietuvos Respublikos apskaitos institutas
+- abbr: VAS13
+  slug: vas-13
+  no_abbr: true
+  name: 13-asis verslo apskaitos standartas „Nematerialusis turtas“
+  genitive: 13-ojo verslo apskaitos standarto
+  number: '1'
+  adopted: '2003-12-18'
+  dokumento_id: TAR.61E83B14A999
+  unit: punktas
+  document: 13-asis verslo apskaitos standartas
+  docslug: vas-13
+  issuer: viešosios įstaigos Lietuvos Respublikos apskaitos instituto standartų tarybos
+  issuer_nom: Viešoji įstaiga Lietuvos Respublikos apskaitos institutas
+- abbr: VAS20
+  slug: vas-20
+  no_abbr: true
+  name: 20-asis verslo apskaitos standartas „Nuoma, lizingas (finansinė nuoma) ir
+    panauda“
+  genitive: 20-ojo verslo apskaitos standarto
+  number: '1'
+  adopted: '2003-12-18'
+  dokumento_id: TAR.61E83B14A999
+  unit: punktas
+  document: 20-asis verslo apskaitos standartas
+  docslug: vas-20
+  issuer: viešosios įstaigos Lietuvos Respublikos apskaitos instituto standartų tarybos
+  issuer_nom: Viešoji įstaiga Lietuvos Respublikos apskaitos institutas
+- abbr: VAS22
+  slug: vas-22
+  no_abbr: true
+  name: 22-asis verslo apskaitos standartas „Užsienio valiutos kurso pasikeitimo įtaka“
+  genitive: 22-ojo verslo apskaitos standarto
+  number: '1'
+  adopted: '2003-12-18'
+  dokumento_id: TAR.61E83B14A999
+  unit: punktas
+  document: 22-asis verslo apskaitos standartas
+  docslug: vas-22
+  issuer: viešosios įstaigos Lietuvos Respublikos apskaitos instituto standartų tarybos
+  issuer_nom: Viešoji įstaiga Lietuvos Respublikos apskaitos institutas
+- abbr: VAS23
+  slug: vas-23
+  no_abbr: true
+  name: 23-iasis verslo apskaitos standartas „Turto nuvertėjimas“
+  genitive: 23-iojo verslo apskaitos standarto
+  number: '12'
+  adopted: '2004-12-08'
+  dokumento_id: TAR.E9036451517D
+  unit: punktas
+  document: 23-iasis verslo apskaitos standartas
+  issuer: viešosios įstaigos Lietuvos Respublikos apskaitos instituto standartų tarybos
+  issuer_nom: Viešoji įstaiga Lietuvos Respublikos apskaitos institutas
+- abbr: VAS24
+  slug: vas-24
+  no_abbr: true
+  name: 24-asis verslo apskaitos standartas „Pelno mokestis“
+  genitive: 24-ojo verslo apskaitos standarto
+  number: '7'
+  adopted: '2004-10-13'
+  dokumento_id: TAR.D0746E5513D9
+  unit: punktas
+  issuer: viešosios įstaigos Lietuvos Respublikos apskaitos instituto standartų tarybos
+  issuer_nom: Viešoji įstaiga Lietuvos Respublikos apskaitos institutas
+- abbr: VAS25
+  slug: vas-25
+  no_abbr: true
+  name: 25-asis verslo apskaitos standartas „Statybos ir kitos ilgalaikės sutartys“
+  genitive: 25-ojo verslo apskaitos standarto
+  number: '5'
+  adopted: '2004-08-25'
+  dokumento_id: TAR.5F7A899F9F21
+  unit: punktas
+  issuer: viešosios įstaigos Lietuvos Respublikos apskaitos instituto standartų tarybos
+  issuer_nom: Viešoji įstaiga Lietuvos Respublikos apskaitos institutas
+- abbr: MPMDJUPT
+  no_abbr: true
+  name: Metinės pajamų mokesčio deklaracijos užpildymo ir pateikimo taisyklės
+  genitive: metinės pajamų mokesčio deklaracijos užpildymo ir pateikimo taisyklių
+  number: V-343
+  adopted: '2003-12-30'
+  dokumento_id: TAR.3DA747C78F77
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: SGGSPĮT
+  no_abbr: true
+  name: Stacionariųjų gaisrų gesinimo sistemų projektavimo ir įrengimo taisyklės
+  genitive: stacionariųjų gaisrų gesinimo sistemų projektavimo ir įrengimo taisyklių
+  number: 1-1
+  adopted: '2016-01-06'
+  dokumento_id: 8d0d2d20b48111e598c4c7724bda031b
+  unit: punktas
+  kind: Įsakymas
+  issuer: Priešgaisrinės apsaugos ir gelbėjimo departamento prie Vidaus reikalų ministerijos
+    direktoriaus
+  issuer_nom: Priešgaisrinės apsaugos ir gelbėjimo departamentas prie Vidaus reikalų
+    ministerijos
+- abbr: VAS7
+  slug: vas-7
+  no_abbr: true
+  name: 7-asis verslo apskaitos standartas „Apskaitos politikos, apskaitinių įvertinimų
+    keitimas ir klaidų taisymas“
+  genitive: 7-ojo verslo apskaitos standarto
+  number: VAS-21
+  adopted: '2011-12-23'
+  dokumento_id: TAR.6400EB713E07
+  unit: punktas
+  kind: Įsakymas
+  issuer: Audito ir apskaitos tarnybos direktoriaus
+  issuer_nom: Audito ir apskaitos tarnyba
+- abbr: DGKNPODA
+  no_abbr: true
+  name: Darbo ginčų komisijų nuotolinių posėdžių organizavimo ir dalyvavimo juose
+    tvarkos aprašas
+  genitive: darbo ginčų komisijų nuotolinių posėdžių organizavimo ir dalyvavimo juose
+    tvarkos aprašo
+  number: EV-200
+  adopted: '2022-08-16'
+  dokumento_id: 8bf73d301d6211edb4cae1b158f98ea5
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos vyriausiojo valstybinio darbo inspektoriaus
+  issuer_nom: Lietuvos Respublikos valstybinė darbo inspekcija prie Socialinės apsaugos
+    ir darbo ministerijos
+- abbr: VAS37
+  slug: vas-37
+  no_abbr: true
+  name: 37-asis verslo apskaitos standartas „Jungtinė veikla“
+  genitive: 37-ojo verslo apskaitos standarto
+  number: VAS-20
+  adopted: '2011-12-23'
+  dokumento_id: TAR.DE6888EF1915
+  unit: punktas
+  kind: Įsakymas
+  issuer: Audito ir apskaitos tarnybos direktoriaus
+  issuer_nom: Audito ir apskaitos tarnyba
+- abbr: VAS38
+  slug: vas-38
+  no_abbr: true
+  name: 38-asis verslo apskaitos standartas „Neribotos civilinės atsakomybės juridinių
+    asmenų ir mažųjų bendrijų buhalterinė apskaita ir finansinės ataskaitos“
+  genitive: 38-ojo verslo apskaitos standarto
+  number: VAS-18
+  adopted: '2012-10-16'
+  dokumento_id: TAR.209981F00FAD
+  unit: punktas
+  kind: Įsakymas
+  issuer: Audito ir apskaitos tarnybos direktoriaus
+  issuer_nom: Audito ir apskaitos tarnyba
+- abbr: MEPTT
+  no_abbr: true
+  name: Muitinės elektroninių paslaugų teikimo taisyklės
+  genitive: muitinės elektroninių paslaugų teikimo taisyklių
+  number: 1B-234
+  adopted: '2017-03-24'
+  dokumento_id: 9d3e8bc0106611e79800e8266c1e5d1b
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: TKAMT
+  no_abbr: true
+  name: Tarifinių kvotų administravimo muitinėje taisyklės
+  genitive: tarifinių kvotų administravimo muitinėje taisyklių
+  number: 1B-289
+  adopted: '2004-04-01'
+  dokumento_id: TAR.4BD1E4279AAB
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: EPLSDPPT
+  no_abbr: true
+  name: Elektroninės prekių laikinojo saugojimo deklaracijos pateikimo, priėmimo ir
+    kitos elektroninės informacijos, susijusios su prekių laikinuoju saugojimu, mainų
+    taisyklės
+  genitive: elektroninės prekių laikinojo saugojimo deklaracijos pateikimo, priėmimo
+    ir kitos elektroninės informacijos, susijusios su prekių laikinuoju saugojimu,
+    mainų taisyklių
+  number: 1B-244
+  adopted: '2015-03-31'
+  dokumento_id: ac7e5bc0d78211e4894f9bde45468d3f
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: PDŽT
+  no_abbr: true
+  name: Prekių deklaravimo žodžiu taisyklės
+  genitive: prekių deklaravimo žodžiu taisyklių
+  number: 1B-1099
+  adopted: '2017-12-22'
+  dokumento_id: f0f63610e71011e7acd7ea182930b17f
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: MPPSVLPT
+  no_abbr: true
+  name: Muitinės prižiūrimose prekių saugojimo vietose laikomų prekių apskaitos, tvarkymo
+    ir apyvartos ataskaitos pildymo taisyklės
+  genitive: muitinės prižiūrimose prekių saugojimo vietose laikomų prekių apskaitos,
+    tvarkymo ir apyvartos ataskaitos pildymo taisyklių
+  number: 1B-764
+  adopted: '2011-12-29'
+  dokumento_id: TAR.01E7E1F7437D
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: ANMTT
+  no_abbr: true
+  name: Atleidimo nuo muitų taikymo taisyklės
+  genitive: atleidimo nuo muitų taikymo taisyklių
+  number: 1B-137
+  adopted: '2010-03-08'
+  dokumento_id: TAR.F48CA4DA55D6
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: AILBRTT
+  no_abbr: true
+  name: Atplaukiančių (išplaukiančių) laivų bylų registravimo ir tvarkymo taisyklės
+  genitive: atplaukiančių (išplaukiančių) laivų bylų registravimo ir tvarkymo taisyklių
+  number: '197'
+  adopted: '1999-07-22'
+  dokumento_id: TAR.881DD3AEAF86
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: PPT
+  no_abbr: true
+  name: Pranešimo pildymo taisyklės
+  genitive: pranešimo pildymo taisyklių
+  number: 1B-391
+  adopted: '2004-04-23'
+  dokumento_id: TAR.846F87375779
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: VKVGNPKT
+  no_abbr: true
+  name: Vykdant karinę veiklą gabenamų ar naudojamų prekių, kurioms įforminama NATO
+    302-oji arba ES 302-oji forma, deklaravimo, muitinio įforminimo ir tikrinimo taisyklės
+  genitive: vykdant karinę veiklą gabenamų ar naudojamų prekių, kurioms įforminama
+    NATO 302-oji arba ES 302-oji forma, deklaravimo, muitinio įforminimo ir tikrinimo
+    taisyklių
+  number: 1B-193
+  adopted: '2021-03-26'
+  dokumento_id: ae0d1800913511eb9fecb5ecd3bd711c
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: LRAŪKVPT
+  no_abbr: true
+  name: Lietuvos Respublikos asmenų ūkinės komercinės veiklos patikrinimų, atliekamų
+    įgyvendinant Europos Sąjungos bendrosios žemės ūkio politikos priemones, vykdymo
+    ir įforminimo taisyklės
+  genitive: Lietuvos Respublikos asmenų ūkinės komercinės veiklos patikrinimų, atliekamų
+    įgyvendinant Europos Sąjungos bendrosios žemės ūkio politikos priemones, vykdymo
+    ir įforminimo taisyklių
+  number: 1B-688
+  adopted: '2009-12-11'
+  dokumento_id: TAR.351F91417826
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: INTPMĮT
+  no_abbr: true
+  name: Importuojamų naudotų transporto priemonių muitinio įvertinimo taisyklės
+  genitive: importuojamų naudotų transporto priemonių muitinio įvertinimo taisyklių
+  number: 1B-989
+  adopted: '2019-10-31'
+  dokumento_id: f5d03d00fbdd11e99681cd81dcdca52c
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: MVPAT
+  no_abbr: true
+  name: Muitinės vykdomų patikrinimų atlikimo taisyklės
+  genitive: muitinės vykdomų patikrinimų atlikimo taisyklių
+  number: 1B-407
+  adopted: '2008-06-11'
+  dokumento_id: TAR.6766D72C3CC2
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: TKPT
+  no_abbr: true
+  name: TIR knygelės pildymo taisyklės
+  genitive: TIR knygelės pildymo taisyklių
+  number: 1B-343
+  adopted: '2007-05-14'
+  dokumento_id: TAR.06C9FDC7ABF1
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: IDPEDAPT
+  no_abbr: true
+  name: Importo deklaracijų, pateikiamų elektroninėmis duomenų apdorojimo priemonėmis
+    arba raštu, surašymo taisyklės
+  genitive: importo deklaracijų, pateikiamų elektroninėmis duomenų apdorojimo priemonėmis
+    arba raštu, surašymo taisyklių
+  number: 1BE-256
+  adopted: '2024-03-20'
+  dokumento_id: 804f4d80ea7811ee9f5b8ffa077f9188
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: TSĮLRMA
+  no_abbr: true
+  name: Tarptautinių sankcijų įgyvendinimo Lietuvos Respublikos muitinėje tvarkos
+    aprašas
+  genitive: tarptautinių sankcijų įgyvendinimo Lietuvos Respublikos muitinėje tvarkos
+    aprašo
+  number: 1BE-575
+  adopted: '2022-08-02'
+  dokumento_id: 959b1e2013b611edb4cae1b158f98ea5
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: DĮKVPPPT
+  no_abbr: true
+  name: Daiktinių įrodymų, konfiskuotų, į valstybės pajamas perduotų, pripažintų bešeimininkėmis
+    prekių, neturinčių sąjungos prekių muitinio statuso, realizavimo taisyklės
+  genitive: daiktinių įrodymų, konfiskuotų, į valstybės pajamas perduotų, pripažintų
+    bešeimininkėmis prekių, neturinčių sąjungos prekių muitinio statuso, realizavimo
+    taisyklių
+  number: 1B-1204
+  adopted: '2004-12-29'
+  dokumento_id: TAR.6AC5B8A1A3A4
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: PDMDASTT
+  no_abbr: true
+  name: Prekių, deklaruotų Muitinės deklaracijų apdorojimo sistemoje, tikrinimo ne
+    muitinės patalpose nustatytu (nenustatytu) muitinės posto darbo laiku organizavimo
+    taisyklės
+  genitive: prekių, deklaruotų Muitinės deklaracijų apdorojimo sistemoje, tikrinimo
+    ne muitinės patalpose nustatytu (nenustatytu) muitinės posto darbo laiku organizavimo
+    taisyklių
+  number: 1B-158
+  adopted: '2020-02-24'
+  dokumento_id: 1757d460586311ea931dbf3357b5b1c0
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: GVPĮDPPT
+  no_abbr: true
+  name: Galutinio vartojimo procedūros įvykdymo dokumento pildymo, pateikimo ir priėmimo
+    Lietuvos Respublikos muitinėje taisyklės
+  genitive: galutinio vartojimo procedūros įvykdymo dokumento pildymo, pateikimo ir
+    priėmimo Lietuvos Respublikos muitinėje taisyklių
+  number: 1B-1086
+  adopted: '2017-12-21'
+  dokumento_id: d93d5e70e6e011e7acd7ea182930b17f
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: PILSGNVA
+  no_abbr: true
+  name: Prekių iškrovimo, laikinojo saugojimo ir gabenimo naudojant valstybės įmonės
+    Klaipėdos valstybinio jūrų uosto direkcijos krovinių ir prekių informacinę sistemą
+    (kipis) tvarkos aprašas
+  genitive: prekių iškrovimo, laikinojo saugojimo ir gabenimo naudojant valstybės
+    įmonės Klaipėdos valstybinio jūrų uosto direkcijos krovinių ir prekių informacinę
+    sistemą (kipis) tvarkos aprašo
+  number: 1B-71
+  adopted: '2016-01-26'
+  dokumento_id: 1ede7e30c4e911e583a295d9366c7ab3
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: KTPERKPA
+  no_abbr: true
+  name: Kelių transporto priemonių eilės rezervavimo krovinių poste Integruotos transporto
+    priemonių ir prekių kontrolės sistemos portale tvarkos aprašas
+  genitive: kelių transporto priemonių eilės rezervavimo krovinių poste Integruotos
+    transporto priemonių ir prekių kontrolės sistemos portale tvarkos aprašo
+  number: 1BE-181
+  adopted: '2026-03-17'
+  dokumento_id: 8bde23f6220811f1a552c76556910e9c
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: MPĮUĮGVT
+  no_abbr: true
+  name: Mokestinių prievolių įvykdymo užtikrinimo įdiegus Garantijų valdymo sistemą
+    taisyklės
+  genitive: mokestinių prievolių įvykdymo užtikrinimo įdiegus Garantijų valdymo sistemą
+    taisyklių
+  number: 1BE-47
+  adopted: '2023-01-19'
+  dokumento_id: 5c9f098097fd11ed8df094f359a60216
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: ERDPEDAT
+  no_abbr: true
+  name: Eksporto ir reeksporto deklaracijų, pateikiamų elektroninėmis duomenų apdorojimo
+    priemonėmis arba raštu, surašymo taisyklės
+  genitive: eksporto ir reeksporto deklaracijų, pateikiamų elektroninėmis duomenų
+    apdorojimo priemonėmis arba raštu, surašymo taisyklių
+  number: 1BE-33
+  adopted: '2024-01-17'
+  dokumento_id: f95271b0b5d711eea5a28c81c82193a8
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: SPAITAMT
+  no_abbr: true
+  name: Sulaikytų prekių apskaitymo III tipo atvirajame muitinės sandėlyje taisyklės
+  genitive: sulaikytų prekių apskaitymo III tipo atvirajame muitinės sandėlyje taisyklių
+  number: 1B-466
+  adopted: '2017-06-08'
+  dokumento_id: 999ca8f04f4811e7846ef01bfffb9b64
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: KKANLMPA
+  no_abbr: true
+  name: Kriterijų, pagal kuriuos administracinis nusižengimas laikomas mažai pavojingu,
+    nustatymo tvarkos aprašas
+  genitive: kriterijų, pagal kuriuos administracinis nusižengimas laikomas mažai pavojingu,
+    nustatymo tvarkos aprašo
+  number: 1B-1068
+  adopted: '2016-12-23'
+  dokumento_id: 971778f0c8e611e69dec860c1f4a5372
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: MMSSPPKT
+  no_abbr: true
+  name: Mokesčių ir su mokesčiais susijusių sumų permokų bei per klaidą sumokėtų sumų
+    grąžinimo taisyklės
+  genitive: mokesčių ir su mokesčiais susijusių sumų permokų bei per klaidą sumokėtų
+    sumų grąžinimo taisyklių
+  number: 1B-741
+  adopted: '2008-11-27'
+  dokumento_id: TAR.79DCA8CADE8E
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: TAMMST
+  no_abbr: true
+  name: Trečiųjų asmenų mokamų mokesčių sumokėjimo taisyklės
+  genitive: trečiųjų asmenų mokamų mokesčių sumokėjimo taisyklių
+  number: 1B-319
+  adopted: '2004-04-08'
+  dokumento_id: TAR.FE9187AEA4B6
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: SPMSTNĮT
+  no_abbr: true
+  name: Sąjungos prekių muitinio statuso tvirtinimo, naudojantis įgaliotojo išdavėjo
+    statusu, supaprastintos sąjungos ir bendrosios tranzito procedūros, atliekamos
+    naudojantis įgaliotojo siuntėjo ir įgaliotojo gavėjo statusu, taikymo ir TIR procedūros
+    užbaigimo, naudojantis įgaliotojo gavėjo statusu, taisyklės
+  genitive: sąjungos prekių muitinio statuso tvirtinimo, naudojantis įgaliotojo išdavėjo
+    statusu, supaprastintos sąjungos ir bendrosios tranzito procedūros, atliekamos
+    naudojantis įgaliotojo siuntėjo ir įgaliotojo gavėjo statusu, taikymo ir TIR procedūros
+    užbaigimo, naudojantis įgaliotojo gavėjo statusu, taisyklių
+  number: 1B-536
+  adopted: '2016-06-22'
+  dokumento_id: 04c056403c2111e6bcc5c96b48152012
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: RESST
+  no_abbr: true
+  name: Registruotojo eksportuotojo statuso suteikimo taisyklės
+  genitive: registruotojo eksportuotojo statuso suteikimo taisyklių
+  number: 1B-1050
+  adopted: '2016-12-20'
+  dokumento_id: 4ff195d0c6bd11e69dec860c1f4a5372
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: MDPĮDTAT
+  no_abbr: true
+  name: Muitinės deklaracijos pateikimo įtraukimo į deklaranto tvarkomus apskaitos
+    registrus būdu taisyklės
+  genitive: muitinės deklaracijos pateikimo įtraukimo į deklaranto tvarkomus apskaitos
+    registrus būdu taisyklių
+  number: 1B-392
+  adopted: '2019-04-29'
+  dokumento_id: 82cec3a06a4f11e99989e603c54a3595
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: ANPBT
+  no_abbr: true
+  name: Atleidimo nuo paskirtų baudų taisyklės
+  genitive: atleidimo nuo paskirtų baudų taisyklių
+  number: 1B-484
+  adopted: '2004-05-10'
+  dokumento_id: TAR.CFD6F757E935
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: LRITNLRT
+  no_abbr: true
+  name: Lietuvos Respublikos integruoto tarifo naudojimo Lietuvos Respublikoje taisyklės
+  genitive: Lietuvos Respublikos integruoto tarifo naudojimo Lietuvos Respublikoje
+    taisyklių
+  number: 1B-985
+  adopted: '2017-11-21'
+  dokumento_id: b16ce200cf9111e7910a89ac20768b0f
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: DĮKVPPPA
+  no_abbr: true
+  name: Daiktinių įrodymų, konfiskuotų, į valstybės pajamas perduotų, pripažintų bešeimininkėmis
+    prekių, neturinčių Sąjungos prekių muitinio statuso, pardavimo elektroniniuose
+    aukcionuose tvarkos aprašas
+  genitive: daiktinių įrodymų, konfiskuotų, į valstybės pajamas perduotų, pripažintų
+    bešeimininkėmis prekių, neturinčių Sąjungos prekių muitinio statuso, pardavimo
+    elektroniniuose aukcionuose tvarkos aprašo
+  number: 1B-82
+  adopted: '2021-02-04'
+  dokumento_id: 96492e0066ee11eb9dc7b575f08e8bea
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: DMĮMTA
+  no_abbr: true
+  name: Dedukcinio muitinio įvertinimo metodo taikymo tvarkos aprašas
+  genitive: dedukcinio muitinio įvertinimo metodo taikymo tvarkos aprašo
+  number: 1BE-204
+  adopted: '2024-03-07'
+  dokumento_id: d496fa60dc7611eead77e967e3995264
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: ERDĮADA
+  no_abbr: true
+  name: Eksporto (reeksporto) deklaracijos įforminimo atgaline data aprašas
+  genitive: eksporto (reeksporto) deklaracijos įforminimo atgaline data aprašo
+  number: 1BE-40
+  adopted: '2025-01-22'
+  dokumento_id: 86b3cc50d89d11efa5ddd96c482819f5
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: AIKMDLRA
+  no_abbr: true
+  name: Asmenų informavimo ir konsultavimo Muitinės departamente prie Lietuvos Respublikos
+    finansų ministerijos aprašas
+  genitive: asmenų informavimo ir konsultavimo Muitinės departamente prie Lietuvos
+    Respublikos finansų ministerijos aprašo
+  number: 1B-182
+  adopted: '2014-03-24'
+  dokumento_id: 18d0c1a0b3df11e3ad2eed5a4e1b7108
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: FAGSPSDA
+  no_abbr: true
+  name: Fizinių asmenų gaunamų smulkių prekių siuntų deklaravimo naudojantis išmaniosios
+    Muitinės deklaracijų apdorojimo sistemos portalu tvarkos aprašas
+  genitive: fizinių asmenų gaunamų smulkių prekių siuntų deklaravimo naudojantis išmaniosios
+    Muitinės deklaracijų apdorojimo sistemos portalu tvarkos aprašo
+  number: 1B-432
+  adopted: '2021-06-29'
+  dokumento_id: de683710d8c911eb9f09e7df20500045
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: KTPSKGMA
+  no_abbr: true
+  name: Kelių transporto priemonių, skirtų kroviniams gabenti su muitinės plombomis,
+    tinkamumo liudijimų įforminimo tvarkos aprašas
+  genitive: kelių transporto priemonių, skirtų kroviniams gabenti su muitinės plombomis,
+    tinkamumo liudijimų įforminimo tvarkos aprašo
+  number: 1B-320
+  adopted: '2022-04-29'
+  dokumento_id: 8b954ed0caa711ec8d9390588bf2de65
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: PSVPVDKA
+  no_abbr: true
+  name: Prekių sandorio vertės patikslinimo jų vežimo, draudimo, krovimo ir tvarkymo
+    išlaidomis aprašas
+  genitive: prekių sandorio vertės patikslinimo jų vežimo, draudimo, krovimo ir tvarkymo
+    išlaidomis aprašo
+  number: 1B-660
+  adopted: '2021-09-29'
+  dokumento_id: 1053f0d021d511eca51399bc661f78e7
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: IPSTSIPA
+  no_abbr: true
+  name: Importo PVM, surinkto taikant specialią importo PVM deklaravimo ir mokėjimo
+    procedūrą, ataskaitos pildymo ir pateikimo muitinei tvarkos aprašas
+  genitive: importo PVM, surinkto taikant specialią importo PVM deklaravimo ir mokėjimo
+    procedūrą, ataskaitos pildymo ir pateikimo muitinei tvarkos aprašo
+  number: 1B-346
+  adopted: '2021-05-26'
+  dokumento_id: c91cd4b0bf7911eba2bad9a0748ee64d
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: ĮBDMDRPT
+  no_abbr: true
+  name: Įvežimo bendrosios deklaracijos, minimalaus duomenų rinkinio ir pranešimo
+    apie prekių pateikimą pateikimo, priėmimo ir kitos elektroninės informacijos,
+    susijusios su įvežimo bendrosios deklaracijos, minimalaus duomenų rinkinio ir
+    pranešimo apie prekių pateikimą apdorojimu, mainų taisyklės
+  genitive: įvežimo bendrosios deklaracijos, minimalaus duomenų rinkinio ir pranešimo
+    apie prekių pateikimą pateikimo, priėmimo ir kitos elektroninės informacijos,
+    susijusios su įvežimo bendrosios deklaracijos, minimalaus duomenų rinkinio ir
+    pranešimo apie prekių pateikimą apdorojimu, mainų taisyklių
+  number: 1B-202
+  adopted: '2010-03-30'
+  dokumento_id: TAR.2585C494C72F
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: MPPSOLRA
+  no_abbr: true
+  name: Muitinės prižiūrimų prekių sunaikinimo organizavimo Lietuvos Respublikos muitinėje
+    tvarkos aprašas
+  genitive: muitinės prižiūrimų prekių sunaikinimo organizavimo Lietuvos Respublikos
+    muitinėje tvarkos aprašo
+  number: 1B-645
+  adopted: '2017-07-28'
+  dokumento_id: de1167e075e611e7827cd63159af616c
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: SKPAIAM
+  no_abbr: true
+  name: Sulaikytų ir konfiskuotų prekių administravimo išlaidų apskaičiavimo metodika
+  genitive: sulaikytų ir konfiskuotų prekių administravimo išlaidų apskaičiavimo metodikos
+  number: 1B-288
+  adopted: '2019-03-29'
+  dokumento_id: 27823380547211e9975f9c35aedfe438
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: MVSDMTMA
+  no_abbr: true
+  name: Mažos vertės siuntų deklaravimo, muitinio tikrinimo ir mokesčių už prekes
+    mažos vertės siuntose apskaičiavimo tvarkos aprašas
+  genitive: mažos vertės siuntų deklaravimo, muitinio tikrinimo ir mokesčių už prekes
+    mažos vertės siuntose apskaičiavimo tvarkos aprašo
+  number: 1B-431
+  adopted: '2021-06-29'
+  dokumento_id: 4aaf8ca0d8ae11eb9f09e7df20500045
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: DKŽRSTAT
+  no_abbr: true
+  name: Dviejų kanalų (žaliojo ir raudonojo) sistemos taikymo asmeninėmis kelių transporto
+    priemonėmis vykstančių keleivių gabenamų prekių muitiniam tikrinimui taisyklės
+  genitive: dviejų kanalų (žaliojo ir raudonojo) sistemos taikymo asmeninėmis kelių
+    transporto priemonėmis vykstančių keleivių gabenamų prekių muitiniam tikrinimui
+    taisyklių
+  number: 1B-359
+  adopted: '2004-04-19'
+  dokumento_id: TAR.95511CFB179B
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: NSĮPTVIT
+  no_abbr: true
+  name: Nemanipuliavimo sertifikato, įrodančio prekių tiesioginį vežimą, išdavimo
+    Muitinės leidimų sistemos priemonėmis taisyklės
+  genitive: nemanipuliavimo sertifikato, įrodančio prekių tiesioginį vežimą, išdavimo
+    Muitinės leidimų sistemos priemonėmis taisyklių
+  number: 1BE-576
+  adopted: '2024-07-02'
+  dokumento_id: 4766af30386c11efbdaea558de59136c
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: LTMSSPGT
+  no_abbr: true
+  name: Leidimų turėti muitinės sandėlį suteikimo, pakeitimo, jų galiojimo sustabdymo
+    ir (arba) panaikinimo taisyklės
+  genitive: leidimų turėti muitinės sandėlį suteikimo, pakeitimo, jų galiojimo sustabdymo
+    ir (arba) panaikinimo taisyklių
+  number: 1B-992
+  adopted: '2016-12-07'
+  dokumento_id: a478c4c0bc8111e688d0ed775a2e782a
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: PTISPT
+  no_abbr: true
+  name: Privalomosios tarifinės informacijos sprendimų priėmimo taisyklės
+  genitive: privalomosios tarifinės informacijos sprendimų priėmimo taisyklių
+  number: 1B-849
+  adopted: '2019-09-23'
+  dokumento_id: 6f68c130df9811e99681cd81dcdca52c
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: PIIITAMA
+  no_abbr: true
+  name: Prekių išdavimo iš III tipo atvirojo muitinės sandėlio tvarkos aprašas
+  genitive: prekių išdavimo iš III tipo atvirojo muitinės sandėlio tvarkos aprašo
+  number: 1B-386
+  adopted: '2018-05-16'
+  dokumento_id: c2df049059ad11e89f00961ca6c2310f
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: PNTVMĮPT
+  no_abbr: true
+  name: Prekių nukreipimo į tikrinimo vietas Malkų įlankos pasienio kontrolės punkte
+    taisyklės
+  genitive: prekių nukreipimo į tikrinimo vietas Malkų įlankos pasienio kontrolės
+    punkte taisyklių
+  number: 1B-883
+  adopted: '2007-12-22'
+  dokumento_id: TAR.6FB6A57FE639
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: SPMDLRFN
+  no_abbr: true
+  name: Skundų pateikimo Muitinės departamentui prie Lietuvos Respublikos finansų
+    ministerijos ir jų nagrinėjimo nuostatai
+  genitive: skundų pateikimo Muitinės departamentui prie Lietuvos Respublikos finansų
+    ministerijos ir jų nagrinėjimo nuostatų
+  number: 1B-1074
+  adopted: '2016-12-27'
+  dokumento_id: 2196a250cc3211e6a2cac7383cbb90a3
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: MMMSSĮT
+  no_abbr: true
+  name: Mokesčių mokėtojo muitinei sumokėtų sumų įskaitymo taisyklės
+  genitive: mokesčių mokėtojo muitinei sumokėtų sumų įskaitymo taisyklių
+  number: 1B-574
+  adopted: '2004-05-28'
+  dokumento_id: TAR.B686425B89D8
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: ĮGPPMĮT
+  no_abbr: true
+  name: Įmokų grynais pinigais priėmimo muitinės įstaigose taisyklės
+  genitive: įmokų grynais pinigais priėmimo muitinės įstaigose taisyklių
+  number: '771'
+  adopted: '2002-11-28'
+  dokumento_id: TAR.90110D131500
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: LĮPPĮDPT
+  no_abbr: true
+  name: Laikinojo įvežimo perdirbti procedūros įvykdymo dokumento pildymo, pateikimo
+    ir priėmimo muitinėje taisyklės
+  genitive: laikinojo įvežimo perdirbti procedūros įvykdymo dokumento pildymo, pateikimo
+    ir priėmimo muitinėje taisyklių
+  number: 1B-886
+  adopted: '2017-10-24'
+  dokumento_id: ebeba9d0bafa11e78643ed5347f30766
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: LTLSSIPT
+  no_abbr: true
+  name: Leidimų turėti laikinojo saugojimo sandėlį išdavimo, pakeitimo, jų galiojimo
+    sustabdymo, sustabdymo atšaukimo ir (arba) leidimų pripažinimo netekusiais galios
+    taisyklės
+  genitive: leidimų turėti laikinojo saugojimo sandėlį išdavimo, pakeitimo, jų galiojimo
+    sustabdymo, sustabdymo atšaukimo ir (arba) leidimų pripažinimo netekusiais galios
+    taisyklių
+  number: 1B-289
+  adopted: '2017-04-05'
+  dokumento_id: fa75db001ab511e79800e8266c1e5d1b
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: MMSNT
+  no_abbr: true
+  name: Mokesčių mokėtojų skolingumo nustatymo taisyklės
+  genitive: mokesčių mokėtojų skolingumo nustatymo taisyklių
+  number: 1B-801
+  adopted: '2013-11-27'
+  dokumento_id: TAR.674CE6D84E9C
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: LSLPIT
+  no_abbr: true
+  name: Laisvajame sandėlyje laikomų prekių inventorizacijos taisyklės
+  genitive: laisvajame sandėlyje laikomų prekių inventorizacijos taisyklių
+  number: 1B-1130
+  adopted: '2003-12-23'
+  dokumento_id: TAR.29D34794EE58
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: IAKLRVIA
+  no_abbr: true
+  name: Informavimo apie kitų Lietuvos Respublikos valstybės institucijų (ne muitinės
+    įstaigų) sulaikytas Sąjungos prekių muitinio statuso neturinčias prekes tvarkos
+    aprašas
+  genitive: informavimo apie kitų Lietuvos Respublikos valstybės institucijų (ne muitinės
+    įstaigų) sulaikytas Sąjungos prekių muitinio statuso neturinčias prekes tvarkos
+    aprašo
+  number: 1B-244
+  adopted: '2018-03-26'
+  dokumento_id: fb4163c0318811e8bbc3f206caa14d00
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: JKPDPT
+  no_abbr: true
+  name: Jūrininko kvalifikaciją patvirtinančių dokumentų pildymo taisyklės
+  genitive: jūrininko kvalifikaciją patvirtinančių dokumentų pildymo taisyklių
+  number: 2BE-289
+  adopted: '2021-10-29'
+  dokumento_id: fd6c3c50387911ec992fe4cdfceb5666
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos transporto saugos administracijos direktoriaus
+  issuer_nom: Lietuvos transporto saugos administracija
+- abbr: DSJLTA
+  no_abbr: true
+  name: Darbo stažo jūrų laive tvirtinimo tvarkos aprašas
+  genitive: darbo stažo jūrų laive tvirtinimo tvarkos aprašo
+  number: 2BE-209
+  adopted: '2021-07-30'
+  dokumento_id: ed935220f11e11eb9f09e7df20500045
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos transporto saugos administracijos direktoriaus
+  issuer_nom: Lietuvos transporto saugos administracija
+- abbr: JKĮEVA
+  no_abbr: true
+  name: Jūrininkų kompetencijos įvertinimo egzaminų vykdymo tvarkos aprašas
+  genitive: jūrininkų kompetencijos įvertinimo egzaminų vykdymo tvarkos aprašo
+  number: 2BE-231
+  adopted: '2019-08-06'
+  dokumento_id: e672e060b83011e98451fa7b5933515d
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos transporto saugos administracijos direktoriaus
+  issuer_nom: Lietuvos transporto saugos administracija
+- abbr: TKIA
+  no_abbr: true
+  name: Tachografo kortelių išdavimo tvarkos aprašas
+  genitive: tachografo kortelių išdavimo tvarkos aprašo
+  number: 2BE-363
+  adopted: '2021-12-30'
+  dokumento_id: 93040c60697c11eca9ac839120d251c4
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos transporto saugos administracijos direktoriaus
+  issuer_nom: Lietuvos transporto saugos administracija
+- abbr: SPDOTKTA
+  no_abbr: true
+  name: Skundų ir prašymų dėl oro transporto keleivių teisių galimo pažeidimo nagrinėjimo
+    tvarkos aprašas
+  genitive: skundų ir prašymų dėl oro transporto keleivių teisių galimo pažeidimo
+    nagrinėjimo tvarkos aprašo
+  number: 2BE-27
+  adopted: '2021-01-22'
+  dokumento_id: 297f9e405c8411eb9dc7b575f08e8bea
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos transporto saugos administracijos direktoriaus
+  issuer_nom: Lietuvos transporto saugos administracija
+- abbr: UVLVTKVA
+  no_abbr: true
+  name: Užsienio valstybių leidimų vykdyti tarptautinį krovinių vežimą keliais išdavimo
+    ir naudojimo tvarkos aprašas
+  genitive: užsienio valstybių leidimų vykdyti tarptautinį krovinių vežimą keliais
+    išdavimo ir naudojimo tvarkos aprašo
+  number: 2BE-474
+  adopted: '2019-12-27'
+  dokumento_id: 502ecf8028b811eabe008ea93139d588
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos transporto saugos administracijos direktoriaus
+  issuer_nom: Lietuvos transporto saugos administracija
+- abbr: GGMPTGSA
+  no_abbr: true
+  name: Greitai gendančių maisto produktų tarptautiniams gabenimams sausumos keliais
+    naudojamų specialiųjų transporto priemonių (atp) sertifikavimo tvarkos aprašas
+  genitive: greitai gendančių maisto produktų tarptautiniams gabenimams sausumos keliais
+    naudojamų specialiųjų transporto priemonių (atp) sertifikavimo tvarkos aprašo
+  number: 2BE-197
+  adopted: '2021-07-21'
+  dokumento_id: 9e172210ea0e11eb9f09e7df20500045
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos transporto saugos administracijos direktoriaus
+  issuer_nom: Lietuvos transporto saugos administracija
+- abbr: LRCOĮNPA
+  no_abbr: true
+  name: Lietuvos Respublikos civilinio orlaivio įgulos nario pažymėjimo išdavimo,
+    galiojimo ir galiojimo panaikinimo tvarkos aprašas
+  genitive: Lietuvos Respublikos civilinio orlaivio įgulos nario pažymėjimo išdavimo,
+    galiojimo ir galiojimo panaikinimo tvarkos aprašo
+  number: 2BE-394
+  adopted: '2020-12-01'
+  dokumento_id: 0cfce9d0339411eb932eb1ed7f923910
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos transporto saugos administracijos direktoriaus
+  issuer_nom: Lietuvos transporto saugos administracija
+- abbr: PRASVRA
+  no_abbr: true
+  name: Parodomųjų renginių ir aviacijos sporto varžybų rengimo tvarkos aprašas
+  genitive: parodomųjų renginių ir aviacijos sporto varžybų rengimo tvarkos aprašo
+  number: 2BE-304
+  adopted: '2019-10-25'
+  dokumento_id: 7e7a7c30f70e11e99681cd81dcdca52c
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos transporto saugos administracijos direktoriaus
+  issuer_nom: Lietuvos transporto saugos administracija
+- abbr: KOBSLRAA
+  no_abbr: true
+  name: Karšto oro balionų skrydžių Lietuvos Respublikos aerodromų skrydžių valdymo
+    zonose ir aerodromo skrydžių valdymo rajonuose vykdymo tvarkos aprašas
+  genitive: karšto oro balionų skrydžių Lietuvos Respublikos aerodromų skrydžių valdymo
+    zonose ir aerodromo skrydžių valdymo rajonuose vykdymo tvarkos aprašo
+  number: 2BE-111
+  adopted: '2023-05-11'
+  dokumento_id: 8433ab30efd311ed9978886e85107ab2
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos transporto saugos administracijos direktoriaus
+  issuer_nom: Lietuvos transporto saugos administracija
+- abbr: BOSVNBOA
+  no_abbr: true
+  name: Bepiločių orlaivių skrydžių virš nustatytų bepiločių orlaivių sistemų geografinių
+    zonų vertikalių ribų valdomojoje oro erdvėje vykdymo tvarkos aprašas
+  genitive: bepiločių orlaivių skrydžių virš nustatytų bepiločių orlaivių sistemų
+    geografinių zonų vertikalių ribų valdomojoje oro erdvėje vykdymo tvarkos aprašo
+  number: 2BE-6
+  adopted: '2024-01-18'
+  dokumento_id: c8a49a80b5db11eea5a28c81c82193a8
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos transporto saugos administracijos direktoriaus
+  issuer_nom: Lietuvos transporto saugos administracija
+- abbr: MTPPKNTA
+  no_abbr: true
+  name: Motorinių transporto priemonių ir jų priekabų, kurios neatitinka techninių
+    reikalavimų ir gali kelti arba kelia grėsmę eismo saugumui, gali daryti arba daro
+    kenksmingą (neigiamą) poveikį aplinkai, privalomosios transporto priemonių techninės
+    apžiūros dokumentų galiojimo panaikinimo tvarkos aprašas
+  genitive: motorinių transporto priemonių ir jų priekabų, kurios neatitinka techninių
+    reikalavimų ir gali kelti arba kelia grėsmę eismo saugumui, gali daryti arba daro
+    kenksmingą (neigiamą) poveikį aplinkai, privalomosios transporto priemonių techninės
+    apžiūros dokumentų galiojimo panaikinimo tvarkos aprašo
+  number: 2BE-189
+  adopted: '2022-07-28'
+  dokumento_id: 3f0af4200e6d11edb4cae1b158f98ea5
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos transporto saugos administracijos direktoriaus
+  issuer_nom: Lietuvos transporto saugos administracija
+- abbr: ŪSVKTVKA
+  no_abbr: true
+  name: Ūkio subjektų, vykdančių kelių transporto veiklą, keitimosi informacija elektroniniu
+    būdu su Lietuvos transporto saugos administracija tvarkos aprašas
+  genitive: ūkio subjektų, vykdančių kelių transporto veiklą, keitimosi informacija
+    elektroniniu būdu su Lietuvos transporto saugos administracija tvarkos aprašo
+  number: 2BE-32
+  adopted: '2020-01-21'
+  dokumento_id: e3129d503cd511ea829bc2bea81c1194
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos transporto saugos administracijos direktoriaus
+  issuer_nom: Lietuvos transporto saugos administracija
+- abbr: PKVOTISA
+  no_abbr: true
+  name: Pavojingųjų krovinių vežimo oro transportu išimčių suteikimo tvarkos aprašas
+  genitive: pavojingųjų krovinių vežimo oro transportu išimčių suteikimo tvarkos aprašo
+  number: 2BE-336
+  adopted: '2021-12-08'
+  dokumento_id: c72e8c00580511ec862fdcbc8b3e3e05
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos transporto saugos administracijos direktoriaus
+  issuer_nom: Lietuvos transporto saugos administracija
+- abbr: LAĮNSR
+  no_abbr: true
+  name: Lauko aikštelių įrengimo ir naudojimo skrydžiams reikalavimai
+  genitive: lauko aikštelių įrengimo ir naudojimo skrydžiams reikalavimų
+  number: 2BE-179
+  adopted: '2023-07-13'
+  dokumento_id: 867b91d062b211eebc77e58877a83c4e
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos transporto saugos administracijos direktoriaus
+  issuer_nom: Lietuvos transporto saugos administracija
+- abbr: PTPTARAA
+  no_abbr: true
+  name: Privalomosios transporto priemonės techninės apžiūros rezultatų ataskaitos
+    pildymo tvarkos aprašas
+  genitive: privalomosios transporto priemonės techninės apžiūros rezultatų ataskaitos
+    pildymo tvarkos aprašo
+  number: 2BE-250
+  adopted: '2023-11-21'
+  dokumento_id: 6d1dd060886c11eea5a28c81c82193a8
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos transporto saugos administracijos direktoriaus
+  issuer_nom: Lietuvos transporto saugos administracija
+- abbr: LISSZNUA
+  no_abbr: true
+  name: Laikinai išskirtų ir specialiųjų sklandymo zonų nustatymo, užsakymo, informavimo
+    apie planuojamą vykdyti veiklą pavojingosiose zonose, kuriose gali būti nesaugu
+    skraidyti orlaiviams, ir informacijos apie numatomus karinių orlaivių skrydžius
+    ribojamosiose zonose pateikimo, vykdant oro erdvės valdymą, tvarkos aprašas
+  genitive: laikinai išskirtų ir specialiųjų sklandymo zonų nustatymo, užsakymo, informavimo
+    apie planuojamą vykdyti veiklą pavojingosiose zonose, kuriose gali būti nesaugu
+    skraidyti orlaiviams, ir informacijos apie numatomus karinių orlaivių skrydžius
+    ribojamosiose zonose pateikimo, vykdant oro erdvės valdymą, tvarkos aprašo
+  number: 2BE-35
+  adopted: '2024-03-13'
+  dokumento_id: 786c67f0e11411eead77e967e3995264
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos transporto saugos administracijos direktoriaus
+  issuer_nom: Lietuvos transporto saugos administracija
+- abbr: OVPIA
+  no_abbr: true
+  name: Oro vežėjo pažymėjimų išdavimo tvarkos aprašas
+  genitive: oro vežėjo pažymėjimų išdavimo tvarkos aprašo
+  number: 2-116
+  adopted: '2022-09-05'
+  dokumento_id: 9e7e62702e8e11edb4cae1b158f98ea5
+  unit: punktas
+  kind: Įsakymas
+  issuer: viešosios įstaigos Transporto kompetencijų agentūros direktoriaus
+  issuer_nom: Viešoji įstaiga Transporto kompetencijų agentūra
+- abbr: CASSPKSA
+  no_abbr: true
+  name: Civilinės aviacijos specialistų sveikatos pažymėjimų ir keleivių salono įgulos
+    narių atestacijos medicininių pažymų išdavimo tvarkos aprašas
+  genitive: civilinės aviacijos specialistų sveikatos pažymėjimų ir keleivių salono
+    įgulos narių atestacijos medicininių pažymų išdavimo tvarkos aprašo
+  number: 2-204
+  adopted: '2020-07-27'
+  dokumento_id: 204f9000d08e11eaabd5b5599dd4eebe
+  unit: punktas
+  kind: Įsakymas
+  issuer: viešosios įstaigos Transporto kompetencijų agentūros direktoriaus
+  issuer_nom: Viešoji įstaiga Transporto kompetencijų agentūra
+- abbr: LŽRRŠSĮM
+  no_abbr: true
+  name: Lentelių su žalia rodykle prie raudono šviesoforo signalo įrengimo vertinimo
+    metodika
+  genitive: lentelių su žalia rodykle prie raudono šviesoforo signalo įrengimo vertinimo
+    metodikos
+  number: 2-16
+  adopted: '2020-01-23'
+  dokumento_id: 60992cf03dce11ea829bc2bea81c1194
+  unit: punktas
+  kind: Įsakymas
+  issuer: viešosios įstaigos Transporto kompetencijų agentūros direktoriaus
+  issuer_nom: Viešoji įstaiga Transporto kompetencijų agentūra
+- abbr: COTSPTSA
+  no_abbr: true
+  name: Civilinių orlaivių tinkamumo skraidyti pažymėjimų ir tinkamumo skraidyti patikros
+    pažymėjimų išdavimo tvarkos aprašas
+  genitive: civilinių orlaivių tinkamumo skraidyti pažymėjimų ir tinkamumo skraidyti
+    patikros pažymėjimų išdavimo tvarkos aprašo
+  number: 2-85
+  adopted: '2021-06-18'
+  dokumento_id: 6b35d2d0d1d911eba2bad9a0748ee64d
+  unit: punktas
+  kind: Įsakymas
+  issuer: viešosios įstaigos Transporto kompetencijų agentūros direktoriaus
+  issuer_nom: Viešoji įstaiga Transporto kompetencijų agentūra
+- abbr: COLSIT
+  no_abbr: true
+  name: Civilinių orlaivių leidimų skristi išdavimo taisyklės
+  genitive: civilinių orlaivių leidimų skristi išdavimo taisyklių
+  number: 2-255
+  adopted: '2020-10-19'
+  dokumento_id: a59e6d4011dd11ebb74de75171d26d52
+  unit: punktas
+  kind: Įsakymas
+  issuer: viešosios įstaigos Transporto kompetencijų agentūros direktoriaus
+  issuer_nom: Viešoji įstaiga Transporto kompetencijų agentūra
+- abbr: LVSKSNBA
+  no_abbr: true
+  name: Leidimų vykdyti specialiosios kategorijos skrydžius naudojant bepiločio orlaivio
+    sistemą išdavimo tvarkos aprašas
+  genitive: leidimų vykdyti specialiosios kategorijos skrydžius naudojant bepiločio
+    orlaivio sistemą išdavimo tvarkos aprašo
+  number: 2-134
+  adopted: '2021-11-05'
+  dokumento_id: 53bcf0103e3611ec992fe4cdfceb5666
+  unit: punktas
+  kind: Įsakymas
+  issuer: viešosios įstaigos Transporto kompetencijų agentūros direktoriaus
+  issuer_nom: Viešoji įstaiga Transporto kompetencijų agentūra
+- abbr: NDSKSVNA
+  no_abbr: true
+  name: Naudojimo deklaracijų specialiosios kategorijos skrydžiams, vykdomiems naudojant
+    bepiločio orlaivio sistemą, pateikimo tvarkos aprašas
+  genitive: naudojimo deklaracijų specialiosios kategorijos skrydžiams, vykdomiems
+    naudojant bepiločio orlaivio sistemą, pateikimo tvarkos aprašo
+  number: 2-173
+  adopted: '2022-12-28'
+  dokumento_id: 6729f070873d11ed8df094f359a60216
+  unit: punktas
+  kind: Įsakymas
+  issuer: viešosios įstaigos Transporto kompetencijų agentūros direktoriaus
+  issuer_nom: Viešoji įstaiga Transporto kompetencijų agentūra
+- abbr: LBOSNPIA
+  no_abbr: true
+  name: Lengvosios bepiločių orlaivių sistemos naudotojo pažymėjimo išdavimo tvarkos
+    aprašas
+  genitive: lengvosios bepiločių orlaivių sistemos naudotojo pažymėjimo išdavimo tvarkos
+    aprašo
+  number: 2-306
+  adopted: '2020-12-30'
+  dokumento_id: a37c1b804a9e11eb8d9fe110e148c770
+  unit: punktas
+  kind: Įsakymas
+  issuer: viešosios įstaigos Transporto kompetencijų agentūros direktoriaus
+  issuer_nom: Viešoji įstaiga Transporto kompetencijų agentūra
+- abbr: NPPĮUVOA
+  no_abbr: true
+  name: Nuotolinių pilotų praktinių įgūdžių ugdymo ir vertinimo organizavimo tvarkos
+    aprašas
+  genitive: nuotolinių pilotų praktinių įgūdžių ugdymo ir vertinimo organizavimo tvarkos
+    aprašo
+  number: 2-105
+  adopted: '2024-08-07'
+  dokumento_id: 45e5fd2054bc11efbdaea558de59136c
+  unit: punktas
+  kind: Įsakymas
+  issuer: viešosios įstaigos Transporto kompetencijų agentūros direktoriaus
+  issuer_nom: Viešoji įstaiga Transporto kompetencijų agentūra
+- abbr: BOSGZNSA
+  no_abbr: true
+  name: Bepiločių orlaivių sistemų (UAS) geografinių zonų nustatymo ir skrydžių vykdymo
+    sąlygų jose tvarkos aprašas
+  genitive: bepiločių orlaivių sistemų (UAS) geografinių zonų nustatymo ir skrydžių
+    vykdymo sąlygų jose tvarkos aprašo
+  number: 2BE-131
+  adopted: '2023-05-26'
+  dokumento_id: 35d06570fbac11ed9978886e85107ab2
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos transporto saugos administracijos direktoriaus
+  issuer_nom: Lietuvos transporto saugos administracija
+- abbr: MRDPEDAT
+  no_abbr: true
+  name: Muitinės ir reeksporto deklaracijų, pateikiamų elektroninėmis duomenų apdorojimo
+    priemonėmis arba raštu, surašymo taisyklės
+  genitive: muitinės ir reeksporto deklaracijų, pateikiamų elektroninėmis duomenų
+    apdorojimo priemonėmis arba raštu, surašymo taisyklių
+  number: 1B-810
+  adopted: '2020-10-09'
+  dokumento_id: a6400e100eb411ebb74de75171d26d52
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: MRDPEDAA
+  no_abbr: true
+  name: Muitinės ir reeksporto deklaracijų, pateikiamų elektroninėmis duomenų apdorojimo
+    priemonėmis arba raštu, muitinio įforminimo tvarkos aprašas
+  genitive: muitinės ir reeksporto deklaracijų, pateikiamų elektroninėmis duomenų
+    apdorojimo priemonėmis arba raštu, muitinio įforminimo tvarkos aprašo
+  number: 1BE-16
+  adopted: '2023-01-06'
+  dokumento_id: e9643b8092a611ed8df094f359a60216
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: PSDMTMPT
+  no_abbr: true
+  name: Pašto siuntų deklaravimo, muitinio tikrinimo ir mokesčių už prekes pašto siuntose
+    apskaičiavimo taisyklės
+  genitive: pašto siuntų deklaravimo, muitinio tikrinimo ir mokesčių už prekes pašto
+    siuntose apskaičiavimo taisyklių
+  number: 1B-124
+  adopted: '2009-02-26'
+  dokumento_id: TAR.94989AA03D15
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: UPSLRMAT
+  no_abbr: true
+  name: Užklausų, susijusių su Lietuvos Respublikos muitinės administruojamais mokesčiais,
+    teikimo ir muitinės administruojamų mokesčių sumokėjimo per Mokesčių apskaitos
+    ir kontrolės informacinės sistemos paslaugų portalą taisyklės
+  genitive: užklausų, susijusių su Lietuvos Respublikos muitinės administruojamais
+    mokesčiais, teikimo ir muitinės administruojamų mokesčių sumokėjimo per Mokesčių
+    apskaitos ir kontrolės informacinės sistemos paslaugų portalą taisyklių
+  number: 1B-649
+  adopted: '2020-08-13'
+  dokumento_id: 7fd61380dd5b11eaabd5b5599dd4eebe
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: PMISDĮŠT
+  no_abbr: true
+  name: Prisijungimo prie Europos Komisijos kovos su sukčiavimu informacinės sistemos
+    ir Muitinės informacinės sistemos, duomenų įvedimo į šias sistemas ir jose esančių
+    duomenų tvarkymo taisyklės
+  genitive: prisijungimo prie Europos Komisijos kovos su sukčiavimu informacinės sistemos
+    ir Muitinės informacinės sistemos, duomenų įvedimo į šias sistemas ir jose esančių
+    duomenų tvarkymo taisyklių
+  number: 1B-280
+  adopted: '2011-05-20'
+  dokumento_id: TAR.2671946EFD1C
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: KDLSMPT
+  no_abbr: true
+  name: Keleivių daiktų laikinojo saugojimo taisyklės
+  genitive: keleivių daiktų laikinojo saugojimo taisyklių
+  number: 1B-692
+  adopted: '2004-07-12'
+  dokumento_id: TAR.56F3621C745B
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: E1EMJSAT
+  no_abbr: true
+  name: EUR.1 ir EUR-MED judėjimo sertifikatų pildymo ir išdavimo taisyklės
+  genitive: EUR.1 ir EUR-MED judėjimo sertifikatų pildymo ir išdavimo taisyklių
+  number: 1B-877
+  adopted: '2016-10-25'
+  dokumento_id: 468c71b09b5a11e69ad4c8713b612d0f
+  unit: punktas
+  document: EUR.1 ir EUR-MED judėjimo sertifikatų pildymo ir išdavimo taisyklės
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: MMMNMPBM
+  no_abbr: true
+  name: Mokesčių mokėtojų mokestinės nepriemokos muitinėje pripažinimo beviltiška,
+    beviltiškų mokestinių nepriemokų revizavimo bei apskaitos taisyklės
+  genitive: mokesčių mokėtojų mokestinės nepriemokos muitinėje pripažinimo beviltiška,
+    beviltiškų mokestinių nepriemokų revizavimo bei apskaitos taisyklių
+  number: 1B-569
+  adopted: '2004-05-27'
+  dokumento_id: TAR.9E0AF9B06581
+  unit: punktas
+  document: mokesčių mokėtojų mokestinės nepriemokos muitinėje pripažinimo beviltiška,
+    beviltiškų mokestinių nepriemokų revizavimo bei apskaitos taisyklės
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: TMTPPR
+  no_abbr: true
+  name: Techninių motorinių transporto priemonių ir jų priekabų reikalavimų aprašas
+  genitive: techninių motorinių transporto priemonių ir jų priekabų reikalavimų aprašo
+  number: 2BE-260
+  adopted: '2022-10-20'
+  dokumento_id: ef87fc30506c11edbc04912defe897d1
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos transporto saugos administracijos direktoriaus
+  issuer_nom: Lietuvos transporto saugos administracija
+- abbr: LIVSNBOA
+  no_abbr: true
+  name: Leidimo vykdyti skrydžius naudojant bepiločių orlaivių sistemas aviamodeliavimo
+    klube ar asociacijoje išdavimo tvarkos aprašas
+  genitive: leidimo vykdyti skrydžius naudojant bepiločių orlaivių sistemas aviamodeliavimo
+    klube ar asociacijoje išdavimo tvarkos aprašo
+  number: 2-123
+  adopted: '2024-09-16'
+  dokumento_id: f3f93ae074be11efabdbb4a1fc8b0b63
+  unit: punktas
+  kind: Įsakymas
+  issuer: viešosios įstaigos Transporto kompetencijų agentūros direktoriaus
+  issuer_nom: Viešoji įstaiga Transporto kompetencijų agentūra

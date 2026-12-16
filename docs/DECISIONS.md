@@ -1338,3 +1338,44 @@ or revert the merge.
   files), VAS 30 (layout), VAS 16 (parser and e-tar differ). Not yet: VAS 8, 13, 20, 22–25, approved together by the
   Standards Board's 2003–2004 decisions (one act, several documents: `document:` seeds). VAS 12 was never
   consolidated: its 2008 text is shown, its points "Neaišku" (amendments not in a text), as D-010 asks (uncertain is flagged, never shown as current).
+
+## D-074 (2026-12-16): An act e-tar can't confirm may still join, labelled by the engine
+- **Why:** add_acts held every act whose today's text e-tar offers only as files (PDF): the labels can't be compared.
+  That is a gap in our checking, not in the act, and it kept out texts people need (VAS 38, the small partnerships'
+  and sole proprietors' accounting standard). The site shows acts as they are and flags what it can't confirm (D-010).
+- **So:** `bin/add_acts.py --accept-unverified` adds such acts when the parser check against e-tar passed; the hold
+  stays the default. Their labels are the engine's. Where the open data has no consolidation (VAS 7, 37, 38,
+  MPMDJUPT), every point reads "Neaišku, ar galioja": the text is there to read, the label says it may be outdated.
+- **Also (2026-12-16):** a build stops when two acts share a URL path (VAS 8/13/20/22 overwrote each other's pages
+  before `docslug:`), and `document:` selectors keep their digits ("13-asis …" is not "8-asis …").
+
+## D-075 (2026-12-16): What a reference is for travels with it; observations by written rules
+- **Why:** a label says whether a text applies; reasoning needs to know what else to read: the exceptions, the
+  provisions applied with it, the procedure, the deadline, the definitions. The texts say it in the words around each
+  reference ("išskyrus …", "… nustatyta tvarka", "terminas"). The ontology work (D-063, branch `onto`) read those
+  roles for 46k references at ~90% precision (hand check, 15 a role), sanction ~55%. Tags, relations
+  and rule-made comments help the navigation, including where acts don't fit together.
+- **So:**
+  - `ltlaw.citerole` (from `onto`) gives each in-text link a role when the linker makes it; refs/<act>.json items carry
+    `role` (the strongest per article pair; "scope"/"mention" left out). `related` answers with `check_next`
+    (exception, applies, sanction, procedure, deadline, requirements, definition, cases, basis; direction; sanction
+    marked low confidence) and role counts. Agents first; pages after a hand check per role at ≥ 95%.
+  - Observations ("Pastebėjimai", private/docs/OBSERVATIONS.md): our own reasoning about the texts, only by numbered
+    rules with fixed wording and evidence links (D-007 holds: no generated prose; D-002: texts unchanged); first rules
+    R1 references to provisions the text lacks, R2 rules whose legal basis changed after them, R3 one term defined
+    differently in linked acts. A model may propose contradiction candidates only as candidates (a decision of its own).
+  - The linker settles a flattened superscript ("42": 42 or 4²) by the part and point it names when exactly one
+    reading has them (PVMĮ: 43 references were left unlinked).
+- **Cost:** none (build ~1 s for the roles; refs files ~+10%).
+
+## D-076 (2026-12-16): Customs and transport agencies' rules join the scope
+- **Why:** traders meet the Customs Department's rules (declarations, warehouses, transit, valuation, parcels,
+  origin certificates) and carriers, drivers, drone pilots and boaters the transport agencies' (tachograph cards,
+  foreign freight permits, roadworthiness tests, cargo securing, driving schools, UAS zones and permits). The search
+  benchmark's "dronai" had nothing to find.
+- **So:** the Customs Department, the Transport Safety Administration (LTSA) and the Transport Competence Agency
+  (TKA) are issuers resolve_scope names. Rule sets in force amended at least once, internal administration left out
+  (staff, units, committees, information-system statutes, the euro changeover): 94 added after the checks and the
+  validation against e-tar (8 renamed since adoption under their current names; 2 orders approving several documents
+  by their first document). Held: 5 whose today's wording differs from e-tar's (the open data behind: D-010),
+  2 parser cases. 3,249 acts; search-index.json 20.1 MiB.

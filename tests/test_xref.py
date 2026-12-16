@@ -65,7 +65,8 @@ def test_links_to_other_articles_are_recorded_for_related():
     sink: list = []
     l = Linker("/ta/X/", "str", ANCH, others=others, sink=sink)
     l.html("pagal Darbo kodekso 52 straipsnį ir šio straipsnio 2 dalį, šio kodekso 52 straipsnio 1 dalyje", "5", "d3", record=True)
-    assert sink == [("/ta/X/str/5/#d3", "/ta/DK/str/52/"), ("/ta/X/str/5/#d3", "/ta/X/str/52/#d1")]  # not "#d2" (own part)
+    assert [x[:2] for x in sink] == [("/ta/X/str/5/#d3", "/ta/DK/str/52/"), ("/ta/X/str/5/#d3", "/ta/X/str/52/#d1")]  # not "#d2" (own part)
+    assert [x[2] for x in sink] == ["basis", "mention"]  # "pagal …": the basis; the role travels with the link (citerole)
     l.html("pagal Darbo kodekso 52 straipsnį", "5")  # an older wording shown below: not recorded
     assert len(sink) == 2
 
@@ -110,3 +111,9 @@ def test_an_eu_acts_bare_references_are_its_own_articles():
     l = Linker("/es/X/", "str", {"2": {"d1"}, "5": set()}, eu=True)
     assert 'href="/es/X/str/2/#d1"' in str(l.html("4. 2 straipsnio 1 dalyje išvardyti subjektai", "5"))  # "4." is the part
     assert "href" not in str(l.html("2 straipsnis pakeičiamas taip: „Pagal 2 straipsnį …“", "5").split("„", 1)[1])
+
+
+def test_a_flattened_superscript_is_settled_by_the_point_it_names():
+    l = Linker("/ta/X/", "str", {"42": {"d1", "d1-p5"}, "4-2": {"d1"}, "5": set()})
+    assert 'href="/ta/X/str/42/#d1-p5"' in l.html("nustatytą šio Įstatymo 42 straipsnio 1 dalies 5 punkte", "5")
+    assert "href" not in l.html("nustatytą šio Įstatymo 42 straipsnio 1 dalyje", "5")  # both have part 1: not settled

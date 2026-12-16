@@ -13,6 +13,7 @@ import re
 
 from markupsafe import Markup, escape
 
+from . import citerole
 from .numbers import candidates, split_roman
 
 PART = r"(\d+(?:-\d+)?) dal(?:is|ies|į|imi|yje)\b"
@@ -96,8 +97,16 @@ class Linker:
         self.made = 0
         self.sink = sink  # (from URL, to URL) of every link to another article, for the agents' `related` (D-036)
 
-    def label(self, token: str) -> str | None:
-        return resolve(token, self.anchors)
+    def label(self, token: str, part: str | None = None, point: str | None = None) -> str | None:
+        """The article `token` names; a flattened superscript ("42": 42 or 4²) both of whose readings are articles is
+        settled by the part and point it names, when exactly one reading has that point (PVMĮ: 43 references to
+        "42 straipsnio 1 dalies 5 punkte" were left unlinked, 2026-12-16)."""
+        lab = resolve(token, self.anchors)
+        if lab or not (part and point):
+            return lab
+        hits = {c.label() for c in candidates(split_roman(token))
+                if f"d{part}-p{point}" in self.anchors.get(c.label(), set())}
+        return hits.pop() if len(hits) == 1 else None
 
     def _part(self, label: str, part: str | None, point: str | None) -> str:
         if not part:
@@ -130,7 +139,7 @@ class Linker:
                     if lab:
                         spans.append((m.start(1) + n.start(), m.start(1) + n.end(), f"{self.base}{self.seg}/{lab}/"))
             for m in RE_ACT.finditer(text):
-                lab = self.label(m.group(1))
+                lab = self.label(m.group(1), m.group(2), m.group(3))
                 if lab:
                     url = f"{self.base}{self.seg}/{lab}/"
                     spans.append((m.start(), m.end(), url + self._part(lab, m.group(2), m.group(3))))
@@ -165,6 +174,8 @@ class Linker:
             pos = e
             self.made += 1
             if record and self.sink is not None and not href.startswith("#"):  # a part of the same article: not a reference
-                self.sink.append((f"{self.base}{self.seg}/{here}/" + (f"#{anchor}" if anchor else ""), href))
+                # what the reference is for (exception, procedure, deadline …), from the words of its clause (citerole)
+                self.sink.append((f"{self.base}{self.seg}/{here}/" + (f"#{anchor}" if anchor else ""), href,
+                                  citerole.role(text, s, e)[0]))
         out.append(str(escape(text[pos:])))
         return Markup("".join(out))

@@ -131,6 +131,9 @@ def main() -> None:
     ap.add_argument("--area", help="area slug for acts whose seed line has no `area:`")
     ap.add_argument("--from", dest="start", choices=STEPS, help="redo from this step")
     ap.add_argument("--no-gate", action="store_true", help="stop before the gate (another batch follows)")
+    ap.add_argument("--accept-unverified", action="store_true",
+                    help="add acts whose labels e-tar can't confirm (today's version only as files) when the parser check "
+                         "passed: their labels are the engine's, uncertain ones flagged as everywhere (D-010)")
     ap.add_argument("--accept", default="", help="gate: comma-separated live acts whose lost articles are expected (a parser "
                     "fix: IASESASA's annex read as points 9–51 until 2026-11-11); the state then needs their new labels")
     a = ap.parse_args()
@@ -235,7 +238,7 @@ def main() -> None:
                         elif tool == "validate_currency" and r is not None:
                             if r.get("silent_errors"):
                                 held[ab] = f"validate_currency: {r['silent_errors']} articles labelled current with another wording than e-tar's today"
-                            elif r.get("unverified"):
+                            elif r.get("unverified") and not a.accept_unverified:
                                 held[ab] = "validate_currency: e-tar gives today's version only as files: labels unverifiable"
                         elif tool == "validate_today_text" and r is not None and r.get("wrong"):
                             held[ab] = f"validate_today_text: {r['wrong']} recovered texts differ from e-tar's"

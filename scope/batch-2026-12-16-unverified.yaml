@@ -1,0 +1,7 @@
+acts:
+  - {abbr: MPMDJUPT, no_abbr: true, title: "metinės pajamų mokesčio deklaracijos užpildymo ir pateikimo taisyklės", genitive: "metinės pajamų mokesčio deklaracijos užpildymo ir pateikimo taisyklių", resolution: "TAR.3DA747C78F77"}
+  - {abbr: SGGSPĮT, no_abbr: true, title: "stacionariųjų gaisrų gesinimo sistemų projektavimo ir įrengimo taisyklės", genitive: "stacionariųjų gaisrų gesinimo sistemų projektavimo ir įrengimo taisyklių", resolution: 8d0d2d20b48111e598c4c7724bda031b}  # amended 3/2 since 2022, agentūra 1-1
+  - {abbr: VAS7, no_abbr: true, slug: vas-7, title: "7-asis verslo apskaitos standartas „Apskaitos politikos, apskaitinių įvertinimų keitimas ir klaidų taisymas“", genitive: "7-ojo verslo apskaitos standarto", resolution: TAR.6400EB713E07}
+  - {abbr: DGKNPODA, no_abbr: true, title: "darbo ginčų komisijų nuotolinių posėdžių organizavimo ir dalyvavimo juose tvarkos aprašas", genitive: "darbo ginčų komisijų nuotolinių posėdžių organizavimo ir dalyvavimo juose tvarkos aprašo", resolution: 8bf73d301d6211edb4cae1b158f98ea5}  # amended 1/1 since 2022, agentūra EV-200
+  - {abbr: VAS37, no_abbr: true, slug: vas-37, title: "37-asis verslo apskaitos standartas „Jungtinė veikla“", genitive: "37-ojo verslo apskaitos standarto", resolution: TAR.DE6888EF1915}
+  - {abbr: VAS38, no_abbr: true, slug: vas-38, title: "38-asis verslo apskaitos standartas „Neribotos civilinės atsakomybės juridinių asmenų ir mažųjų bendrijų buhalterinė apskaita ir finansinės ataskaitos“", genitive: "38-ojo verslo apskaitos standarto", resolution: TAR.209981F00FAD}

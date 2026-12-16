@@ -207,7 +207,7 @@ def main() -> None:
                 w = words[-1]
                 words[-1] = w[:-3] + ("osios" if nom in FEM else "ieji") if w.endswith("ųjų") else \
                     w[:-2] + (("ės" if nom in FEM else "iai") if w.endswith("inių") else ("ios" if nom in FEM else "ūs"))
-            lower = lambda s: s if PROPER.match(s) else s[0].lower() + s[1:]
+            lower = lambda s: s if PROPER.match(s) or s[1:2].isupper() else s[0].lower() + s[1:]
             ab = coin(re.findall(r"[\wąčęėįšųūžĄČĘĖĮŠŲŪŽ]+", g[: -len(gen)]), letter, used)
             area = f', area: {guess_area(g, c["inst"])}' if a.by == "amendments" else ""
             print(f'  - {{abbr: {ab}, no_abbr: true, title: "{lower(" ".join(words + [nom]))}", genitive: "{lower(g)}", '

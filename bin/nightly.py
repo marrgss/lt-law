@@ -19,6 +19,7 @@ No e-tar requests (D-004). data.gov.lt outages are warnings, not failures: the s
 from the cached data (labels change with the date), and pages say when the data were last checked.
 """
 import argparse
+import collections
 import datetime as dt
 import importlib.util
 import json
@@ -363,6 +364,10 @@ def main() -> None:
             tick(f"{act['abbr']} took {time.time() - t_act:.0f} s (data.gov.lt: {n[1]} requests, {n[0]:.0f} s, {n[2] / 1e6:.1f} MB)")
         return out
 
+    # two acts on one path overwrite each other's pages (VAS 8/13/20/22, one resolution without `docslug:`, 2026-12-16)
+    paths = collections.Counter(source.act_path(x, source.latest_snapshot(x["dokumento_id"])["row"]["tar_kodas"]) for x in scope)
+    if clash := sorted(p for p, n in paths.items() if n > 1):
+        problems.append(f"acts sharing a URL path (set `docslug:` in the seed): {clash[:5]}")
     tick(f"build starts ({a.workers} workers)")
     results = pool.build(site, scope, one, a.workers, tick=tick, note=warnings.append)
     built = [r["b"] for r in results if r["b"] is not None]

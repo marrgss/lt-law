@@ -187,6 +187,18 @@ UNITS = {"straipsnis": {"seg": "str", "nom": "straipsnis", "gen": "straipsnio", 
                      "amender": "nutarimas", "part": "papunktis"}}
 
 
+def page_title_for(info, scope_act: dict, u: dict, pretty: str, a: "Article") -> str:
+    """An article's or point's <title>. A point has no heading: its first words say what it is about, where the title
+    used to repeat the rule set's long name ("…aprašo 10 punktas | …aprašas"; most pages assistants read are such points,
+    found through Bing, 2026-12-16). The act's name follows only when the cite is an abbreviation ("KET 134 punktas")."""
+    if a.title:
+        return f"{info.cite} {unit_name(u, pretty, a.title)} | {info.name}"
+    first = list_title(a)
+    first = first if len(first) <= 90 else first[:88].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+    head = f"{info.cite} {pretty} {u['nom']}" + (f": {first}" if first else "")
+    return head if scope_act.get("no_abbr") else f"{head} | {info.name}"
+
+
 def unit_name(u: dict, pretty: str, title: str) -> str:
     """'52 straipsnis. Nuotolinis darbas'; a point has no title: '52 punktas'."""
     return f"{pretty} {u['nom']}" + (f". {title}" if title else "")
@@ -1094,7 +1106,7 @@ class Site:
             text_from, text_to = (tt.version_from, tt.version_to) if tt else (act.version_from, act.version_to)
             path_titles = [f"{h.num if h.kind != 'dalis' or h.num[:1].isupper() else h.num.capitalize()} "
                            f"{h.kind}{(' ' + sc(h.title)) if h.title else ''}" for h in a.path]
-            title = f"{info.cite} {unit_name(u, a.num.pretty(), shown.title)} | {info.name}"
+            title = page_title_for(info, scope_act, u, a.num.pretty(), shown)
             # JSON-LD describes the text shown on the page: its consolidation date and legal force today
             ld = {"@context": "https://schema.org", "@type": "Legislation",
                   "name": f"{info.cite} {unit_name(u, a.num.pretty(), shown.title)}",
@@ -1618,6 +1630,28 @@ class Site:
     REL_CAP = (("Priimti vadovaujantis šiuo straipsniu", 10), ("Mini kiti teisės aktai", 10), ("Mini reguliuotojo sprendimai", 5),
                ("Mini kiti šio akto straipsniai", 5))
 
+    def _static_obs(self, obs: dict[str, list], acts: list[dict]) -> None:
+        """Our rule-made observations about an act (D-075), on its page under the strip: what the texts show, in fixed
+        words, with the evidence links; never a legal conclusion."""
+        by_key = {a["alias"].rstrip("/").rsplit("/", 1)[-1]: a for a in acts}
+        for key, items in obs.items():
+            a = by_key.get(key)
+            if not a or not a["url"].startswith(self.base):
+                continue
+            p = self.out / a["url"][len(self.base):].strip("/") / "index.html"
+            try:
+                page = p.read_text()
+            except FileNotFoundError:
+                continue
+            at = page.find("</div>", page.find('<div class="strip">'))
+            if at < 0 or '<div class="strip">' not in page:
+                continue
+            li = "".join(f'<li>{escape(o["text"])} <a href="{escape(o["evidence"][0]["url"])}">{escape(o["evidence"][0]["cite"])} '
+                         f'{escape(o["evidence"][0]["label"])} str.</a></li>' for o in items)
+            box = (f'\n<div class="box box-unknown" id="pastebejimai"><strong>Pastebėjimai</strong><ul>{li}</ul>'
+                   '<p class="aka">Nustatyta pagal taisykles iš teisės aktų tekstų (ne teisinė išvada). Tikrinkite e-tar.lt.</p></div>')
+            p.write_text(page[:at + 6] + box + page[at + 6:])
+
     def _static_rel(self, incoming: dict[str, dict]) -> list[str]:
         """What cites an article, in its page's HTML (D-067): assistants read pages without running scripts, so the list
         app.js loaded on opening (D-049) never reached them, nor the rule that implements an article or the provision
@@ -1781,7 +1815,10 @@ class Site:
         self.fulltext = fulltext.write(self.out, self.search_stems)
         # URLs without the host (the page is on the same site): ~4 MiB of the file, which the host caps at 25 MiB
         # (2026-12-15: 3,080 acts reached it); in memory, and in the API files, they stay whole
-        rel = [[*it[:3], it[3][len(self.base):] if it[3].startswith(self.base + "/") else it[3], *it[4:]]
+        # and titles cut to 60 characters (a point's "title" is its first words; 3 MiB): this file is the search page's
+        # fallback when /api/search fails, the full-text shards still find the words
+        rel = [[*it[:2], it[2] if len(it[2]) <= 60 else it[2][:59].rstrip() + "…",
+                it[3][len(self.base):] if it[3].startswith(self.base + "/") else it[3], *it[4:]]
                for it in self.search_items]
         self.write("search-index.json", json.dumps({"acts": self.search_acts, "items": rel,
                                                     "fulltext": {"stem": fulltext.STEM, "path": self.base + "/paieska/t/",
@@ -1812,7 +1849,9 @@ class Site:
                         "validation": {k: v[k] for k in ("day", "compared", "text_diffs", "silent") if v and k in v} if v else None},
                        self.search_acts)
         incoming = api.write_refs(self.write, self.base, acts, self.search_items, self.search_acts, self.refs, self.decision_info)
+        obs = incoming.pop("\0observations", {})
         self.soft_warnings += self._static_rel(incoming)
+        self._static_obs(obs, acts)
         # a research recipe any agent can load (an Agent Skill; the MCP server's prompt says the same, D-036)
         self.write(SKILL_PATH, (pathlib.Path(__file__).parent / "templates" / "skill" / "SKILL.md").read_text().replace("{{BASE}}", self.base))
         self.write(f"/{INDEXNOW_KEY}.txt", INDEXNOW_KEY)

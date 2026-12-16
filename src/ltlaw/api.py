@@ -18,6 +18,7 @@ The texts are exactly those of the pages (data.json's "blocks"), never edited (D
 from __future__ import annotations
 
 import json
+from . import citerole
 import pathlib
 
 import yaml
@@ -165,28 +166,52 @@ def write_refs(write, base: str, acts: list[dict], search_items: list[list], sea
 
     out: dict[str, dict[str, dict[str, list]]] = {}
     incoming: dict[str, dict] = {}  # an article page's URL -> {"act", "by": what cites it} (the page lists them, D-067)
+    obs: dict[str, list] = {}  # an act key -> our rule-made observations about it (D-075)
     seen = set()
-    for src, dst in refs:
+    # what each reference is for (citerole: exception, procedure, deadline …): an article citing another several times
+    # keeps the strongest role (ROLES' order); "scope" and "mention" only name it and are left out
+    best: dict[tuple, str] = {}
+    for src, dst, *why in refs:
+        if why and why[0] not in ("mention", "scope"):
+            k = (src.partition("#")[0], dst.partition("#")[0])
+            if k not in best or citerole.ROLES.index(why[0]) < citerole.ROLES.index(best[k]):
+                best[k] = why[0]
+    for src, dst, *why in refs:  # why: [role] for a link in an article's text (xref.Linker), none for basis/decisions
         s, d = info(src), info(dst)
+        r0 = best.get((src.partition("#")[0], dst.partition("#")[0]))
+        rl = {"role": r0} if r0 else {}
         if not s or not d or (s.get("url"), d.get("url")) in seen or s.get("url") == d.get("url"):
             continue
         seen.add((s.get("url"), d.get("url")))
         if s.get("act"):  # an article's own references (a decision's are listed only where they point)
             out.setdefault(s["act"], {}).setdefault(s["label"], {"cites": [], "cited_by": []})["cites"].append(
-                {k: v for k, v in dict(d, from_part=s.get("part")).items() if v is not None})
+                {k: v for k, v in dict(d, from_part=s.get("part")).items() if v is not None} | rl)
         if d.get("act"):
             basis = s.get("label") == "" and s.get("part") == "pagrindas"  # the act was adopted under this article (render)
             out.setdefault(d["act"], {}).setdefault(d["label"], {"cites": [], "cited_by": []})["cited_by"].append(
                 {k: v for k, v in dict(s, to_part=d.get("part")).items() if v is not None and k != "part"} | (
-                    {"basis": True} if basis else {"from_part": s["part"]} if s.get("part") else {}))
+                    {"basis": True} if basis else {"from_part": s["part"]} if s.get("part") else {}) | rl)
             if d.get("label"):
                 incoming.setdefault(d["url"], {"act": d["act"], "by": []})["by"].append(s)
+            if basis and d.get("label") and s.get("act") and str(d.get("status") or "").startswith("Neteko galios"):
+                # R2 (D-075, OBSERVATIONS.md): an act whose preamble names a repealed article as its legal basis
+                obs.setdefault(s["act"], []).append({
+                    "rule": "R2", "kind": "basis_repealed",
+                    "text": f"Priėmimo pagrindu nurodytas {d['cite']} {d.get('number') or d['label']} straipsnis "
+                            f"šiandien nebegalioja ({d['status']}).",
+                    "en": f"The legal basis this act names, {d['cite']} article {d.get('number') or d['label']}, is no longer "
+                          f"in force ({d['status']}). The act may still apply until it is amended or repealed; check e-tar.lt.",
+                    "evidence": [{"cite": d["cite"], "label": d["label"], "status": d["status"], "url": d["url"]},
+                                 {"cite": s["cite"], "url": s["url"], "where": "preamble (pagrindas)"}]})
     for a in acts:  # every act has a file, so "nothing" is an answer and not a missing file
         write(f"/api/v1/refs/{key_of(a)}.json", json.dumps(out.get(key_of(a), {}), ensure_ascii=False, separators=(",", ":")))
+    write("/api/v1/observations.json", json.dumps(obs, ensure_ascii=False, separators=(",", ":")))
+    incoming["\0observations"] = obs  # for the act pages (Site._static_obs); not a URL
     # how often other acts cite each act (references to its articles or to it as a whole): search ranks the law a
     # question is most likely about first among equals (DK before the extra-leave rules, 2026-11-03)
     write("/api/v1/cited.json", json.dumps({k: n for k in out if (n := sum(1 for v in out[k].values() for x in v["cited_by"]
                                                                          if x.get("act") and x["act"] != k))},
                                            separators=(",", ":")))
     return incoming
+
 

@@ -200,7 +200,7 @@ def doc_matches(title: str, selector: str) -> bool:
     """The approved document's title line starts with the scope's `document:` words (case and spacing ignored), as far
     as both go: two documents of one order may share their first 60 letters (PASPSPGA: "… konkrečių paslaugų sąrašas"
     and "… konkrečių paslaugų sąrašo sudarymo tvarkos aprašas"); a title cut at its first line still matches."""
-    norm = lambda x: re.sub(r"[^a-ząčęėįšųūž]+", " ", (x or "").lower()).strip()
+    norm = lambda x: re.sub(r"[^a-z0-9ąčęėįšųūž]+", " ", (x or "").lower()).strip()  # digits too: "13-asis …" is not "8-asis …" (VAS, 2026-12-16)
     t, s = norm(title), norm(selector)
     n = min(len(t), len(s))
     return n >= min(60, len(s)) and t[:n] == s[:n]

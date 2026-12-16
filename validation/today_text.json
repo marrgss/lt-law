@@ -1,7 +1,7 @@
 {
  "day": "2026-12-15",
  "total": {
-  "flagged": 3745,
+  "flagged": 3788,
   "found": 1340,
   "ok": 1340,
   "wrong": 0
@@ -84,6 +84,13 @@
    "ok": 0,
    "wrong": 0,
    "day": "2026-12-13"
+  },
+  "ADFFFPUT": {
+   "flagged": 36,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
   },
   "ADKPPKTA": {
    "flagged": 4,
@@ -1066,7 +1073,7 @@
    "day": "2026-12-14"
   },
   "GMOPPTRT": {
-   "flagged": 3,
+   "flagged": 1,
    "found": 0,
    "ok": 0,
    "wrong": 0,
@@ -2278,6 +2285,13 @@
   },
   "MNPVPASR": {
    "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "MPARĮPT": {
+   "flagged": 4,
    "found": 0,
    "ok": 0,
    "wrong": 0,
@@ -4097,6 +4111,41 @@
    "day": "2026-12-14"
   },
   "VAPVSNTA": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "VAS15": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "VAS22": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "VAS23": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "VAS25": {
+   "flagged": 1,
+   "found": 0,
+   "ok": 0,
+   "wrong": 0,
+   "day": "2026-12-15"
+  },
+  "VAS8": {
    "flagged": 1,
    "found": 0,
    "ok": 0,

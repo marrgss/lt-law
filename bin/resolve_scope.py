@@ -32,6 +32,9 @@ def genitive(title: str) -> str:
 
 # issuers of resolutions other than the Government (D-034): the register's name -> its genitive in citations
 RESOLUTION_ISSUERS = {"Valstybinė energetikos reguliavimo taryba": "Valstybinės energetikos reguliavimo tarybos",
+                      # the accounting standards board's decisions approving VAS (2003–2004, D-073)
+                      "Viešoji įstaiga Lietuvos Respublikos apskaitos institutas":
+                      "viešosios įstaigos Lietuvos Respublikos apskaitos instituto standartų tarybos",
                       "Valstybinė kainų ir energetikos kontrolės komisija": "Valstybinės kainų ir energetikos kontrolės komisijos"}
 # agencies whose head's orders approve rules (2026-10-29: cyber security, personal data): the register's name -> the
 # genitive in citations ("… direktoriaus 2019 m. kovo 14 d. įsakymu Nr. 1T-35 (1.12.E)")
@@ -54,7 +57,14 @@ ORDER_ISSUERS = {"Nacionalinis kibernetinio saugumo centras prie Krašto apsaugo
                  "Audito ir apskaitos tarnyba": "Audito ir apskaitos tarnybos direktoriaus",
                  "VšĮ Audito ir apskaitos tarnyba": "Audito ir apskaitos tarnybos direktoriaus",
                  "Viešoji įstaiga Lietuvos Respublikos apskaitos institutas":
-                 "viešosios įstaigos Lietuvos Respublikos apskaitos instituto direktoriaus"}
+                 "viešosios įstaigos Lietuvos Respublikos apskaitos instituto direktoriaus",
+                 # customs (2026-12-16): traders' procedures, declarations, excise and transit
+                 "Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos":
+                 "Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio direktoriaus",
+                 # transport safety and competence agencies (2026-12-16): drones, road transport, drivers, vessels
+                 "Lietuvos transporto saugos administracija": "Lietuvos transporto saugos administracijos direktoriaus",
+                 "Viešoji įstaiga Transporto kompetencijų agentūra":
+                 "viešosios įstaigos Transporto kompetencijų agentūros direktoriaus"}
 
 
 def order_fields(h: dict) -> dict:

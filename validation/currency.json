@@ -474,6 +474,16 @@
    "etar_version": "2018-02-10..",
    "day": "2026-12-15"
   },
+  "ADFFFPUT": {
+   "articles": 220,
+   "silent_errors": 0,
+   "current_ok": 184,
+   "flagged": 36,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-01-20..",
+   "day": "2026-12-15"
+  },
   "ADGSKŽAA": {
    "articles": 139,
    "silent_errors": 0,
@@ -6815,21 +6825,10 @@
   "GMOPPTRT": {
    "articles": 32,
    "silent_errors": 0,
-   "current_ok": 29,
-   "flagged": 3,
-   "false_alarms": 2,
-   "false_alarm_list": [
-    [
-     "30",
-     "unknown",
-     "D1-802/2010-09-23: nežinoma įsigaliojimo data"
-    ],
-    [
-     "31",
-     "unknown",
-     "D1-802/2010-09-23: nežinoma įsigaliojimo data"
-    ]
-   ],
+   "current_ok": 31,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
    "etar_version": "2010-09-26..",
    "day": "2026-12-15"
   },
@@ -13968,6 +13967,16 @@
    "etar_version": "2010-05-23..",
    "day": "2026-12-15"
   },
+  "MNLGIVPT": {
+   "articles": 35,
+   "silent_errors": 0,
+   "current_ok": 35,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-11-14..",
+   "day": "2026-12-15"
+  },
   "MNMVMA": {
    "articles": 22,
    "silent_errors": 0,
@@ -14025,6 +14034,16 @@
    "false_alarm_list": [],
    "etar_version": "2022-07-27..",
    "day": "2026-12-13"
+  },
+  "MPARĮPT": {
+   "articles": 153,
+   "silent_errors": 0,
+   "current_ok": 149,
+   "flagged": 4,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-07-29..",
+   "day": "2026-12-15"
   },
   "MPAT": {
    "articles": 36,
@@ -26621,6 +26640,116 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2025-02-21..",
+   "day": "2026-12-15"
+  },
+  "VAS13": {
+   "articles": 79,
+   "silent_errors": 0,
+   "current_ok": 79,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2016-01-01..",
+   "day": "2026-12-15"
+  },
+  "VAS15": {
+   "articles": 34,
+   "silent_errors": 0,
+   "current_ok": 33,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2016-01-01..",
+   "day": "2026-12-15"
+  },
+  "VAS20": {
+   "articles": 56,
+   "silent_errors": 0,
+   "current_ok": 56,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2016-01-01..",
+   "day": "2026-12-15"
+  },
+  "VAS21": {
+   "articles": 25,
+   "silent_errors": 0,
+   "current_ok": 25,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2013-01-01..",
+   "day": "2026-12-15"
+  },
+  "VAS22": {
+   "articles": 22,
+   "silent_errors": 0,
+   "current_ok": 21,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2016-01-01..",
+   "day": "2026-12-15"
+  },
+  "VAS23": {
+   "articles": 49,
+   "silent_errors": 0,
+   "current_ok": 48,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2013-10-04..",
+   "day": "2026-12-15"
+  },
+  "VAS24": {
+   "articles": 43,
+   "silent_errors": 0,
+   "current_ok": 43,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2016-01-01..",
+   "day": "2026-12-15"
+  },
+  "VAS25": {
+   "articles": 37,
+   "silent_errors": 0,
+   "current_ok": 36,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2013-01-01..",
+   "day": "2026-12-15"
+  },
+  "VAS27": {
+   "articles": 32,
+   "silent_errors": 0,
+   "current_ok": 32,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2013-11-10..",
+   "day": "2026-12-15"
+  },
+  "VAS31": {
+   "articles": 56,
+   "silent_errors": 0,
+   "current_ok": 56,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2013-01-01..",
+   "day": "2026-12-15"
+  },
+  "VAS8": {
+   "articles": 68,
+   "silent_errors": 0,
+   "current_ok": 67,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2016-01-01..",
    "day": "2026-12-15"
   },
   "VASVSA": {

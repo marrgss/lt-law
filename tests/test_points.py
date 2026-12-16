@@ -393,3 +393,11 @@ def test_a_new_point_inside_a_run_printed_again_is_a_point():  # RŽNTKŽŠA III
     assert by["6-1"].blocks[0].text == "6-1. Visai naujas." and not by["6-1"].duplicates
     assert by["7"].duplicates[0].blocks[0].text == "7. Naujas septintas."
     assert [b.text for b in by["6"].duplicates[0].blocks] == ["6. Naujas šeštas."]
+
+
+def test_a_document_selector_tells_numbered_documents_apart():
+    from ltlaw.points import doc_matches
+    title = "13-ASIS VERSLO APSKAITOS STANDARTAS „NEMATERIALUSIS TURTAS“"
+    assert doc_matches(title, "13-asis verslo apskaitos standartas")
+    assert not doc_matches("8-ASIS VERSLO APSKAITOS STANDARTAS „NUOSAVAS KAPITALAS“", "13-asis verslo apskaitos standartas")
+    assert not doc_matches(title, "1-asis verslo apskaitos standartas")

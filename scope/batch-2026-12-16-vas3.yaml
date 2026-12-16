@@ -1,0 +1,8 @@
+acts:
+  - {abbr: VAS8, no_abbr: true, slug: vas-8, title: "8-asis verslo apskaitos standartas „Nuosavas kapitalas“", genitive: "8-ojo verslo apskaitos standarto", resolution: TAR.61E83B14A999, document: "8-asis verslo apskaitos standartas", area: mokesciai}
+  - {abbr: VAS13, no_abbr: true, slug: vas-13, title: "13-asis verslo apskaitos standartas „Nematerialusis turtas“", genitive: "13-ojo verslo apskaitos standarto", resolution: TAR.61E83B14A999, document: "13-asis verslo apskaitos standartas", area: mokesciai}
+  - {abbr: VAS20, no_abbr: true, slug: vas-20, title: "20-asis verslo apskaitos standartas „Nuoma, lizingas (finansinė nuoma) ir panauda“", genitive: "20-ojo verslo apskaitos standarto", resolution: TAR.61E83B14A999, document: "20-asis verslo apskaitos standartas", area: mokesciai}
+  - {abbr: VAS22, no_abbr: true, slug: vas-22, title: "22-asis verslo apskaitos standartas „Užsienio valiutos kurso pasikeitimo įtaka“", genitive: "22-ojo verslo apskaitos standarto", resolution: TAR.61E83B14A999, document: "22-asis verslo apskaitos standartas", area: mokesciai}
+  - {abbr: VAS23, no_abbr: true, slug: vas-23, title: "23-iasis verslo apskaitos standartas „Turto nuvertėjimas“", genitive: "23-iojo verslo apskaitos standarto", resolution: TAR.E9036451517D, document: "23-iasis verslo apskaitos standartas", area: mokesciai}
+  - {abbr: VAS24, no_abbr: true, slug: vas-24, title: "24-asis verslo apskaitos standartas „Pelno mokestis“", genitive: "24-ojo verslo apskaitos standarto", resolution: TAR.D0746E5513D9, area: mokesciai}
+  - {abbr: VAS25, no_abbr: true, slug: vas-25, title: "25-asis verslo apskaitos standartas „Statybos ir kitos ilgalaikės sutartys“", genitive: "25-ojo verslo apskaitos standarto", resolution: TAR.5F7A899F9F21, area: mokesciai}

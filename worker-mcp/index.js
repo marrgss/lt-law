@@ -242,6 +242,8 @@ const sameWord = (a, b) => {  // as definitions.same: one word, inflected (a sha
 const seqMatch = (q, t) => q.length === t.length && q.every((w, i) => sameWord(w, t[i]));
 const endsWith = (q, t) => q.length < t.length && q.every((w, i) => sameWord(w, t[t.length - q.length + i]));
 
+const defKey = (d) => fold(String(d || "")).replace(/[^a-z0-9]+/g, " ").trim();
+
 export async function findDefinition(env, { term, act, limit }) {
   const m = await meta(env);
   const q = defWords(term).slice(0, 8);
@@ -279,8 +281,18 @@ export async function findDefinition(env, { term, act, limit }) {
   const acts = new Set(used.map((x) => x.act));
   const by_reference = via.length ? via.map((r) => ({ text: r.text, url: r.url, terms: r.terms, acts: r.acts.map((a) => a.act),
                                                      not_on_site: r.not_on_site.length ? r.not_on_site : undefined })) : undefined;
-  return { ...envelope(m), term: String(term), results: used.slice(0, limit).map(out),
-           narrower_terms: narrower.filter((x) => !only || x.act === only.key || !own.length).slice(0, limit).map(out),
+  // one entry per wording: acts that define the term in the same words (CK 6.228¹ = VTAĮ 2 = …) are listed under it,
+  // and narrower terms are names and links only (a follow-up call gives the text): "vartotojas" went 47 → ~15 KB (12-16)
+  const grouped = [];
+  for (const x of used.slice(0, limit)) {
+    const same = grouped.find((g) => g._key === defKey(x.definition));
+    if (same) (same.same_wording_in ||= []).push({ cite: x.cite, number: x.number, url: x.url, status: x.status });
+    else grouped.push({ _key: defKey(x.definition), ...out(x) });
+  }
+  grouped.forEach((g) => delete g._key);
+  return { ...envelope(m), term: String(term), results: grouped,
+           narrower_terms: narrower.filter((x) => !only || x.act === only.key || !own.length).slice(0, limit)
+             .map((x) => ({ term: x.term, cite: x.cite, number: x.number, url: x.url })),
            by_reference,
            note: only && !own.length && used.length ? `${only.name || only.key} does not define this term itself; it says its terms are understood as defined in the acts in by_reference.`
              : acts.size > 1 ? `Defined in ${acts.size} acts: the meanings can differ; use the act that governs your case.` : undefined };
@@ -341,6 +353,21 @@ async function topicFirst(env, args) {
     const snips = await snippets(env, found.map(([r, part]) => [byKey.get(r.act.key), r.label, words.filter((w) => w.length >= 4), part]));
     return found.map(([r], j) => ({ ...summary(r), suggested: true, ...(snips[j] || {}) }));
   } catch { return []; }  // the ordinary results still come (a failed read fails searchOne itself, as before)
+}
+
+// search_law with `read`: the first n results' texts in the same answer (search, then get_articles, in one call): an
+// agent that reads the top hits anyway saves a round trip (12-16)
+export async function searchAndRead(env, args) {
+  env = ownFiles(env);
+  const res = await searchLaw(env, args);
+  const n = Math.max(0, Math.min(Number(args.read) || 0, 5));
+  if (!n || res.error || !(res.results || []).length) return res;
+  const texts = await Promise.all(res.results.slice(0, n).map(async (x) => {
+    const r = await getArticle(env, { act: x.act, article: x.label });
+    const { unofficial, notice, status_day, data_checked, open_data_newest_publication, ...rest } = r;  // said once, above
+    return rest;
+  }));
+  return { ...res, texts };
 }
 
 function withTopic(args, base, first) {
@@ -705,8 +732,23 @@ export async function related(env, { act, article, n, part, limit }) {
   const byActs = mine.cited_by.filter((x) => x.kind !== "decision" && !x.basis);
   const other = byActs.filter((x) => x.act !== a.key), same = byActs.filter((x) => x.act === a.key);
   const cut = (xs) => xs.slice(0, limit);
+  // what to read next for reasoning (D-075): the references whose clause says what they are for (citerole, from the words
+  // around each link: "išskyrus …" exception, "… nustatyta tvarka" procedure, "terminas" deadline …), the closest to a
+  // rule's limits first; `dir` says who cites whom
+  const ORDER = ["exception", "applies", "sanction", "procedure", "deadline", "requirements", "definition", "cases", "basis"];
+  const tagged = [...mine.cites.map((x) => ({ x, dir: "this cites it" })), ...byActs.map((x) => ({ x, dir: "cites this" }))]
+    .filter(({ x }) => ORDER.includes(x.role))
+    .sort((p, q) => ORDER.indexOf(p.x.role) - ORDER.indexOf(q.x.role));
+  const check_next = tagged.slice(0, Math.min(limit, 15)).map(({ x, dir }) => ({
+    role: x.role, dir, cite: x.cite, label: x.label || undefined, title: x.title || undefined, status: x.status, url: x.url,
+    confidence: x.role === "sanction" ? "low" : undefined }));
+  const roleCounts = {};
+  for (const { x } of tagged) roleCounts[x.role] = (roleCounts[x.role] || 0) + 1;
+  const obs = ((await getJSON(env, "/api/v1/observations.json", { keep: true })) || {})[a.key];
   return {
     ...envelope(m), act: { key: a.key, cite: a.cite, name: a.name }, article: label || undefined, part: part || undefined,
+    observations: obs && obs.length ? obs : undefined,
+    check_next: check_next.length ? check_next : undefined, roles: Object.keys(roleCounts).length ? roleCounts : undefined,
     implementing_acts: cut(basis), cites: cut(mine.cites), cited_by_other_acts: cut(other), cited_by_same_act: cut(same),
     cited_by_regulator_decisions: cut(decisions),
     counts: { implementing_acts: basis.length, cites: mine.cites.length, cited_by_other_acts: other.length, cited_by_same_act: same.length,
@@ -714,7 +756,11 @@ export async function related(env, { act, article, n, part, limit }) {
     note: "From the references the texts make with the act's name (\"Lietuvos Respublikos … įstatymo 9 straipsnio\", \"šio kodekso 52 " +
           "straipsnio\", \"Taisyklių 66 punkto\"): what is listed is cited; a reference worded otherwise (\"Įstatymo\" alone, an act not on " +
           "this site) is not listed. Use search_law for those. implementing_acts: acts adopted under this article (their " +
-          "preamble names it as legal basis), the rules that say how it is applied.",
+          "preamble names it as legal basis), the rules that say how it is applied. check_next/role: what a reference is for, read " +
+          "by rule from the words around it (exception: \"išskyrus …\"; applies: \"taikomos … nuostatos\"; procedure: \"… nustatyta " +
+          "tvarka\"; deadline; requirements; definition; cases; basis: \"pagal\", \"vadovaujantis\"; sanction is often wrong: " +
+          "confidence low). Machine-read, ~90% right; the texts decide. observations: what our written rules found about the act " +
+          "(R2: the legal basis it names is repealed), facts with evidence, not legal conclusions.",
   };
 }
 
@@ -853,10 +899,15 @@ export async function getActContents(env, { act, offset, limit }) {
   const idx = await getJSON(env, new URL(a.url).pathname + "articles.json");
   const off = Math.max(0, Number(offset) || 0), lim = Math.max(1, Math.min(Number(limit) || 100, 300));
   const arts = (idx && idx.articles) || [];
+  const obs = ((await getJSON(env, "/api/v1/observations.json", { keep: true })) || {})[a.key];
   return { ...envelope(await meta(env)), act: { key: a.key, cite: a.cite, name: a.name, url: a.url, official_url: a.official_url },
-           total: arts.length, offset: off,
-           items: arts.slice(off, off + lim).map((x) => ({ number: x.pretty, label: x.label, title: x.title, place: x.path, status_label: x.status_label,
-                                                            label_valid_until: x.label_valid_until, url: x.url })),
+           observations: obs && obs.length ? obs : undefined,
+           total: arts.length, offset: off, next_offset: off + lim < arts.length ? off + lim : undefined,
+           // `label` (what get_article takes) only where it differs from the number, `label_valid_until` only when set: a
+           // 300-article act's list was a third repeats (12-16)
+           items: arts.slice(off, off + lim).map((x) => ({ number: x.pretty, label: x.label !== x.pretty ? x.label : undefined, title: x.title,
+                                                            place: x.path, status_label: x.status_label,
+                                                            label_valid_until: x.label_valid_until || undefined, url: x.url })),
            annexes: ((idx && idx.annexes) || []).map((x) => ({ number: x.pretty, label: x.label, title: x.title, status_label: x.status_label, url: x.url })) };
 }
 
@@ -1107,7 +1158,7 @@ const API_INDEX = {
          tools: ["search_law", "get_article", "get_articles", "related", "find_definition", "list_acts", "get_act_contents", "upcoming_changes",
                  "search_votes", "get_vote", "mp_votes"] },
   rest: {
-    "/api/search": "q (required), act, limit (≤30)",
+    "/api/search": "q (required), act, limit (≤30), read (0-5: the first results' texts too)",
     "/api/article": "act (key, abbreviation, TAR code or name), article (or n), part (optional: \"107\" or \"d107\"), date (optional YYYY-MM-DD), find (optional: only the paragraphs and table rows with these words), offset (a long text comes in pieces)",
     "/api/definition": "term (required), act (optional): where a term is defined, in every act",
     "/api/articles": "ref (repeatable, up to 20: \"DK 52\", \"EEĮ 2 str. 15 d.\") or refs (separated by ;), date (optional)",
@@ -1124,7 +1175,7 @@ const API_INDEX = {
 };
 
 const TOOLS = [
-  { name: "search_law", run: searchLaw,
+  { name: "search_law", run: searchAndRead,
     description: "Find articles of Lithuanian codes, laws and Government-approved rules (unofficial mirror of e-tar.lt). " +
       "Use a reference (\"DK 52\", \"CK 6.228¹\", \"KET 52\", \"GDPR 17\", \"2019/944 15\", \"Energetikos įstatymo 15 straipsnis\") or Lithuanian " +
       "words (\"kasmetinės atostogos\", also everyday ones: \"alimentai\"). Returns articles with their URL, whether their text applies " +
@@ -1136,7 +1187,10 @@ const TOOLS = [
         "lacking up to half the words (`lacks_words`), after the closer ones). Up to 3 " +
         "alternative wordings separated by \"|\" are searched together: \"telefono numeris | ryšio duomenys\"" },
       act: { type: "string", description: "Optional: limit to one act (key, abbreviation or name, e.g. \"DK\")" },
-      limit: { type: "integer", minimum: 1, maximum: 30, default: 10, description: "How many results, 1 to 30 (default 10)" } }, required: ["query"] } },
+      limit: { type: "integer", minimum: 1, maximum: 30, default: 10, description: "How many results, 1 to 30 (default 10)" },
+      read: { type: "integer", minimum: 0, maximum: 5, default: 0, description: "Optional: also return the full text of the first " +
+        "1-5 results (`texts`, each as get_article gives it), saving a get_articles call when you will read them anyway" } },
+      required: ["query"] } },
   { name: "get_article", run: getArticle,
     description: "The text of one article (or point) as published by the Seimas Chancellery, unchanged, with its status today " +
       "(Galioja šiandien / Įsigalios D / Gali būti pasenęs / Neaišku, ar galioja / Neteko galios), until when that label is " +
@@ -1154,7 +1208,8 @@ const TOOLS = [
     description: "Where a term is legally defined, in every act on the site: the term, its alias (\"toliau – …\"), the definition " +
       "text, the act and article/part with a link, and the article's status today. Inflection-tolerant (\"vartotojo objektas\" = " +
       "\"vartotojo objektą\"). The same word often means different things in different acts (\"vartotojas\" in EĮ, EEĮ, GDĮ, VTAĮ): " +
-      "all are returned, plus narrower terms ending in it (\"elektros energijos vartotojas\").",
+      "all are returned; acts using the same wording are listed under one result (same_wording_in). Narrower terms ending " +
+      "in it (\"elektros energijos vartotojas\") come as names and links: call again with one for its text.",
     inputSchema: { type: "object", properties: {
       term: { type: "string", description: "A word or phrase: \"vartotojo objektas\", \"bešeimininkis daiktas\"" },
       act: { type: "string", description: "Optional: the meaning in this act (key, abbreviation, TAR code or name). If the act " +
@@ -1172,7 +1227,9 @@ const TOOLS = [
       date: { type: "string", description: "Optional YYYY-MM-DD for all of them (as get_article's `date`)" } },
       required: ["refs"] } },
   { name: "related", run: related,
-    description: "References both ways for an article (or point, part, or a whole act): the acts adopted under it (implementing_acts: " +
+    description: "What to check next for an article (check_next: its exceptions, the provisions applied with it, procedures, " +
+      "deadlines, requirements, definitions, each with its role and direction) and its references both ways (or a point's, " +
+      "a part's, a whole act's): the acts adopted under it (implementing_acts: " +
       "their preamble names it as legal basis), the articles it cites, and the articles of other acts, of the same act and the " +
       "energy regulator's (VERT) decisions that cite it. E.g. which rules and decisions apply an article of a law. Each item has " +
       "its status and URL; read them with get_articles.",
@@ -1235,7 +1292,7 @@ const PROMPT = { name: "research_lithuanian_law",
 
 function asText(result) {
   if (result.error) return result.error;
-  return JSON.stringify(result, null, 1);
+  return JSON.stringify(result);  // compact: indentation was ~10–15% of every answer's tokens
 }
 
 async function rpc(env, msg) {
@@ -1312,7 +1369,7 @@ export default {
         return await datedPage(env, url, { acts: () => acts(env), meta: () => meta(env),
                                            shell: () => getJSON(env, "/api/v1/dated.html", { keep: true, text: true }) });
       const p = Object.fromEntries(url.searchParams);
-      if (url.pathname === "/api/search") return rest(await searchLaw(env, { query: p.q, act: p.act, limit: p.limit }));
+      if (url.pathname === "/api/search") return rest(await searchAndRead(env, { query: p.q, act: p.act, limit: p.limit, read: p.read }));
       if (url.pathname === "/api/article") return rest(await getArticle(env, { act: p.act, article: p.article ?? p.n, part: p.part, date: p.date, find: p.find, offset: p.offset }));
       if (url.pathname === "/api" || url.pathname === "/api/") return json(API_INDEX);
       if (url.pathname === "/api/definition") return rest(await findDefinition(env, { term: p.term ?? p.q, act: p.act, limit: p.limit }));
