@@ -34308,3 +34308,333 @@ acts:
   issuer: Lietuvos Respublikos vyriausiojo valstybinio darbo inspektoriaus
   issuer_nom: Lietuvos Respublikos valstybinė darbo inspekcija prie Socialinės apsaugos
     ir darbo ministerijos
+- abbr: VAS1
+  slug: vas-1
+  no_abbr: true
+  name: 1-asis verslo apskaitos standartas „Finansinė atskaitomybė“
+  genitive: 1-ojo verslo apskaitos standarto
+  number: VAS-12
+  adopted: '2010-05-13'
+  dokumento_id: TAR.3EAE59D0CE48
+  unit: punktas
+  kind: Įsakymas
+  issuer: Audito ir apskaitos tarnybos direktoriaus
+  issuer_nom: Audito ir apskaitos tarnyba
+- abbr: VAS2
+  slug: vas-2
+  no_abbr: true
+  name: 2-asis verslo apskaitos standartas „Balansas“
+  genitive: 2-ojo verslo apskaitos standarto
+  number: VAS-41
+  adopted: '2015-06-16'
+  dokumento_id: f6b0374013ff11e58569be21ff080a8c
+  unit: punktas
+  kind: Įsakymas
+  issuer: Audito ir apskaitos tarnybos direktoriaus
+  issuer_nom: Audito ir apskaitos tarnyba
+- abbr: VAS3
+  slug: vas-3
+  no_abbr: true
+  name: 3-iasis verslo apskaitos standartas „Pelno (nuostolių) ataskaita“
+  genitive: 3-iojo verslo apskaitos standarto
+  number: VAS-40
+  adopted: '2015-06-16'
+  dokumento_id: 2fb0fbd0140811e58569be21ff080a8c
+  unit: punktas
+  kind: Įsakymas
+  issuer: Audito ir apskaitos tarnybos direktoriaus
+  issuer_nom: Audito ir apskaitos tarnyba
+- abbr: VAS4
+  slug: vas-4
+  no_abbr: true
+  name: 4-asis verslo apskaitos standartas „Nuosavo kapitalo pokyčių ataskaita“
+  genitive: 4-ojo verslo apskaitos standarto
+  number: VAS-6
+  adopted: '2015-04-13'
+  dokumento_id: 521740e005c511e588da8908dfa91cac
+  unit: punktas
+  kind: Įsakymas
+  issuer: Audito ir apskaitos tarnybos direktoriaus
+  issuer_nom: Audito ir apskaitos tarnyba
+- abbr: VAS5
+  slug: vas-5
+  no_abbr: true
+  name: 5-asis verslo apskaitos standartas „Pinigų srautų ataskaita“
+  genitive: 5-ojo verslo apskaitos standarto
+  number: VAS-14
+  adopted: '2010-06-04'
+  dokumento_id: TAR.21BF1AEC75EE
+  unit: punktas
+  kind: Įsakymas
+  issuer: Audito ir apskaitos tarnybos direktoriaus
+  issuer_nom: Audito ir apskaitos tarnyba
+- abbr: VAS6
+  slug: vas-6
+  no_abbr: true
+  name: 6-asis verslo apskaitos standartas „Aiškinamasis raštas“
+  genitive: 6-ojo verslo apskaitos standarto
+  number: VAS-24
+  adopted: '2012-12-21'
+  dokumento_id: TAR.33BCCAAEF5C8
+  unit: punktas
+  kind: Įsakymas
+  issuer: Audito ir apskaitos tarnybos direktoriaus
+  issuer_nom: Audito ir apskaitos tarnyba
+- abbr: VAS9
+  slug: vas-9
+  no_abbr: true
+  name: 9-asis verslo apskaitos standartas „Atsargos“
+  genitive: 9-ojo verslo apskaitos standarto
+  number: 1K-117
+  adopted: '2018-03-19'
+  dokumento_id: f74bf5c02cea11e88ea9fc46d2024961
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos finansų ministro
+  issuer_nom: Lietuvos Respublikos finansų ministerija
+- abbr: VAS10
+  slug: vas-10
+  no_abbr: true
+  name: 10-asis verslo apskaitos standartas „Pajamos“
+  genitive: 10-ojo verslo apskaitos standarto
+  number: VAS-39
+  adopted: '2015-06-16'
+  dokumento_id: 63069ed0142211e58569be21ff080a8c
+  unit: punktas
+  kind: Įsakymas
+  issuer: Audito ir apskaitos tarnybos direktoriaus
+  issuer_nom: Audito ir apskaitos tarnyba
+- abbr: VAS11
+  slug: vas-11
+  no_abbr: true
+  name: 11-asis verslo apskaitos standartas „Sąnaudos“
+  genitive: 11-ojo verslo apskaitos standarto
+  number: VAS-38
+  adopted: '2015-06-16'
+  dokumento_id: ff9e8c30140911e58569be21ff080a8c
+  unit: punktas
+  kind: Įsakymas
+  issuer: Audito ir apskaitos tarnybos direktoriaus
+  issuer_nom: Audito ir apskaitos tarnyba
+- abbr: VAS12
+  slug: vas-12
+  no_abbr: true
+  name: 12-asis verslo apskaitos standartas „Ilgalaikis materialusis turtas“
+  genitive: 12-ojo verslo apskaitos standarto
+  number: VAS-9
+  adopted: '2008-09-16'
+  dokumento_id: TAR.B3824A3D8FAA
+  unit: punktas
+  kind: Įsakymas
+  issuer: Audito ir apskaitos tarnybos direktoriaus
+  issuer_nom: Audito ir apskaitos tarnyba
+- abbr: VAS14
+  slug: vas-14
+  no_abbr: true
+  name: 14-asis verslo apskaitos standartas „Verslo jungimai“
+  genitive: 14-ojo verslo apskaitos standarto
+  number: VAS-3
+  adopted: '2013-03-08'
+  dokumento_id: TAR.0C54679548F5
+  unit: punktas
+  kind: Įsakymas
+  issuer: Audito ir apskaitos tarnybos direktoriaus
+  issuer_nom: Audito ir apskaitos tarnyba
+- abbr: VAS15
+  slug: vas-15
+  no_abbr: true
+  name: 15-asis verslo apskaitos standartas „Investicijos į asocijuotąsias įmones“
+  genitive: 15-ojo verslo apskaitos standarto
+  number: VAS-15
+  adopted: '2008-12-17'
+  dokumento_id: TAR.7DDC938617DD
+  unit: punktas
+  kind: Įsakymas
+  issuer: Audito ir apskaitos tarnybos direktoriaus
+  issuer_nom: Audito ir apskaitos tarnyba
+- abbr: VAS17
+  slug: vas-17
+  no_abbr: true
+  name: 17-asis verslo apskaitos standartas „Biologinis turtas“
+  genitive: 17-ojo verslo apskaitos standarto
+  number: VAS-25
+  adopted: '2013-12-10'
+  dokumento_id: TAR.6DF9DC1C3491
+  unit: punktas
+  kind: Įsakymas
+  issuer: Audito ir apskaitos tarnybos direktoriaus
+  issuer_nom: Audito ir apskaitos tarnyba
+- abbr: VAS18
+  slug: vas-18
+  no_abbr: true
+  name: 18-asis verslo apskaitos standartas „Finansinis turtas ir finansiniai įsipareigojimai“
+  genitive: 18-ojo verslo apskaitos standarto
+  number: VAS-9
+  adopted: '2009-11-11'
+  dokumento_id: TAR.7E89708ECA84
+  unit: punktas
+  kind: Įsakymas
+  issuer: Audito ir apskaitos tarnybos direktoriaus
+  issuer_nom: Audito ir apskaitos tarnyba
+- abbr: VAS19
+  slug: vas-19
+  no_abbr: true
+  name: 19-asis verslo apskaitos standartas „Atidėjiniai, neapibrėžtieji įsipareigojimai
+    ir turtas bei poataskaitiniai įvykiai“
+  genitive: 19-ojo verslo apskaitos standarto
+  number: VAS-22
+  adopted: '2015-05-28'
+  dokumento_id: fc9e1cd0082911e588da8908dfa91cac
+  unit: punktas
+  kind: Įsakymas
+  issuer: Audito ir apskaitos tarnybos direktoriaus
+  issuer_nom: Audito ir apskaitos tarnyba
+- abbr: VAS21
+  slug: vas-21
+  no_abbr: true
+  name: 21-asis verslo apskaitos standartas „Dotacijos ir subsidijos“
+  genitive: 21-ojo verslo apskaitos standarto
+  number: VAS-4
+  adopted: '2011-04-19'
+  dokumento_id: TAR.9BBDCA8A031E
+  unit: punktas
+  kind: Įsakymas
+  issuer: Audito ir apskaitos tarnybos direktoriaus
+  issuer_nom: Audito ir apskaitos tarnyba
+- abbr: VAS26
+  slug: vas-26
+  no_abbr: true
+  name: 26-asis verslo apskaitos standartas „Išvestinės finansinės priemonės“
+  genitive: 26-ojo verslo apskaitos standarto
+  number: VAS-6
+  adopted: '2007-09-17'
+  dokumento_id: TAR.A30DBE09DAAE
+  unit: punktas
+  kind: Įsakymas
+  issuer: viešosios įstaigos Lietuvos Respublikos apskaitos instituto direktoriaus
+  issuer_nom: Viešoji įstaiga Lietuvos Respublikos apskaitos institutas
+- abbr: VAS28
+  slug: vas-28
+  no_abbr: true
+  name: 28-asis verslo apskaitos standartas „Įmonių likvidavimas“
+  genitive: 28-ojo verslo apskaitos standarto
+  number: VAS-14
+  adopted: '2009-12-31'
+  dokumento_id: TAR.B21BE579E43F
+  unit: punktas
+  kind: Įsakymas
+  issuer: Audito ir apskaitos tarnybos direktoriaus
+  issuer_nom: Audito ir apskaitos tarnyba
+- abbr: VAS29
+  slug: vas-29
+  no_abbr: true
+  name: 29-asis verslo apskaitos standartas „Tarpinė finansinė atskaitomybė“
+  genitive: 29-ojo verslo apskaitos standarto
+  number: VAS-20
+  adopted: '2010-10-07'
+  dokumento_id: TAR.F56F39F696D9
+  unit: punktas
+  kind: Įsakymas
+  issuer: Audito ir apskaitos tarnybos direktoriaus
+  issuer_nom: Audito ir apskaitos tarnyba
+- abbr: VAS31
+  slug: vas-31
+  no_abbr: true
+  name: 31-asis verslo apskaitos standartas „Atlygis darbuotojui“
+  genitive: 31-ojo verslo apskaitos standarto
+  number: VAS-18
+  adopted: '2008-12-22'
+  dokumento_id: TAR.779A1057412E
+  unit: punktas
+  kind: Įsakymas
+  issuer: Audito ir apskaitos tarnybos direktoriaus
+  issuer_nom: Audito ir apskaitos tarnyba
+- abbr: VAS32
+  slug: vas-32
+  no_abbr: true
+  name: 32-asis verslo apskaitos standartas „Tikrosios vertės nustatymas“
+  genitive: 32-ojo verslo apskaitos standarto
+  number: VAS-36
+  adopted: '2014-12-18'
+  dokumento_id: 79c99bf089b111e4a98a9f2247652cf4
+  unit: punktas
+  kind: Įsakymas
+  issuer: Audito ir apskaitos tarnybos direktoriaus
+  issuer_nom: Audito ir apskaitos tarnyba
+- abbr: VAS35
+  slug: vas-35
+  no_abbr: true
+  name: 35-asis verslo apskaitos standartas „Įmonių pertvarkymas“
+  genitive: 35-ojo verslo apskaitos standarto
+  number: VAS-12
+  adopted: '2005-12-29'
+  dokumento_id: TAR.FB2716507EC2
+  unit: punktas
+  kind: Įsakymas
+  issuer: viešosios įstaigos Lietuvos Respublikos apskaitos instituto direktoriaus
+  issuer_nom: Viešoji įstaiga Lietuvos Respublikos apskaitos institutas
+- abbr: VAS39
+  slug: vas-39
+  no_abbr: true
+  name: 39-asis verslo apskaitos standartas „Kolektyvinio investavimo subjektų ir
+    pensijų fondų apskaita, finansinės ataskaitos“
+  genitive: 39-ojo verslo apskaitos standarto
+  number: VAS-39
+  adopted: '2010-12-13'
+  dokumento_id: TAR.E80097050487
+  unit: punktas
+  kind: Įsakymas
+  issuer: Audito ir apskaitos tarnybos direktoriaus
+  issuer_nom: Audito ir apskaitos tarnyba
+- abbr: VAS41
+  slug: vas-41
+  no_abbr: true
+  name: 41-asis verslo apskaitos standartas „Įmonių skaidymas“
+  genitive: 41-ojo verslo apskaitos standarto
+  number: VAS-6
+  adopted: '2010-02-22'
+  dokumento_id: TAR.53068302D717
+  unit: punktas
+  kind: Įsakymas
+  issuer: Audito ir apskaitos tarnybos direktoriaus
+  issuer_nom: Audito ir apskaitos tarnyba
+- abbr: VAS43
+  slug: vas-43
+  no_abbr: true
+  name: 43-iasis verslo apskaitos standartas „Kredito unijų apskaita ir finansinės
+    ataskaitos“
+  genitive: 43-iojo verslo apskaitos standarto
+  number: VAS-15
+  adopted: '2011-12-23'
+  dokumento_id: TAR.43D1E4C4BD55
+  unit: punktas
+  kind: Įsakymas
+  issuer: Audito ir apskaitos tarnybos direktoriaus
+  issuer_nom: Audito ir apskaitos tarnyba
+- abbr: VAS27
+  slug: vas-27
+  no_abbr: true
+  name: 27-asis verslo apskaitos standartas „Viešojo ir privataus sektorių partnerystės
+    sutartys“
+  genitive: 27-ojo verslo apskaitos standarto
+  number: VAS-11
+  adopted: '2009-12-29'
+  dokumento_id: TAR.4BF204E78092
+  unit: punktas
+  kind: Įsakymas
+  issuer: Audito ir apskaitos tarnybos direktoriaus
+  issuer_nom: Audito ir apskaitos tarnyba
+  name_checked: true
+- abbr: VAS34
+  slug: vas-34
+  no_abbr: true
+  name: 34-asis verslo apskaitos standartas „Segmentų atskleidimas finansinėse ataskaitose“
+  genitive: 34-ojo verslo apskaitos standarto
+  number: VAS-11
+  adopted: '2005-12-22'
+  dokumento_id: TAR.95DF38061E53
+  unit: punktas
+  kind: Įsakymas
+  issuer: viešosios įstaigos Lietuvos Respublikos apskaitos instituto direktoriaus
+  issuer_nom: Viešoji įstaiga Lietuvos Respublikos apskaitos institutas
+  name_checked: true

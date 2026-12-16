@@ -319,3 +319,11 @@ acts:
   # 2026-12-16: held back by bin/add_acts.py: validate_currency: e-tar gives today's version only as files: labels unverifiable
   - {abbr: SGGSPĮT, no_abbr: true, title: "stacionariųjų gaisrų gesinimo sistemų projektavimo ir įrengimo taisyklės", genitive: "stacionariųjų gaisrų gesinimo sistemų projektavimo ir įrengimo taisyklių", resolution: 8d0d2d20b48111e598c4c7724bda031b}  # amended 3/2 since 2022, agentūra 1-1
   - {abbr: DGKNPODA, no_abbr: true, title: "darbo ginčų komisijų nuotolinių posėdžių organizavimo ir dalyvavimo juose tvarkos aprašas", genitive: "darbo ginčų komisijų nuotolinių posėdžių organizavimo ir dalyvavimo juose tvarkos aprašo", resolution: 8bf73d301d6211edb4cae1b158f98ea5}  # amended 1/1 since 2022, agentūra EV-200
+  # 2026-12-16: held back by bin/add_acts.py: validate_currency: e-tar gives today's version only as files: labels unverifiable
+  - {abbr: VAS7, no_abbr: true, slug: vas-7, title: "7-asis verslo apskaitos standartas „Apskaitos politikos, apskaitinių įvertinimų keitimas ir klaidų taisymas“", genitive: "7-ojo verslo apskaitos standarto", resolution: TAR.6400EB713E07}
+  - {abbr: VAS37, no_abbr: true, slug: vas-37, title: "37-asis verslo apskaitos standartas „Jungtinė veikla“", genitive: "37-ojo verslo apskaitos standarto", resolution: TAR.DE6888EF1915}
+  - {abbr: VAS38, no_abbr: true, slug: vas-38, title: "38-asis verslo apskaitos standartas „Neribotos civilinės atsakomybės juridinių asmenų ir mažųjų bendrijų buhalterinė apskaita ir finansinės ataskaitos“", genitive: "38-ojo verslo apskaitos standarto", resolution: TAR.209981F00FAD}
+  # 2026-12-16: held back by bin/add_acts.py: 0 articles or points parsed (a layout the parser doesn't read)
+  - {abbr: VAS30, no_abbr: true, slug: vas-30, title: "30-asis verslo apskaitos standartas „Susiję asmenys“", genitive: "30-ojo verslo apskaitos standarto", resolution: TAR.8E71DFC066D7}
+  # 2026-12-16: held back by bin/add_acts.py: validate_scope: parser vs e-tar differ (missing 0, extra 0, text 0)
+  - {abbr: VAS16, no_abbr: true, slug: vas-16, title: "16-asis verslo apskaitos standartas „Konsoliduotosios finansinės ataskaitos ir investicijos į dukterines įmones“", genitive: "16-ojo verslo apskaitos standarto", resolution: TAR.20850488FAAA, name_checked: true}

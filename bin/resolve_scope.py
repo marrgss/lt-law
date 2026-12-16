@@ -49,7 +49,12 @@ ORDER_ISSUERS = {"Nacionalinis kibernetinio saugumo centras prie Krašto apsaugo
                  "Priešgaisrinės apsaugos ir gelbėjimo departamentas prie Lietuvos Respublikos vidaus reikalų ministerijos":
                  "Priešgaisrinės apsaugos ir gelbėjimo departamento prie Lietuvos Respublikos vidaus reikalų ministerijos direktoriaus",
                  "Lietuvos Respublikos valstybinė darbo inspekcija prie Socialinės apsaugos ir darbo ministerijos":
-                 "Lietuvos Respublikos vyriausiojo valstybinio darbo inspektoriaus"}
+                 "Lietuvos Respublikos vyriausiojo valstybinio darbo inspektoriaus",
+                 # the business accounting standards (VAS, 2026-12-16): the service's director; earlier, the institute's
+                 "Audito ir apskaitos tarnyba": "Audito ir apskaitos tarnybos direktoriaus",
+                 "VšĮ Audito ir apskaitos tarnyba": "Audito ir apskaitos tarnybos direktoriaus",
+                 "Viešoji įstaiga Lietuvos Respublikos apskaitos institutas":
+                 "viešosios įstaigos Lietuvos Respublikos apskaitos instituto direktoriaus"}
 
 
 def order_fields(h: dict) -> dict:

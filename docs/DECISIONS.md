@@ -1328,3 +1328,13 @@ or revert the merge.
 - **So:** the three agencies are issuers resolve_scope names (ORDER_ISSUERS). 30 rule sets added after the checks and
   validation against e-tar; 2 held (e-tar gives today's text only as files). Internal statutes, regional branches and
   information systems left out. Benchmarks unchanged (106/108; situations 74.8 / 69.6); search-index.json 22.4 MiB.
+
+## D-073 (2026-12-16): The business accounting standards (VAS) join the scope
+- **Why:** every company's books follow the verslo apskaitos standartai; the Financial Reporting Law refers to them,
+  and questions about depreciation, inventories or the financial statements land there.
+- **So:** each standard is one act (abbreviation VAS<n>, slug vas-<n>), seeded from the order now in force that
+  approves it (the Audit and Accounting Service's director, earlier the Accounting Institute, VAS 9 the finance
+  minister); their issuers are in ORDER_ISSUERS. 27 added. Held: VAS 7, 37, 38 (e-tar gives today's text only as
+  files), VAS 30 (layout), VAS 16 (parser and e-tar differ). Not yet: VAS 8, 13, 20, 22–25, approved together by the
+  Standards Board's 2003–2004 decisions (one act, several documents: `document:` seeds). VAS 12 was never
+  consolidated: its 2008 text is shown, its points "Neaišku" (amendments not in a text), as D-010 asks (uncertain is flagged, never shown as current).

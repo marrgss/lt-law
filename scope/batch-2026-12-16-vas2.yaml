@@ -1,0 +1,4 @@
+acts:
+  - {abbr: VAS16, no_abbr: true, slug: vas-16, title: "16-asis verslo apskaitos standartas „Konsoliduotosios finansinės ataskaitos ir investicijos į dukterines įmones“", genitive: "16-ojo verslo apskaitos standarto", resolution: TAR.20850488FAAA, name_checked: true, area: mokesciai}
+  - {abbr: VAS27, no_abbr: true, slug: vas-27, title: "27-asis verslo apskaitos standartas „Viešojo ir privataus sektorių partnerystės sutartys“", genitive: "27-ojo verslo apskaitos standarto", resolution: TAR.4BF204E78092, name_checked: true, area: mokesciai}
+  - {abbr: VAS34, no_abbr: true, slug: vas-34, title: "34-asis verslo apskaitos standartas „Segmentų atskleidimas finansinėse ataskaitose“", genitive: "34-ojo verslo apskaitos standarto", resolution: TAR.95DF38061E53, name_checked: true, area: mokesciai}
