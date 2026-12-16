@@ -33895,3 +33895,416 @@ acts:
     viršininko
   issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
   name_checked: true
+- abbr: VSDVLA
+  no_abbr: true
+  name: Valstybinio socialinio draudimo valstybės lėšomis tvarkos aprašas
+  genitive: valstybinio socialinio draudimo valstybės lėšomis tvarkos aprašo
+  number: V-269
+  adopted: '2011-07-05'
+  dokumento_id: TAR.A5D9F1650221
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinio socialinio draudimo fondo valdybos prie Socialinės apsaugos
+    ir darbo ministerijos direktoriaus
+  issuer_nom: Valstybinio socialinio draudimo fondo valdyba prie Socialinės apsaugos
+    ir darbo ministerijos
+- abbr: PPPT2T
+  no_abbr: true
+  name: Priverstinio poveikio priemonių taikymo taisyklės
+  genitive: priverstinio poveikio priemonių taikymo taisyklių
+  number: V-32
+  adopted: '2009-01-21'
+  dokumento_id: TAR.FFA83415BE08
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinio socialinio draudimo fondo valdybos prie Socialinės apsaugos
+    ir darbo ministerijos direktoriaus
+  issuer_nom: Valstybinio socialinio draudimo fondo valdyba prie Socialinės apsaugos
+    ir darbo ministerijos
+- abbr: APNVSDFT
+  no_abbr: true
+  name: Asmenų prašymų nagrinėjimo Valstybinio socialinio draudimo fondo administravimo
+    įstaigose taisyklės
+  genitive: asmenų prašymų nagrinėjimo Valstybinio socialinio draudimo fondo administravimo
+    įstaigose taisyklių
+  number: V-555
+  adopted: '2014-09-11'
+  dokumento_id: f81aaf8039c011e48fcad59d61177654
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinio socialinio draudimo fondo valdybos prie Socialinės apsaugos
+    ir darbo ministerijos direktoriaus
+  issuer_nom: Valstybinio socialinio draudimo fondo valdyba prie Socialinės apsaugos
+    ir darbo ministerijos
+- abbr: VSDFAĮRA
+  no_abbr: true
+  name: Valstybinio socialinio draudimo fondo administravimo įstaigų reikalavimų,
+    kylančių iš išmokų permokų ar regreso teisės, atsisakymo tvarkos aprašas
+  genitive: valstybinio socialinio draudimo fondo administravimo įstaigų reikalavimų,
+    kylančių iš išmokų permokų ar regreso teisės, atsisakymo tvarkos aprašo
+  number: V-225
+  adopted: '2021-04-01'
+  dokumento_id: c4d68b7092b611eb9fecb5ecd3bd711c
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinio socialinio draudimo fondo valdybos prie Socialinės apsaugos
+    ir darbo ministerijos direktoriaus
+  issuer_nom: Valstybinio socialinio draudimo fondo valdyba prie Socialinės apsaugos
+    ir darbo ministerijos
+- abbr: PASMA
+  no_abbr: true
+  name: Pensijų anuitetų skyrimo ir mokėjimo tvarkos aprašas
+  genitive: pensijų anuitetų skyrimo ir mokėjimo tvarkos aprašo
+  number: V-235
+  adopted: '2020-06-03'
+  dokumento_id: fd00f860a59911ea9515f752ff221ec9
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinio socialinio draudimo fondo valdybos prie Socialinės apsaugos
+    ir darbo ministerijos direktoriaus
+  issuer_nom: Valstybinio socialinio draudimo fondo valdyba prie Socialinės apsaugos
+    ir darbo ministerijos
+- abbr: IGNNTTT
+  no_abbr: true
+  name: Išankstinio ginčų nagrinėjimo ne teismo tvarka taisyklės
+  genitive: išankstinio ginčų nagrinėjimo ne teismo tvarka taisyklių
+  number: V-131
+  adopted: '2008-03-18'
+  dokumento_id: TAR.158D8C99B60B
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinio socialinio draudimo fondo valdybos prie Socialinės apsaugos
+    ir darbo ministerijos direktoriaus
+  issuer_nom: Valstybinio socialinio draudimo fondo valdyba prie Socialinės apsaugos
+    ir darbo ministerijos
+- abbr: SPBNT
+  no_abbr: true
+  name: Skolų pripažinimo beviltiškomis ir jų nurašymo taisyklės
+  genitive: skolų pripažinimo beviltiškomis ir jų nurašymo taisyklių
+  number: V-427
+  adopted: '2014-07-10'
+  dokumento_id: 0009e92008e511e4adf3c8c5d7681e73
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinio socialinio draudimo fondo valdybos prie Socialinės apsaugos
+    ir darbo ministerijos direktoriaus
+  issuer_nom: Valstybinio socialinio draudimo fondo valdyba prie Socialinės apsaugos
+    ir darbo ministerijos
+- abbr: EDASNT
+  no_abbr: true
+  name: Elektroninės draudėjų aptarnavimo sistemos naudojimo taisyklės
+  genitive: elektroninės draudėjų aptarnavimo sistemos naudojimo taisyklių
+  number: V-665
+  adopted: '2007-12-20'
+  dokumento_id: TAR.5B98B417E564
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinio socialinio draudimo fondo valdybos prie Socialinės apsaugos
+    ir darbo ministerijos direktoriaus
+  issuer_nom: Valstybinio socialinio draudimo fondo valdyba prie Socialinės apsaugos
+    ir darbo ministerijos
+- abbr: VIIĮSAT
+  no_abbr: true
+  name: Vaikų išlaikymo išmokų įsiskolinimo sumokėjimo atidėjimo taisyklės
+  genitive: vaikų išlaikymo išmokų įsiskolinimo sumokėjimo atidėjimo taisyklių
+  number: V-395
+  adopted: '2022-10-14'
+  dokumento_id: 6831a1804baa11edbc04912defe897d1
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinio socialinio draudimo fondo valdybos prie Socialinės apsaugos
+    ir darbo ministerijos direktoriaus
+  issuer_nom: Valstybinio socialinio draudimo fondo valdyba prie Socialinės apsaugos
+    ir darbo ministerijos
+- abbr: VSDĮPSDM
+  no_abbr: true
+  name: Valstybinio socialinio draudimo įmokų ir privalomojo sveikatos draudimo įmokų
+    paskirstymo metodika
+  genitive: valstybinio socialinio draudimo įmokų ir privalomojo sveikatos draudimo
+    įmokų paskirstymo metodikos
+  number: V-482
+  adopted: '2021-09-15'
+  dokumento_id: 6ae02070162f11ec9f09e7df20500045
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinio socialinio draudimo fondo valdybos prie Socialinės apsaugos
+    ir darbo ministerijos direktoriaus
+  issuer_nom: Valstybinio socialinio draudimo fondo valdyba prie Socialinės apsaugos
+    ir darbo ministerijos
+- abbr: GSPR
+  no_abbr: true
+  name: Gaisrinės saugos pagrindiniai reikalavimai
+  genitive: gaisrinės saugos pagrindinių reikalavimų
+  number: 1-338
+  adopted: '2010-12-07'
+  dokumento_id: TAR.61BD22D4FB5B
+  unit: punktas
+  kind: Įsakymas
+  issuer: Priešgaisrinės apsaugos ir gelbėjimo departamento prie Lietuvos Respublikos
+    vidaus reikalų ministerijos direktoriaus
+  issuer_nom: Priešgaisrinės apsaugos ir gelbėjimo departamentas prie Lietuvos Respublikos
+    vidaus reikalų ministerijos
+- abbr: OAGSRTAA
+  no_abbr: true
+  name: Objekto atitikties gaisrinę saugą reglamentuojantiems teisės aktams patikrinimų
+    atlikimo tvarkos aprašas
+  genitive: objekto atitikties gaisrinę saugą reglamentuojantiems teisės aktams patikrinimų
+    atlikimo tvarkos aprašo
+  number: 1-60
+  adopted: '2022-02-04'
+  dokumento_id: 557a907085c511ecbd43a994b3e2e1cb
+  unit: punktas
+  kind: Įsakymas
+  issuer: Priešgaisrinės apsaugos ir gelbėjimo departamento prie Vidaus reikalų ministerijos
+    direktoriaus
+  issuer_nom: Priešgaisrinės apsaugos ir gelbėjimo departamentas prie Vidaus reikalų
+    ministerijos
+- abbr: GPGST
+  no_abbr: true
+  name: Gyvenamųjų pastatų gaisrinės saugos taisyklės
+  genitive: gyvenamųjų pastatų gaisrinės saugos taisyklių
+  number: 1-64
+  adopted: '2011-02-22'
+  dokumento_id: TAR.BEFF0DEBA3C9
+  unit: punktas
+  kind: Įsakymas
+  issuer: Priešgaisrinės apsaugos ir gelbėjimo departamento prie Lietuvos Respublikos
+    vidaus reikalų ministerijos direktoriaus
+  issuer_nom: Priešgaisrinės apsaugos ir gelbėjimo departamentas prie Lietuvos Respublikos
+    vidaus reikalų ministerijos
+- abbr: VSGST
+  no_abbr: true
+  name: Visuomeninių statinių gaisrinės saugos taisyklės
+  genitive: visuomeninių statinių gaisrinės saugos taisyklių
+  number: 1-14
+  adopted: '2011-01-17'
+  dokumento_id: TAR.D17A78B2E98A
+  unit: punktas
+  kind: Įsakymas
+  issuer: Priešgaisrinės apsaugos ir gelbėjimo departamento prie Lietuvos Respublikos
+    vidaus reikalų ministerijos direktoriaus
+  issuer_nom: Priešgaisrinės apsaugos ir gelbėjimo departamentas prie Lietuvos Respublikos
+    vidaus reikalų ministerijos
+- abbr: GSŽNĮĮON
+  no_abbr: true
+  name: Gaisrinės saugos ženklų naudojimo įmonėse, įstaigose ir organizacijose nuostatai
+  genitive: gaisrinės saugos ženklų naudojimo įmonėse, įstaigose ir organizacijose
+    nuostatų
+  number: 1-404
+  adopted: '2005-12-23'
+  dokumento_id: TAR.9E61CF1843E2
+  unit: punktas
+  kind: Įsakymas
+  issuer: Priešgaisrinės apsaugos ir gelbėjimo departamento prie Lietuvos Respublikos
+    vidaus reikalų ministerijos direktoriaus
+  issuer_nom: Priešgaisrinės apsaugos ir gelbėjimo departamentas prie Lietuvos Respublikos
+    vidaus reikalų ministerijos
+- abbr: VSGS2T
+  no_abbr: true
+  name: Vėdinimo sistemų gaisrinės saugos taisyklės
+  genitive: vėdinimo sistemų gaisrinės saugos taisyklių
+  number: 1-250
+  adopted: '2013-10-04'
+  dokumento_id: TAR.FC5A7F1E0FD1
+  unit: punktas
+  kind: Įsakymas
+  issuer: Priešgaisrinės apsaugos ir gelbėjimo departamento prie Lietuvos Respublikos
+    vidaus reikalų ministerijos direktoriaus
+  issuer_nom: Priešgaisrinės apsaugos ir gelbėjimo departamentas prie Lietuvos Respublikos
+    vidaus reikalų ministerijos
+- abbr: CPPAESRA
+  no_abbr: true
+  name: Civilinių pirotechnikos priemonių atitikties esminiams saugos reikalavimams
+    įvertinimo tvarkos aprašas
+  genitive: civilinių pirotechnikos priemonių atitikties esminiams saugos reikalavimams
+    įvertinimo tvarkos aprašo
+  number: 1-188
+  adopted: '2010-06-28'
+  dokumento_id: TAR.0119A8D4696A
+  unit: punktas
+  kind: Įsakymas
+  issuer: Priešgaisrinės apsaugos ir gelbėjimo departamento prie Lietuvos Respublikos
+    vidaus reikalų ministerijos direktoriaus
+  issuer_nom: Priešgaisrinės apsaugos ir gelbėjimo departamentas prie Lietuvos Respublikos
+    vidaus reikalų ministerijos
+- abbr: LRVDIŪST
+  no_abbr: true
+  name: Lietuvos Respublikos valstybinės darbo inspekcijos ūkio subjektų veiklos patikrinimų
+    taisyklės
+  genitive: Lietuvos Respublikos valstybinės darbo inspekcijos ūkio subjektų veiklos
+    patikrinimų taisyklių
+  number: V-334
+  adopted: '2014-07-29'
+  dokumento_id: e5e3a7a017e111e4afafe56485a7e49a
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos vyriausiojo valstybinio darbo inspektoriaus
+  issuer_nom: Lietuvos Respublikos valstybinė darbo inspekcija prie Socialinės apsaugos
+    ir darbo ministerijos
+- abbr: DSSDTRTA
+  no_abbr: true
+  name: Darbuotojų saugą ir sveikatą bei darbo teisę reglamentuojančių teisės aktų
+    reikalavimų pažeidimų pripažinimo mažareikšmiais tvarkos aprašas
+  genitive: darbuotojų saugą ir sveikatą bei darbo teisę reglamentuojančių teisės
+    aktų reikalavimų pažeidimų pripažinimo mažareikšmiais tvarkos aprašo
+  number: EV-163
+  adopted: '2024-10-11'
+  dokumento_id: 3b39e581879d11efabdbb4a1fc8b0b63
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos vyriausiojo valstybinio darbo inspektoriaus
+  issuer_nom: Lietuvos Respublikos valstybinė darbo inspekcija prie Socialinės apsaugos
+    ir darbo ministerijos
+- abbr: PSNAALRT
+  no_abbr: true
+  name: Prašymų ir skundų nagrinėjimo bei asmenų aptarnavimo Lietuvos Respublikos
+    valstybinėje darbo inspekcijoje taisyklės
+  genitive: prašymų ir skundų nagrinėjimo bei asmenų aptarnavimo Lietuvos Respublikos
+    valstybinėje darbo inspekcijoje taisyklių
+  number: EV-39
+  adopted: '2026-03-03'
+  dokumento_id: 9bb38a00178511f1a552c76556910e9c
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos vyriausiojo valstybinio darbo inspektoriaus
+  issuer_nom: Lietuvos Respublikos valstybinė darbo inspekcija prie Socialinės apsaugos
+    ir darbo ministerijos
+- abbr: LRVDIIVA
+  no_abbr: true
+  name: Lietuvos Respublikos valstybinės darbo inspekcijos inspektoriaus veiksmų,
+    siekiant nustatyti tikrąjį komandiravimą, tvarkos aprašas
+  genitive: Lietuvos Respublikos valstybinės darbo inspekcijos inspektoriaus veiksmų,
+    siekiant nustatyti tikrąjį komandiravimą, tvarkos aprašo
+  number: EV-241
+  adopted: '2016-08-31'
+  dokumento_id: 31d447606f6e11e6a014b8463e530a88
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos vyriausiojo valstybinio darbo inspektoriaus
+  issuer_nom: Lietuvos Respublikos valstybinė darbo inspekcija prie Socialinės apsaugos
+    ir darbo ministerijos
+- abbr: PAPAPTVA
+  no_abbr: true
+  name: Pranešimų apie paskelbtas (atšauktas) prastovas teikimo Valstybinei darbo
+    inspekcijai tvarkos aprašas
+  genitive: pranešimų apie paskelbtas (atšauktas) prastovas teikimo Valstybinei darbo
+    inspekcijai tvarkos aprašo
+  number: EV-212
+  adopted: '2022-09-16'
+  dokumento_id: b56aa840358211edb4cae1b158f98ea5
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos vyriausiojo valstybinio darbo inspektoriaus
+  issuer_nom: Lietuvos Respublikos valstybinė darbo inspekcija prie Socialinės apsaugos
+    ir darbo ministerijos
+- abbr: SPDPPA
+  no_abbr: true
+  name: Smurto ir priekabiavimo darbe prevencijos priemonių aprašas
+  genitive: smurto ir priekabiavimo darbe prevencijos priemonių aprašo
+  number: EV-221
+  adopted: '2024-12-17'
+  dokumento_id: 67d18520bc7311ef88c08519262548c4
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos vyriausiojo valstybinio darbo inspektoriaus
+  issuer_nom: Lietuvos Respublikos valstybinė darbo inspekcija prie Socialinės apsaugos
+    ir darbo ministerijos
+- abbr: DAADSSSA
+  no_abbr: true
+  name: Darbdaviui atstovaujančio asmens darbuotojų saugos ir sveikatos srities žinių
+    pakartotino pasitikrinimo tvarkos aprašas
+  genitive: darbdaviui atstovaujančio asmens darbuotojų saugos ir sveikatos srities
+    žinių pakartotino pasitikrinimo tvarkos aprašo
+  number: V-102
+  adopted: '2015-03-30'
+  dokumento_id: 2581a180d79c11e4894f9bde45468d3f
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos vyriausiojo valstybinio darbo inspektoriaus
+  issuer_nom: Lietuvos Respublikos valstybinė darbo inspekcija prie Socialinės apsaugos
+    ir darbo ministerijos
+- abbr: ĮKSNKPDA
+  no_abbr: true
+  name: Įrodinėjimo, kad sumos, nuo kurių priskaičiuotos draudžiamosios pajamos, asmeniui
+    yra apskaičiuotos už darbo funkcijų vykdymą, tvarkos aprašas
+  genitive: įrodinėjimo, kad sumos, nuo kurių priskaičiuotos draudžiamosios pajamos,
+    asmeniui yra apskaičiuotos už darbo funkcijų vykdymą, tvarkos aprašo
+  number: EV-418
+  adopted: '2016-12-29'
+  dokumento_id: 0ef6ab40d0ba11e69e09f35d37acd719
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos vyriausiojo valstybinio darbo inspektoriaus
+  issuer_nom: Lietuvos Respublikos valstybinė darbo inspekcija prie Socialinės apsaugos
+    ir darbo ministerijos
+- abbr: DGKPGĮĮT
+  no_abbr: true
+  name: Darbo ginčų komisijos posėdžių garso įrašymo, įrašų saugojimo, susipažinimo
+    su garso įrašais ir jų skaitmeninių kopijų darymo bei išdavimo taisyklės
+  genitive: darbo ginčų komisijos posėdžių garso įrašymo, įrašų saugojimo, susipažinimo
+    su garso įrašais ir jų skaitmeninių kopijų darymo bei išdavimo taisyklių
+  number: EV-73
+  adopted: '2021-03-26'
+  dokumento_id: 8746a9c08e3811eb9fecb5ecd3bd711c
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos vyriausiojo valstybinio darbo inspektoriaus
+  issuer_nom: Lietuvos Respublikos valstybinė darbo inspekcija prie Socialinės apsaugos
+    ir darbo ministerijos
+- abbr: VSDPAGPT
+  no_abbr: true
+  name: Valstybinio socialinio draudimo fondo valdybos teritorinių skyrių mokamų nepensinių
+    išmokų apmokestinimo gyventojų pajamų mokesčiu taisyklės
+  genitive: valstybinio socialinio draudimo fondo valdybos teritorinių skyrių mokamų
+    nepensinių išmokų apmokestinimo gyventojų pajamų mokesčiu taisyklių
+  number: V-273
+  adopted: '2010-06-22'
+  dokumento_id: TAR.C2C87CDE38B0
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinio socialinio draudimo fondo valdybos prie Socialinės apsaugos
+    ir darbo ministerijos direktoriaus
+  issuer_nom: Valstybinio socialinio draudimo fondo valdyba prie Socialinės apsaugos
+    ir darbo ministerijos
+- abbr: BGST
+  no_abbr: true
+  name: Bendrosios gaisrinės saugos taisyklės
+  genitive: bendrųjų gaisrinės saugos taisyklių
+  number: '64'
+  adopted: '2005-02-18'
+  dokumento_id: TAR.C7BB0BCD6F81
+  unit: punktas
+  kind: Įsakymas
+  issuer: Priešgaisrinės apsaugos ir gelbėjimo departamento prie Lietuvos Respublikos
+    vidaus reikalų ministerijos direktoriaus
+  issuer_nom: Priešgaisrinės apsaugos ir gelbėjimo departamentas prie Lietuvos Respublikos
+    vidaus reikalų ministerijos
+- abbr: DSDNDAAA
+  no_abbr: true
+  name: Darbų sustabdymo ir draudimo naudoti darbo ir asmeninės apsaugos priemones
+    tvarkos aprašas
+  genitive: darbų sustabdymo ir draudimo naudoti darbo ir asmeninės apsaugos priemones
+    tvarkos aprašo
+  number: EV-116
+  adopted: '2019-04-23'
+  dokumento_id: f14d54a0658a11e99676cb74c51fe1f4
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos vyriausiojo valstybinio darbo inspektoriaus
+  issuer_nom: Lietuvos Respublikos valstybinė darbo inspekcija prie Socialinės apsaugos
+    ir darbo ministerijos
+  name_checked: true
+- abbr: IATVĮĮAA
+  no_abbr: true
+  name: Informavimo apie trečiojoje valstybėje įsteigtos įmonės atsiųsto laikinai
+    dirbti į įmonę Lietuvos Respublikoje užsieniečio darbą įmonėje tvarkos aprašas
+  genitive: informavimo apie trečiojoje valstybėje įsteigtos įmonės atsiųsto laikinai
+    dirbti į įmonę Lietuvos Respublikoje užsieniečio darbą įmonėje tvarkos aprašo
+  number: EV-153
+  adopted: '2017-08-25'
+  dokumento_id: 31e581c0896b11e7a3c4a5eb10f04386
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos vyriausiojo valstybinio darbo inspektoriaus
+  issuer_nom: Lietuvos Respublikos valstybinė darbo inspekcija prie Socialinės apsaugos
+    ir darbo ministerijos

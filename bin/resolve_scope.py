@@ -40,7 +40,16 @@ ORDER_ISSUERS = {"Nacionalinis kibernetinio saugumo centras prie Krašto apsaugo
                  "Valstybinė duomenų apsaugos inspekcija": "Valstybinės duomenų apsaugos inspekcijos direktoriaus",
                  # the tax authority (2026-12-15): its forms' rules, advance profit tax, real-estate tax (VMI's MB Q&A test)
                  "Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos":
-                 "Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos viršininko"}
+                 "Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos viršininko",
+                 # social insurance, fire safety, labour inspection (2026-12-16)
+                 "Valstybinio socialinio draudimo fondo valdyba prie Socialinės apsaugos ir darbo ministerijos":
+                 "Valstybinio socialinio draudimo fondo valdybos prie Socialinės apsaugos ir darbo ministerijos direktoriaus",
+                 "Priešgaisrinės apsaugos ir gelbėjimo departamentas prie Vidaus reikalų ministerijos":
+                 "Priešgaisrinės apsaugos ir gelbėjimo departamento prie Vidaus reikalų ministerijos direktoriaus",
+                 "Priešgaisrinės apsaugos ir gelbėjimo departamentas prie Lietuvos Respublikos vidaus reikalų ministerijos":
+                 "Priešgaisrinės apsaugos ir gelbėjimo departamento prie Lietuvos Respublikos vidaus reikalų ministerijos direktoriaus",
+                 "Lietuvos Respublikos valstybinė darbo inspekcija prie Socialinės apsaugos ir darbo ministerijos":
+                 "Lietuvos Respublikos vyriausiojo valstybinio darbo inspektoriaus"}
 
 
 def order_fields(h: dict) -> dict:

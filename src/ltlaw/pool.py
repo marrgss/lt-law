@@ -19,7 +19,9 @@ import gc
 import multiprocessing as mp
 import os
 import pickle
+import resource
 import tempfile
+import time
 from typing import Callable
 
 from ltlaw import currency, eurlex, source
@@ -147,11 +149,18 @@ def _fork(site, items: list, one: Callable, workers: int, tick: Callable, note: 
     gc.collect()
     gc.freeze()  # the forks share the parent's objects; the collector would otherwise touch (copy) every page
     procs = [ctx.Process(target=_worker, args=(site, items, one, counter, p, tick)) for p in paths]
+    ru0, t0 = resource.getrusage(resource.RUSAGE_CHILDREN), time.time()
     for p in procs:
         p.start()
     for p in procs:
         p.join()
     gc.unfreeze()
+    # CPU seconds the workers used per wall second: ~workers when they ran side by side, ~1 when the machine had one
+    # core's worth for them (the 12-15 run on the 2-vCPU runner: no faster than one process)
+    ru, wall = resource.getrusage(resource.RUSAGE_CHILDREN), time.time() - t0
+    cpu = ru.ru_utime - ru0.ru_utime + ru.ru_stime - ru0.ru_stime
+    tick(f"{len(items)} acts in {wall:.0f} s by {workers} workers: {cpu:.0f} CPU s ({cpu / max(wall, 1):.2f} per s; "
+         f"{os.cpu_count()} CPUs, {len(os.sched_getaffinity(0))} usable; max worker RSS {ru.ru_maxrss // 1024} MB)")
     recs: dict[int, dict] = {}
     for p, path in zip(procs, paths):
         if p.exitcode != 0 or not os.path.exists(path):

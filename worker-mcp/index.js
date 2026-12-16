@@ -519,7 +519,7 @@ async function searchOne(env, { query, act, limit }, snip = true, guess = true) 
   let lacking = null;  // id -> the word it lacks
   const missN = new Map();  // id -> how many of the words it lacks
   const full = ids.filter(inRange);
-  if (!guessed && ((terms.length >= 3 && full.length < 3) || (terms.length === 2 && !full.length))) {
+  if (!guessed && ((terms.length >= 3 && full.length < limit) || (terms.length === 2 && !full.length))) {
     lacking = new Map();
     // inside one named act, also those lacking up to half the words (after the closer ones): a situation described in
     // four words often shares only two with the article that governs it (2026-12-14 situation benchmark: the gold was
@@ -618,7 +618,7 @@ async function searchOne(env, { query, act, limit }, snip = true, guess = true) 
     scored = order.map((j) => scored[j]).concat(scored.slice(order.length));
     snips = order.map((j) => snips[j]);
   }
-  return {
+  const res = {
     ...envelope(m),
     results: scored.map(([s, it], j) => {
       const a = byKey.get(m.item_acts[it[0]]) || {};
@@ -636,6 +636,14 @@ async function searchOne(env, { query, act, limit }, snip = true, guess = true) 
       : undefined,
     defined_in: await defsP,  // the query is a defined term: where it is defined (feedback S8)
   };
+  // a guessed act with fewer articles than asked for: the rest from all acts, after its own ("nekilnojamojo turto
+  // mokesčio deklaracija": NTMĮ 12 and 2, then the tax authority's KIT711/KIT715 filling rules; 2026-12-16)
+  if (guessed && res.results.length < limit) {
+    const wide = await searchOne(env, { query, act, limit }, snip, false);
+    const have = new Set(res.results.map((x) => x.url));
+    res.results = res.results.concat((wide.results || []).filter((x) => !have.has(x.url))).slice(0, limit);
+  }
+  return res;
 }
 
 // --- several articles at once and references both ways (D-036): fewer round trips for an agent's research ------------

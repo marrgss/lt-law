@@ -1319,3 +1319,12 @@ or revert the merge.
 - **Also:** search-index.json (the search page's index) reached the host's 25 MiB file limit at 3,080 acts; its
   item URLs are now paths on the site (22.2 MiB at 3,085 acts). The next limit is about 350 acts further: then the
   index is split, or the page uses the agents' item files.
+
+## D-072 (2026-12-16): Social insurance, fire safety and labour inspection rules join the scope
+- **Why:** after tax (D-071), the rules people and firms apply most come from Sodra (contribution debts, state-funded
+  insurance, annuities, disputes, the employers' e-system), the fire and rescue department (fire safety of buildings,
+  inspections, systems, signs) and the labour inspectorate (inspections, posted workers, downtime notices, violence
+  and harassment prevention, minor violations).
+- **So:** the three agencies are issuers resolve_scope names (ORDER_ISSUERS). 30 rule sets added after the checks and
+  validation against e-tar; 2 held (e-tar gives today's text only as files). Internal statutes, regional branches and
+  information systems left out. Benchmarks unchanged (106/108; situations 74.8 / 69.6); search-index.json 22.4 MiB.
