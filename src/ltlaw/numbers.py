@@ -77,6 +77,17 @@ def candidates(token: str) -> list[Num]:
     return [Num(book, from_roman(head), int(sup or 0))]  # roman: split_roman made any sup explicit
 
 
+SUPERSCRIPT = "⁰¹²³⁴⁵⁶⁷⁸⁹"
+
+
+def explicit(token: str) -> str:
+    """A superscript the source itself shows, in label form: '45¹' -> '45-1', '2.10¹' -> '2.10-1', '30.8¹' -> '30.8-1',
+    and older texts' '5(1)' -> '5-1' (Žin.-era wording, printed so in the open data). Anything else is returned as is.
+    Only the open data's rare explicit forms: most of its superscripts are flattened ('42' for 4²) and stay ambiguous."""
+    token = re.sub(rf"(?<=\d)([{SUPERSCRIPT}]+)", lambda m: "-" + "".join(str(SUPERSCRIPT.index(c)) for c in m.group(1)), token)
+    return re.sub(r"(?<=\d)\((\d{1,2})\)$", r"-\1", token)
+
+
 def split_roman(token: str) -> str:
     """'XIX1' -> 'XIX-1' (digits glued to a roman numeral are always a superscript)."""
     m = re.fullmatch(r"([IVXLC]+)(\d+)", token)

@@ -2,7 +2,7 @@
 """Export every act's official consolidations since 2020 for dated answers (D-029): what an agent gets for
 "article N as of date D".
 
-Usage: uv run bin/export_history.py [scope/v1.yaml] [--out out/history] [--since 2020-01-01] [--acts DK,CK]
+Usage: uv run bin/export_history.py [scope/v1.yaml] [--out out/history] [--since 2020-01-01] [--acts DK,CK] [--site out/gate]
 
 Versions come from two places, both the Chancellery's own consolidations, never ours (D-002):
   - the frozen Suvestine table (versions prepared up to 2025-05; texts cached under data/suvestine/),
@@ -20,6 +20,11 @@ Layout (uploaded as is to the R2 bucket; the Worker reads three objects per date
                                  versions share it
   v1/<act>/h/<label>.json        one article's timeline: the periods its text stayed the same ({from, to, hash,
                                  title}), for the dated pages (/kaip-buvo/)
+  v1/<act>/changes.json          every article's periods in one object ([from, to, words id(, 1 = open end)]): the
+                                 agents' what_changed reads it to compare two dates across a whole act in one read
+
+`--index-only` rebuilds the changes.json files from a tree already exported (its h/ and a/ objects), without the
+data: for a bucket exported before the index existed.
 """
 from __future__ import annotations
 
@@ -27,6 +32,7 @@ import argparse
 import hashlib
 import json
 import pathlib
+import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
@@ -103,6 +109,7 @@ def export_act(out: pathlib.Path, sa: dict, key: str, since: str, written: set, 
     vs = versions_of(sa, since, frozen)
     listed, gaps = [], []
     timeline: dict[str, list[dict]] = {}  # label -> the periods its text stayed the same, for the dated pages
+    order: list[str] = []  # the articles in the newest version's order
     for k, v in enumerate(vs):
         text = v.pop("text")
         act = parse(text, sa.get("document"))
@@ -121,7 +128,8 @@ def export_act(out: pathlib.Path, sa: dict, key: str, since: str, written: set, 
                 ps[-1].update(to=v["to"], open_end=v.get("open_end", False), hash=h)  # (its list of amending acts may grow)
             else:  # changed, or back after a version without it: a new period
                 ps.append({"from": v["from"], "to": v["to"], "open_end": v.get("open_end", False), "hash": h,
-                           "title": a.title or None, "words": words, "_text": obj["text"]})
+                           "title": a.title or None, "words": words, "_text": obj["text"], "w": _words_id(obj)})
+        order = [a.label for a in act.main.articles]
         name = f"{v['from']}_{v['id']}.json"
         _put(out, f"v1/{key}/m/{name}", {"act": key, "from": v["from"], "to": v["to"], "source": v["source"],
                                           "order": [a.label for a in act.main.articles], "articles": arts})
@@ -131,6 +139,7 @@ def export_act(out: pathlib.Path, sa: dict, key: str, since: str, written: set, 
             gaps.append({"from": _next(v["to"]), "to": _prev(nxt)})
     gaps = [g for g in gaps if g["from"] <= g["to"]]
     covered_to = max((v["to"] for v in listed), default=None)
+    _put(out, f"v1/{key}/changes.json", change_index(key, timeline, order, gaps, listed, frozen))
     _put(out, f"v1/{key}/versions.json", {"act": key, "versions": listed, "gaps": gaps, "covered_from": listed[0]["from"] if listed else None,
                                            "covered_to": covered_to, "frozen_table_day": frozen})
     for label, ps in timeline.items():  # one small object per article: the dated page reads it and one article text
@@ -141,9 +150,63 @@ def export_act(out: pathlib.Path, sa: dict, key: str, since: str, written: set, 
                 ch.insert(0, {"html": _word_diff(ps[k - 1]["title"] or "", ps[k]["title"] or ""), "kind": "pavadinimas"})
             ps[k]["changes"] = ch
         _put(out, f"v1/{key}/h/{label}.json", {"act": key, "label": label, "gaps": gaps,
-                                                "periods": [{k: x[k] for k in x if k not in ("words", "_text")} for x in ps],
+                                                "periods": [{k: x[k] for k in x if k not in ("words", "_text", "w")} for x in ps],
                                                 "frozen_table_day": frozen})
     return {"versions": len(listed), "gaps": len(gaps), "covered_to": covered_to}
+
+
+def change_index(key: str, timeline: dict[str, list[dict]], order: list[str], gaps: list, listed: list, frozen: str) -> dict:
+    """One act's change index for the agents' what_changed: every article's periods as [from, to, w(, 1)], w the id of
+    its words (title, text, dated variants, the Register's notes left out: equal ids = the same text), 1 when the
+    period's end is the frozen table's last day (an open version: known to apply at least until then)."""
+    known = set(order)
+    labels = [l for l in order if l in timeline] + [l for l in timeline if l not in known]
+
+    def clipped(ps):  # versions can overlap (a sporadic later row starting inside a longer one): the later start wins,
+        out, ps = [], sorted(ps, key=lambda p: p["from"])  # as for a dated question (the Worker's articleOn takes the
+        for k, p in enumerate(ps):                           # last version covering the day)
+            nxt = ps[k + 1]["from"] if k + 1 < len(ps) else None
+            if nxt and nxt <= p["to"]:
+                if nxt > p["from"]:
+                    out.append(dict(p, to=_prev(nxt), open_end=False))
+            else:
+                out.append(p)
+        return out
+    timeline = {l: clipped(ps) for l, ps in timeline.items()}
+    return {"act": key, "covered_from": listed[0]["from"] if listed else None,
+            "covered_to": max((v["to"] for v in listed), default=None), "gaps": gaps, "frozen_table_day": frozen,
+            "articles": [[l, [[p["from"], p["to"], p["w"]] + ([1] if p.get("open_end") else []) for p in timeline[l]]]
+                         for l in labels]}
+
+
+NOTE = re.compile(r"\s*TAR pastaba\b")
+
+
+def _words_id(obj: dict) -> str:
+    """The id of an article's words in the change index: its title, text and dated variants without the Register's
+    notes ("TAR pastaba. …": a note, e.g. of a Constitutional Court ruling, is not a change of the text; the agents'
+    check_still_valid lists a new one), 12 hex characters."""
+    def law(lines):
+        return [t for t in lines if not NOTE.match(t)]
+    return hashlib.sha256(json.dumps([obj["title"], law(obj["text"]), [dict(v, text=law(v["text"])) for v in obj["variants"]]],
+                                     ensure_ascii=False).encode()).hexdigest()[:12]
+
+
+def index_only(out: pathlib.Path) -> None:
+    """Rebuild every act's changes.json from the exported h/ timelines and a/ texts (no data needed)."""
+    for vp in sorted(out.glob("v1/*/versions.json")):
+        key, vs = vp.parent.name, json.loads(vp.read_text())
+        listed = vs["versions"]
+        last = json.loads((vp.parent / "m" / listed[-1]["manifest"]).read_text()) if listed else {"order": []}
+        timeline = {}
+        for hp in (vp.parent / "h").glob("*.json"):
+            tl = json.loads(hp.read_text())
+            timeline[tl["label"]] = [dict(p, w=_words_id(json.loads((out / "v1" / "a" / f"{p['hash']}.json").read_text())))
+                                     for p in tl["periods"]]
+        rest = sorted(set(timeline) - set(last["order"]))  # (labels gone from the newest version)
+        _put(out, f"v1/{key}/changes.json", change_index(key, timeline, last["order"] + rest, vs["gaps"], listed,
+                                                         vs.get("frozen_table_day") or ""))
+        print(f"{key:10s} {len(timeline)} articles")
 
 
 def _next(d: str) -> str:
@@ -162,11 +225,16 @@ def main() -> None:
     ap.add_argument("--out", type=pathlib.Path, default=pathlib.Path("out/history"))
     ap.add_argument("--since", default="2020-01-01")
     ap.add_argument("--acts", default="")
+    ap.add_argument("--index-only", action="store_true", help="only rebuild v1/<act>/changes.json from the tree in --out")
+    ap.add_argument("--site", type=pathlib.Path, default=source.DATA.parent / "out" / "site",
+                    help="a built site whose api/v1/acts.json gives the acts' keys (default out/site)")
     a = ap.parse_args()
+    if a.index_only:
+        return index_only(a.out)
     only = {x for x in a.acts.split(",") if x}
     scope = [s for s in yaml.safe_load(open(a.scope))["acts"] if not only or s["abbr"] in only]
     # the act's key is its site alias (as /api/v1/acts.json)
-    acts_json = source.DATA.parent / "out" / "site" / "api" / "v1" / "acts.json"
+    acts_json = a.site / "api" / "v1" / "acts.json"
     keys = {x["abbr"]: x["key"] for x in json.loads(acts_json.read_text())["acts"]} if acts_json.exists() else {}
     written: set = {p.stem for p in (a.out / "v1" / "a").glob("*.json")} if (a.out / "v1" / "a").exists() else set()
     tot = {"acts": 0, "versions": 0, "gaps": 0}

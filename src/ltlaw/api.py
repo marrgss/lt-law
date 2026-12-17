@@ -192,7 +192,9 @@ def write_refs(write, base: str, acts: list[dict], search_items: list[list], sea
                 {k: v for k, v in dict(s, to_part=d.get("part")).items() if v is not None and k != "part"} | (
                     {"basis": True} if basis else {"from_part": s["part"]} if s.get("part") else {}) | rl)
             if d.get("label"):
-                incoming.setdefault(d["url"], {"act": d["act"], "by": []})["by"].append(s)
+                incoming.setdefault(d["url"], {"act": d["act"], "by": []})["by"].append(dict(s, **rl))
+            if rl and s.get("act") and s.get("label") and d.get("act"):  # what this article itself points to, and what for
+                incoming.setdefault(s["url"], {"act": s["act"], "by": []}).setdefault("out", []).append(dict(d, **rl))
             if basis and d.get("label") and s.get("act") and str(d.get("status") or "").startswith("Neteko galios"):
                 # R2 (D-075, OBSERVATIONS.md): an act whose preamble names a repealed article as its legal basis
                 obs.setdefault(s["act"], []).append({

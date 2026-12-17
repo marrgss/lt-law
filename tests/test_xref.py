@@ -117,3 +117,37 @@ def test_a_flattened_superscript_is_settled_by_the_point_it_names():
     l = Linker("/ta/X/", "str", {"42": {"d1", "d1-p5"}, "4-2": {"d1"}, "5": set()})
     assert 'href="/ta/X/str/42/#d1-p5"' in l.html("nustatytą šio Įstatymo 42 straipsnio 1 dalies 5 punkte", "5")
     assert "href" not in l.html("nustatytą šio Įstatymo 42 straipsnio 1 dalyje", "5")  # both have part 1: not settled
+
+
+def test_a_superscript_the_text_shows_names_exactly_that_article():
+    # the open data prints most superscripts flattened ("42" for 4²), but a few texts keep them: "45¹" (ABĮ), and older
+    # wordings "5(1)" (PVMĮ). The words stay as they are; only the link is added (D-002).
+    l = Linker("/ta/X/", "str", {"45": {"d1"}, "45-1": {"d1", "d1-p1"}, "451": set(), "4-2": {"d2"}, "42": set(),
+                                 "5": {"d10-1"}})
+    out = l.html("už šio Įstatymo 45¹ straipsnio 1 dalies 1 punkte", "5")
+    assert out == 'už <a class="xref" href="/ta/X/str/45-1/#d1-p1">šio Įstatymo 45¹ straipsnio 1 dalies 1 punkte</a>'
+    assert 'href="/ta/X/str/4-2/#d2"' in l.html("atitinka šio Įstatymo 4(2) straipsnio 2 dalies sąlygas", "5")
+    assert 'href="/ta/X/str/4-2/"' in l.html("šio Įstatymo 45 ir 4² straipsniuose", "5")
+    assert "href" not in l.html("šio Įstatymo 4³ straipsnyje", "5")                    # no 4³ here: never 43
+    assert 'href="#d10-1"' in l.html("šio straipsnio 10¹ dalyje", "5")                  # a part, too
+    assert "href" not in l.html("šio įstatymo 451 straipsnyje", "5")                  # flattened: 451 or 45¹, both exist
+
+
+def test_a_dotted_number_is_ambiguous_like_any_other():
+    # the CK approval law cites "šio kodekso 2.101 straipsnyje" for 2.10¹ (e-tar shows the <sup>): 2.101 exists too
+    l = Linker("/ta/X/", "str", {"2.10": set(), "2.10-1": set(), "2.101": set(), "6.228": set(), "5": set()})
+    assert "href" not in l.html("šio kodekso 2.101 straipsnyje", "5")
+    assert 'href="/ta/X/str/6.228/"' in l.html("šio kodekso 6.228 straipsnyje", "5")
+    assert 'href="/ta/X/str/2.10-1/"' in l.html("šio kodekso 2.10¹ straipsnyje", "5")
+
+
+def test_explicit_superscripts_in_other_acts_and_rules():
+    from ltlaw.xref import Others
+    others = Others([{"genitive": "pelno mokesčio įstatymo", "url": "/ta/P/", "seg": "str", "labels": {"38", "38-1", "381"}}])
+    l = Linker("/ta/X/", "str", ANCH, others=others)
+    assert '/ta/P/str/38-1/"' in l.html("Lietuvos Respublikos pelno mokesčio įstatymo 38(1) straipsnyje", "5")
+    assert '/ta/P/str/38-1/"' in l.html("pagal Pelno mokesčio įstatymo 38¹ straipsnį", "5")
+    assert "href" not in l.html("pagal Pelno mokesčio įstatymo 381 straipsnį", "5")
+    ket = Linker("/ta/K/", "p", {"65": set(), "65-1": set(), "30": {"p30.8-1"}}, points=True)
+    assert '/ta/K/p/65-1/"' in ket.html("šių Taisyklių 65¹ punktas", "1")
+    assert '/ta/K/p/30/#p30.8-1"' in ket.html("pagal Taisyklių 30.8¹ papunktį", "1")

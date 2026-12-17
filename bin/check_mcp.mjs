@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(process.argv[2] || "out/site");
 const here = path.dirname(fileURLToPath(import.meta.url));
-const worker = (await import(path.join(here, "..", "worker-mcp", "index.js"))).default;
+const W = await import(path.join(here, "..", "worker-mcp", "index.js")), worker = W.default;
 const ORIGIN = "http://site.local";
 
 globalThis.fetch = async (url) => {
@@ -72,7 +72,27 @@ const init = await mcp({ jsonrpc: "2.0", id: 0, method: "initialize", params: { 
 check("initialize", init.result && init.result.protocolVersion === "2025-06-18" && init.result.capabilities.tools, init);
 check("notification gets no answer", (await mcp({ jsonrpc: "2.0", method: "notifications/initialized" })) === null);
 const list = await mcp({ jsonrpc: "2.0", id: 2, method: "tools/list" });
-check("tools/list: 11 tools (8 for the acts, 3 for the Seimas votes)", list.result.tools.length === 11, list);
+check("tools/list: 13 tools (10 for the acts, 3 for the Seimas votes)", list.result.tools.length === 13, list);
+
+// comparing a past text with today's (D-078): the pages' display is not a change; a flattened superscript is found
+check("plainLine: the pages' superscript and formula mark are not a change",
+  W.plainLine("3¹. Darbdavys  apskaičiuoja pagal šią formulę: [formulė šaltinio tekste pateikta paveikslėliu – žr. e-tar.lt]") ===
+  W.plainLine("31. Darbdavys apskaičiuoja pagal šią formulę:") && W.plainLine("22¹. a") === W.plainLine("22-1. a"));
+{
+  const L = ["3. Sąvokos:", "3.1. a", "3.2. b", "3.21. b sup", "3.3. c", "3.20. t", "3.21. real", "3.21.1. sub", "3.22. y"].map(W.plainLine);
+  const P = ["1. a", "2. b", "1) x", "2) y", "3. c", "31. sup", "4. d"].map(W.plainLine);
+  check("partLines: a part with its points, a superscript part, a sub-point (3.2¹ vs 3.21), none",
+    JSON.stringify(W.partLines(P, "2")) === '["2. b","1) x","2) y"]' && W.partLines(P, "3¹")[0] === "31. sup" && W.partLines(P, "d3-1")[0] === "31. sup"
+    && W.partLines(L, "p3.2-1").join("|") === "3.21. b sup" && W.partLines(L, "3.21").join("|") === "3.21. real|3.21.1. sub"
+    && W.partLines(P, "5") === null);
+  const c = { gaps: [{ from: "2025-05-21", to: "2026-06-06" }] };
+  const ps = [["2020-01-01", "2022-10-31", "a"], ["2022-11-01", "2025-05-20", "b", 1], ["2026-06-07", "2026-10-31", "b"], ["2026-11-01", "2026-12-31", "c"]];
+  check("changeDays: a day, across a gap the same text is no change", JSON.stringify(W.changeDays(ps, "2021-01-01", "2026-12-16", c)) ===
+    '[{"on":"2022-11-01"},{"on":"2026-11-01"}]', W.changeDays(ps, "2021-01-01", "2026-12-16", c));
+  const ps2 = [["2020-01-01", "2025-05-20", "a", 1], ["2026-06-07", "2026-12-31", "b"]];
+  check("changeDays: a change across a gap is a range", JSON.stringify(W.changeDays(ps2, "2021-01-01", "2026-12-16", c)) ===
+    '[{"between":["2025-05-21","2026-06-07"]}]', W.changeDays(ps2, "2021-01-01", "2026-12-16", c));
+}
 
 let r = await call("get_article", { act: "DK", article: "52" });
 check("get_article DK 52: text and label", r.number === "52" && r.text.length > 0 && r.status.label && r.cite && r.url.includes("/str/52/"), r);
@@ -185,10 +205,47 @@ if (hist) {
   check("dated page: today or later goes to the article", h.status === 302 && /\/ta\/2016-23709\/str\/52\/$/.test(h.location), h);
   h = await html("/kaip-buvo/?u=%2Fta%2F1021100NUTA00001950%2Fp%2F52%2F&data=2025-06-01");
   check("dated page: a KET point", h.status === 200 && /52 punktas/.test(h.text) && /<div class="law"><p>/.test(h.text), h.text.slice(0, 300));
+  // what changed between two dates, and is a past text still today's (D-078)
+  r = await call("what_changed", { act: "DK", from: "2022-01-01", to: "2024-12-31" });
+  const dk58 = (r.articles || []).find((x) => x.label === "58");
+  check("what_changed DK 2022-01-01 → 2024-12-31: DK 58 changed on 2022-11-01, with both dated pages and today's",
+    r.counts && r.counts.changed > 10 && dk58 && dk58.change === "changed" && JSON.stringify(dk58.changed_on) === '[{"on":"2022-11-01"}]'
+    && /kaip-buvo\/\?u=%2Fta%2F2016-23709%2Fstr%2F58%2F&data=2022-01-01$/.test(dk58.from_page) && /data=2024-12-31$/.test(dk58.to_page)
+    && /\/str\/58\/$/.test(dk58.url) && r.articles.every((x) => x.change && x.on_from && x.on_to), dk58 || r);
+  r = await call("what_changed", { act: "DK", from: "2022-01-01", to: "2024-12-31", article: "58" });
+  check("what_changed one article: the words changed", r.changed === true && r.changed_on[0].on === "2022-11-01"
+    && /<ins>smurtas ar priekabiavimas/.test(JSON.stringify(r.changed_on[0].changes)), r);
+  r = await call("what_changed", { act: "DK", from: "2023-01-01", to: "2023-03-01", article: "1" });
+  check("what_changed one article, unchanged", r.changed === false && !r.changed_on, r);
+  r = await call("what_changed", { act: "DK", from: "2025-09-01" });
+  check("what_changed: a date without a consolidation is said so, with the coverage",
+    /no official consolidation of DK for 2025-09-01/.test(r.error || "") && r.covered && r.covered.gaps, r);
+  check("what_changed: from after to, a future date, a bad date: errors",
+    /before/.test((await call("what_changed", { act: "DK", from: "2024-01-01", to: "2023-01-01" })).error || "")
+    && /after today/.test((await call("what_changed", { act: "DK", from: "2024-01-01", to: "2999-01-01" })).error || "")
+    && /not a date/.test((await call("what_changed", { act: "DK", from: "2024-13-01" })).error || ""));
+  r = await call("check_still_valid", { act: "DK", article: "58", date: "2022-01-01" });
+  check("check_still_valid DK 58 on 2022-01-01: changed, first on 2022-11-01, links",
+    r.answer === "changed" && r.changed_on[0].on === "2022-11-01" && r.then.from === "2020-01-01" && /data=2022-01-01$/.test(r.then.page)
+    && r.today.status && /\/str\/58\/$/.test(r.today.url), r);
+  r = await call("check_still_valid", { act: "DK", article: "58", part: "3", date: "2022-01-01" });
+  check("check_still_valid one part (DK 58 d. 3: its point 4 changed)", r.answer === "changed" && r.part === "3" && /#d3$/.test(r.today.url), r);
+  r = await call("check_still_valid", { act: "DK", article: "58", date: "2025-09-01" });
+  check("check_still_valid: no consolidation for the date: not_in_history, said why",
+    r.answer === "not_in_history" && /2025-05-21/.test(r.reason) && r.today.url, r);
+  r = await call("check_still_valid", { act: "KET", article: "3.2¹", date: "2023-01-01" });
+  check("check_still_valid: a rule's superscript sub-point", ["same", "changed"].includes(r.answer) && r.label === "3" && r.part === "3.2-1", r);
+  r = await rest("/api/still-valid?act=DK&article=58&date=2022-01-01");
+  check("REST /api/still-valid", r.answer === "changed", r);
+  r = await rest("/api/what-changed?act=DK&from=2022-01-01&to=2024-12-31&limit=5");
+  check("REST /api/what-changed, paged", r.articles && r.articles.length === 5 && r.next_offset === 5, r);
   h = await html("/kaip-buvo/?u=%3Cscript%3E");
   check("dated page: a bad path is 404, nothing echoed", h.status === 404 && !/<script>/.test(h.text.split("</header>")[1] || ""), h.status);
 } else {
   check("dated without the bucket: said so", Boolean(r.error) && /not enabled/.test(r.error), r);
+  check("what_changed and check_still_valid without the bucket: said so",
+    /not enabled/.test((await call("what_changed", { act: "DK", from: "2022-01-01" })).error || "")
+    && /not enabled/.test((await call("check_still_valid", { act: "DK", article: "58", date: "2022-01-01" })).error || ""));
   const h = await html("/kaip-buvo/?u=%2Fta%2F2016-23709%2Fstr%2F52%2F");
   check("dated page without the bucket: said so", h.status === 200 && /Ankstesnių šio straipsnio redakcijų/.test(h.text), h.text.slice(0, 300));
 }

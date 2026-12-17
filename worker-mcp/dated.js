@@ -18,7 +18,9 @@ export function parseArticlePath(u) {
 
 /** The period of `tl` in force on `date`, or null. */
 export function periodOn(tl, date) {
-  return (tl.periods || []).find((p) => p.from <= date && date <= p.to) || null;
+  // the last that covers it: versions can overlap (a later row starting inside a longer one), the later start wins, as in
+  // the agents' dated answers (articleOn)
+  return (tl.periods || []).filter((p) => p.from <= date && date <= p.to).pop() || null;
 }
 
 /** "Kas pakeista": this period against the one before, as stored by bin/export_history.py (word diff, escaped). */

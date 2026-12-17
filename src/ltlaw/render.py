@@ -1627,6 +1627,18 @@ class Site:
                 "silent": cur["silent_errors"]}
 
     REL_STUB = re.compile(r'<details class="rel" hidden (data-rel-act="[^"]*" data-rel-n="[^"]*")><summary>([^<]*)</summary><div></div></details>')
+    # what an article's references are for, shown on its page (D-075): only roles whose hand check reached ≥ 95%
+    # (private/research/ROLE-CHECK.md); (role, heading, what this article says of it, what the other says of this one)
+    PAGE_ROLES: tuple = ("deadline",)  # fresh hand check 12-17 (seed 777001): deadline 50/50; the rest 66–90%
+    ROLE_TEXT = {"exception": ("Išimtys", "išimtys nurodytos ten", "daro išimtį šiai nuostatai"),
+                 "applies": ("Taikoma kartu", "taikomos jo nuostatos", "taiko šią nuostatą"),
+                 "procedure": ("Tvarka", "tvarka nustatyta ten", "nustato tvarką pagal šią nuostatą"),
+                 "deadline": ("Terminai", "terminas nustatytas ten", "nurodo šios nuostatos terminą"),
+                 "requirements": ("Reikalavimai ir sąlygos", "reikalavimai nustatyti ten", "taiko šios nuostatos reikalavimus"),
+                 "definition": ("Sąvokos", "sąvoka apibrėžta ten", "vartoja čia apibrėžtą sąvoką"),
+                 "cases": ("Atvejai", "atvejai išvardyti ten", "remiasi čia išvardytais atvejais"),
+                 "basis": ("Pagrindas", "remiamasi juo", "remiasi šia nuostata"),
+                 "sanction": ("Atsakomybė", "atsakomybė nustatyta ten", "nustato atsakomybę pagal šią nuostatą")}
     REL_CAP = (("Priimti vadovaujantis šiuo straipsniu", 10), ("Mini kiti teisės aktai", 10), ("Mini reguliuotojo sprendimai", 5),
                ("Mini kiti šio akto straipsniai", 5))
 
@@ -1670,8 +1682,35 @@ class Site:
                 continue
             by = inc["by"]
             basis = lambda x: x.get("label") == "" and x.get("part") == "pagrindas"  # noqa: E731  adopted under it (its preamble)
+            checks = []  # "Ką dar patikrinti": the acts adopted under it, then the references whose role passed the hand check
+            impl = [x for x in by if basis(x)]
+            if impl:
+                li = "".join(f'<li><a href="{escape(x["url"])}">{escape(x["title"] if len(x["title"]) <= 160 else x["title"][:159].rsplit(" ", 1)[0] + " …")}</a></li>'
+                             for x in impl[:5])
+                more = f'<p class="aka">Rodoma 5 iš {len(impl)}; visi – žemiau.</p>' if len(impl) > 5 else ""
+                checks.append(f"<p><strong>Priimti vadovaujantis šiuo straipsniu</strong></p><ul>{li}</ul>{more}")
+            for role in self.PAGE_ROLES:
+                head, mine, theirs = self.ROLE_TEXT[role]
+                xs = [(x, mine) for x in inc.get("out", []) if x.get("role") == role] + \
+                     [(x, theirs) for x in by if x.get("role") == role and not basis(x)]
+                if xs:
+                    unit = lambda x: " p." if "/p/" in x["url"] else " str." if "/str/" in x["url"] else ""  # noqa: E731
+                    li = "".join(f'<li><a href="{escape(x["url"])}">{escape(" ".join(filter(None, [x.get("cite"), x.get("number") or x.get("label")])) + unit(x))}'
+                                 f'</a> – {w}</li>' for x, w in xs[:6])
+                    checks.append(f"<p><strong>{head}</strong></p><ul>{li}</ul>")
             groups = [[x for x in by if basis(x)], [x for x in by if x.get("act") and x["act"] != inc["act"] and not basis(x)],
                       [x for x in by if x.get("kind") == "decision"], [x for x in by if x.get("act") == inc["act"] and not basis(x)]]
+            # its own block above the collapsed list: open, so people see it, and never replaced by app.js's longer list
+            roles_shown = any(self.ROLE_TEXT[r][0] in c for r in self.PAGE_ROLES for c in checks)
+            chk = ('\n<div class="notes" id="patikrinti" style="margin-top:14px"><strong>Ką dar patikrinti</strong>' + "".join(checks) +
+                   ('<p class="aka">Nuorodų paskirtis nustatyta automatiškai pagal žodžius šalia nuorodos; tikrinkite patys.</p>'
+                    if roles_shown else "") + "</div>") if checks else ""
+            if chk:  # near the top, under the status strip: a fetcher that reads only the start of a long page still gets it
+                at = page.find("</div>", page.find('<div class="strip">'))
+                if '<div class="strip">' in page and at > 0:
+                    page = page[:at + 6] + chk + page[at + 6:]
+                    m = self.REL_STUB.search(page)
+                chk = ""
             body, cut = [], False
             for (title, cap), items in zip(self.REL_CAP, groups):
                 if not items:
@@ -1685,6 +1724,8 @@ class Site:
                 more = f'<p class="aka">Rodoma {cap} iš {len(items)}.</p>' if len(items) > cap else ""
                 body.append(f"<p><strong>{title} ({len(items)})</strong></p><ul>{li}</ul>{more}")
             if not body:
+                if checks:  # the block went in under the strip; the list below has nothing
+                    p.write_text(page)
                 continue
             body.append('<p class="aka">Pagal teisės aktų tekstuose esančias nuorodas į šiame puslapyje esančius aktus; '
                         "kitaip suformuluotų nuorodų sąraše nėra.</p>")
@@ -1798,11 +1839,14 @@ class Site:
                                 "concepts": "/api/v1/concepts.json (a concept graph, candidates: each defined term, the broader term its definition starts with, the articles using it)",
                                 "definitions_by_reference": "/api/v1/definitions_by_reference.json (sentences saying an act's terms are understood as defined in other acts, with those acts)"},
                  "agents": {"mcp": self.base + "/mcp", "transport": "Streamable HTTP, JSON-RPC 2.0, no key",
-                            "tools": ["search_law", "get_article", "get_articles", "related", "find_definition", "list_acts", "get_act_contents", "upcoming_changes"],
+                            "tools": ["search_law", "get_article", "get_articles", "related", "find_definition", "list_acts", "get_act_contents", "upcoming_changes",
+                                      "what_changed", "check_still_valid"],
                             "endpoints": "/api",
                             "rest": {"search": "/api/search?q=", "article": "/api/article?act=&article=[&part=][&date=YYYY-MM-DD]",
                                      "definition": "/api/definition?term=[&act=]", "acts": "/api/acts",
-                                     "contents": "/api/contents?act=", "upcoming": "/api/upcoming?days="}},
+                                     "contents": "/api/contents?act=", "upcoming": "/api/upcoming?days=",
+                                     "what_changed": "/api/what-changed?act=&from=YYYY-MM-DD[&to=][&article=]",
+                                     "still_valid": "/api/still-valid?act=&article=&date=YYYY-MM-DD[&part=]"}},
                  "validation": v,
                  "label_changes_next_30_days": sorted(
                      [u for u in self.upcoming if u["on"] <= (dt.date.fromisoformat(self.day) + dt.timedelta(days=30)).isoformat()],
@@ -1911,7 +1955,9 @@ class Site:
                 "day, since 2020, gaps said so; optional `find`: only the paragraphs and table rows with these words; a very long annex "
                 "comes in pieces, `offset`), get_articles (up to 20 references in one call: \"DK 52\", \"EEĮ 2 str. 15 d.\"), "
                 "related (what an article cites, and the articles of other acts and the regulator's decisions that cite it), "
-                "find_definition (where a term is defined, in every act), list_acts, get_act_contents, upcoming_changes",
+                "find_definition (where a term is defined, in every act), list_acts, get_act_contents, upcoming_changes, "
+                "what_changed (the articles of an act whose text differs between two dates since 2020, from the official "
+                "consolidations), check_still_valid (is an article's text on a past date the same as today's; if not, when it changed)",
                 f"- REST, with every endpoint and parameter: {self.base}/api · e.g. {self.base}/api/article?act=DK&n=52&part=2 · "
                 f"{self.base}/api/definition?term=vartotojas · {self.base}/api/search?q=DK+52 · "
                 f"{self.base}/api/articles?ref=DK+52&ref=EE%C4%AE+2+str.+15+d. · {self.base}/api/related?act=E%C4%AE&article=23",

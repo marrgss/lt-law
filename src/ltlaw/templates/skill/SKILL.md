@@ -16,6 +16,8 @@ The site mirrors the Seimas Chancellery's open data: the text of each article un
 | Read many at once (up to 20) | `get_articles` | `/api/articles?ref=…&ref=…` |
 | What an article cites, and what cites it (other acts, rules, regulator decisions) | `related` | `/api/related?act=…&article=…` |
 | Where a term is legally defined, in every act | `find_definition` | `/api/definition?term=…[&act=…]` |
+| What changed in an act (or one article) between two dates since 2020 | `what_changed` | `/api/what-changed?act=…&from=…[&to=…][&article=…]` |
+| Is the text an article had on a past date still today's? If not, when did it change? | `check_still_valid` | `/api/still-valid?act=…&article=…&date=…[&part=…]` |
 | The acts, an act's contents, coming changes | `list_acts`, `get_act_contents`, `upcoming_changes` | `/api/acts`, `/api/contents`, `/api/upcoming` |
 
 ## A research recipe
@@ -26,7 +28,7 @@ The site mirrors the Seimas Chancellery's open data: the text of each article un
 4. **Follow the references both ways.** `related` on the key articles: the acts adopted under them (`implementing_acts`: Government and ministers' rules whose preamble names the article as legal basis, often where the practical answer is), the law articles they rely on (`cites`), and the rules, other laws and energy regulator (VERT) decisions that apply them (`cited_by_*`). The lists hold references written with the act's name; one worded otherwise is not listed, so a search is still worth it. On an article's web page the same list is under "Kur šis straipsnis minimas" (other acts first).
 5. **Read around the article.** Most of what an expert adds is not linked from the text at all: the definitions article, and the articles next to it in the same chapter (on the tax laws' official commentaries, links reach under a third of the provisions the commentary cites). `get_act_contents` shows the chapter; read the neighbours whose titles fit the question.
 6. **Check every label before relying on a text.** "Galioja šiandien" = applies today; "Įsigalios D" = adopted, applies from D; "Gali būti pasenęs" = an amendment in force is not in this text yet; "Neaišku, ar galioja" = could not be established; "Neteko galios" = repealed. Anything but the first: say so and point to e-tar.lt. `label_valid_until` and `future` tell when the text changes.
-7. **Past situations:** `get_article(date=YYYY-MM-DD)` gives the official consolidation in force that day (since 2020).
+7. **Past situations:** `get_article(date=YYYY-MM-DD)` gives the official consolidation in force that day (since 2020). `check_still_valid` says whether the text a contract, decision or older answer relied on still reads the same today (`same`, `changed` with the days it changed, or `not_in_history`); `what_changed` lists every article of an act whose text differs between two dates. Both use only the Chancellery's consolidations: days the open data have none for are said so (`between`, `not_in_history`), never guessed.
 8. **Cite** as the site gives it (`cite`), with the article URL, and say the official text is on e-tar.lt.
 
 ## Good to know

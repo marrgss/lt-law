@@ -5,11 +5,13 @@
 // site is private. Sized for the Workers free plan (10 ms CPU per request): no file is parsed whole to answer.
 //
 //   POST /mcp                  MCP (Streamable HTTP, JSON responses): tools search_law, get_article, get_articles,
-//                              related, find_definition, list_acts, get_act_contents, upcoming_changes
+//                              related, find_definition, list_acts, get_act_contents, upcoming_changes,
+//                              what_changed, check_still_valid (and the Seimas votes' tools)
 //   GET  /api/search?q=…[&act=…][&limit=…]
 //   GET  /api/article?act=…&n=…
 //   GET  /api/articles?ref=…&ref=…   GET /api/related?act=…[&article=…][&part=…]
 //   GET  /api/acts             GET /api/upcoming[?days=…][&act=…]
+//   GET  /api/what-changed?act=…&from=…[&to=…][&article=…]   GET /api/still-valid?act=…&article=…&date=…[&part=…]
 //
 // Every answer carries the status day, the official-source notice and links to e-tar.lt: the text is unofficial.
 
@@ -160,6 +162,230 @@ async function articleOn(env, a, label, date, m) {
   };
 }
 
+// --- what changed between two dates; is a past text still today's (D-078) ----------------------------------------
+// From the same history: v1/<act>/changes.json (bin/export_history.py) holds every article's periods with an id of
+// their words (title, text, dated variants: equal ids = the same text), so a whole act is compared in one read; one
+// article adds its timeline (h/<label>.json: what changed, word by word) and its texts (a/<hash>.json).
+const FORMULA_MARK = " [formulė šaltinio tekste pateikta paveikslėliu – žr. e-tar.lt]";  // as render.FORMULA_MARK
+const dayShift = (d, n) => new Date(Date.parse(d + "T00:00:00Z") + n * 86400000).toISOString().slice(0, 10);
+const prettyLabel = (l) => l.replace(/-(\d+)/, (x, d) => [...d].map((c) => SUP[+c]).join(""));
+
+// A line as both the history and the pages have it: the pages show a flattened superscript as such ("31." → "3¹.",
+// "22-1." → "22¹.") and mark a formula given as a picture; neither is a change of the text.
+export function plainLine(t) {
+  return String(t || "").replace(FORMULA_MARK, "").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (c) => String(SUP.indexOf(c)))
+    .replace(/^(\d+(?:\.\d+)*)-(\d+)(?=[.)])/, "$1$2").replace(/\s+/g, " ").trim();
+}
+
+// One part's lines ("2", "d2", "3¹", "3-1"; a rule's sub-point "52.1", "3.2¹"): from the line numbered so up to the next
+// numbered line that is not under it; null if the text has no such part. A flattened superscript reads like another
+// number ("3.2¹." is "3.21." in the source texts, and KET 3 has a 3.21 too): the line right after its base's ("3.2.")
+// is 3.2¹, the one after "3.20." is 3.21.
+export function partLines(lines, part) {
+  const p = String(part).replace(/^#?[dp](?=\d)/, "").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (x) => "-" + [...x].map((c) => SUP.indexOf(c)).join(""));
+  const flat = p.replace(/-(\d+)/g, "$1");
+  const head = new RegExp("^" + flat.replace(/\./g, "\\.") + "\\.(\\s|$)"), num = /^(\d+(?:\.\d+)*)\.(?:\s|$)/;
+  const hits = lines.map((l, k) => (head.test(l) ? k : -1)).filter((k) => k >= 0);
+  if (!hits.length) return null;
+  const sup = p.match(/^(.*?)-(\d+)$/), last = p.match(/^(.*?)(\d+)$/);
+  const before = sup ? sup[1] : last && +last[2] > 1 ? last[1] + (+last[2] - 1) : null;  // the line it follows
+  const b = before ? lines.findIndex((l) => l.startsWith(before + ".") && num.test(l) && l.match(num)[1] === before) : -1;
+  const i = hits.find((k) => k > b) ?? hits[0];
+  let j = i + 1;
+  while (j < lines.length) {
+    const k = lines[j].match(num);
+    if (k && !k[1].startsWith(flat + ".")) break;
+    j++;
+  }
+  return lines.slice(i, j);
+}
+
+// the Register's notes in a text ("TAR pastaba. …", e.g. of a Constitutional Court ruling): not the law's words, so not
+// compared (as the change index's words in bin/export_history.py); a new one is listed
+const isNote = (l) => /^TAR pastaba\b/.test(l);
+const linesOf = (texts) => texts.map(plainLine);
+const textOn = (art, day) => {  // an article's lines on a day (its dated variant if it has one), as plainLine
+  const v = (art.variants || []).find((x) => (!x.from || x.from <= day) && (!x.to || day <= x.to));
+  return linesOf(v ? v.text : art.text);
+};
+const sameLines = (x, y) => Boolean(x && y) && x.length === y.length && x.every((l, i) => l === y[i]);
+const periodAt = (ps, d) => (ps || []).filter((p) => p[0] <= d && d <= p[1]).pop() || null;  // (the later start, as articleOn)
+// a period of one text; `to` null: it still applies today (later consolidations already published don't make its end certain)
+const periodOut = (p, today) => p && { from: p[0], to: p[1] >= today ? null : p[1], open_end: p[3] ? true : undefined };
+
+// why the history can't answer day d for the act (null: it can)
+function uncovered(c, d) {
+  const g = (c.gaps || []).find((x) => x.from <= d && d <= x.to);
+  if (g) return `no consolidation of the act in the open data for ${g.from} – ${g.to}`;
+  if (!c.covered_from || d < c.covered_from || d > c.covered_to) return `the history covers ${c.covered_from || "nothing"} – ${c.covered_to || ""}`;
+  return null;
+}
+const coverage = (c) => ({ from: c.covered_from, to: c.covered_to, gaps: c.gaps && c.gaps.length ? c.gaps : undefined });
+
+// When an article's text changed between two covered days: {on: D} (the new text applies from D) or, across days the
+// open data hold no consolidation for, {between: [D1, D2]} (on one of those days); also when it was added or removed.
+export function changeDays(ps, from, to, c) {
+  const at = (lastKnown, firstNew) => (dayShift(lastKnown, 1) === firstNew ? { on: firstNew } : { between: [dayShift(lastKnown, 1), firstNew] });
+  const gapAt = (d) => (c.gaps || []).find((x) => x.from <= d && d <= x.to);
+  const knownBefore = (d) => { const g = gapAt(dayShift(d, -1)); return g ? dayShift(g.from, -1) : dayShift(d, -1); };
+  const knownFrom = (d) => { const g = gapAt(d); return g ? dayShift(g.to, 1) : d; };
+  const within = ps.filter((p) => p[1] >= from && p[0] <= to), out = [];
+  if (!within.length) return out;
+  if (within[0][0] > from) out.push({ ...at(knownBefore(within[0][0]), within[0][0]), added: true });
+  for (let i = 1; i < within.length; i++) {
+    const [p, q] = [within[i - 1], within[i]];
+    if (knownFrom(dayShift(p[1], 1)) !== q[0]) {  // not there for a while, then back
+      out.push({ ...at(p[1], knownFrom(dayShift(p[1], 1))), removed: true }, { ...at(knownBefore(q[0]), q[0]), added: true });
+    } else if (p[2] !== q[2]) out.push(at(p[1], q[0]));
+  }
+  const last = within[within.length - 1];
+  if (last[1] < to) out.push({ ...at(last[1], knownFrom(dayShift(last[1], 1))), removed: true });
+  return out;
+}
+
+// the article's page today and its dated page (/kaip-buvo/, D-030)
+const pageOf = (a, l) => a.url + (a.unit === "punktas" ? "p/" : "str/") + l + "/";
+const datedOf = (a, url, d) => `${new URL(a.url).origin}/kaip-buvo/?u=${encodeURIComponent(new URL(url).pathname)}&data=${d}`;
+
+async function changeIndex(env, a) {  // the act's change index, or why there is none
+  const c = await r2json(env, `v1/${a.key}/changes.json`);
+  if (c) return { c };
+  const vs = await r2json(env, `v1/${a.key}/versions.json`);
+  return { error: vs ? `the change index of ${a.cite} is not in the history yet; get_article with \`date\` reads one article on a past date`
+                     : `the open data hold no official consolidation of ${a.cite} since 2020 (the history has none of this act); see the version list on e-tar.lt` };
+}
+
+const CHANGED_NOTE = "From the Seimas Chancellery's official consolidations in the open data (since 2020), never ours; title and text " +
+  "compared line by line. changed_on: the day the new text applies; `between`: the open data hold no consolidation for some of " +
+  "those days, the change applied on one of them. to: null: the text still applies today. open_end: the old table's last version, known to apply at least until `to`. " +
+  "Read the texts on the dated pages (from_page, to_page) or with get_article and `date`.";
+
+export async function whatChanged(env, { act, from, to, article, n, limit, offset }) {
+  article = article ?? n;
+  if (!act) return { error: "missing parameter `act` (key, abbreviation, TAR code or name; see list_acts)" };
+  const a = await findAct(env, act);
+  if (!a) return { error: `unknown act "${act}"; see list_acts` };
+  const m = await meta(env), today = m.status_day;
+  if (!from) return { error: "missing parameter `from`: the earlier date, YYYY-MM-DD (2020-01-01 or later)" };
+  const f = isoDate(from), t = to === undefined || to === null || to === "" ? today : isoDate(to);
+  if (!f) return { error: `"${from}" is not a date (YYYY-MM-DD)` };
+  if (!t) return { error: `"${to}" is not a date (YYYY-MM-DD)` };
+  if (f >= t) return { error: "`from` must be before `to`" };
+  if (t > today) return { error: `${t} is after today (${today}): the history holds texts in force up to today; adopted future wordings: get_article (future) and upcoming_changes` };
+  const label = article === undefined || article === null || article === "" ? null : articleLabel(article);
+  if (article && !label) return { error: `"${article}" is not an article or point number` };
+  if (label && label.startsWith("priedas-")) return { error: "past wordings of annexes are not kept (articles and points only)" };
+  if (!env.HISTORY) return { error: "dated answers are not enabled on this server yet" };
+  const [{ c, error }, idx] = await Promise.all([changeIndex(env, a), label ? null : getJSON(env, new URL(a.url).pathname + "articles.json")]);
+  if (error) return { error };
+  for (const d of [f, t]) {
+    const why = uncovered(c, d);
+    if (why) return { ...envelope(m), act: { key: a.key, cite: a.cite, name: a.name, official_url: a.official_url }, covered: coverage(c),
+                      error: `the open data hold no official consolidation of ${a.cite} for ${d} (${why}); see the version list on e-tar.lt` +
+                             (d === today && label ? "; to compare a past text with today's, use check_still_valid" : "") };
+  }
+  const actOut = { key: a.key, cite: a.cite, name: a.name, official_url: a.official_url };
+  const item = (l, ps, page, title, always = false) => {
+    const pf = periodAt(ps, f), pt = periodAt(ps, t);
+    if (!pf && !pt) return null;
+    const change = !pf ? "added" : !pt ? "removed" : pf[2] !== pt[2] ? "changed" : null;
+    return { label: l, number: prettyLabel(l) !== l ? prettyLabel(l) : undefined, title: title || undefined, change,
+             on_from: periodOut(pf, today), on_to: periodOut(pt, today),
+             changed_on: change || always ? changeDays(ps, f, t, c) : undefined,
+             from_page: pf ? datedOf(a, page, f) : undefined, to_page: pt && t !== today ? datedOf(a, page, t) : undefined, url: page };
+  };
+  if (label) {  // one article (a rule's sub-point: its point), with what changed word by word
+    let l = label, entry = c.articles.find((x) => x[0] === l);
+    if (!entry && l.includes(".") && a.unit === "punktas") { l = l.split(".")[0]; entry = c.articles.find((x) => x[0] === l); }
+    if (!entry) return { ...envelope(m), act: actOut, error: `${a.cite} has no ${a.unit} ${label} in the history (consolidations ${c.covered_from} – ${c.covered_to})` };
+    const h = (await r2json(env, `v1/${a.key}/h/${l}.json`)) || { periods: [] };
+    const x = item(l, entry[1], pageOf(a, l), (h.periods[h.periods.length - 1] || {}).title, true);
+    if (!x) return { ...envelope(m), act: actOut, error: `${a.cite} had no ${a.unit} ${label} on ${f} nor on ${t}` };
+    const words = (d) => { const p = h.periods.find((y) => y.from === d); return p && p.changes && p.changes.length ? p.changes : undefined; };
+    return { ...envelope(m), act: actOut, from: f, to: t, ...x, changed: Boolean(x.change),
+             changed_on: x.changed_on.length ? x.changed_on.map((w) => ({ ...w, changes: words(w.on || w.between[1]) })) : undefined,
+             note: CHANGED_NOTE + " changes: the words changed on that day (<del>, <ins>), as on the dated pages." };
+  }
+  const byLabel = new Map(((idx && idx.articles) || []).map((x) => [x.label, x]));
+  const all = c.articles.map(([l, ps]) => item(l, ps, (byLabel.get(l) || {}).url || pageOf(a, l), (byLabel.get(l) || {}).title)).filter((x) => x && x.change);
+  const off = Math.max(0, Number(offset) || 0), lim = Math.max(1, Math.min(Number(limit) || 100, 300));
+  const counts = { changed: 0, added: 0, removed: 0 };
+  for (const x of all) counts[x.change]++;
+  return { ...envelope(m), act: actOut, from: f, to: t, compared: c.articles.length, counts, total: all.length, offset: off,
+           next_offset: off + lim < all.length ? off + lim : undefined, articles: all.slice(off, off + lim),
+           note: CHANGED_NOTE + " An article whose text changed and changed back between the two dates is not listed." };
+}
+
+export async function checkStillValid(env, { act, article, n, part, date }) {
+  article = article ?? n;
+  if (!act) return { error: "missing parameter `act` (key, abbreviation, TAR code or name; see list_acts)" };
+  if (article === undefined || article === null || article === "") return { error: "missing parameter `article` (or `n`): an article or point number, e.g. \"52\"" };
+  const a = await findAct(env, act);
+  if (!a) return { error: `unknown act "${act}"; see list_acts` };
+  const label = articleLabel(article);
+  if (!label) return { error: `"${article}" is not an article or point number` };
+  if (label.startsWith("priedas-")) return { error: "past wordings of annexes are not kept (articles and points only)" };
+  const m = await meta(env), today = m.status_day;
+  if (!date) return { error: "missing parameter `date`: the day whose text to check, YYYY-MM-DD (2020-01-01 or later)" };
+  const d = isoDate(date);
+  if (!d) return { error: `"${date}" is not a date (YYYY-MM-DD)` };
+  if (d >= today) return { error: `${d} is not before today (${today}): today's text is get_article without \`date\`` };
+  if (!env.HISTORY) return { error: "dated answers are not enabled on this server yet" };
+  // a rule's sub-point ("52.1"): its point's history, compared on that sub-point
+  const sub = label.includes(".") && a.unit === "punktas" ? label.split(".")[0] : null;
+  const [{ c, error }, h1, h2, cur] = await Promise.all([changeIndex(env, a), r2json(env, `v1/${a.key}/h/${label}.json`),
+    sub ? r2json(env, `v1/${a.key}/h/${sub}.json`) : null, siteArticle(env, a, label).then((x) => x.art)]);
+  if (error) return { error };
+  const l = h1 || !sub ? label : sub, h = h1 || h2, want = part || (l !== label ? label : null);
+  const ps = (c.articles.find((x) => x[0] === l) || [])[1] || [];
+  const actOut = { key: a.key, cite: a.cite, name: a.name, official_url: a.official_url };
+  const page = cur ? cur.url : pageOf(a, l);
+  const anchor = want ? "#" + (a.unit === "punktas" ? "p" : "d") + String(want).replace(/^#?[dp](?=\d)/, "")
+    .replace(/(\d)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (x, k, s) => k + "-" + [...s].map((ch) => SUP.indexOf(ch)).join("")) : "";
+  const todayOut = cur ? { status: cur.status && cur.status.label, state: cur.status && cur.status.state, url: page + anchor }
+    : { in_text: false };
+  const base = { ...envelope(m), act: actOut, article: prettyLabel(l), label: l, part: want || undefined, date: d };
+  const why = uncovered(c, d), pd = periodAt(ps, d);
+  if (why || !pd || !h) return { ...base, answer: "not_in_history", today: todayOut, covered: coverage(c),
+    reason: why ? `the open data hold no official consolidation of ${a.cite} for ${d} (${why})`
+                : `${a.cite} had no ${a.unit} ${label} in the consolidation in force on ${d}`,
+    note: "Only the Seimas Chancellery's official consolidations since 2020 answer a past date; see the version list on e-tar.lt." };
+  const last = ps[ps.length - 1];
+  const hashOf = (p) => (h.periods.find((x) => x.from === p[0]) || {}).hash;
+  const [artD, artL] = await Promise.all([r2json(env, `v1/a/${hashOf(pd)}.json`),
+    last[2] !== pd[2] && c.covered_to < today && last[1] >= c.covered_to ? r2json(env, `v1/a/${hashOf(last)}.json`) : null]);
+  if (!artD) throw new Error(`history object for ${a.key} ${l} ${pd[0]} is missing`);
+  const pick = (lines) => { const law = lines && lines.filter((l) => !isNote(l)); return law && want ? partLines(law, want) : law; };
+  const thenAll = textOn(artD, d), nowAll = cur ? linesOf(cur.text.map((b) => b.text)) : [];
+  const thenLines = pick(thenAll), nowLines = cur ? pick(nowAll) : null;
+  const newNotes = nowAll.filter((l) => isNote(l) && !thenAll.includes(l));
+  if (want && !thenLines && !nowLines) return { error: `${a.cite} ${prettyLabel(l)} has no part "${want}" on ${d} nor today` };
+  const titleNow = cur ? plainLine(cur.title) : null;
+  const sameTitle = want || plainLine(artD.title) === titleNow;
+  const same = sameLines(thenLines, nowLines) && sameTitle;
+  // when it changed: the history's days, and after the history's last day, today's text against its last one
+  const changed_on = changeDays(ps, d, today < c.covered_to ? today : c.covered_to, c);
+  let mismatch = false;
+  if (c.covered_to < today && last[1] >= c.covered_to) {  // the history ends before today: its last text against today's
+    const lastLines = last[2] === pd[2] ? thenLines : pick(textOn(artL, last[1]));
+    const lastTitle = want || plainLine((last[2] === pd[2] ? artD : artL).title) === titleNow;
+    if (!(sameLines(lastLines, nowLines) && lastTitle)) changed_on.push({ between: [dayShift(last[1], 1), today], after_history: true });
+  } else if (last[1] >= today && last[2] === pd[2] && !same) mismatch = true;  // the history's text for today is the text of `date`
+  return { ...base, answer: same ? "same" : "changed",
+           then: { ...periodOut(pd, today), in_text: thenLines ? undefined : false, page: datedOf(a, page, d) },
+           today: { ...todayOut, in_text: nowLines ? undefined : false, new_notes: newNotes.length ? newNotes : undefined },
+           changed_on: changed_on.length ? changed_on : undefined,
+           history_until: c.covered_to < today ? c.covered_to : undefined,
+           caution: mismatch ? "the official consolidation in force today (in the history) has the text of `date`, this site's text today differs: check e-tar.lt"
+             : todayOut.state && todayOut.state !== "current"
+             ? `today's label is "${todayOut.status}", not "Galioja šiandien": the text compared as today's may not be the one in force; check e-tar.lt` : undefined,
+           note: "The text in force on `date` (the Seimas Chancellery's official consolidation then) compared line by line with today's " +
+                 "text on this site" + (want ? " (this part only)" : ", title included") + "; the pages' display of superscripts and formulas " +
+                 "ignored, and the Register's notes (\"TAR pastaba\": today.new_notes lists those added since). changed_on: when the article's text changed" + (want ? " (any part of it)" : "") + ": `on` the day the new text " +
+                 "applies; `between` a range of days without a consolidation in the open data (after_history: after the history's last " +
+                 "day, found by comparing with today's text)." };
+}
+
 // --- tools -------------------------------------------------------------------------------------------
 export async function getArticle(env, { act, article, n, part, date, find, offset }) {
   article = article ?? n;  // REST used `n`, MCP `article`: both everywhere
@@ -177,21 +403,24 @@ export async function getArticle(env, { act, article, n, part, date, find, offse
     if (d < m.status_day) return articleOn(env, a, label, d, m);
     // today or later: today's text, whose answer says what changes when (status, future)
   }
-  const tryLabel = async (l) => {
-    const chunk = await getJSON(env, `/api/v1/text/${a.key}/${fnv1a(l) % a.chunks}.json`);
-    return chunk && chunk[l] ? chunk[l] : null;
-  };
-  let art = await tryLabel(label);
-  let anchor = null;
-  if (!art && label.includes(".") && a.unit === "punktas") {  // a sub-point ("52.1"): its point's page, anchor p52.1
-    art = await tryLabel(label.split(".")[0]);
-    anchor = art ? "p" + label : null;
-  }
+  const { art, anchor } = await siteArticle(env, a, label);
   if (!art) return { error: isAnnex ? `${a.cite} has no annex ${label.slice(8)} on this site (see get_act_contents: annexes)`
                                     : `${a.cite} has no ${a.unit} ${label} in the current text`, act: a.key, url: a.url };
   const out = { act: { key: a.key, cite: a.cite, name: a.name, official_url: a.official_url }, ...art,
                 url: anchor ? art.url + "#" + anchor : art.url };
   return part ? onePart(out, String(part)) : pageOfText(out, find, offset);
+}
+
+// An article (or point) as the site has it today, whole; a sub-point ("52.1"): its point, with the anchor p52.1
+async function siteArticle(env, a, label) {
+  const tryLabel = async (l) => {
+    const chunk = await getJSON(env, `/api/v1/text/${a.key}/${fnv1a(l) % a.chunks}.json`);
+    return chunk && chunk[l] ? chunk[l] : null;
+  };
+  const art = await tryLabel(label);
+  if (art || !label.includes(".") || a.unit !== "punktas") return { art, anchor: null };
+  const point = await tryLabel(label.split(".")[0]);
+  return { art: point, anchor: point ? "p" + label : null };
 }
 
 // A long annex in pieces: CLP's annex VI is 1.4 million characters, too much for an agent's context in one answer. `find`:
@@ -741,7 +970,9 @@ export async function related(env, { act, article, n, part, limit }) {
     .sort((p, q) => ORDER.indexOf(p.x.role) - ORDER.indexOf(q.x.role));
   const check_next = tagged.slice(0, Math.min(limit, 15)).map(({ x, dir }) => ({
     role: x.role, dir, cite: x.cite, label: x.label || undefined, title: x.title || undefined, status: x.status, url: x.url,
-    confidence: x.role === "sanction" ? "low" : undefined }));
+    // fresh hand check 12-17 (50 each): deadline 100%, procedure/definition/cases 90%, requirements/sanction 78%,
+    // exception 72%, applies 68%, basis 66%
+    confidence: ["sanction", "applies", "basis", "exception", "requirements"].includes(x.role) ? "low" : undefined }));
   const roleCounts = {};
   for (const { x } of tagged) roleCounts[x.role] = (roleCounts[x.role] || 0) + 1;
   const obs = ((await getJSON(env, "/api/v1/observations.json", { keep: true })) || {})[a.key];
@@ -758,8 +989,8 @@ export async function related(env, { act, article, n, part, limit }) {
           "this site) is not listed. Use search_law for those. implementing_acts: acts adopted under this article (their " +
           "preamble names it as legal basis), the rules that say how it is applied. check_next/role: what a reference is for, read " +
           "by rule from the words around it (exception: \"išskyrus …\"; applies: \"taikomos … nuostatos\"; procedure: \"… nustatyta " +
-          "tvarka\"; deadline; requirements; definition; cases; basis: \"pagal\", \"vadovaujantis\"; sanction is often wrong: " +
-          "confidence low). Machine-read, ~90% right; the texts decide. observations: what our written rules found about the act " +
+          "tvarka\"; deadline; requirements; definition; cases; basis: \"pagal\", \"vadovaujantis\"; sanction, applies and " +
+          "basis are often wrong: confidence low). Machine-read: 66–100% right by role (hand check of 50 each; low confidence marked); the texts decide. observations: what our written rules found about the act " +
           "(R2: the legal basis it names is repealed), facts with evidence, not legal conclusions.",
   };
 }
@@ -1156,7 +1387,7 @@ const API_INDEX = {
   name: "Atviri teisės aktai API", unofficial: true, docs: "https://atviri-teises-aktai.lt/llms.txt",
   mcp: { url: "/mcp", transport: "Streamable HTTP, JSON-RPC 2.0, no key",
          tools: ["search_law", "get_article", "get_articles", "related", "find_definition", "list_acts", "get_act_contents", "upcoming_changes",
-                 "search_votes", "get_vote", "mp_votes"] },
+                 "what_changed", "check_still_valid", "search_votes", "get_vote", "mp_votes"] },
   rest: {
     "/api/search": "q (required), act, limit (≤30), read (0-5: the first results' texts too)",
     "/api/article": "act (key, abbreviation, TAR code or name), article (or n), part (optional: \"107\" or \"d107\"), date (optional YYYY-MM-DD), find (optional: only the paragraphs and table rows with these words), offset (a long text comes in pieces)",
@@ -1166,6 +1397,8 @@ const API_INDEX = {
     "/api/acts": "q (words of a name or common name), limit, offset; without them every act",
     "/api/contents": "act, offset, limit",
     "/api/upcoming": "days, act",
+    "/api/what-changed": "act (required), from (required, YYYY-MM-DD, 2020-01-01 or later), to (optional, default today), article (optional: one article, with the words changed), limit (≤300), offset: the articles whose text differs between the two dates, from the official consolidations",
+    "/api/still-valid": "act, article (or n), date (YYYY-MM-DD, before today), part (optional): is the text in force on that date the same as today's; if not, when it changed",
   },
   errors: "{ error } with HTTP 404 (no such act or article) or 400 (a bad request)",
   skill: "/skills/lithuanian-law-research/SKILL.md",
@@ -1276,6 +1509,31 @@ const TOOLS = [
       choice: { type: "string", description: "Optional: for, against or abstain" },
       term: { type: "integer" }, from: { type: "string" }, to: { type: "string" },
       limit: { type: "integer", default: 30, maximum: 200 } }, required: ["mp"] } },
+  { name: "what_changed", run: whatChanged,
+    description: "Which articles (or points) of an act have a different text on one date than on another, since 2020, from the " +
+      "Seimas Chancellery's official consolidations: each with its period on both dates, the day it changed (or the days it " +
+      "changed between, where the open data hold no consolidation), whether it was added or removed, and links to its text on " +
+      "each date and today. With `article`: that one article, with the words changed. Dates the open data hold no consolidation " +
+      "for are said so, never guessed.",
+    inputSchema: { type: "object", properties: {
+      act: { type: "string", description: "Act key, abbreviation, TAR code or name: \"DK\", \"PVMĮ\", \"KET\"" },
+      from: { type: "string", description: "The earlier date, YYYY-MM-DD (2020-01-01 or later)" },
+      to: { type: "string", description: "Optional: the later date, YYYY-MM-DD, at most today (default today)" },
+      article: { type: "string", description: "Optional: one article or point (\"58\", \"6.228¹\"): its periods and the words changed" },
+      limit: { type: "integer", default: 100, maximum: 300, description: "Articles per page, at most 300 (default 100)" },
+      offset: { type: "integer", default: 0, description: "Skip this many (from the answer's next_offset)" } },
+      required: ["act", "from"] } },
+  { name: "check_still_valid", run: checkStillValid,
+    description: "Is the text of an article (or one part) that applied on a past date the same as today's? Answers \"same\", " +
+      "\"changed\" (with when it changed) or \"not_in_history\" (the open data hold no official consolidation for that date: " +
+      "said so, never guessed), with the period of that text, today's status label and links to both texts. E.g. whether the " +
+      "rule a contract or decision relied on still reads the same.",
+    inputSchema: { type: "object", properties: {
+      act: { type: "string", description: "Act key, abbreviation, TAR code or name" },
+      article: { type: "string", description: "Article or point number: \"58\", \"21¹\", \"52.1\" (also accepted as `n`)" },
+      date: { type: "string", description: "The past date, YYYY-MM-DD (2020-01-01 or later, before today)" },
+      part: { type: "string", description: "Optional: only this part (\"2\" or \"d2\"; a rule's sub-point \"8.12\")" } },
+      required: ["act", "article", "date"] } },
   { name: "upcoming_changes", run: upcomingChanges,
     description: "Articles whose text or status changes in the next days (adopted amendments with a date).",
     inputSchema: { type: "object", properties: {
@@ -1378,8 +1636,11 @@ export default {
       if (url.pathname === "/api/acts") return rest(await listActs(env, { query: p.q ?? p.query, limit: p.limit, offset: p.offset }));
       if (url.pathname === "/api/contents") return rest(await getActContents(env, { act: p.act, offset: p.offset, limit: p.limit }));
       if (url.pathname === "/api/upcoming") return rest(await upcomingChanges(env, { days: p.days, act: p.act }));
+      if (url.pathname === "/api/what-changed") return rest(await whatChanged(env, { act: p.act, from: p.from, to: p.to, article: p.article ?? p.n, limit: p.limit, offset: p.offset }));
+      if (url.pathname === "/api/still-valid") return rest(await checkStillValid(env, { act: p.act, article: p.article ?? p.n, part: p.part, date: p.date }));
       if (env.ASSETS) return env.ASSETS.fetch(request);  // any other path: the site's own answer (its 404 page)
-      return json({ ...SERVER, mcp: "/mcp", rest: ["/api/search?q=", "/api/article?act=&n=", "/api/acts", "/api/contents?act=", "/api/upcoming"],
+      return json({ ...SERVER, mcp: "/mcp", rest: ["/api/search?q=", "/api/article?act=&n=", "/api/acts", "/api/contents?act=", "/api/upcoming",
+                                                    "/api/what-changed?act=&from=", "/api/still-valid?act=&article=&date="],
                     tools: TOOLS.map((t) => t.name), site: env.SITE_ORIGIN, unofficial: true });
     } catch (e) {
       return json({ error: `The site's data could not be read: ${e.message}` }, 502);

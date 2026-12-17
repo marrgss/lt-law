@@ -4,6 +4,8 @@ Only links whose target exists: the article (or point) is in the act, the part a
 superscript in the text ("211 straipsnio": 21¹ or 211?) is linked only when exactly one reading is an article of
 the act. The words are never changed, only wrapped in a link (D-002); everything else is escaped.
 Other acts in scope: "Lietuvos Respublikos darbo kodekso 52 straipsnio" → that act's article (class Others).
+A superscript the text itself shows ("šio Įstatymo 45¹ straipsnio", older texts' "5(1) straipsnio") names exactly that
+article (numbers.explicit); the open data shows few: it prints most as flattened digits ("42" for 4²).
 Lists and ranges of articles ("šio kodekso 52 ir 53 straipsniuose", "5–7 straipsnių") and of parts ("šio straipsnio
 1 ir 2 dalyse", "šio kodekso 52 straipsnio 2–4 dalyse"): each number is linked (a range by its two ends).
 """
@@ -14,20 +16,22 @@ import re
 from markupsafe import Markup, escape
 
 from . import citerole
-from .numbers import candidates, split_roman
+from .numbers import SUPERSCRIPT, candidates, explicit, split_roman
 
-PART = r"(\d+(?:-\d+)?) dal(?:is|ies|į|imi|yje)\b"
-POINT = r"(\d+(?:-\d+)?) punkt(?:as|o|ą|u|e)\b"
+_SUP = rf"(?:-\d+|[{SUPERSCRIPT}]+)"  # "21-1" (amending acts' titles), "21¹" (as the source prints it, rarely)
+_SUPX = rf"(?:-\d+|[{SUPERSCRIPT}]+|\(\d{{1,2}}\))"  # articles also "21(1)" (older texts)
+PART = rf"(\d+{_SUP}?) dal(?:is|ies|į|imi|yje)\b"
+POINT = rf"(\d+{_SUP}?) punkt(?:as|o|ą|u|e)\b"
 # "šio straipsnio 2 dalyje", "šio straipsnio 3 dalies 1 punkte"
 RE_HERE = re.compile(rf"\bšio straipsnio {PART}(?: {POINT})?", re.I)
 # "šio kodekso 52 straipsnio 2 dalyje", "šio Įstatymo 21-1 straipsnyje" (a flattened "211" is resolved below)
-RE_ACT = re.compile(rf"\bšio (?:kodekso|įstatymo|statuto|reglamento|direktyvos|sprendimo) (\d+(?:\.\d+)?(?:-\d+)?[a-z]{{0,2}}) straipsn(?:is|io|į|iu|yje)\b(?: {PART})?(?: {POINT})?", re.I)
+RE_ACT = re.compile(rf"\bšio (?:kodekso|įstatymo|statuto|reglamento|direktyvos|sprendimo) (\d+(?:\.\d+)?{_SUPX}?[a-z]{{0,2}}) straipsn(?:is|io|į|iu|yje)\b(?: {PART})?(?: {POINT})?", re.I)
 # lists and ranges: "šio kodekso 52 ir 53 straipsniuose", "šio įstatymo 5–7, 9 straipsnių" (each number is linked)
-_NUM = r"\d+(?:\.\d+)?(?:-\d+)?"
+_NUM = rf"\d+(?:\.\d+)?{_SUPX}?"
 RE_ACT_LIST = re.compile(rf"\bšio (?:kodekso|įstatymo|statuto|reglamento|direktyvos|sprendimo) ({_NUM}(?:(?:, | ir | bei |\s?–\s?){_NUM})+) "
                          r"straipsn(?:iai|ių|iams|ius|iais|iuose)\b", re.I)
 # lists of parts: "šio straipsnio 1 ir 2 dalyse", "… 52 straipsnio 2–4 dalių" (plural forms only)
-_PN = r"\d+(?:-\d+)?"
+_PN = rf"\d+{_SUP}?"
 _PLIST = rf"({_PN}(?:(?:, | ir | bei |\s?–\s?){_PN})+) dal(?:ys|ių|ims|is|imis|yse)\b"
 RE_HERE_LIST = re.compile(rf"\bšio straipsnio {_PLIST}", re.I)
 RE_PARTS_AFTER = re.compile(rf" {_PLIST}")
@@ -38,14 +42,17 @@ RE_EU_SELF = re.compile(rf"(?:(?<=\s)|^)(\d+[a-z]{{0,2}}) straipsn(?:is|io|į|iu
 OTHER_DOC = re.compile(r"(?i:reglament|direktyv|sprendim|sutart|veikim|konvencij|chartij|protokol|susitarim|kodeks|įstatym|"
                        r"nutarim|akt)\w*$|[)\d/]|^[A-ZĄČĘĖĮŠŲŪŽ]{2,}$")  # the last: an abbreviation ("SESV")
 # rules approved by a resolution (KET): "Taisyklių 66 punkte", "šių Taisyklių 3.21 papunktyje"
-RE_RULES = re.compile(r"\b(?:šių )?Taisyklių (\d+(?:-\d+)?(?:\.\d+(?:-\d+)?)*) (?:punkt|papunkt)\w*")
+RE_RULES = re.compile(rf"\b(?:šių )?Taisyklių (\d+{_SUP}?(?:\.\d+{_SUP}?)*) (?:punkt|papunkt)\w*")
 
 
 def resolve(token: str, labels) -> str | None:
-    """'52' -> '52'; a flattened '211' -> '21-1' only if exactly one reading is an article of the act."""
+    """'52' -> '52'; a flattened '211' -> '21-1' only if exactly one reading is an article of the act; a superscript
+    the text shows ('21-1', '21¹', '21(1)') -> exactly that article, if the act has it. A dotted number is read like
+    any other: CK's '2.101' is 2.101 or 2.10¹ (the CK approval law cites 2.10¹ so, e-tar 2026-12-17)."""
+    token = explicit(token)
+    if "-" in token:
+        return token if token in labels else None
     hits = {c.label() for c in candidates(split_roman(token)) if c.label() in labels}
-    if token in labels and ("-" in token or "." in token):
-        return token
     return hits.pop() if len(hits) == 1 else None
 
 
@@ -69,7 +76,7 @@ class Others:
         full = "|".join(re.escape(n) for n in names)
         bare = "|".join(re.escape(n[:1].upper() + n[1:]) for n in names)
         self.re = re.compile(r"(?:\b(?i:Lietuvos Respublikos) (?i:(" + full + r"))|(?<![Rr]espublikos )\b(" + bare + r"))"
-                             r"(?: \(?Nr\. [^\s)]+\)?)? (\d+(?:\.\d+)?(?:-\d+)?) straipsn(?:is|io|į|iu|yje)\b") if names else None
+                             rf"(?: \(?Nr\. [^\s)]+\)?)? (\d+(?:\.\d+)?{_SUPX}?) straipsn(?:is|io|į|iu|yje)\b") if names else None
 
     def find(self, text: str):
         if self.re_eu is not None:
@@ -102,8 +109,10 @@ class Linker:
         settled by the part and point it names, when exactly one reading has that point (PVMĮ: 43 references to
         "42 straipsnio 1 dalies 5 punkte" were left unlinked, 2026-12-16)."""
         lab = resolve(token, self.anchors)
-        if lab or not (part and point):
+        token = explicit(token)
+        if lab or not (part and point) or "-" in token:
             return lab
+        part, point = explicit(part), explicit(point)
         hits = {c.label() for c in candidates(split_roman(token))
                 if f"d{part}-p{point}" in self.anchors.get(c.label(), set())}
         return hits.pop() if len(hits) == 1 else None
@@ -111,6 +120,7 @@ class Linker:
     def _part(self, label: str, part: str | None, point: str | None) -> str:
         if not part:
             return ""
+        part, point = explicit(part), point and explicit(point)
         have = self.anchors.get(label, set())
         for a in ([f"d{part}-p{point}"] if point else []) + [f"d{part}"]:
             if a in have:
@@ -120,8 +130,8 @@ class Linker:
     def _part_list(self, label: str, m: re.Match, url: str) -> list[tuple[int, int, str]]:
         """Each part number of a list that has an anchor on `label`'s page (m.group(1) is the list)."""
         have = self.anchors.get(label, set())
-        return [(m.start(1) + n.start(), m.start(1) + n.end(), f"{url}#d{n.group(0)}")
-                for n in re.finditer(_PN, m.group(1)) if f"d{n.group(0)}" in have]
+        return [(m.start(1) + n.start(), m.start(1) + n.end(), f"{url}#d{explicit(n.group(0))}")
+                for n in re.finditer(_PN, m.group(1)) if f"d{explicit(n.group(0))}" in have]
 
     def html(self, text: str, here: str, anchor: str | None = None, record: bool = False) -> Markup:
         """`record`: the page's own text (not an older wording shown below it): its links go to `sink`."""
@@ -147,7 +157,7 @@ class Linker:
                         spans += self._part_list(lab, pl, url)
         else:
             for m in RE_RULES.finditer(text):
-                tok = m.group(1)
+                tok = explicit(m.group(1))
                 top = self.label(tok.split(".")[0])
                 if top:
                     sub = "#p" + tok if "." in tok and "p" + tok in self.anchors.get(top, set()) else ""

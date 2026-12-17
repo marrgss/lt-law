@@ -59,3 +59,10 @@ def test_heading_sentence_case():
     assert c("ĮGYVENDINAMI EUROPOS SĄJUNGOS TEISĖS AKTAI") == "Įgyvendinami Europos Sąjungos teisės aktai"
     assert c("BENDRosios NUOSTATos") == "Bendrosios nuostatos"
     assert c("Šengeno erdvės taisyklės") == "Šengeno erdvės taisyklės"  # normal titles untouched
+
+
+def test_explicit_superscript_forms():
+    from ltlaw.numbers import explicit
+    assert explicit("45¹") == "45-1" and explicit("64²²") == "64-22" and explicit("2.10¹") == "2.10-1"
+    assert explicit("30.8¹") == "30.8-1" and explicit("5(1)") == "5-1"
+    assert explicit("42") == "42" and explicit("21-1") == "21-1" and explicit("4a") == "4a"

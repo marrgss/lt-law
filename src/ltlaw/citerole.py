@@ -38,29 +38,53 @@ TAIL = re.compile(r"(?:(?:\s*(?:\d+(?:\.\d+)*\d*[¹²³⁴⁵⁶⁷⁸⁹⁰]*|[
 JOIN = re.compile(r"^(?:\s*(?:,|ir|bei|arba|ar|–|-)\s*|\s+)$")  # between the links of one reference ("18 straipsnio 1, 2 ir 4")
 
 W = r"[\wąčęėįšųūž]*"
-CUES = [  # (role, window, pattern): window = ("before", n) / ("after", n): the n characters on that side of the reference
-          # (in its clause); ("clause", None): anywhere in the clause; ("start", None): the whole text before it.
+# a cue word within 4 words after the reference, with no comma between ("⟦…⟧ nustatyta tvarka", not "⟦…⟧ nurodytus
+# dokumentus, kurių saugojimo terminas"): the word right after the reference says what it is for (hand check 2026-12-17,
+# private/research/ROLE-CHECK.md); the distance is where the cue word (the pattern's group) starts
+NEAR = r"^\W{0,3}(?:[^\s,;]+\s+){0,4}?"
+# liability, not "responsibility" (atsakomybė also means a duty: "atsakomybė už disbalansą", "tenka atsakomybė už tai, kad")
+NOTCIVIL = r"(?<!civilinės )(?<!civilinei )(?<!civilinę )(?<!civilinė )(?<!gamintojo )(?<!solidarią )(?<!solidarinę )(?<!solidarios )"
+LIABLE = (rf"(?:administracin|baudžiam|drausmin|materialin|turtin){W}\s+atsakomyb{W}|{NOTCIVIL}atsakomyb{W}\s+(?:pagal\b|už\s+"
+          rf"(?:\S+\s+){{0,3}}?(?:pažeidim|nusižengim|nusikal|veik))|atsakomybėn|atsakomybę\s+(?:lengvinanč|sunkinanč){W}|"
+          rf"\batsako\s+(?:už\s+(?:\S+\s+){{0,2}}?(?:žal|pažeidim|nusižengim)|pagal\s+(?:\S+\s+){{0,2}}?(?:įstatym|kodeks|teisės\s+akt))")
+ACT = r"(?:tik|šio|šių|to|tos|jo|jų|atitinkamai|Lietuvos|Respublikos|[^\s,;]*(?:įstatymo|kodekso|reglamento|direktyvos|taisyklių|aprašo|Įstatymo|Kodekso))"
+CUES = [  # (role, window, pattern). Windows:
+          #   ("before", n): the n characters before the reference (in its clause), searched in the whole text so that a
+          #     lookbehind sees the words before the window; ("after", n): the n characters after it;
+          #   ("clause", None): anywhere in the clause; ("start", None): the whole text before it;
+          #   ("span", None): a match that encloses the reference ("taikomos ⟦…⟧ nuostatos");
+          #   ("around", None): the clause with the reference written "⟦R⟧" (80 characters before, 60 after).
           # The cue nearest to the reference wins (a cue far away usually belongs to another reference); on a tie, the
-          # earlier line here. Tuned on a hand-labelled sample (bin/onto_review.py, scope/ontology/reviews/roles.jsonl).
-    ("exception", ("before", 90), re.compile(rf"išskyrus\b|išimt{W}|nepaisant\b|nukrypstant\s+nuo|nepažeidžiant|neatsižvelgiant\s+į|nedarant\s+poveikio", re.I)),
-    ("exception", ("clause", None), re.compile(rf"\bnetaikom{W}|\bnetaiko\b|\bnetaikant\b", re.I)),
-    ("definition", ("before", 60), re.compile(rf"apibrėžt{W}|sąvok{W}|suprantam{W}\s+taip|samprat{W}", re.I)),
-    ("definition", ("after", 40), re.compile(rf"apibrėžt{W}|sąvok{W}|samprat{W}", re.I)),
-    ("definition", ("start", None), re.compile(r"^\s*\d+(?:\.\d+)*[¹²³⁴⁵⁶⁷⁸⁹]*\.?\)?\s+[^–.;]{1,90}\s–\s*(?:kaip\s+apibrėžta\s*)?$")),
-    ("sanction", ("before", 60), re.compile(rf"(?<!civilinės )(?<!civilinei )(?<!civilinę )(?<!civilinė )(?<!gamintojo )(?<!solidarią )(?<!solidarinę )(?<!solidarios )\batsakomyb{W}|\bbaud{W}|sankcij{W}|nuobaud{W}|baudžiam{W}|\batsako\b", re.I)),
-    ("sanction", ("after", 50), re.compile(rf"(?<!civilinės )(?<!civilinei )(?<!civilinę )(?<!civilinė )(?<!gamintojo )(?<!solidarią )(?<!solidarinę )(?<!solidarios )\batsakomyb{W}|\bbaud{W}|sankcij{W}|nuobaud{W}|nusižengim{W}|pažeidim{W}", re.I)),
-    ("applies", ("clause", None), re.compile(rf"mutatis\s+mutandis|atitinkamai\s+taikom{W}|taikom{W}\s+(?:\S+\s+){{0,14}}?nuostat{W}|nuostat{W}\s+(?:\S+\s+){{0,3}}?taikom{W}", re.I)),
-    ("procedure", ("after", 90), re.compile(rf"\bnustatyt{W}\s+(?:\S+\s+){{0,2}}?(?:tvark(?!ym){W}|būd{W}|procedūr{W})|tvark{W}\s+ir\s+sąlyg{W}|\btvarka\b|procedūr{W}", re.I)),
-    ("deadline", ("after", 50), re.compile(rf"\btermin{W}", re.I)),
-    ("requirements", ("after", 60), re.compile(rf"reikalavim(?!u\b){W}|\bsąlyg{W}|kriterij{W}|pareig(?!ūn){W}", re.I)),
-    ("requirements", ("before", 40), re.compile(rf"atitik{W}|laikantis|laikydam{W}", re.I)),
-    ("cases", ("after", 60), re.compile(rf"\batvej{W}|aplinkyb{W}|pagrind(?!im){W}", re.I)),
+          # earlier line here. Tuned on hand-labelled samples (bin/onto_review.py, scope/ontology/reviews/roles.jsonl;
+          # private/research/role-check-2026-12-17.jsonl).
+    ("exception", ("before", 90), re.compile(rf"išskyrus\b|išimt(?!in){W}|nepaisant\b|nukrypstant\s+nuo|nepažeidžiant|neatsižvelgiant\s+į|nedarant\s+poveikio", re.I)),
+    ("exception", ("clause", None), re.compile(rf"\bnetaikom{W}|\bnetaiko\b|\bnetaikant\b|\bnėra\s+taikom{W}", re.I)),
+    ("definition", ("before", 60), re.compile(rf"(?<!gali )(?<!turi )(?<!išradimo )apibrėžt(?!{W}\s+vertim){W}(?:\s+[^\s,;]+){{0,4}}\s*$|kaip\s+(?:\S+\s+)?apibrėžt{W}|(?<![Šš]i )sąvok{W}|suprantam{W}\s+taip|samprat{W}", re.I)),
+    ("definition", ("after", 40), re.compile(rf"(?<!išradimo )apibrėžt(?!{W}\s+vertim){W}|sąvok{W}|samprat{W}", re.I)),
+    ("definition", ("start", None), re.compile(r"^\s*\d+(?:\.\d+)*[¹²³⁴⁵⁶⁷⁸⁹]*\.?\)?\s+[^–.;]{1,90}(?<!pagrindas)\s–\s*(?:kaip\s+apibrėžta\s*)?$")),
+    ("sanction", ("before", 60), re.compile(rf"{LIABLE}|\bbaud{W}|sankcij{W}|nuobaud{W}|baudžiam{W}", re.I)),
+    # "⟦…⟧ numatyto baudos sumokėjimo termino": the fine's deadline is what D is cited for
+    ("sanction", ("after", 50), re.compile(rf"{LIABLE}|\b(?:baud{W}|sankcij{W})\b(?!\s+(?:\S+\s+)?termin)|nuobaud{W}|nusižengim{W}|pažeidim{W}", re.I)),
+    ("applies", ("span", None), re.compile(rf"(?:(?<!nėra )\btaikom{W}|\btaikant|\btaikytin{W}|mutatis\s+mutandis)\s+(?:\S+\s+){{0,14}}?nuostat{W}", re.I)),
+    ("applies", ("around", None), re.compile(
+        rf"mutatis\s+mutandis(?:\s+\S+){{0,8}}?\s+⟦R⟧|⟦R⟧(?:\s+[^\s,;]+){{0,4}}?\s+mutatis\s+mutandis|"
+        rf"(?<!nėra )\b(?:taikom{W}|taikant|taikyti)(?:\s+{ACT})*\s+⟦R⟧\s*(?:nuostat|[,.;:]|$|ir\b|bei\b|arba\b)|"
+        rf"⟦R⟧\W{{0,3}}(?:[^\s,;]+\s+){{0,3}}?nuostat{W}(?:\s+[^\s,;]+){{0,3}}?\s+(?:taip\s+pat\s+)?\btaikom", re.I)),
+    ("procedure", ("after", 90), re.compile(rf"{NEAR}(tvark(?!y){W}|būd{W}|procedūr{W})|(tvark{W})\s+ir\s+sąlyg{W}", re.I)),
+    ("procedure", ("before", 40), re.compile(rf"(?:procedūr{W}|tvark{W})\s+pagal\s*$|apskaičiuo{W}\s+pagal\s*$", re.I)),
+    ("deadline", ("after", 50), re.compile(rf"{NEAR}(termin{W})\b(?!\s+[„\"])(?!\s+apibrėž)", re.I)),
+    ("requirements", ("after", 60), re.compile(rf"{NEAR}(reikalavim(?!u\b){W}|sąlyg{W}|kriterij{W}|\S*pareig(?!ūn){W})", re.I)),
+    ("requirements", ("before", 40), re.compile(rf"atitik{W}|laikantis|laikydam{W}|būtin{W}\s+pagal\s*$", re.I)),
+    ("cases", ("after", 60), re.compile(rf"{NEAR}(atvej{W}|aplinkyb{W}|pagrind(?:ą|u|o|ui|ai|ų|ams|ais|us|uose)\b)", re.I)),
+    ("cases", ("before", 40), re.compile(r"pagrind(?:as|ą|ai|us|ų)\s+pagal\s*$", re.I)),
+    ("definition", ("before", 40), re.compile(rf"laikom(?!asi){W}\s+\S+\s+pagal\s*$", re.I)),  # "laikomo pranešėju pagal ⟦…⟧"
     ("scope", ("after", 90), re.compile(rf"^\W{{0,3}}(?:\S+\s+){{0,3}}?(?:nurodyt|numatyt|minim|išvardyt|išvardint|apibūdint|nustatyt){W}", re.I)),
     ("scope", ("before", 25), re.compile(rf"(?:nurodyt|numatyt|išvardyt|nustatyt){W},?\s*(?:\S+\s*)?$|kaip\s+nurodyta\s*$", re.I)),
     ("basis", ("before", 35), re.compile(rf"vadovaujant{W}|vadovaudam{W}|vadovauja{W}|remiant{W}|remdam{W}|\bpagal\b|pagrindas\s+–", re.I)),
-    ("basis", ("after", 30), re.compile(rf"^\W{{0,3}}(?:\S+\s+){{0,4}}?(?:tikslais|pagrindu)\b", re.I)),
+    ("basis", ("after", 30), re.compile(rf"^\W{{0,3}}(?:\S+\s+){{0,4}}?pagrindu\b", re.I)),  # not "tikslais" (a purpose, not a basis)
     ("mention", ("before", 40), re.compile(rf"iš\s+dalies\s+pakeist{W}|pakeisti\b|perkeliam{W}", re.I)),
 ]
+PARTICIPLE = re.compile(r"^\W{0,3}(?:nurodyt|nustatyt|numatyt|išvardyt|išvardint)\w*\s", re.I)
 
 def text(html: str) -> str:
     return re.sub(r"\s+", " ", unescape(TAG.sub("", html)))
@@ -96,18 +120,24 @@ def role(plain: str, s: int, e: int) -> tuple[str, str]:
     m_end = END.search(plain, e)
     c1 = m_end.start() if m_end else len(plain)
     before, after = plain[c0:s], plain[e:c1]
+    around = before[-80:] + "⟦R⟧" + after[:60]
     best = None
     for rank, (r, (where, n), rx) in enumerate(CUES):
-        if where == "before":
-            w = before[-n:]
-            ms = list(rx.finditer(w))
-            d = min((len(w) - m.end() for m in ms), default=None)
-        elif where == "after":
-            w = after[:n]
-            ms = list(rx.finditer(w))
-            d = min((m.start() for m in ms), default=None)
+        if where == "before":  # the whole text from the window's start: lookbehinds ("civilinės atsakomybės") see before it
+            ms = list(rx.finditer(plain, max(c0, s - n), s))
+            d = min((s - m.end() for m in ms), default=None)
+        elif where == "after":  # where the cue word (the pattern's group, if any) starts
+            ms = list(rx.finditer(after[:n]))
+            d = min((min([m.start(g) for g in range(1, (m.lastindex or 0) + 1) if m.start(g) >= 0] or [m.start()])
+                     for m in ms), default=None)
         elif where == "start":
             ms = list(rx.finditer(before))
+            d = 0 if ms else None
+        elif where == "span":
+            ms = [m for m in rx.finditer(plain, c0, c1) if m.start() < s and m.end() > e]
+            d = 0 if ms else None
+        elif where == "around":
+            ms = list(rx.finditer(around))
             d = 0 if ms else None
         else:  # the whole clause: distance from the reference, on whichever side
             ms = list(rx.finditer(plain, c0, c1))
@@ -120,9 +150,17 @@ def role(plain: str, s: int, e: int) -> tuple[str, str]:
             d += 60  # "nurodytus/nustatytus" before a noun: the noun (reikalavimus, tvarka, atvejais …) says what for
         if d is not None and (best is None or (d, rank) < best[:2]):
             best = (d, rank, r, ms[0].group(0).lower())
-    if best:
-        return best[2], best[3]
-    return "mention", ""
+    if not best:
+        return "mention", ""
+    r, cue = best[2], best[3]
+    if r == "basis" and cue == "pagal" and PARTICIPLE.match(after):
+        return "scope", "pagal ⟦…⟧ nurodyt…"  # "pagal ⟦…⟧ nurodytus standartus": the noun after says what D is for
+    if r == "exception":
+        if re.search(r"išskyrus\b", before[-60:], re.I) and re.search(r"\bnetaikom", after, re.I):
+            return "applies", "išskyrus … netaikomi"  # "reikalavimai, išskyrus ⟦…⟧, netaikomi": those do apply
+        if cue.startswith("nepažeidžiant") and re.match(r"\W{0,3}(?:\S+\s+){0,2}?reikalavim", after, re.I):
+            return "requirements", "nepažeidžiant … reikalavimų"  # compliance with D, not "without prejudice to"
+    return r, cue
 
 
 def scan_page(html: str, base: str = ""):
