@@ -71,6 +71,12 @@ jobs:
           if [ "$live" = "$today" ]; then out false "today's site is live"; exit 0; fi
           age=$(( ($(date -u -d "$today" +%s) - $(date -u -d "$live" +%s)) / 86400 ))
           if [ "$age" -ge "$EVERY" ]; then out true "the live site is from $live, $age days ago"; exit 0; fi
+          # yesterday's build couldn't refresh its data (data.gov.lt down; 12-18: 26 new laws known, their acts "unknown"
+          # until their texts come): one more try the next night, not every night of a long outage (minutes)
+          checked=$(curl -fsS -m 30 --retry 2 "$SITE_URL/status.json" | jq -r '.data_checked // empty' 2>/dev/null || true)
+          if [ "$age" -eq 1 ] && [ -n "$checked" ] && [[ "$checked" < "$live" ]]; then
+            out true "the live build ($live) has data from $checked: trying again"; exit 0
+          fi
           due=$(curl -fsS -m 30 --retry 2 "$SITE_URL/api/v1/upcoming.json" \
                 | jq -r --arg a "$live" --arg b "$today" '[.label_changes_next_30_days[] | select(.on > $a and .on <= $b)] | length' 2>/dev/null || true)
           case "$due" in

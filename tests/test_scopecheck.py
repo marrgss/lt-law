@@ -131,9 +131,10 @@ def test_a_big_sitemap_becomes_an_index_of_parts():
 
 
 def test_every_rest_endpoint_reaches_the_worker():  # /api/related and /api/articles were documented and 404 until 2026-11-05
+    # (and /api/what-changed, /api/still-valid until 2026-12-18: the pattern skipped names with a hyphen)
     import re
     root = pathlib.Path(__file__).parents[1] / "worker-mcp"
-    served = set(re.findall(r'url\.pathname === "(/api/[a-z]+)"', (root / "index.js").read_text()))
+    served = set(re.findall(r'url\.pathname === "(/api/[a-z-]+)"', (root / "index.js").read_text()))
     first = re.search(r"run_worker_first = \[(.*?)\]", (root / "wrangler.site.toml").read_text()).group(1)
     assert served and not {p for p in served if f'"{p}"' not in first}
 

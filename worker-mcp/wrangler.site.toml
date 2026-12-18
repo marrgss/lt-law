@@ -16,7 +16,7 @@ directory = "../out/site"
 binding = "ASSETS"
 html_handling = "auto-trailing-slash"  # as Pages: /ta/x/str/52 -> /ta/x/str/52/
 not_found_handling = "404-page"        # 404.html
-run_worker_first = ["/mcp", "/api", "/api/", "/api/definition", "/api/search", "/api/article", "/api/acts", "/api/contents", "/api/upcoming", "/api/related", "/api/articles", "/kaip-buvo", "/kaip-buvo/*"]
+run_worker_first = ["/mcp", "/api", "/api/", "/api/definition", "/api/search", "/api/article", "/api/acts", "/api/contents", "/api/upcoming", "/api/related", "/api/articles", "/api/what-changed", "/api/still-valid", "/kaip-buvo", "/kaip-buvo/*"]
 
 [limits]
 cpu_ms = 50
