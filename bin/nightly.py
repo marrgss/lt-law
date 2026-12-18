@@ -422,8 +422,10 @@ def main() -> None:
                 h = h2
             # a point can be one table row; a repealed article has no text, labelled "repealed", or under its own
             # heading "Neteko galios" when the stored version is a past one (CVVTV2Į 5 in a text to 2026-05-31: "may be
-            # outdated", as every article of that version; the gate stopped on it 2026-11-11)
-            if not re.search(r'class="law[^"]*">\s*(?:<p|<div class="tbl")|data-state="repealed"|<h1>[^<]*\bNeteko galios nuo \d{4}-\d\d-\d\d\s*<', h):
+            # outdated", as every article of that version; the gate stopped on it 2026-11-11), or when the act is
+            # "unknown" because an amendment isn't in the text yet; the heading may end with a full stop (PPATĮ 12¹–12³
+            # "Neteko galios nuo 2016-08-01.", the act's new wording from 2026-12-16 not fetched: stopped the 12-18 build)
+            if not re.search(r'class="law[^"]*">\s*(?:<p|<div class="tbl")|data-state="repealed"|<h1>[^<]*\bNeteko galios nuo \d{4}-\d\d-\d\d\.?\s*<', h):
                 bad.append(str(p))
             if re.search(r'(?:nuo|redakcija) None\b|data-rel-n=""', h):
                 leftovers.append(str(p))  # a value missing from a sentence ("redakcija nuo None" on 8,000 pages until 2026-11-05)
