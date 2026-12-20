@@ -10,10 +10,13 @@ const pretty = (l) => l.replace(/-(\d+)/, (x, d) => [...d].map((c) => SUP[+c]).j
 const shift = (d, n) => new Date(Date.parse(d + "T00:00:00Z") + n * 86400000).toISOString().slice(0, 10);
 const nextDay = (d) => shift(d, 1);
 
-/** "/ta/<tar>[/<doc>]/(str|p)/<label>/" -> [act path, label], or null. */
+/** "/ta/<tar>[/<doc>]/(str|p)/<label>/" -> [act path, label, str|p], or null. Decoded: 30 orders' codes hold "Į" (all their
+ *  dated links answered 404 until 2026-12-20), and a link may come escaped or not. */
 export function parseArticlePath(u) {
-  const m = String(u || "").replace(/^https?:\/\/[^/]+/, "").match(/^(\/ta\/[A-Za-z0-9._\-]+(?:\/[a-z0-9\-]+)?\/)(str|p)\/([0-9A-Za-z.\-]+)\/$/);
-  return m ? [m[1], m[3]] : null;
+  let s = String(u || "").replace(/^https?:\/\/[^/]+/, "");
+  try { s = decodeURIComponent(s); } catch { return null; }
+  const m = s.match(/^(\/ta\/[0-9A-Za-z._\-Ą-ž]+(?:\/[a-z0-9\-]+)?\/)(str|p)\/([0-9A-Za-z.\-]+)\/$/);
+  return m ? [m[1], m[3], m[2]] : null;
 }
 
 /** The period of `tl` in force on `date`, or null. */
@@ -72,7 +75,7 @@ export async function datedPage(env, url, site) {
   const u = url.searchParams.get("u") || "", parsed = parseArticlePath(u);
   const m = await site.meta(), today = m.status_day;
   const all = await site.acts();
-  const a = parsed && all.find((x) => new URL(x.url).pathname === parsed[0]);
+  const a = parsed && all.find((x) => decodeURIComponent(new URL(x.url).pathname) === parsed[0]);
   if (!a) return html(404, page(shell, "Nerasta – Atviri teisės aktai",
     `<h1>Nerasta</h1><p>Nurodykite straipsnio puslapį, pvz. <a href="/kaip-buvo/?u=%2Fta%2F2016-23709%2Fstr%2F52%2F">DK 52 straipsnio redakcijos</a>.</p>`));
   const [path0, label] = parsed, path = u.replace(/^https?:\/\/[^/]+/, "");  // the article page (validated above)

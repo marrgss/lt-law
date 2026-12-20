@@ -1434,3 +1434,46 @@ or revert the merge.
 - **Way back:** public `DEPLOY=false`, enable the private nightly, copy the newest state asset back
   (`bin/state_asset.py copy --from marrgss/lt-law --repo marrgss/atviri-teises-aktai`).
 - **Cost:** none (public Actions minutes and storage are free).
+
+## D-080 (2026-12-20): A labelled, audited explanation block may carry model-written prose (amends D-007)
+- **Why:** D-007 kept model-written text off the pages because of liability and the quality of model output in
+  Lithuanian legal language. Both still hold for the law text, but the site's readers now are mostly AI assistants
+  that fetch one or two pages and write their own explanation each time, often missing an exception, a defined term
+  or a later change. An explanation written once from everything the page already holds, checked and labelled, is
+  read thousands of times. Sentences built from computed facts (dates, terms used, references, counts) are not
+  model-written at all and were never restricted: they are fixed wording filled in from the data (D-007 already
+  allows that).
+- **So:**
+  - The official text is never changed or mixed with anything (D-002). Model-written prose may appear only in a
+    separate block below it, with a visible "DI / AI – sugeneruota" label at the top of the block (not hover-only;
+    EU AI Act Art. 50(4)), a line naming how and when it was written, which version of the article it explains and
+    its review status, and the same flags in the page's JSON and MCP answers.
+  - It is written only from what that page holds (the text, its computed facts, the rulings and findings the
+    page lists); every sentence links to its basis; links and rulings are chosen by the computed layer, not by the
+    model.
+  - Accuracy is measured per claim on a random, blind sample. A block is marked "neįvertinta" until its batch
+    passes: 149 claims with no error, or 313 with at most 2 (a one-sided 95% bound of at least 98% correct).
+    Method and audit numbers are published on a "Kaip tai padaryta" page; anyone can report an error without an
+    account.
+  - Never for articles that are flagged, repealed or not yet in force; no individual advice; no party names; no
+    judgement that a ruling is "outdated" (the site states dates, D-010); a rewritten block gets a new date and
+    stays labelled, never replaced silently.
+  - The pilot is a small batch of Labour Code articles, measured before anything wider.
+- **Cost:** none for the pilot. Writing Lithuanian blocks at scale needs a hosted model: decided separately, with
+  its own cost approval.
+
+## D-081 (2026-12-20): Others' open findings are shown, with attribution and our own check
+- **Why:** in December 2026 several open projects started publishing defects found in Lithuanian law (broken
+  references, references to repealed provisions, conflicting definitions) with their code, data, method and error
+  rates. Where they are announced (a social-media post) is not the source; the repository is, and it can be checked
+  like any open data.
+- **So:**
+  - A finding is admitted when its project has an open licence that allows reuse, public code and data, a stated
+    method and limits, and results that can be checked against our data. The licence's attribution is kept.
+  - Findings appear in a "Kiti šaltiniai" block on the article page and in its JSON/MCP answers: the project's name
+    and link, its own confidence tier, the date we read it, and our check: "patikrinta mūsų duomenimis" (we derived
+    it again), "sutampa su kitu šaltiniu" (another project found the same) or "nepatikrinta".
+  - Defect classes we can compute ourselves (references to repealed or missing provisions, impossible dates) we also
+    compute every night (D-075's observations), so the block does not depend on others staying online.
+  - Projects without a licence are linked, not copied. Nothing is installed or run from them.
+- **Cost:** none.

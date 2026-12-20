@@ -1427,7 +1427,7 @@ const TOOLS = [
   { name: "get_article", run: getArticle,
     description: "The text of one article (or point) as published by the Seimas Chancellery, unchanged, with its status today " +
       "(Galioja šiandien / Įsigalios D / Gali būti pasenęs / Neaišku, ar galioja / Neteko galios), until when that label is " +
-      "certain, amending acts, the future wording if adopted, defined terms used, a citation line and the official e-tar.lt link.",
+      "certain, amending acts, the future wording if adopted, defined terms used (each with its definition as the act words it), a citation line and the official e-tar.lt link.",
     inputSchema: { type: "object", properties: {
       act: { type: "string", description: "Act key, abbreviation, TAR code or name: \"DK\", \"CK\", \"KET\", \"2016-23709\", \"darbo kodeksas\"" },
       article: { type: "string", description: "Article or point number: \"52\", \"21¹\" or \"21-1\", \"6.228-1\", \"3.2\" (also accepted as `n`); an annex: \"6 priedas\", \"V priedas\" (whether an annex is in force today is not checked: its status says so)" },

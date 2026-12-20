@@ -21,6 +21,7 @@ import pathlib
 import re
 from dataclasses import dataclass
 from types import SimpleNamespace
+from urllib.parse import quote
 
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -338,7 +339,16 @@ def fit_alias(alias: str) -> str:
         alias = f"{cut}-{hashlib.sha1(alias.encode()).hexdigest()[:6]}"
     return alias
 
+URL_SAFE = ":/?#[]@!$&'()*+,;=%~"  # urllib.parse.quote keeps these: only non-ASCII and spaces get escaped
 SITEMAP_URLS = 45000  # the protocol's limit is 50,000 a file (64,799 in one until 2026-11-04)
+
+
+def _clip(text: str, n: int) -> str:
+    """At most about n characters, cut at a word, "…" when cut (a quote's start: the link leads to the whole)."""
+    text = (text or "").strip()
+    if len(text) <= n:
+        return text
+    return text[:n].rsplit(" ", 1)[0].rstrip(",;:–- ") + " …"
 
 
 def sitemap_files(urls: list[tuple[str, str]], base: str, day: str, limit: int = SITEMAP_URLS) -> list[tuple[str, str]]:
@@ -346,7 +356,9 @@ def sitemap_files(urls: list[tuple[str, str]], base: str, day: str, limit: int =
     (robots.txt names sitemap.xml either way)."""
     head = '<?xml version="1.0" encoding="UTF-8"?>\n<%s xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     def urlset(part):
-        return head % "urlset" + "".join(f"<url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in part) + "</urlset>\n"
+        # the protocol wants URLs escaped (RFC 3986): 30 orders' codes hold "Į", and some crawlers cut a raw one off
+        return head % "urlset" + "".join(f"<url><loc>{quote(u, safe=URL_SAFE)}</loc><lastmod>{d}</lastmod></url>\n"
+                                         for u, d in part) + "</urlset>\n"
     if len(urls) <= limit:
         return [("sitemap.xml", urlset(urls))]
     parts = [urls[i:i + limit] for i in range(0, len(urls), limit)]
@@ -1067,7 +1079,7 @@ class Site:
         art_json: list[dict] = []
         from .ledger import fingerprint
         led = self.ledger_today[info.abbr] = {}
-        # defined terms ("Pagrindinės … sąvokos"): listed below each article that uses them (definitions.py)
+        # defined terms (a law's "Pagrindinės … sąvokos", a rule's definitions point): with their definition below each article that uses them (definitions.py)
         finder = definitions.Finder(definitions.terms_of(arts), {a.label: _plain(a) for a in arts})
         act_key = act_key_of(scope_act)  # = alias below
         assert act_key == api_key(act_alias(scope_act.get("slug"), info.name, info.abbr, info.tag))
@@ -1146,7 +1158,8 @@ class Site:
                 self.upcoming.append({"url": self.base + url[a.label], "act": info.abbr, "article": a.num.pretty(),
                                       "on": changes_on, "state_now": shown_state})
             eu_here = [{"short": r.short, "url": self.eu_on_site.get(r.celex, r.url), "celex": r.celex} for r in eu.mentioned(shown)]
-            terms_here = [{"term": t.term, "url": self.base + url[t.label] + "#" + t.anchor}
+            terms_here = [{"term": t.term, "url": self.base + url[t.label] + "#" + t.anchor, "definition": t.definition,
+                           "short": _clip(t.definition, 280)}
                           for t in finder.found(a.label, _plain(shown)) if t.label in url]
             # sentences that say where this act's terms are defined (feedback P10): on the block, in the index, on the page
             by_ref = {}
@@ -1190,7 +1203,8 @@ class Site:
                            "changed_parts": _changed_parts(shown.blocks, stored_shown.blocks)} if future else None,
                 "other_versions": [{"valid_from": v.valid_from, "valid_to": v.valid_to, "blocks": [b.text for b in v.blocks]}
                                    for v in others],
-                "eu_mentioned": eu_here, "defined_terms": terms_here})
+                "eu_mentioned": eu_here,
+                "defined_terms": [{k: v for k, v in t.items() if k != "short"} for t in terms_here]})
             cite = f"{info.cite} {unit_name(u, a.num.pretty(), shown.title)} ({info.full_title}, {ver})."
             art_json[-1]["cite"] = cite
             self.search_items.append([self.act_index, a.label, list_title(shown), self.base + url[a.label], a.num.pretty(), label])

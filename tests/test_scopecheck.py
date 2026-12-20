@@ -130,6 +130,12 @@ def test_a_big_sitemap_becomes_an_index_of_parts():
     assert files["sitemap-3.xml"].count("<url>") == 1 and "<loc>https://x/p4/</loc><lastmod>2026-11-04</lastmod>" in files["sitemap-3.xml"]
 
 
+def test_sitemap_urls_are_escaped():  # 30 orders' codes hold "Į"; crawlers cut a raw one off (/ta/1052080ISAK00 404s)
+    from ltlaw.render import sitemap_files
+    [(_, x)] = sitemap_files([("https://x/ta/1052080ISAK00ĮV-149/p/1/", "2026-12-20")], "https://x", "2026-12-20")
+    assert "<loc>https://x/ta/1052080ISAK00%C4%AEV-149/p/1/</loc>" in x
+
+
 def test_every_rest_endpoint_reaches_the_worker():  # /api/related and /api/articles were documented and 404 until 2026-11-05
     # (and /api/what-changed, /api/still-valid until 2026-12-18: the pattern skipped names with a hyphen)
     import re

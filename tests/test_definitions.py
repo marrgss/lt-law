@@ -164,3 +164,18 @@ def test_an_acts_own_purpose_is_not_a_term():
     assert definitions_in(NS(title="Įstatymo paskirtis", blocks=[blk("1. Šio įstatymo paskirtis – nustatyti …")])) == []
     [d] = definitions_in(NS(title="Statinio paskirtis", blocks=[blk("1. Statinio paskirtis – statinio naudojimas …")]))
     assert d["term"] == "Statinio paskirtis" and d["kind"] == "title"
+
+
+def test_a_rules_definitions_point_gives_terms_with_their_meaning():  # 7,281 rules' definitions reached no page (12-20)
+    from types import SimpleNamespace as NS
+    blk = lambda t, a=None, k="point": NS(text=t, anchor=a, kind=k)  # noqa: E731
+    pts = [NS(label="2", title="", blocks=[blk("2. Apraše vartojamos sąvokos:", "p2"),
+                                           blk("2.1. Deklaruotas plotas – plotas, nurodytas paraiškoje.", "p2-1", "sub"),
+                                           blk("2.2. Paramos gavėjas (toliau – gavėjas) – pareiškėjas, kuriam skirta parama.", "p2-2", "sub")]),
+           NS(label="3", title="", blocks=[blk("3. Paramos gavėjui išmokama už deklaruotą plotą.", "p3")])]
+    ts = terms_of(pts)
+    assert [(t.term, t.anchor, t.definition) for t in ts] == [
+        ("Deklaruotas plotas", "p2-1", "plotas, nurodytas paraiškoje."),
+        ("Paramos gavėjas", "p2-2", "pareiškėjas, kuriam skirta parama."), ("gavėjas", "p2-2", "pareiškėjas, kuriam skirta parama.")]
+    f = Finder(ts, {p.label: " ".join(b.text for b in p.blocks) for p in pts})
+    assert [t.term for t in f.found("3", pts[1].blocks[0].text)] == ["Paramos gavėjas", "Deklaruotas plotas"]

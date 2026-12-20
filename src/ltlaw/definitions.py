@@ -1,7 +1,9 @@
-"""Defined terms (ROADMAP Features 5): the act's "Pagrindinės … sąvokos" article(s), and on every other article page
-the defined terms found in its text, linked to their definition ("Apmokestinamasis asmuo" → /str/2/#d2).
+"""Defined terms (ROADMAP Features 5): the act's "Pagrindinės … sąvokos" article(s) or a rule's definitions point
+("3. Apraše vartojamos sąvokos: 3.1. …"), and on every other article page the defined terms found in its text, with
+their definition and a link to it ("Apmokestinamasis asmuo" → /str/2/#d2). Rules' points joined 2026-12-20: 7,281
+definitions were in the index but on no page that uses them.
 
-A definition is a part "N. Term (toliau – short) – meaning". A term is found in a text when its words occur in that
+A definition is a part "N. Term (toliau – short) – meaning" (definitions_in). A term is found in a text when its words occur in that
 order, consecutive, each inflected: two words match if they share all but the last 3 letters of the longer (a one-word
 term) or 4 (a word of a longer term), and at least 4 ("darbdavys" / "darbdavio", "apmokestinamasis asmuo" /
 "apmokestinamojo asmens"; not "draudėjas" / "draudikas", "statinys" / "statyba"); "asmuo" / "asmens" by name. Words
@@ -17,8 +19,6 @@ from dataclasses import dataclass
 from .fulltext import FOLD
 
 RE_DEFS_TITLE = re.compile(r"(?:^|\s)sąvokos$|sąvokų (?:apibrėžtys|apibrėžimai)$|^(?:terminų )?apibrėžtys$", re.I)  # EU acts: "Apibrėžtys" (D-037)
-RE_DEF = re.compile(r"^\d+(?:-\d+)?\.\s*(?P<term>[^–()„“]{2,120}?)\s*(?:\((?:toliau|toliau vadinama\w*)\s*[–-]\s*"
-                    r"(?P<short>[^)]{2,80})\))?\s+[–-]\s+\S")
 MAX_SHOWN = 15
 
 
@@ -28,6 +28,7 @@ class Term:
     label: str         # the definitions article ("2")
     anchor: str        # its part ("d2")
     stems: tuple       # the term's words in order (folded)
+    definition: str = ""  # the meaning, as the definition writes it (after the dash)
 
 
 def _word(w: str) -> str:
@@ -56,19 +57,17 @@ def same(a: str, b: str, slack: int = 3) -> bool:
 
 
 def terms_of(articles) -> list[Term]:
-    """Every defined term of an act (from its definitions articles), in the order defined."""
+    """Every defined term of an act (its definitions articles or points, definitions_in; not the "title" candidates), in
+    the order defined; an alias ("toliau – …") is a term of its own with the same definition."""
     out = []
     for a in articles:
-        if not (a.title and RE_DEFS_TITLE.search(a.title.strip().rstrip("."))):
-            continue
-        for b in a.blocks:
-            if b.kind != "part" or not b.anchor or not (m := RE_DEF.match(b.text)):
+        for d in definitions_in(a):
+            if d["kind"] != "definition" or not d["anchor"]:
                 continue
-            for t in (m.group("term"), m.group("short")):
-                t = (t or "").strip(" ,„“\"")
-                s = tuple(_seq(t))
+            for t in (d["term"], d["alias"]):
+                s = tuple(_seq(t or ""))
                 if s:
-                    out.append(Term(t, a.label, b.anchor, s))
+                    out.append(Term(t, a.label, d["anchor"], s, d["definition"]))
     return out
 
 

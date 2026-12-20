@@ -73,7 +73,10 @@ Tikrinkite <a href="{{ act.etar_url }}">{{ act.official_site }} ↗</a>.</div>
 <div class="notes" style="margin-top:14px">Šiame tekste nurodyta sąvokas suprasti taip, kaip jos apibrėžtos šiuose aktuose: {% for r in refs_here %}<a href="{{ r.url }}">{{ r.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</div>
 {% endif %}
 {% if defined_terms %}
-<div class="notes" style="margin-top:14px">Šiame {{ act.u.loc }} rastos apibrėžtos sąvokos: {% for t in defined_terms %}<a href="{{ t.url }}">{{ t.term }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</div>
+<section class="terms" id="savokos"><h2>Sąvokos, vartojamos šiame {{ act.u.loc }}</h2>
+<p class="aka">Kaip jas apibrėžia šis teisės aktas (citata iš apibrėžimo; rastos pagal žodžių kamienus, todėl kitaip parašyta sąvoka gali būti praleista).</p>
+<dl>{% for t in defined_terms %}<dt><a href="{{ t.url }}">{{ t.term }}</a></dt><dd>{{ t.short }}</dd>{% endfor %}</dl>
+</section>
 {% endif %}
 {% if eu_mentioned or eu_count %}
 <div class="notes" style="margin-top:14px">
