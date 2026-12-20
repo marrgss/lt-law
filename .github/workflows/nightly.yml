@@ -283,8 +283,9 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
-            echo "::error::secret CLOUDFLARE_PAGES_TOKEN is missing (a Cloudflare token with Pages Edit only; docs/OPERATIONS.md)"
-            exit 1
+            # the public repository has no Pages token: the site (> 20,000 files) no longer fits Pages anyway
+            echo "no CLOUDFLARE_PAGES_TOKEN: Pages copy skipped"
+            exit 0
           fi
           export CLOUDFLARE_API_TOKEN=$(printf %s "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]')
           npm ci --prefix deploy --no-audit --no-fund
