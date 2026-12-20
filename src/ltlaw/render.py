@@ -36,7 +36,7 @@ from .today import _suvestine_valid_on, _with_header, find_today, find_today_onl
 from .validate import dropped_lines
 from .xref import Linker, Others
 from . import eurlex
-from . import api, definitions, feeds, fulltext, seimas
+from . import api, definitions, feeds, fulltext, seimas, thirdparty
 from .parse import Act, Article, Block, Note, parse
 from . import source
 
@@ -807,6 +807,7 @@ class Site:
     def __init__(self, out: pathlib.Path, base_url: str, day: str, indexable: bool, laws: Laws):
         self.out, self.base, self.day, self.indexable, self.laws = out, base_url.rstrip("/"), day, indexable, laws
         self.watermark = source.register_watermark()  # the open data's newest TAR publication (A19)
+        self.third_source, self.third = thirdparty.load()  # others' open findings (D-081)
         if laws is not None:
             LAW_DOCS.update({k: v["dokumento_id"] for k, v in laws.meta.items() if v.get("dokumento_id")})
             if (source.DATA / "seimas").exists():  # the adoption vote next to an amending law in the notes (D-054 step 2)
@@ -1087,6 +1088,9 @@ class Site:
         ref_aliases = self.references.aliases(b.text for a in arts for b in a.blocks[:3])
         self.terms_total = getattr(self, "terms_total", 0) + len(finder.terms)
         used: dict[str, list[str]] = {}  # a defined term's URL -> the articles that use it (the concept graph, S11)
+        third = self.third.get(scope_act["dokumento_id"], [])  # others' findings about this act (D-081)
+        third_labels = {x.label for x in arts}
+        third_gone = {x.label for x in arts if _article_repealed(x)[0]} if third else set()
         for i, a in enumerate(arts):
             s = st.articles[a.label]
             tt = today_map.get(a.label) if s.state != "repealed" else None
@@ -1158,6 +1162,7 @@ class Site:
                 self.upcoming.append({"url": self.base + url[a.label], "act": info.abbr, "article": a.num.pretty(),
                                       "on": changes_on, "state_now": shown_state})
             eu_here = [{"short": r.short, "url": self.eu_on_site.get(r.celex, r.url), "celex": r.celex} for r in eu.mentioned(shown)]
+            found_here = thirdparty.for_article(third, a.label, third_labels, third_gone, self.third_source) if third else []
             terms_here = [{"term": t.term, "url": self.base + url[t.label] + "#" + t.anchor, "definition": t.definition,
                            "short": _clip(t.definition, 280)}
                           for t in finder.found(a.label, _plain(shown)) if t.label in url]
@@ -1204,7 +1209,8 @@ class Site:
                 "other_versions": [{"valid_from": v.valid_from, "valid_to": v.valid_to, "blocks": [b.text for b in v.blocks]}
                                    for v in others],
                 "eu_mentioned": eu_here,
-                "defined_terms": [{k: v for k, v in t.items() if k != "short"} for t in terms_here]})
+                "defined_terms": [{k: v for k, v in t.items() if k != "short"} for t in terms_here],
+                "third_party_findings": found_here})
             cite = f"{info.cite} {unit_name(u, a.num.pretty(), shown.title)} ({info.full_title}, {ver})."
             art_json[-1]["cite"] = cite
             self.search_items.append([self.act_index, a.label, list_title(shown), self.base + url[a.label], a.num.pretty(), label])
@@ -1222,7 +1228,8 @@ class Site:
                       description=_description(shown, f"{info.cite} {a.num.pretty()} {u['short']} · {label}"),
                       cite=cite,
                       nav=side_nav(i), eu_count=len(eu_list), eu_link=eu_link,
-                      eu_mentioned=eu_here, defined_terms=terms_here, refs_here=refs_here, jsonld=ld_json(ld), expires=st.expires,
+                      eu_mentioned=eu_here, defined_terms=terms_here, refs_here=refs_here,
+                      findings=[f for f in found_here if f["tier"] == "patikrinta"], third_source=self.third_source, jsonld=ld_json(ld), expires=st.expires,
                       art={"pretty": a.num.pretty(), "title": shown.title, "label": a.label}, status=s, status_label=label,
                       today_src=today_src if tt else None, future=future,
                       shown_state=shown_state, repeal_on=repeal_on, changes_on=changes_on,

@@ -78,6 +78,12 @@ Tikrinkite <a href="{{ act.etar_url }}">{{ act.official_site }} ↗</a>.</div>
 <dl>{% for t in defined_terms %}<dt><a href="{{ t.url }}">{{ t.term }}</a></dt><dd>{{ t.short }}</dd>{% endfor %}</dl>
 </section>
 {% endif %}
+{% if findings %}
+<section class="others" id="kiti-saltiniai"><h2>Kitų projektų radiniai</h2>
+<p class="aka">Galimos teisės akto klaidos, kurias paskelbė atviras projektas <a href="{{ third_source.repository }}">{{ third_source.name }}</a> (duomenys {{ third_source.licence.split(" (")[0] }}; tekstai skaityti iki {{ third_source.as_of }}). Tai ne mūsų išvada: dalį rado ir aprašė DI modeliai, teisininkai neperžiūrėjo; vėlesnis pakeitimas galėjo klaidą ištaisyti.</p>
+<ul>{% for f in findings %}<li><strong>{{ f.provision }}</strong> · {{ f.class_name }}: {{ f.explanation }}<br><span class="aka">Projekto žyma: {{ f.tier_name }} · mūsų patikra: {{ f.our_check }} · <a href="{{ f.source_url }}">visi radiniai</a></span></li>{% endfor %}</ul>
+</section>
+{% endif %}
 {% if eu_mentioned or eu_count %}
 <div class="notes" style="margin-top:14px">
 {% if eu_mentioned %}Šiame {{ act.u.loc }} minimi ES teisės aktai: {% for e in eu_mentioned %}<a href="{{ e.url }}">{{ e.short }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.<br>{% endif %}

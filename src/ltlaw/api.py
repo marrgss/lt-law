@@ -73,6 +73,8 @@ def _article(x: dict) -> dict:
                        "changed_parts": x["future"].get("changed_parts") or []}
             if x.get("future") else None,
             "defined_terms": x.get("defined_terms") or [],
+            # others' open findings about this article, with the project's tier and our check (D-081)
+            **({"third_party_findings": x["third_party_findings"]} if x.get("third_party_findings") else {}),
             **({"chapters": x["chapters"]} if x.get("chapters") else {}),  # a long annex's chapters: text offsets (D-069)
             "cite": x.get("cite")}
 
