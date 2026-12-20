@@ -47,6 +47,7 @@ NOTCIVIL = r"(?<!civilinės )(?<!civilinei )(?<!civilinę )(?<!civilinė )(?<!ga
 LIABLE = (rf"(?:administracin|baudžiam|drausmin|materialin|turtin){W}\s+atsakomyb{W}|{NOTCIVIL}atsakomyb{W}\s+(?:pagal\b|už\s+"
           rf"(?:\S+\s+){{0,3}}?(?:pažeidim|nusižengim|nusikal|veik))|atsakomybėn|atsakomybę\s+(?:lengvinanč|sunkinanč){W}|"
           rf"\batsako\s+(?:už\s+(?:\S+\s+){{0,2}}?(?:žal|pažeidim|nusižengim)|pagal\s+(?:\S+\s+){{0,2}}?(?:įstatym|kodeks|teisės\s+akt))")
+OF = r"(?:\s+(?:šio|šių|to|tos|jo|jų)\s+\S+)?"  # "pagal šio įstatymo ⟦17 straipsnį⟧"
 ACT = r"(?:tik|šio|šių|to|tos|jo|jų|atitinkamai|Lietuvos|Respublikos|[^\s,;]*(?:įstatymo|kodekso|reglamento|direktyvos|taisyklių|aprašo|Įstatymo|Kodekso))"
 CUES = [  # (role, window, pattern). Windows:
           #   ("before", n): the n characters before the reference (in its clause), searched in the whole text so that a
@@ -57,12 +58,14 @@ CUES = [  # (role, window, pattern). Windows:
           # The cue nearest to the reference wins (a cue far away usually belongs to another reference); on a tie, the
           # earlier line here. Tuned on hand-labelled samples (bin/onto_review.py, scope/ontology/reviews/roles.jsonl;
           # private/research/role-check-2026-12-17.jsonl).
-    ("exception", ("before", 90), re.compile(rf"išskyrus\b|išimt(?!in){W}|nepaisant\b|nukrypstant\s+nuo|nepažeidžiant|neatsižvelgiant\s+į|nedarant\s+poveikio", re.I)),
+    # "Nedarant poveikio ⟦…⟧", "Nepažeidžiant ⟦…⟧" (without prejudice to D): D prevails where they meet, so it is read
+    # as an exception (the 12-17 checks judged these both ways: "applies" in the fresh one); "išimtas" = removed
+    ("exception", ("before", 90), re.compile(rf"išskyrus\b|išimt(?:is|ies|į|imi|yje|ys|ims|imis|yse)\b|išimči{W}|nepaisant\b|nukrypstant\s+nuo|nepažeidžiant|neatsižvelgiant\s+į|nedarant\s+poveikio", re.I)),
     ("exception", ("clause", None), re.compile(rf"\bnetaikom{W}|\bnetaiko\b|\bnetaikant\b|\bnėra\s+taikom{W}", re.I)),
     ("definition", ("before", 60), re.compile(rf"(?<!gali )(?<!turi )(?<!išradimo )apibrėžt(?!{W}\s+vertim){W}(?:\s+[^\s,;]+){{0,4}}\s*$|kaip\s+(?:\S+\s+)?apibrėžt{W}|(?<![Šš]i )sąvok{W}|suprantam{W}\s+taip|samprat{W}", re.I)),
     ("definition", ("after", 40), re.compile(rf"(?<!išradimo )apibrėžt(?!{W}\s+vertim){W}|sąvok{W}|samprat{W}", re.I)),
     ("definition", ("start", None), re.compile(r"^\s*\d+(?:\.\d+)*[¹²³⁴⁵⁶⁷⁸⁹]*\.?\)?\s+[^–.;]{1,90}(?<!pagrindas)\s–\s*(?:kaip\s+apibrėžta\s*)?$")),
-    ("sanction", ("before", 60), re.compile(rf"{LIABLE}|\bbaud{W}|sankcij{W}|nuobaud{W}|baudžiam{W}", re.I)),
+    ("sanction", ("before", 60), re.compile(rf"{LIABLE}|\bbaud{W}|sankcij{W}|nuobaud{W}|baudžiam{W}|\batsako\s+pagal{OF}\s*$", re.I)),
     # "⟦…⟧ numatyto baudos sumokėjimo termino": the fine's deadline is what D is cited for
     ("sanction", ("after", 50), re.compile(rf"{LIABLE}|\b(?:baud{W}|sankcij{W})\b(?!\s+(?:\S+\s+)?termin)|nuobaud{W}|nusižengim{W}|pažeidim{W}", re.I)),
     ("applies", ("span", None), re.compile(rf"(?:(?<!nėra )\btaikom{W}|\btaikant|\btaikytin{W}|mutatis\s+mutandis)\s+(?:\S+\s+){{0,14}}?nuostat{W}", re.I)),
@@ -71,17 +74,20 @@ CUES = [  # (role, window, pattern). Windows:
         rf"(?<!nėra )\b(?:taikom{W}|taikant|taikyti)(?:\s+{ACT})*\s+⟦R⟧\s*(?:nuostat|[,.;:]|$|ir\b|bei\b|arba\b)|"
         rf"⟦R⟧\W{{0,3}}(?:[^\s,;]+\s+){{0,3}}?nuostat{W}(?:\s+[^\s,;]+){{0,3}}?\s+(?:taip\s+pat\s+)?\btaikom", re.I)),
     ("procedure", ("after", 90), re.compile(rf"{NEAR}(tvark(?!y){W}|būd{W}|procedūr{W})|(tvark{W})\s+ir\s+sąlyg{W}", re.I)),
-    ("procedure", ("before", 40), re.compile(rf"(?:procedūr{W}|tvark{W})\s+pagal\s*$|apskaičiuo{W}\s+pagal\s*$", re.I)),
+    ("procedure", ("before", 40), re.compile(rf"(?:procedūr{W}|tvark{W})\s+pagal{OF}\s*$|apskaičiuo{W}\s+pagal{OF}\s*$", re.I)),
+    ("deadline", ("before", 50), re.compile(rf"termin{W},?\s+(?:nustatyt|numatyt|apskaičiuot){W}\s+pagal{OF}\s*$", re.I)),
     ("deadline", ("after", 50), re.compile(rf"{NEAR}(termin{W})\b(?!\s+[„\"])(?!\s+apibrėž)", re.I)),
     ("requirements", ("after", 60), re.compile(rf"{NEAR}(reikalavim(?!u\b){W}|sąlyg{W}|kriterij{W}|\S*pareig(?!ūn){W})", re.I)),
-    ("requirements", ("before", 40), re.compile(rf"atitik{W}|laikantis|laikydam{W}|būtin{W}\s+pagal\s*$", re.I)),
-    ("cases", ("after", 60), re.compile(rf"{NEAR}(atvej{W}|aplinkyb{W}|pagrind(?:ą|u|o|ui|ai|ų|ams|ais|us|uose)\b)", re.I)),
-    ("cases", ("before", 40), re.compile(r"pagrind(?:as|ą|ai|us|ų)\s+pagal\s*$", re.I)),
+    ("requirements", ("before", 40), re.compile(rf"atitik{W}|laikantis|laikydam{W}|(?:būtin|reikalaujam){W}\s+pagal{OF}\s*$|tinkam{W}\s+finansuoti\s+pagal{OF}\s*$|laikym{W}\s+pagal{OF}\s*$", re.I)),
+    ("cases", ("after", 60), re.compile(rf"{NEAR}(atvej{W}|aplinkyb{W}|pagrind(?:ą|o|ui|ai|ų|ams|ais|us|uose)\b)", re.I)),
+    ("cases", ("before", 40), re.compile(rf"pagrind(?:as|ą|ai|us|ų)\s+pagal{OF}\s*$", re.I)),
+    # "⟦…⟧ nustatytu pagrindu": a ground listed in D (not the legal basis of P)
+    ("cases", ("after", 30), re.compile(rf"^\W{{0,3}}((?:nustatyt|nurodyt|numatyt){W})\s+pagrind(?:u|ais|ą|o|ai|ų|as|ui)\b", re.I)),
     ("definition", ("before", 40), re.compile(rf"laikom(?!asi){W}\s+\S+\s+pagal\s*$", re.I)),  # "laikomo pranešėju pagal ⟦…⟧"
     ("scope", ("after", 90), re.compile(rf"^\W{{0,3}}(?:\S+\s+){{0,3}}?(?:nurodyt|numatyt|minim|išvardyt|išvardint|apibūdint|nustatyt){W}", re.I)),
     ("scope", ("before", 25), re.compile(rf"(?:nurodyt|numatyt|išvardyt|nustatyt){W},?\s*(?:\S+\s*)?$|kaip\s+nurodyta\s*$", re.I)),
     ("basis", ("before", 35), re.compile(rf"vadovaujant{W}|vadovaudam{W}|vadovauja{W}|remiant{W}|remdam{W}|\bpagal\b|pagrindas\s+–", re.I)),
-    ("basis", ("after", 30), re.compile(rf"^\W{{0,3}}(?:\S+\s+){{0,4}}?pagrindu\b", re.I)),  # not "tikslais" (a purpose, not a basis)
+    ("basis", ("after", 30), re.compile(rf"^\W{{0,3}}(?:\S+\s+){{0,4}}?(pagrindu)\b", re.I)),  # not "tikslais" (a purpose, not a basis)
     ("mention", ("before", 40), re.compile(rf"iš\s+dalies\s+pakeist{W}|pakeisti\b|perkeliam{W}", re.I)),
 ]
 PARTICIPLE = re.compile(r"^\W{0,3}(?:nurodyt|nustatyt|numatyt|išvardyt|išvardint)\w*\s", re.I)
@@ -155,11 +161,21 @@ def role(plain: str, s: int, e: int) -> tuple[str, str]:
     r, cue = best[2], best[3]
     if r == "basis" and cue == "pagal" and PARTICIPLE.match(after):
         return "scope", "pagal ⟦…⟧ nurodyt…"  # "pagal ⟦…⟧ nurodytus standartus": the noun after says what D is for
-    if r == "exception":
-        if re.search(r"išskyrus\b", before[-60:], re.I) and re.search(r"\bnetaikom", after, re.I):
-            return "applies", "išskyrus … netaikomi"  # "reikalavimai, išskyrus ⟦…⟧, netaikomi": those do apply
-        if cue.startswith("nepažeidžiant") and re.match(r"\W{0,3}(?:\S+\s+){0,2}?reikalavim", after, re.I):
-            return "requirements", "nepažeidžiant … reikalavimų"  # compliance with D, not "without prejudice to"
+    if r == "exception" and re.search(r"išskyrus\b", before[-60:], re.I) and re.search(r"\bnetaikom", after, re.I):
+        return "applies", "išskyrus … netaikomi"  # "reikalavimai, išskyrus ⟦…⟧, netaikomi": those do apply
+    if cue.startswith("nepažeidžiant") and re.match(rf"\W{{0,3}}(?:\S+\s+){{0,8}}?(?:reikalavim|sąlyg)", after, re.I):
+        return "requirements", "nepažeidžiant … reikalavimų"  # compliance with D, not "without prejudice to"
+    if r in ("applies", "exception") and re.search(r"taik", cue) and not re.search(r"mutatis", before[-70:] + cue):
+        # "subjektas, kuriam (ne)taikomas ⟦…⟧": D only says which ones are meant; "Jei/Kai (ne)taikomas ⟦…⟧", "Taikant
+        # ⟦…⟧,": a condition, D isn't made to apply here (fresh check 12-17: 21 of 30 applies/exception errors)
+        near = before[-70:]
+        if re.search(rf"\bkuri{W}\s+(?:\S+\s+){{0,2}}?(?:(?:yra|nėra)\s+)?(?:ne)?taik{W}(?:\s+nuo)?\s*$", near, re.I) or \
+           re.match(rf"\W{{0,3}}(?:ne)?taikom{W}\b", after, re.I) and re.search(rf"\bkuri{W}\s*(?:(?!pagal\b)\S+\s+){{0,2}}$", near, re.I):
+            return "scope", "kuriam (ne)taikomas ⟦…⟧"
+        if re.search(rf"(?:^|\b)(?:jei|jeigu|kai|kol|ketindam{W})\b[^,;]{{0,80}}?(?:ne)?taik{W}(?:\s+{ACT})*\s*$", near, re.I) or \
+           re.match(rf"\W{{0,3}}(?:ne)?taikom{W}\b", after, re.I) and re.search(r"(?:^|\b)(?:jei|jeigu|kai)\s*$", near, re.I) or \
+           re.fullmatch(r"\s*(?:\d+(?:\.\d+)*\.\s*)?taikant\s*", before, re.I):
+            return "cases", "jei (ne)taikomas ⟦…⟧"
     return r, cue
 
 

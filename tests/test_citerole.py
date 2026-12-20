@@ -127,3 +127,28 @@ def test_sanction_hand_check():
 ])
 def test_known_misses(text, op, wrong):
     assert r(text) != wrong
+
+
+# Fresh check 2026-12-17 (private/research/ROLE-CHECK-FRESH.md, role-check-fresh-2026-12-17.jsonl): round 2 fixes,
+# 2026-12-20. Relative clauses and conditions are not "applies"/"exception"; explicit cues before "pagal".
+def test_fresh_check_round2():
+    assert r("c) kuriems taikomas ⟦35 straipsnis⟧;") == "scope"  # app18
+    assert r("2. Įpareigotieji subjektai gali tvarkyti asmens duomenis, kuriems taikomas ⟦Reglamento (ES) 2016/679 9 straipsnis⟧, jeigu:") == "scope"  # app21
+    assert r("3) visų profesijų, kurioms Lietuvos Respublikoje yra taikomas ⟦šio įstatymo 9 straipsnio 8 dalis⟧, sąrašas;") == "scope"  # app47
+    assert r("Jei taikomas ⟦428e straipsnis⟧, įstaigos į šios dalies pirmos pastraipos g punkte nurodytas gautinas sumas") == "cases"  # app37
+    assert r("3. Taikant ⟦19 straipsnį⟧, pirmininkas pasiūlo sprendimą sušaukti nepriklausomą komisiją") == "cases"  # app45
+    assert r("1. Ketindama taikyti ⟦šio įstatymo 10 straipsnio⟧ nuostatas, kompetentinga institucija") == "cases"  # app17
+    assert r("3. Kai ⟦116 straipsnis⟧ netaikomas, kompetentingos valdžios institucijos, prižiūrinčios įstaigą,") == "cases"  # exc09
+    assert r("pertvarkytinam subjektui, kuriam nėra taikomas ⟦Reglamento (ES) Nr. 575/2013 92a straipsnis⟧ ir kuris priklauso grupei") == "scope"  # exc07
+    assert r("iš transporto priemonių ir prietaisų išimtas baterijų atliekas pagal ⟦65 straipsnį⟧.") != "exception"  # exc11: removed
+    assert r("vykdoma turint leidimą ir nepažeidžiant ⟦šio įstatymo 9 straipsnio 1 dalyje⟧ nurodytų veiklos, susijusios su nuodingosiomis medžiagomis, vykdymo sąlygų") == "requirements"  # exc44
+    assert r("Nukentėjusysis atsako pagal ⟦šio kodekso 224 straipsnio 2 dalį⟧.") == "sanction"  # bas12
+    assert r("2) vidutinės pajamos, nurodytos ir apskaičiuotos pagal šio įstatymo ⟦17 ir 18 straipsnius⟧, tenkančios vienam") == "procedure"  # bas17
+    assert r("Jeigu pasibaigia ne ilgesnis kaip 10 metų terminas, nustatytas pagal ⟦Taisyklių 101 punktą⟧, o kitos") == "deadline"  # bas20
+    assert r("kurioms netaikoma kontrolė įvežant į Sąjungą, kaip reikalaujama pagal ⟦47 straipsnio 1 dalį⟧, ir kurioms") == "requirements"  # bas19
+    assert r("Motyvuotą pasiūlymą įvesti tiesioginį valdymą ⟦šio įstatymo 2 straipsnio 2 dalies 5 punkte⟧ nustatytu pagrindu, kai") == "cases"  # bas30
+    # kept: an exemption D grants, a D that applies mutatis mutandis, "pagrindinės" is not a ground
+    assert r("k) gyvūnų ir prekių, kuriems pagal ⟦48 straipsnį⟧ netaikomas 47 straipsnis.") == "exception"
+    assert r("Jei valstybė narė taiko išimtį pagal ⟦32 straipsnį⟧, ji apie savo sprendimą praneša") == "exception"
+    assert r("atostogos, kurioms mutatis mutandis taikomos ⟦šio kodekso 133 straipsnio 2 dalies⟧ nuostatos.") == "applies"  # #72
+    assert r("4. Kiekvienas PSO bent kartą per metus atlieka ⟦42 straipsnio 4 dalyje⟧ nurodyto pagrindinės dispečerinės funkcijų") != "cases"
