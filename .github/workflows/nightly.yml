@@ -140,7 +140,7 @@ jobs:
         env:
           RELAY_KEY: ${{ secrets.RELAY_KEY }}
           # a secret, so the step's env block in the log shows *** (a variable is printed there before the mask below)
-          RELAY_URL: ${{ secrets.RELAY_URL || vars.RELAY_URL }}
+          RELAY_URL: ${{ secrets.RELAY_URL }}  # a secret only: a variable is printed in the (public) run log
         run: |
           K=$(printf %s "$RELAY_KEY" | tr -d '[:space:]')
           url=$(printf %s "$RELAY_URL" | tr -d '[:space:]')
