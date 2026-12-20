@@ -1412,3 +1412,25 @@ or revert the merge.
     winning, as `get_article(date)` does (the dated pages now do the same). `--index-only` builds it for an exported
     tree without the data. One request reads 1–4 R2 objects and 1–2 site files.
 - **Cost:** none beyond the R2 free tier (one small object per act).
+
+## D-079 (2026-12-20): The nightly builds in the public repository
+- **Why:** the private repository's 2,000 free Actions minutes a month ran out at the growing scope (1,311 used by
+  12-19, builds only every third day: D-050, D-062). Minutes in a public repository are free, and the code is public
+  already (D-055).
+- **So:**
+  - The nightly runs in `marrgss/lt-law` from its `main` (the snapshots `bin/publish_code.py` pushes; variable
+    `RELEASE_REF=main`), and builds every night again (`EVERY=1`). The private repository's nightly is disabled; the
+    private `release` branch stays where a release is merged and checked, and a release reaches the site only when
+    its snapshot is published.
+  - The state asset lives in the public repository's `state` release (open data and records derived from it, checked
+    2026-11-26). `bin/state_asset.py --repo marrgss/lt-law` for batches.
+  - Run logs are public: everything the workflow prints is. The relay address is a secret only (no variable fallback);
+    `bin/scan_run_log.py` checks the logs for private patterns.
+  - The public repository holds only the secrets its nightly uses: the relay's address and key, a Cloudflare token of
+    its own (Workers Scripts Edit, Account Settings Read, Workers Routes Edit on the zone), the account ID and the
+    heartbeat URL. The `relay` and `mcp` workflows are disabled there; the Pages copy skips without its token.
+    Actions: GitHub's own actions and `astral-sh/setup-uv` only, pinned by SHA; read-only default token; fork pull
+    requests need approval; `main` can't be force-pushed or deleted.
+- **Way back:** public `DEPLOY=false`, enable the private nightly, copy the newest state asset back
+  (`bin/state_asset.py copy --from marrgss/lt-law --repo marrgss/atviri-teises-aktai`).
+- **Cost:** none (public Actions minutes and storage are free).

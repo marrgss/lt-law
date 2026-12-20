@@ -4,7 +4,7 @@
 #   DEPLOY     "true" to deploy to Cloudflare Pages (secrets CLOUDFLARE_PAGES_TOKEN: Pages Edit only, CLOUDFLARE_ACCOUNT_ID)
 #   INDEXABLE  "true" only at launch: removes noindex and opens robots.txt (D-012)
 #   RELAY      "true" to fetch data.gov.lt through the relay Worker (worker/, relay.yml; D-018, D-019);
-#              secret RELAY_KEY; RELAY_URL (a secret; a variable still works): the Worker's https://…workers.dev address
+#              secret RELAY_KEY; RELAY_URL (a secret only, D-079): the Worker's https://…workers.dev address
 # Security: actions pinned by commit SHA; no job keeps credentials in .git; npm code (wrangler) runs
 # only in the deploy job, from the lockfile in deploy/, with no GitHub token rights.
 # Storage: the site artifact (build job → deploy job) is deleted by the last job once deployed (D-056).
@@ -170,6 +170,7 @@ jobs:
           DEPLOY: ${{ vars.DEPLOY }}
           SCHEDULED_INPUT: ${{ github.event.inputs.scheduled || '' }}
           SITE_ON_WORKER: ${{ vars.SITE_ON_WORKER }}  # the file limit: 100,000 on the Worker, 20,000 on Pages
+          BUILD_WORKERS: ${{ vars.BUILD_WORKERS || '' }}  # render processes; unset: 2. The public runners have 4 CPUs and 16 GB (~2 GB a process)
         run: |
           export LTLAW_RELAY_KEY=$(printf %s "$LTLAW_RELAY_KEY" | tr -d '[:space:]')
           # a scheduled run skips when today's build exists AND (with deploys on) the live site shows today:

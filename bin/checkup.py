@@ -305,7 +305,8 @@ def main() -> None:
     except Exception as e:
         add("WARN", "status.json", f"unreadable: {e}")
     try:
-        r = subprocess.run(["gh", "run", "list", "--workflow", "nightly.yml", "--limit", "1", "--json", "conclusion,status,createdAt,event"],
+        r = subprocess.run(["gh", "run", "list", "-R", "marrgss/lt-law", "--workflow", "nightly.yml", "--limit", "1",  # the public build (D-079)
+                             "--json", "conclusion,status,createdAt,event"],
                            cwd=ROOT, capture_output=True, text=True, timeout=60)
         last = json.loads(r.stdout)[0]
         add("OK" if last.get("conclusion") in ("success", None, "") or last.get("status") != "completed" else "WARN", "last nightly run",

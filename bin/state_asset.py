@@ -14,7 +14,7 @@ upload   uploads out/state.tar.zst with --clobber, refusing while a nightly runs
          start and saves it at its end: an upload in between is lost, or loses the night's).
 copy     the asset as it is from one repository to another (the public build, PUBLIC_BUILD_PLAN C1/D2): creates the
          `state` release there if missing; refuses while a nightly runs or waits in either.
---repo   the repository to read and write (default: this checkout's, the private one).
+--repo   the repository to read and write (default: the public one, where the nightly runs since D-079).
 """
 import argparse
 import datetime as dt
@@ -34,7 +34,8 @@ PARTS = ["dokumentas", "amending", "suvestine", "decisions"]
 OPTIONAL = ["seimas"]
 
 
-REPO: list[str] = []  # ["--repo", "owner/name"] when given
+NIGHTLY_REPO = "marrgss/lt-law"  # where the nightly runs and keeps its state since 2026-12-20 (D-079)
+REPO: list[str] = ["--repo", NIGHTLY_REPO]  # --repo overrides
 
 
 def gh(*args: str, repo: list[str] | None = None) -> str:
@@ -112,8 +113,8 @@ def upload() -> None:
 
 
 def copy(src: str) -> None:
-    if not REPO:
-        sys.exit("copy needs --repo (the target)")
+    if src == REPO[1]:
+        sys.exit(f"copy: --from and the target are both {src}")
     for r in (["--repo", src], REPO):
         if b := busy(r):
             sys.exit(f"a nightly runs or waits in {r[1]} ({', '.join(b)}): not copied; try after it ends")
@@ -136,11 +137,11 @@ def main() -> None:
     ap.add_argument("what", choices=["pack", "upload", "copy"])
     ap.add_argument("--state", type=pathlib.Path, default=ROOT / "data" / "state")
     ap.add_argument("--allow-removals", action="store_true")
-    ap.add_argument("--repo", help="OWNER/NAME to read and write (default: this checkout's)")
+    ap.add_argument("--repo", help="OWNER/NAME to read and write (default: %s)" % NIGHTLY_REPO)
     ap.add_argument("--from", dest="src", help="copy: the repository to copy the asset from")
     a = ap.parse_args()
     if a.repo:
-        REPO.extend(["--repo", a.repo])
+        REPO[:] = ["--repo", a.repo]
     if a.what == "copy":
         if not a.src:
             ap.error("copy needs --from")

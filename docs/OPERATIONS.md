@@ -49,6 +49,10 @@ The site runs on the real domain from now on, but only the maintainer can open i
 
 ## Releases
 - Development happens on `main`. The site runs the code on the `release` branch; data update with every build regardless.
+- **Since 2026-12-20 (D-079) the nightly runs in the public repository** `marrgss/lt-law`, from its `main`. A release is
+  therefore: merge `main` → `release` here, then `uv run bin/publish_code.py --ref origin/release --message "…" --push`;
+  the next public nightly builds it. The state asset is in the public repository (`bin/state_asset.py --repo
+  marrgss/lt-law …`). After a run, `uv run bin/scan_run_log.py <run id>` checks its public log.
 - A release is a deliberate merge `main` → `release` after the checks pass (tests, validators, back-test). **While the site is private, releases may be as often as useful** (2026-10-21). After the public launch the plan was **Fridays**, at most once a week. In practice (2026-10-24…27) a change is released once it has passed the full check: the tests, the three validators on the whole scope, and a local build with every gate (`SITE_ON_WORKER=true uv run bin/nightly.py scope/v1.yaml --no-fetch --indexable --out <dir>`). Fixes of something wrong on the site go out at once. Data still update with every build.
 - To try development code on real data without deploying: Actions → nightly → Run workflow → `code` = `main`. Such a run saves neither the site nor the state (newer code may keep data the released code can't read, e.g. Constitutional Court rulings since 2026-10-21).
 - **Adding acts**: `bin/add_acts.py <batch.yaml>` (seed lines from `bin/rank_candidates.py --seeds`, each with `area:`): seed → resolve → fetch → name, document and area checks → the three validators (batch only) → failures to `scope/queued_seed.yaml` with their reasons → areas → the gate. Resumable (`--from STEP`). Then review, commit, `bin/state_asset.py pack` (backs up the asset on GitHub, packs `data/`, refuses to drop files) and `bin/state_asset.py upload` (refuses while a nightly runs) → release.
