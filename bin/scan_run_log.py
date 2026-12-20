@@ -46,8 +46,17 @@ def main() -> int:
     if a.file:
         text = pathlib.Path(a.file).read_text(errors="replace")
     elif a.run:
-        text = subprocess.run(["gh", "run", "view", a.run, "--repo", a.repo, "--log"], check=True, capture_output=True,
-                              text=True).stdout
+        # each job's log from the API: `gh run view --log` came back empty for long runs (2026-12-18)
+        run = lambda *x: subprocess.run(["gh", *x], check=True, capture_output=True, text=True).stdout  # noqa: E731
+        jobs = run("api", f"repos/{a.repo}/actions/runs/{a.run}/jobs", "--jq", ".jobs[] | [.id, .name] | @tsv").splitlines()
+        parts = []
+        for line in jobs:
+            jid, name = line.split("\t", 1)
+            try:
+                parts += [f"{name}\t{x}" for x in run("api", f"repos/{a.repo}/actions/jobs/{jid}/logs").splitlines()]
+            except subprocess.CalledProcessError:
+                pass  # a skipped job has no log
+        text = "\n".join(parts)
     else:
         ap.error("a run id or --file")
     hits = scan(text)

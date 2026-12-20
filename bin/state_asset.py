@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """The nightly's state asset (release `state`, state.tar.zst): pack data/ into a new one, compare, upload.
 
-Usage: uv run bin/state_asset.py pack [--state DIR] [--allow-removals]
-       uv run bin/state_asset.py upload
+Usage: uv run bin/state_asset.py [--repo OWNER/NAME] pack [--state DIR] [--allow-removals]
+       uv run bin/state_asset.py [--repo OWNER/NAME] upload
+       uv run bin/state_asset.py copy --from OWNER/NAME --repo OWNER/NAME
 
 pack     downloads the asset now on GitHub into private/backups/<date>/ (the way back), packs data/{state, dokumentas,
          amending, suvestine, decisions} as the workflow does into out/state.tar.zst, and lists what changed. A file in
@@ -11,6 +12,9 @@ pack     downloads the asset now on GitHub into private/backups/<date>/ (the way
          gate wrote tonight's ledger and manifest into it).
 upload   uploads out/state.tar.zst with --clobber, refusing while a nightly runs or waits (it restores the asset at its
          start and saves it at its end: an upload in between is lost, or loses the night's).
+copy     the asset as it is from one repository to another (the public build, PUBLIC_BUILD_PLAN C1/D2): creates the
+         `state` release there if missing; refuses while a nightly runs or waits in either.
+--repo   the repository to read and write (default: this checkout's, the private one).
 """
 import argparse
 import datetime as dt
@@ -30,8 +34,19 @@ PARTS = ["dokumentas", "amending", "suvestine", "decisions"]
 OPTIONAL = ["seimas"]
 
 
-def gh(*args: str) -> str:
-    return subprocess.run(["gh", *args], cwd=ROOT, check=True, capture_output=True, text=True).stdout
+REPO: list[str] = []  # ["--repo", "owner/name"] when given
+
+
+def gh(*args: str, repo: list[str] | None = None) -> str:
+    return subprocess.run(["gh", *args, *(REPO if repo is None else repo)], cwd=ROOT, check=True, capture_output=True,
+                          text=True).stdout
+
+
+def busy(repo: list[str] | None = None) -> list[str]:
+    """Nightly runs that are running or waiting (they restore the asset at their start and save it at their end)."""
+    return [r for s in ("in_progress", "queued") for r in gh("run", "list", "--workflow", "nightly", "--status", s,
+                                                             "--json", "databaseId", "--jq", ".[].databaseId",
+                                                             repo=repo).split()]
 
 
 def members(path: pathlib.Path) -> dict[str, int]:
@@ -90,21 +105,48 @@ def pack(state: pathlib.Path, allow_removals: bool) -> None:
 def upload() -> None:
     if not OUT.exists():
         sys.exit(f"{OUT} missing: run pack first")
-    busy = [r for s in ("in_progress", "queued") for r in gh("run", "list", "--workflow", "nightly", "--status", s,
-                                                             "--json", "databaseId", "--jq", ".[].databaseId").split()]
-    if busy:
-        sys.exit(f"a nightly runs or waits ({', '.join(busy)}): not uploaded; try after it ends")
+    if b := busy():
+        sys.exit(f"a nightly runs or waits ({', '.join(b)}): not uploaded; try after it ends")
     gh("release", "upload", "state", str(OUT), "--clobber")
     print(f"uploaded {OUT.stat().st_size / 1e6:.1f} MB to release 'state'")
 
 
+def copy(src: str) -> None:
+    if not REPO:
+        sys.exit("copy needs --repo (the target)")
+    for r in (["--repo", src], REPO):
+        if b := busy(r):
+            sys.exit(f"a nightly runs or waits in {r[1]} ({', '.join(b)}): not copied; try after it ends")
+    with tempfile.TemporaryDirectory(dir=ROOT / "out") as d:
+        gh("release", "download", "state", "--pattern", "state.tar.zst", "--dir", d, repo=["--repo", src])
+        f = pathlib.Path(d, "state.tar.zst")
+        day, mb = manifest_day(f), f.stat().st_size / 1e6
+        try:
+            gh("release", "view", "state", "--json", "tagName")
+        except subprocess.CalledProcessError:
+            gh("release", "create", "state", "--title", "state", "--latest=false",
+               "--notes", "The nightly build's data cache (open data and records derived from it): restored at the start "
+                          "of each build, saved at its end.")
+        gh("release", "upload", "state", str(f), "--clobber")
+    print(f"copied state.tar.zst ({day}, {mb:.0f} MB) {src} -> {REPO[1]}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("what", choices=["pack", "upload"])
+    ap.add_argument("what", choices=["pack", "upload", "copy"])
     ap.add_argument("--state", type=pathlib.Path, default=ROOT / "data" / "state")
     ap.add_argument("--allow-removals", action="store_true")
+    ap.add_argument("--repo", help="OWNER/NAME to read and write (default: this checkout's)")
+    ap.add_argument("--from", dest="src", help="copy: the repository to copy the asset from")
     a = ap.parse_args()
-    pack(a.state, a.allow_removals) if a.what == "pack" else upload()
+    if a.repo:
+        REPO.extend(["--repo", a.repo])
+    if a.what == "copy":
+        if not a.src:
+            ap.error("copy needs --from")
+        copy(a.src)
+    else:
+        pack(a.state, a.allow_removals) if a.what == "pack" else upload()
 
 
 if __name__ == "__main__":
