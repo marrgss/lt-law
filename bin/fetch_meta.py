@@ -12,6 +12,7 @@ when select() is used, and the full export (:format/csv) returns 504, hence this
 Resumes from the last _id already in <out>, so an interrupted run continues where it stopped.
 """
 import argparse
+import http.client
 import json
 import pathlib
 import time
@@ -29,7 +30,7 @@ def get(url: str, tries: int = 6) -> dict:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=600) as r:
                 return json.load(r)
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, http.client.HTTPException, ConnectionError) as e:  # IncompleteRead: a page cut off mid-transfer (12-20)
             wait = 30 * (i + 1)
             print(f"  retry {i + 1}/{tries} in {wait}s: {e}", flush=True)
             time.sleep(wait)
