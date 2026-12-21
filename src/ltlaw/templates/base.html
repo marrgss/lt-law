@@ -46,8 +46,8 @@ h1{font-size:1.6rem;line-height:1.25;margin:.3em 0 .1em}
 .b-pending,.b-unknown{background:var(--warnbg);color:var(--warn)}
 .b-outdated,.b-repealed{background:var(--badbg);color:var(--bad)}
 .box{border-left:4px solid;padding:10px 14px;margin:14px 0;border-radius:4px}
-.box-pending,.box-unknown{border-color:var(--warn);background:var(--warnbg)}
-.box-outdated,.box-repealed,.box-stale{border-color:var(--bad);background:var(--badbg)}
+.box-pending,.box-unknown,.box-stale{border-color:var(--warn);background:var(--warnbg)}
+.box-outdated,.box-repealed{border-color:var(--bad);background:var(--badbg)}
 .law p{margin:.55em 0}
 .law .point{margin-left:1.4em}
 .law .sub{margin-left:2.8em}
@@ -153,7 +153,7 @@ aside.side .dot{display:inline-block;width:7px;height:7px;border-radius:50%;marg
 </aside>
 <div class="content">
 <main id="turinys"{% if cite %} data-cite="{{ cite }}"{% endif %}{% if shown_state %} data-state="{{ shown_state }}" data-status-day="{{ day }}"{% if changes_on %} data-changes-on="{{ changes_on }}"{% endif %}{% endif %}>
-{% if stale %}<div class="box box-stale" role="alert"><strong>Duomenys nebuvo atnaujinti nuo {{ stale }}.</strong> Žymos gali neatitikti šiandienos padėties – tikrinkite <a href="https://www.e-tar.lt">e-tar.lt</a>.</div>{% endif %}
+{% if stale %}<div class="box box-stale" role="alert"><strong>Teisės aktų registro atvirus duomenis (data.gov.lt) paskutinį kartą pavyko patikrinti {{ stale }}.</strong> Vėliau paskelbti pakeitimai čia dar neįvertinti – žymas tikrinkite <a href="https://www.e-tar.lt">e-tar.lt</a>.</div>{% endif %}
 {% block main %}{% endblock %}
 </main>
 <footer>
