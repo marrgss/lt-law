@@ -36,7 +36,7 @@ from .today import _suvestine_valid_on, _with_header, find_today, find_today_onl
 from .validate import dropped_lines
 from .xref import Linker, Others
 from . import eurlex
-from . import api, definitions, explain, feeds, fulltext, seimas, thirdparty
+from . import api, caselaw, definitions, explain, feeds, fulltext, seimas, thirdparty
 from .parse import Act, Article, Block, Note, parse
 from . import source
 
@@ -293,6 +293,12 @@ def lt_count(n: int, one: str, few: str, many: str) -> str:
 
 env.filters["lt_count"] = lt_count
 env.globals["contact"] = CONTACT
+# the stylesheet: one file for every page, its name carries a hash of its content so it can be cached "immutable"
+SITE_CSS = (pathlib.Path(__file__).parent / "templates" / "site.css").read_text()
+# one stable file, its version in the query: a page cached from before a deploy still finds a stylesheet (a hashed
+# file name would be gone after the deploy and leave such a page unstyled); the browser caches each version's URL
+CSS_VERSION = hashlib.sha1(SITE_CSS.encode()).hexdigest()[:10]
+env.globals["css_file"] = f"site.css?v={CSS_VERSION}"
 CODE_URL = "https://github.com/marrgss/lt-law"  # the public code repository (D-055)
 env.globals["code_url"] = CODE_URL
 
@@ -823,6 +829,7 @@ class Site:
         self.out, self.base, self.day, self.indexable, self.laws = out, base_url.rstrip("/"), day, indexable, laws
         self.watermark = source.register_watermark()  # the open data's newest TAR publication (A19)
         self.third_source, self.third = thirdparty.load()  # others' open findings (D-081)
+        self.caselaw = caselaw.load(source.STATE / "caselaw.jsonl")  # rulings citing the articles (derived facts, VISION §4)
         if laws is not None:
             LAW_DOCS.update({k: v["dokumento_id"] for k, v in laws.meta.items() if v.get("dokumento_id")})
             if (source.DATA / "seimas").exists():  # the adoption vote next to an amending law in the notes (D-054 step 2)
@@ -894,7 +901,7 @@ class Site:
                 "more_before": False, "more_after": False, **extra}
 
     def write(self, path: str, html: str) -> None:
-        p = self.out / path.strip("/") / "index.html" if not path.endswith((".json", ".xml", ".txt", ".js", ".html", ".ico", ".svg", ".png", ".md")) and \
+        p = self.out / path.strip("/") / "index.html" if not path.endswith((".json", ".xml", ".txt", ".js", ".css", ".html", ".ico", ".svg", ".png", ".md")) and \
             not path.endswith(("_redirects", "_headers")) else self.out / path.strip("/")
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_bytes(html) if isinstance(html, bytes) else p.write_text(html)
@@ -1107,6 +1114,7 @@ class Site:
         third = self.third.get(scope_act["dokumento_id"], [])  # others' findings about this act (D-081)
         third_labels = {x.label for x in arts}
         third_gone = {x.label for x in arts if _article_repealed(x)[0]} if third else set()
+        cited = caselaw.by_label(self.caselaw.get(act_key, {}), third_labels) if self.caselaw else {}
         for i, a in enumerate(arts):
             s = st.articles[a.label]
             tt = today_map.get(a.label) if s.state != "repealed" else None
@@ -1247,7 +1255,9 @@ class Site:
                       description=_description(shown, f"{info.cite} {a.num.pretty()} {u['short']} · {label}"),
                       cite=cite,
                       nav=side_nav(i), eu_count=len(eu_list), eu_link=eu_link,
-                      facts=_facts(shown, meta) if shown_state != "repealed" else None,
+                      facts=(fx := _facts(shown, meta)) if shown_state != "repealed" else None,
+                      practice=caselaw.block(cited.get(a.label, []), [fx["last"]["adopted"]] if fx else []),
+                      etar_doc=ETAR_DOC,
                       explanation=explain.for_article(explained, a.label, fingerprint(shown), shown_state),
                       eu_mentioned=eu_here, defined_terms=terms_here, refs_here=refs_here,
                       findings=[f for f in found_here if f["tier"] == "patikrinta"], third_source=self.third_source, jsonld=ld_json(ld), expires=st.expires,
@@ -1262,8 +1272,10 @@ class Site:
                                        "blocks": _blocks(v.blocks, meta, link, a.label)} for v in others]
                                      + [{"period": f"Kitas šio {u['gen']} tekstas, šaltinyje pateiktas be datų",
                                          "blocks": _blocks(v.blocks, meta)} for v in a.duplicates],
-                      prev={"pretty": arts[i - 1].num.pretty(), "url": self.base + url[arts[i - 1].label]} if i else None,
-                      next={"pretty": arts[i + 1].num.pretty(), "url": self.base + url[arts[i + 1].label]} if i + 1 < len(arts) else None,
+                      prev={"pretty": arts[i - 1].num.pretty(), "url": self.base + url[arts[i - 1].label],
+                            "title": title_now.get(arts[i - 1].label, list_title(arts[i - 1]))} if i else None,
+                      next={"pretty": arts[i + 1].num.pretty(), "url": self.base + url[arts[i + 1].label],
+                            "title": title_now.get(arts[i + 1].label, list_title(arts[i + 1]))} if i + 1 < len(arts) else None,
                       **common)
 
         for x in today_only:
@@ -1342,7 +1354,7 @@ class Site:
                 for depth, h in enumerate(a.path):
                     if depth >= len(prev_path) or prev_path[depth] is not h:
                         items.append({"kind": "heading", "depth": depth, "title": sc(h.title),
-                                      "label": f"{h.num} {h.kind}"})
+                                      "label": f"{h.num} {h.kind}", "id": f"h{len(items) + 1}"})  # the side nav's outline
                 prev_path = a.path
                 s = st.articles[a.label]
                 items.append({"kind": "art", "depth": len(a.path), "url": self.base + url[a.label],
@@ -1668,7 +1680,12 @@ class Site:
                 "text_diffs": sum(r["text_diff"] for r in rows if isinstance(r["text_diff"], int)),
                 "silent": cur["silent_errors"]}
 
-    REL_STUB = re.compile(r'<details class="rel" hidden (data-rel-act="[^"]*" data-rel-n="[^"]*")><summary>([^<]*)</summary><div></div></details>')
+    # where render.py's own blocks go on a built page: "Ką dar patikrinti" (article/point) and "Pastebėjimai" (act);
+    # inserted just before the marker, which stays (UX redesign 2026-12: the layout may move, the marker moves with it)
+    CHK_MARK = "<!--ctx:patikrinti-->"
+    OBS_MARK = "<!--act:obs-->"
+    REL_STUB = re.compile(r'<details class="rel" id="kur-minimas" hidden (data-rel-act="[^"]*" data-rel-n="[^"]*")><summary>([^<]*)</summary><div></div></details>')
+    REL_MARK = "<!--onpage:rel-->"  # the side panel's "Šiame puslapyje" list: a line for the filled list
     # what an article's references are for, shown on its page (D-075): only roles whose hand check reached ≥ 95%
     # (private/research/ROLE-CHECK.md); (role, heading, what this article says of it, what the other says of this one)
     PAGE_ROLES: tuple = ("deadline",)  # fresh hand check 12-17 (seed 777001): deadline 50/50; the rest 66–90%
@@ -1697,9 +1714,12 @@ class Site:
                 page = p.read_text()
             except FileNotFoundError:
                 continue
-            at = page.find("</div>", page.find('<div class="strip">'))
-            if at < 0 or '<div class="strip">' not in page:
-                continue
+            if self.OBS_MARK in page:  # the act page says where (2026-12 layout); else under the strip, as before
+                at = page.find(self.OBS_MARK) - 6
+            else:
+                at = page.find("</div>", page.find('<div class="strip">'))
+                if at < 0 or '<div class="strip">' not in page:
+                    continue
             li = "".join(f'<li>{escape(o["text"])} <a href="{escape(o["evidence"][0]["url"])}">{escape(o["evidence"][0]["cite"])} '
                          f'{escape(o["evidence"][0]["label"])} str.</a></li>' for o in items)
             box = (f'\n<div class="box box-unknown" id="pastebejimai"><strong>Pastebėjimai</strong><ul>{li}</ul>'
@@ -1730,7 +1750,7 @@ class Site:
                 li = "".join(f'<li><a href="{escape(x["url"])}">{escape(x["title"] if len(x["title"]) <= 160 else x["title"][:159].rsplit(" ", 1)[0] + " …")}</a></li>'
                              for x in impl[:5])
                 more = f'<p class="aka">Rodoma 5 iš {len(impl)}; visi – žemiau.</p>' if len(impl) > 5 else ""
-                checks.append(f"<p><strong>Priimti vadovaujantis šiuo straipsniu</strong></p><ul>{li}</ul>{more}")
+                checks.append(f'<h3 class="chk-h3">Priimti vadovaujantis šiuo straipsniu</h3><ul>{li}</ul>{more}')
             for role in self.PAGE_ROLES:
                 head, mine, theirs = self.ROLE_TEXT[role]
                 xs = [(x, mine) for x in inc.get("out", []) if x.get("role") == role] + \
@@ -1739,19 +1759,22 @@ class Site:
                     unit = lambda x: " p." if "/p/" in x["url"] else " str." if "/str/" in x["url"] else ""  # noqa: E731
                     li = "".join(f'<li><a href="{escape(x["url"])}">{escape(" ".join(filter(None, [x.get("cite"), x.get("number") or x.get("label")])) + unit(x))}'
                                  f'</a> – {w}</li>' for x, w in xs[:6])
-                    checks.append(f"<p><strong>{head}</strong></p><ul>{li}</ul>")
+                    checks.append(f'<h3 class="chk-h3">{head}</h3><ul>{li}</ul>')
             groups = [[x for x in by if basis(x)], [x for x in by if x.get("act") and x["act"] != inc["act"] and not basis(x)],
                       [x for x in by if x.get("kind") == "decision"], [x for x in by if x.get("act") == inc["act"] and not basis(x)]]
             # its own block above the collapsed list: open, so people see it, and never replaced by app.js's longer list
             roles_shown = any(self.ROLE_TEXT[r][0] in c for r in self.PAGE_ROLES for c in checks)
-            chk = ('\n<div class="notes" id="patikrinti" style="margin-top:14px"><strong>Ką dar patikrinti</strong>' + "".join(checks) +
+            chk = ('\n<div class="notes chk" id="patikrinti"><h2 class="chk-h">Ką dar patikrinti</h2>' + "".join(checks) +
                    ('<p class="aka">Nuorodų paskirtis nustatyta automatiškai pagal žodžius šalia nuorodos; tikrinkite patys.</p>'
                     if roles_shown else "") + "</div>") if checks else ""
             if chk:  # near the top, under the status strip: a fetcher that reads only the start of a long page still gets it
-                at = page.find("</div>", page.find('<div class="strip">'))
-                facts = page.find('<p class="facts">', at)  # after the one-line facts, which belong to the strip
-                if facts > 0 and page[at + 6:facts].strip() == "":
-                    at = page.find("</p>", facts) + 4 - 6
+                if self.CHK_MARK in page:  # the template says where (2026-12 layout)
+                    at = page.find(self.CHK_MARK) - 6
+                else:
+                    at = page.find("</div>", page.find('<div class="strip">'))
+                    facts = page.find('<p class="facts">', at)  # after the one-line facts, which belong to the strip
+                    if facts > 0 and page[at + 6:facts].strip() == "":
+                        at = page.find("</p>", facts) + 4 - 6
                 if '<div class="strip">' in page and at > 0:
                     page = page[:at + 6] + chk + page[at + 6:]
                     m = self.REL_STUB.search(page)
@@ -1774,8 +1797,12 @@ class Site:
                 continue
             body.append('<p class="aka">Pagal teisės aktų tekstuose esančias nuorodas į šiame puslapyje esančius aktus; '
                         "kitaip suformuluotų nuorodų sąraše nėra.</p>")
-            new = f'<details class="rel" {m.group(1)}{"" if cut else " data-done=\"1\""}><summary>{m.group(2)}</summary><div>{"".join(body)}</div></details>'
-            p.write_text(page[:m.start()] + new + page[m.end():])
+            n = sum(len(items) for items in groups)
+            new = (f'<details class="rel" id="kur-minimas" {m.group(1)}{"" if cut else " data-done=\"1\""}><summary>{m.group(2)} ({n})</summary>'
+                   f'<div>{"".join(body)}</div></details>')
+            page = page[:m.start()] + new + page[m.end():]
+            page = page.replace(self.REL_MARK, f'<li><a href="#kur-minimas">Kur minimas ({n})</a></li>' + self.REL_MARK, 1)
+            p.write_text(page)
             done += 1
         return [] if done else ["no article page got its static 'cited by' list (D-067): the placeholder may have changed"]
 
@@ -1920,6 +1947,7 @@ class Site:
                                                                  "common": self.fulltext["common"]}},
                                                     ensure_ascii=False, separators=(",", ":")))
         self.write("app.js", (pathlib.Path(__file__).parent / "templates" / "app.js").read_text())
+        self.write("css/site.css", SITE_CSS)
         # titles only, for the agents' search: a match in an article's title ranks first (D-028)
         titles = fulltext.write(self.out, [fulltext.stems(it[2] or "") for it in self.search_items], max_share=0.05,
                                 subdir="api/v1/titles")
@@ -2062,4 +2090,6 @@ class Site:
         self.write("robots.txt", robots + f"Sitemap: {self.base}/sitemap.xml\n")
         # Pages response headers: no framing by other sites (clickjacking); nothing that could break the pages
         self.write("_headers", "/*\n  Content-Security-Policy: frame-ancestors 'self'\n  X-Frame-Options: SAMEORIGIN\n"
-                   "/.well-known/mcp-registry-auth\n  Content-Type: text/plain; charset=utf-8\n")  # no extension: no type
+                   "/.well-known/mcp-registry-auth\n  Content-Type: text/plain; charset=utf-8\n"  # no extension: no type
+                   # the stylesheet's URL changes with its content (?v=, css_file): cache it for a year, never revalidate
+                   "/css/*\n  Cache-Control: public, max-age=31536000, immutable\n")

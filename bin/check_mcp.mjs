@@ -196,7 +196,8 @@ if (hist) {
         && /noindex/.test(h.text), h.text.slice(0, 300));
   h = await html(dk52 + "&data=2024-03-01");
   check("dated page: DK 52 on 2024-03-01, its text", h.status === 200 && /Redakcija, galiojusi 2024-03-01/.test(h.text)
-        && /<div class="law"><p>/.test(h.text) && /aria-current/.test(h.text), h.text.slice(0, 300));
+        && /<div class="law"><p>/.test(h.text) && /<link rel="stylesheet" href="[^"]*\/css\/site\.css\?v=[0-9a-f]+">/.test(h.text)
+        && /<nav class="side" id="narsymas"/.test(h.text), h.text.slice(0, 300));  // the site's look: its stylesheet and nav (was aria-current, found only in the inline CSS)
   check("dated page: what changed against the period before", /Kas pakeista nuo 2022-09-01 \(palyginti su redakcija, galiojusia 2022-08-01 – 2022-08-31\)/.test(h.text)
         && /<(ins|del)>/.test(h.text) && /pakeitimų: \d/.test(h.text), h.text.slice(0, 300));
   h = await html(dk52 + "&data=2025-09-01");

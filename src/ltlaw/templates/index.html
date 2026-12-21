@@ -1,21 +1,26 @@
 {% extends "base.html" %}
+{% set main_class = "home" %}
 {% block main %}
+<div class="hero">
 <h1>Lietuvos teisės aktai – straipsnis po straipsnio</h1>
 <p>Kiekvienas straipsnis turi savo adresą ir žymą, ar jo tekstas <strong>galioja šiandien</strong>. Tekstas paimtas iš Seimo kanceliarijos Teisės aktų registro atvirų duomenų ir nekeičiamas. Svetainė neoficiali, nemokama, be registracijos ir be reklamos.</p>
 <form action="{{ root }}/paieska/" method="get" class="search search-big" role="search"><input type="search" name="q" placeholder="Pvz.: DK 52, kasmetinės atostogos, nuotolinis darbas" aria-label="Paieška straipsniuose"> <button type="submit">Ieškoti</button></form>
 {% if key_acts %}<p class="chips"><span class="aka">Dažniausiai ieškomi:</span> {% for a in key_acts %}<a class="chip" href="{{ a.url }}" title="{{ a.name }}">{{ a.tag or a.name }}</a>{% endfor %}</p>{% endif %}
+</div>
 
 <h2>Sritys</h2>
 <ul class="tiles">
 {% for g in groups if g.slug %}<li><a href="{{ root }}/sritis/{{ g.slug }}/"><strong>{{ g.name }}</strong><span>{{ g.acts | length | lt_count('teisės aktas', 'teisės aktai', 'teisės aktų') }}</span></a></li>
 {% endfor %}</ul>
-<p><a href="{{ root }}/visi/"><strong>Visi {{ acts | length }} teisės aktai sąraše →</strong></a> · <a href="{{ root }}/pakeitimai/">Kas pasikeitė per pastarąsias dvi savaites →</a></p>
+<p class="linkcards"><a href="{{ root }}/visi/"><strong>Visi {{ acts | length }} teisės aktai sąraše →</strong></a> <a href="{{ root }}/pakeitimai/">Kas pasikeitė per pastarąsias dvi savaites →</a></p>
 <p class="aka">Žymos nustatytos {{ day }}, duomenys tikrinti {{ fetched }}.</p>
 
-<h2>Kodėl ši svetainė</h2>
+<div class="cols">
+<section><h2>Kodėl ši svetainė</h2>
 <p>Oficialus tekstas skelbiamas <a href="https://www.e-tar.lt">e-tar.lt</a>, bet ten sunku rasti ir pacituoti vieną straipsnį – ypač paieškos sistemoms ir dirbtinio intelekto asistentams, kurie dažnai pateikia pasenusį arba ne to akto tekstą. Čia tas pats tekstas išdėstytas paprastais puslapiais: <strong>vienas straipsnis – vienas adresas</strong>, su redakcijos data, galiojimo žyma ir nuoroda į oficialų šaltinį.</p>
 
-<h2>Ką reiškia žymos</h2>
+</section>
+<section><h2>Ką reiškia žymos</h2>
 <ul class="toc">
   <li><span class="badge b-current">Galioja šiandien</span> – parodytas tekstas yra šiandien galiojantis.</li>
   <li><span class="badge b-pending">Įsigalios …</span> – parodytas jau priimtas, bet dar neįsigaliojęs tekstas; šiandien galiojančio teksto atviruose duomenyse nėra. Jį rasite e-tar.lt (nuoroda kiekviename puslapyje).</li>
@@ -25,7 +30,10 @@
 </ul>
 <p>Jei kyla abejonių, žyma visada būna atsargesnė: tekstas pažymimas „Galioja šiandien“ tik tada, kai tai pavyksta patvirtinti.</p>
 
-<h2>Kaip tikriname</h2>
+</section>
+</div>
+<div class="cols">
+<section><h2>Kaip tikriname</h2>
 {% if validation %}
 <p>Patikrinta {{ validation.days }} ({{ validation.acts_checked }} iš {{ validation.acts_total }} svetainės Lietuvos teisės aktų; kiti dar netikrinti):</p>
 <ul>
@@ -37,10 +45,13 @@
 {% endif %}
 <p>Teksto mes niekada patys nekeičiame ir pakeitimų į jį neįrašome (nekonsoliduojame) – rodome Seimo kanceliarijos parengtas suvestines redakcijas. Daugiau: <a href="{{ root }}/apie/">kaip veikia ši svetainė</a>.</p>
 
-<h2>Kaip nurodyti straipsnį</h2>
+</section>
+<section><h2>Kaip nurodyti straipsnį</h2>
 <p>Straipsnio adresas: <code>/ta/&lt;TAR kodas&gt;/str/&lt;numeris&gt;/</code>, pavyzdžiui <a href="{{ example.url }}">{{ example.label }}</a>. Viršutinis indeksas rašomas per brūkšnelį (21¹ → <code>21-1</code>, CK 6.228¹ → <code>6.228-1</code>). Konkreti straipsnio dalis: <code>#d2</code>, punktas: <code>#d2-p3</code>.</p>
 
-<h2>Dirbtiniam intelektui ir programuotojams</h2>
+</section>
+</div>
+<section class="card dev"><h2>Dirbtiniam intelektui ir programuotojams</h2>
 <ul>
   <li><strong>MCP serveris</strong> asistentams (Claude, ChatGPT ir kt.): <code>{{ root }}/mcp</code> – paieška, straipsnis ar jo dalis (taip pat kaip buvo nurodytą dieną), keli straipsniai vienu kartu, nuorodos į straipsnį ir iš jo (kiti aktai, VERT sprendimai), sąvokų apibrėžtys visuose aktuose, aktų sąrašas, artėjantys pakeitimai. Oficialiame MCP registre: <code>lt.atviri-teises-aktai/lithuanian-law</code>.</li>
   <li><strong>REST API:</strong> <a href="{{ root }}/api">{{ root }}/api</a> – visų užklausų sąrašas su parametrais, pvz. <code>/api/article?act=DK&amp;n=52&amp;part=2</code>, <code>/api/definition?term=vartotojas</code>, <code>/api/search?q=nuotolinis+darbas</code>.</li>
@@ -52,12 +63,17 @@
   <li>Duomenų licencija – CC BY 4.0 (šaltinis: Lietuvos Respublikos Seimo kanceliarija). Cituodami nurodykite straipsnio adresą ir tai, kad oficialus tekstas skelbiamas e-tar.lt.</li>
 </ul>
 
-<h2>Ribojimai</h2>
+</section>
+<div class="cols">
+<section><h2>Ribojimai</h2>
 <ul>
   <li>Tai nėra teisinė konsultacija ir nėra oficialus teisės aktų skelbimas.</li>
   <li>Priedų galiojimas automatiškai netikrinamas; teismų praktikos čia kol kas nėra.</li>
 </ul>
 
-<h2 lang="en">In English</h2>
+</section>
+<section lang="en"><h2>In English</h2>
 <p lang="en">An unofficial, free mirror of Lithuanian codes and laws: one page per article, each marked whether its text applies today, with a link to the official text on e-tar.lt. The text comes unchanged from the Seimas Chancellery's open data (CC BY 4.0); we never consolidate it ourselves. Built so that people, search engines and AI assistants can find and cite the current law. Machine-readable: <a href="{{ root }}/index.json">/index.json</a>, per-act <code>data.json</code>, <a href="{{ root }}/llms.txt">/llms.txt</a>.</p>
+</section>
+</div>
 {% endblock %}

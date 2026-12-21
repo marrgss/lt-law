@@ -32,3 +32,15 @@ def test_labels_markers_and_duplicates():
     [c] = X.cites(t, "2021-01-01")
     assert c["marker"] and c["article"] == "346"
     assert X.cites("CPKX 346 straipsnio", "2021-01-01") == [] and X.cites("ACPK 346 straipsnio", "2021-01-01") == []
+
+
+def test_block_counts_and_flags_by_dates_only():
+    from ltlaw.caselaw import block, by_label
+    rs = [{"id": str(i), "court": c, "kind": k, "date": d, "case": "Nr. X"} for i, (c, k, d) in enumerate(
+        [("LAT", "Nutartis", "2020-01-01"), ("LVAT", "Nutartis", "2025-01-01"), ("LAT", "atranka", "2024-01-01")])]
+    got = by_label({"1471": rs[:1], "147-1": rs[1:2], "999": rs[2:]}, {"147-1", "52"})
+    assert list(got) == ["147-1"] and [r["id"] for r in got["147-1"]] == ["1", "0"]  # flattened 147¹ joined, newest first
+    b = block(sorted(rs, key=lambda r: r["date"], reverse=True), ["2022-06-28"])
+    assert (b["n"], b["lat"], b["lvat"], b["before_last_change"]) == (3, 2, 1, 1)
+    assert [(r["id"], r["before_change"]) for r in b["shown"]] == [("1", False), ("0", True)]  # selection rulings not listed
+    assert block([], []) is None and block(rs[:1], [])["before_last_change"] == 0

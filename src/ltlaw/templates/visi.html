@@ -1,12 +1,21 @@
 {% extends "base.html" %}
 {% from "_acts.html" import act_list %}
+{% set main_class = "art lst" %}
 {% block main %}
+<div class="art-head">
 <nav class="crumbs"><a href="{{ root }}/">Pradžia</a> › Visi teisės aktai</nav>
 <h1>Visi teisės aktai</h1>
 <p>{{ acts | length | lt_count('teisės aktas', 'teisės aktai', 'teisės aktų') }} pagal sritis; kiekvienas straipsnis – atskirame puslapyje, su žyma, ar jo tekstas galioja šiandien. Prie akto rodoma, kiek jo straipsnių nebegalioja ar kurių galiojimo nepavyko patvirtinti.</p>
+</div>
+<aside class="ctx" aria-label="Sritys šiame puslapyje">
+<nav class="onpage" aria-label="Sritys"><h2 class="ctx-h">Sritys</h2>
+<ul>{% for g in groups %}<li><a href="#{{ g.slug or 'kiti' }}">{{ g.name }}</a> <span class="aka">({{ g.acts | length }})</span></li>{% endfor %}</ul></nav>
+<p class="aka">Žymos nustatytos {{ day }}, duomenys tikrinti {{ fetched }}.</p>
+</aside>
+<div class="art-body">
 {% for g in groups %}
-<h2>{% if g.slug %}<a href="{{ root }}/sritis/{{ g.slug }}/">{{ g.name }}</a>{% else %}{{ g.name }}{% endif %}</h2>
+<h2 id="{{ g.slug or 'kiti' }}">{% if g.slug %}<a href="{{ root }}/sritis/{{ g.slug }}/">{{ g.name }}</a>{% else %}{{ g.name }}{% endif %}</h2>
 {{ act_list(g.acts) }}
 {% endfor %}
-<p class="aka">Žymos nustatytos {{ day }}, duomenys tikrinti {{ fetched }}.</p>
+</div>
 {% endblock %}

@@ -105,3 +105,53 @@ class Extractor:
             out.append({"act": a["key"], "article": label(art), "part": part, "point": point, "how": how,
                         "marker": bool(MARKER.search(text[pos:pos + 220]))})
         return out
+
+
+# --- the build: per article, the rulings that cite it (derived facts in data/state/caselaw.jsonl, bin/caselaw.py) ---
+SHOWN = 5  # rulings listed on an article page (newest merits rulings); the rest are counted
+
+
+def load(path) -> dict[str, dict[str, list[dict]]]:
+    """act key -> cited label (as the ruling writes it) -> rulings ({id, court, kind, date, case}); {} without the file."""
+    import json
+    import pathlib
+    p = pathlib.Path(path)
+    if not p.exists():
+        return {}
+    out: dict[str, dict[str, list[dict]]] = {}
+    with p.open() as f:
+        for line in f:
+            r = json.loads(line)
+            ruling = {k: r[k] for k in ("id", "court", "kind", "date", "case")}
+            for act, label in {(c[0], c[1]) for c in r["cites"]}:
+                out.setdefault(act, {}).setdefault(label, []).append(ruling)
+    return out
+
+
+def by_label(cited: dict[str, list[dict]], labels: set[str]) -> dict[str, list[dict]]:
+    """The act's cited labels resolved to its articles (a flattened "1471" is 147¹ only when that is the one reading the
+    act has, xref.resolve); rulings newest first, each once."""
+    from .xref import resolve
+    out: dict[str, dict[str, dict]] = {}
+    for token, rulings in cited.items():
+        try:
+            lab = resolve(token, labels)
+        except ValueError:
+            lab = None
+        if lab:
+            for r in rulings:
+                out.setdefault(lab, {})[r["id"]] = r
+    return {k: sorted(v.values(), key=lambda r: (r["date"], r["id"]), reverse=True) for k, v in out.items()}
+
+
+def block(rulings: list[dict], amended: list[str]) -> dict | None:
+    """The article page's facts: counts, how many came before the last amendment (dates only, never a judgement),
+    the newest merits rulings, each flagged when an amendment of the article was adopted after it."""
+    if not rulings:
+        return None
+    merits = [r for r in rulings if r["kind"] != "atranka"]
+    last = max(amended) if amended else None
+    shown = [{**r, "before_change": bool(last and r["date"] < last)} for r in merits[:SHOWN]]
+    return {"n": len(rulings), "lat": sum(r["court"] == "LAT" for r in rulings), "lvat": sum(r["court"] == "LVAT" for r in rulings),
+            "first_year": min(r["date"] for r in rulings)[:4], "last_year": max(r["date"] for r in rulings)[:4],
+            "before_last_change": sum(1 for r in rulings if last and r["date"] < last), "last_change": last, "shown": shown}

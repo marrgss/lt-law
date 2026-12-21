@@ -11,6 +11,9 @@
       if (wide.matches) localStorage.setItem("navHidden", nav.checked ? "1" : "0");
     });
   } catch (e) { /* storage unavailable: just don't remember */ }
+  // 1a. The left nav (from 1100 px) scrolls by itself: show the current page's entry in it, not its top.
+  var side = document.querySelector(".side"), cur = side && side.querySelector("ul [aria-current]");
+  if (cur && wide.matches && side.scrollHeight > side.clientHeight) side.scrollTop = Math.max(0, cur.offsetTop - side.clientHeight / 3);
 
   // 2. "Kopijuoti nuorodą" (the address alone, with the part or point the reader is at: #d2, #d2-p3) and
   //    "Kopijuoti citatą" (the citation line and the address) on article pages.
@@ -30,7 +33,12 @@
     };
     button("Kopijuoti nuorodą", function () { return location.href; });
     button("Kopijuoti citatą", function () { return main.getAttribute("data-cite") + " " + location.href.split("#")[0]; });
-    if (h1) h1.insertAdjacentElement("afterend", row);
+    // article pages have a place for them: the context panel from 960 px, under the text (before prev/next) below it
+    var slot = document.getElementById("kopijuoti"), pn = main.querySelector("nav.pn");
+    if (slot) {
+      if (pn && !window.matchMedia("(min-width: 960px)").matches) pn.parentNode.insertBefore(slot, pn);
+      while (row.firstChild) slot.appendChild(row.firstChild);
+    } else if (h1) h1.insertAdjacentElement("afterend", row);
   }
 
   // 3. A page copied, cached or left behind by a stopped build: say so when its status day is old (builds come at least every
@@ -57,8 +65,10 @@
               : "Nuo " + on + " šio puslapio žyma nebegalioja.";
       var n = document.createElement("div"); n.className = "box box-unknown"; n.setAttribute("role", "status");
       n.innerHTML = "<strong>" + msg + "</strong> Šio puslapio žymos dar neatnaujintos; tikrinkite <a href=\"https://www.e-tar.lt\">e-tar.lt</a>.";
-      var badge = mm.querySelector(".strip .badge"); if (badge) { badge.className = "badge b-unknown"; badge.textContent = "Keitėsi " + on; }
-      mm.insertBefore(n, mm.querySelector(".strip") ? mm.querySelector(".strip").nextSibling : mm.firstChild);
+      var badge = mm.querySelector("[data-law-status]"); if (badge) { badge.className = "badge b-unknown"; badge.textContent = "Keitėsi " + on; }
+      var warn = mm.querySelector(".art-warn");  // above the text, with the other warnings (not in the side panel)
+      if (warn) warn.insertBefore(n, warn.firstChild);
+      else mm.insertBefore(n, mm.querySelector(".strip") ? mm.querySelector(".strip").nextSibling : mm.firstChild);
     }
   } catch (e) { /* no Intl time zones: skip */ }
 
@@ -147,16 +157,25 @@
     if (!d || !d.results || !d.results.length) throw new Error("nothing");
     showApi(d);
   }).catch(function () { clearTimeout(timer); localSearch(); });
+  // one result: the number (the link), its title, the act on its own line (the text read aloud stays "… – act")
+  function hit(link, title, act) {
+    var li = document.createElement("li"), t = document.createElement("span"), a = document.createElement("span");
+    li.className = "hit"; t.className = "tt"; a.className = "act-n";
+    var dash = document.createElement("span"); dash.className = "sr"; dash.textContent = " – ";
+    t.textContent = " " + (title || ""); a.textContent = act || "";
+    li.appendChild(link); li.appendChild(t); li.appendChild(dash); li.appendChild(a);
+    return li;
+  }
   function showApi(d) {
     box.textContent = "";
     var p = document.createElement("p"); p.className = "aka";
     p.textContent = "Rasta: " + d.results.length + (d.more ? " (yra daugiau – patikslinkite, pvz. pridėkite akto santrumpą)" : "");
     box.appendChild(p);
-    var ul = document.createElement("ul"); ul.className = "toc";
+    var ul = document.createElement("ul"); ul.className = "toc hits";
     d.results.forEach(function (r) {
-      var li = document.createElement("li"), link = document.createElement("a");
+      var link = document.createElement("a");
       link.href = r.url; link.textContent = (r.cite || "") + " " + r.number + " " + (/\/p\//.test(r.url) ? "p." : "str.");
-      li.appendChild(link); li.appendChild(document.createTextNode(" " + (r.title || "") + " – " + (r.act_name || "")));
+      var li = hit(link, r.title, r.act_name);
       if (r.status_label && r.status_label !== "Galioja šiandien") {  // never show a result without its status
         var st = document.createElement("span"); st.className = "badge b-unknown"; st.textContent = r.status_label;
         li.appendChild(document.createTextNode(" ")); li.appendChild(st);
@@ -236,11 +255,11 @@
     var inText = hits.filter(function (h) { return h[3] === "text"; }).length;
     p.textContent = hits.length ? "Rasta: " + hits.length + (inText ? " (iš jų tekste: " + inText + ")" : "") + (hits.length > 50 ? "; rodomi 50" : "") : "Nieko nerasta.";
     box.appendChild(p);
-    var ul = document.createElement("ul"); ul.className = "toc";
+    var ul = document.createElement("ul"); ul.className = "toc hits";
     hits.slice(0, 50).forEach(function (h) {
-      var li = document.createElement("li"), link = document.createElement("a");
+      var link = document.createElement("a");
       link.href = h[1][3]; link.textContent = (h[2][3] || h[2][0]) + " " + h[1][4] + (h[1][1].indexOf("priedas") === 0 ? "" : " " + (h[2][2] || "str."));  // "6 priedas"
-      li.appendChild(link); li.appendChild(document.createTextNode(" " + h[1][2] + " – " + h[2][1]));
+      var li = hit(link, h[1][2], h[2][1]);
       if (h[1][5] && h[1][5] !== "Galioja šiandien") {  // never show a result without its status
         var st = document.createElement("span"); st.className = "badge b-unknown"; st.textContent = h[1][5];
         li.appendChild(document.createTextNode(" ")); li.appendChild(st);
