@@ -624,7 +624,8 @@ CHANGES_DAYS = 14  # how far back the pages of what changed go; the Atom feeds k
 SCOPE_DIR = pathlib.Path(__file__).resolve().parents[2] / "scope"
 # names people use for an act besides its abbreviation (GDPR for BDAR): search, the API and MCP find it by them
 ACT_NAMES: dict[str, list[str]] = yaml.safe_load((SCOPE_DIR / "names.yaml").read_text())["names"]
-RESERVED_PATHS = {"api", "ta", "es", "mcp", "apie", "paieska", "sritis", "vert", "skills", "kaip-buvo"}
+KEY_ACTS = ["Konstitucija", "DK", "CK", "BK", "ANK", "CPK", "BPK", "ABTĮ", "PVMĮ", "GPMĮ", "VPĮ", "VAĮ"]  # home page quick links
+RESERVED_PATHS = {"api", "ta", "es", "mcp", "apie", "paieska", "sritis", "vert", "skills", "kaip-buvo", "visi", "pakeitimai"}
 
 
 def short_names(a: dict, acts: list[dict]) -> dict:
@@ -1782,7 +1783,12 @@ class Site:
                                      "description": "Neoficialus, nemokamas Lietuvos teisės aktų tekstas straipsniais, su galiojimo žymomis ir nuorodomis į e-tar.lt."},
                                     ensure_ascii=False),
                   description="Lietuvos teisės aktai po vieną straipsnį, su žyma, ar tekstas galioja šiandien, ir nuoroda į oficialų tekstą e-tar.lt.",
-                  acts=acts, groups=groups, validation=v, example=acts[0]["example"], fetched=checked, nav=self.nav("home"))
+                  acts=acts, groups=groups, validation=v, example=acts[0]["example"], fetched=checked, nav=self.nav("home"),
+                  key_acts=[x for k in KEY_ACTS for x in acts if x.get("tag") == k][:12])
+        # every act, by area: the list the home page held until 2026-12-21 (one hop for people, crawlers and agents)
+        self.page("visi.html", "/visi/", page_title="Visi teisės aktai – Atviri teisės aktai", jsonld=None,
+                  description=f"Visi {len(acts)} svetainės teisės aktai pagal sritis, su straipsnių galiojimo žymomis.",
+                  acts=acts, groups=groups, fetched=checked, nav=self.nav("all"))
         for g in groups:  # one page per area (/sritis/energetika/): the acts of a topic, for people and search engines
             if not g.get("slug"):
                 continue

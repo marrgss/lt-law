@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "_acts.html" import act_list %}
+{% block main %}
+<nav class="crumbs"><a href="{{ root }}/">Pradžia</a> › Visi teisės aktai</nav>
+<h1>Visi teisės aktai</h1>
+<p>{{ acts | length | lt_count('teisės aktas', 'teisės aktai', 'teisės aktų') }} pagal sritis; kiekvienas straipsnis – atskirame puslapyje, su žyma, ar jo tekstas galioja šiandien. Prie akto rodoma, kiek jo straipsnių nebegalioja ar kurių galiojimo nepavyko patvirtinti.</p>
+{% for g in groups %}
+<h2>{% if g.slug %}<a href="{{ root }}/sritis/{{ g.slug }}/">{{ g.name }}</a>{% else %}{{ g.name }}{% endif %}</h2>
+{{ act_list(g.acts) }}
+{% endfor %}
+<p class="aka">Žymos nustatytos {{ day }}, duomenys tikrinti {{ fetched }}.</p>
+{% endblock %}

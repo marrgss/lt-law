@@ -2,16 +2,15 @@
 {% block main %}
 <h1>Lietuvos teisės aktai – straipsnis po straipsnio</h1>
 <p>Kiekvienas straipsnis turi savo adresą ir žymą, ar jo tekstas <strong>galioja šiandien</strong>. Tekstas paimtas iš Seimo kanceliarijos Teisės aktų registro atvirų duomenų ir nekeičiamas. Svetainė neoficiali, nemokama, be registracijos ir be reklamos.</p>
-<form action="{{ root }}/paieska/" method="get" class="search" role="search"><input type="search" name="q" placeholder="Pvz.: DK 52, kasmetinės atostogos" aria-label="Paieška straipsniuose"> <button type="submit">Ieškoti</button></form>
-<p><a href="{{ root }}/pakeitimai/">Kas pasikeitė per pastarąsias dvi savaites →</a></p>
+<form action="{{ root }}/paieska/" method="get" class="search search-big" role="search"><input type="search" name="q" placeholder="Pvz.: DK 52, kasmetinės atostogos, nuotolinis darbas" aria-label="Paieška straipsniuose"> <button type="submit">Ieškoti</button></form>
+{% if key_acts %}<p class="chips"><span class="aka">Dažniausiai ieškomi:</span> {% for a in key_acts %}<a class="chip" href="{{ a.url }}" title="{{ a.name }}">{{ a.tag or a.name }}</a>{% endfor %}</p>{% endif %}
 
-<h2>Teisės aktai</h2>
-{% from "_acts.html" import act_list %}
-{% for g in groups %}
-<h3>{% if g.slug %}<a href="{{ root }}/sritis/{{ g.slug }}/">{{ g.name }}</a>{% else %}{{ g.name }}{% endif %}</h3>
-{{ act_list(g.acts) }}
-{% endfor %}
-<p class="aka">Žymos nustatytos {{ day }}, duomenys tikrinti {{ fetched }}. Kol kas – {{ acts | length }} teisės aktai; sąrašas bus plečiamas.</p>
+<h2>Sritys</h2>
+<ul class="tiles">
+{% for g in groups if g.slug %}<li><a href="{{ root }}/sritis/{{ g.slug }}/"><strong>{{ g.name }}</strong><span>{{ g.acts | length | lt_count('teisės aktas', 'teisės aktai', 'teisės aktų') }}</span></a></li>
+{% endfor %}</ul>
+<p><a href="{{ root }}/visi/"><strong>Visi {{ acts | length }} teisės aktai sąraše →</strong></a> · <a href="{{ root }}/pakeitimai/">Kas pasikeitė per pastarąsias dvi savaites →</a></p>
+<p class="aka">Žymos nustatytos {{ day }}, duomenys tikrinti {{ fetched }}.</p>
 
 <h2>Kodėl ši svetainė</h2>
 <p>Oficialus tekstas skelbiamas <a href="https://www.e-tar.lt">e-tar.lt</a>, bet ten sunku rasti ir pacituoti vieną straipsnį – ypač paieškos sistemoms ir dirbtinio intelekto asistentams, kurie dažnai pateikia pasenusį arba ne to akto tekstą. Čia tas pats tekstas išdėstytas paprastais puslapiais: <strong>vienas straipsnis – vienas adresas</strong>, su redakcijos data, galiojimo žyma ir nuoroda į oficialų šaltinį.</p>
@@ -56,7 +55,7 @@
 <h2>Ribojimai</h2>
 <ul>
   <li>Tai nėra teisinė konsultacija ir nėra oficialus teisės aktų skelbimas.</li>
-  <li>Priedų galiojimas automatiškai netikrinamas; teismų praktikos čia nėra.</li>
+  <li>Priedų galiojimas automatiškai netikrinamas; teismų praktikos čia kol kas nėra.</li>
 </ul>
 
 <h2 lang="en">In English</h2>
