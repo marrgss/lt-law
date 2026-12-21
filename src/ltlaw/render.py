@@ -36,7 +36,7 @@ from .today import _suvestine_valid_on, _with_header, find_today, find_today_onl
 from .validate import dropped_lines
 from .xref import Linker, Others
 from . import eurlex
-from . import api, definitions, feeds, fulltext, seimas, thirdparty
+from . import api, definitions, explain, feeds, fulltext, seimas, thirdparty
 from .parse import Act, Article, Block, Note, parse
 from . import source
 
@@ -408,6 +408,20 @@ class ActInfo:
     official_site: str = "e-tar.lt"
     consolidation: str = "Seimo kanceliarijos suvestinė redakcija"
     eu: bool = False
+
+
+def _facts(art: Article, meta: dict) -> dict | None:
+    """The article's amendment facts from its notes (the article's and its parts'): the amending acts, distinct, with
+    the last one; for the one-line summary under the status strip (L1: computed, no generated prose, D-080)."""
+    seen: dict[str, dict] = {}
+    for n in list(art.notes) + [n for b in art.blocks for n in (b.notes or [])]:
+        for r in _refs([n], meta)[0]["refs"]:
+            if r["adopted"]:
+                seen.setdefault(r["nr"], r)
+    if not seen:
+        return None
+    last = max(seen.values(), key=lambda r: r["adopted"])
+    return {"amended": len(seen), "last": last, "first_year": min(r["adopted"] for r in seen.values())[:4]}
 
 
 def _refs(notes: list[Note], meta: dict) -> list[dict]:
@@ -1089,6 +1103,7 @@ class Site:
         ref_aliases = self.references.aliases(b.text for a in arts for b in a.blocks[:3])
         self.terms_total = getattr(self, "terms_total", 0) + len(finder.terms)
         used: dict[str, list[str]] = {}  # a defined term's URL -> the articles that use it (the concept graph, S11)
+        explained = explain.load(act_key)  # plain-language explanations, labelled and audited (D-080)
         third = self.third.get(scope_act["dokumento_id"], [])  # others' findings about this act (D-081)
         third_labels = {x.label for x in arts}
         third_gone = {x.label for x in arts if _article_repealed(x)[0]} if third else set()
@@ -1211,7 +1226,10 @@ class Site:
                                    for v in others],
                 "eu_mentioned": eu_here,
                 "defined_terms": [{k: v for k, v in t.items() if k != "short"} for t in terms_here],
-                "third_party_findings": found_here})
+                "third_party_findings": found_here,
+                "explanation": ({"ai_generated": True, "summary": ex["summary"], "written_on": ex["written_on"],
+                                 "audited": ex["audited"], "audit": ex["audit"]} if (ex := explain.for_article(
+                                     explained, a.label, fingerprint(shown), shown_state)) else None)})
             cite = f"{info.cite} {unit_name(u, a.num.pretty(), shown.title)} ({info.full_title}, {ver})."
             art_json[-1]["cite"] = cite
             self.search_items.append([self.act_index, a.label, list_title(shown), self.base + url[a.label], a.num.pretty(), label])
@@ -1229,6 +1247,8 @@ class Site:
                       description=_description(shown, f"{info.cite} {a.num.pretty()} {u['short']} · {label}"),
                       cite=cite,
                       nav=side_nav(i), eu_count=len(eu_list), eu_link=eu_link,
+                      facts=_facts(shown, meta) if shown_state != "repealed" else None,
+                      explanation=explain.for_article(explained, a.label, fingerprint(shown), shown_state),
                       eu_mentioned=eu_here, defined_terms=terms_here, refs_here=refs_here,
                       findings=[f for f in found_here if f["tier"] == "patikrinta"], third_source=self.third_source, jsonld=ld_json(ld), expires=st.expires,
                       art={"pretty": a.num.pretty(), "title": shown.title, "label": a.label}, status=s, status_label=label,
@@ -1729,6 +1749,9 @@ class Site:
                     if roles_shown else "") + "</div>") if checks else ""
             if chk:  # near the top, under the status strip: a fetcher that reads only the start of a long page still gets it
                 at = page.find("</div>", page.find('<div class="strip">'))
+                facts = page.find('<p class="facts">', at)  # after the one-line facts, which belong to the strip
+                if facts > 0 and page[at + 6:facts].strip() == "":
+                    at = page.find("</p>", facts) + 4 - 6
                 if '<div class="strip">' in page and at > 0:
                     page = page[:at + 6] + chk + page[at + 6:]
                     m = self.REL_STUB.search(page)
@@ -1840,7 +1863,8 @@ class Site:
             self.soft_warnings.append(f"regulator decision pages not built: {e!r}")
         self.page("about.html", "/apie/", page_title="Kaip veikia ši svetainė – šaltiniai, tikrinimas, ribojimai", jsonld=None,
                   description="Iš kur paimtas tekstas, kaip nustatoma, ar jis galioja šiandien, ir kaip tikrinama.",
-                  validation=v, fetched=checked, ledger=self.ledger_totals, nav=self.nav("about"))
+                  validation=v, fetched=checked, ledger=self.ledger_totals, nav=self.nav("about"),
+                  explained=explain.summary())
         index = {"name": "Atviri teisės aktai", "unofficial": True, "contact": CONTACT,
                  "notice": "Unofficial text. Official publication only in the Register of Legal Acts (e-tar.lt).",
                  "source": {"dataset": "https://data.gov.lt/datasets/2613/", "license": "CC BY 4.0",

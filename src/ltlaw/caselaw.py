@@ -26,6 +26,26 @@ MARKER = re.compile(r"redakcij", re.I)
 LETTER = "A-Za-zĄČĘĖĮŠŲŪŽąčęėįšųūž"
 
 
+def trie_pattern(words: list[str]) -> str:
+    """One regex alternative for many words, shaped as a trie (shared prefixes once): ~3,000 act names in the genitive
+    as a flat alternation took minutes for 13,000 rulings."""
+    trie: dict = {}
+    for w in words:
+        node = trie
+        for ch in w:
+            node = node.setdefault(ch, {})
+        node[""] = {}
+
+    def walk(node: dict) -> str:
+        end = "" in node
+        alts = [re.escape(ch) + walk(sub) for ch, sub in sorted(node.items()) if ch != ""]
+        if not alts:
+            return ""
+        body = alts[0] if len(alts) == 1 else "(?:" + "|".join(alts) + ")"
+        return f"(?:{body})?" if end else body
+    return walk(trie)
+
+
 def label(num: str) -> str:
     """"45¹" / "45(1)" -> "45-1" (the site's article labels)."""
     num = re.sub(r"\((\d{1,2})\)", r"-\1", num)
@@ -46,8 +66,8 @@ class Extractor:
             if a.get("abbr"):
                 seen[a["abbr"]] = seen.get(a["abbr"], 0) + 1
         self.by_abbr = {a["abbr"]: a for a in acts if a.get("abbr") and seen[a["abbr"]] == 1}
-        gens = sorted(self.by_gen, key=len, reverse=True)
-        self.re_gen = re.compile(r"(" + "|".join(re.escape(g) for g in gens) + r")(?: \((?:toliau|toliau vadinama)\s*[–-]\s*"
+        gens = list(self.by_gen)
+        self.re_gen = re.compile(rf"(?<![{LETTER}])(" + trie_pattern(gens) + r")(?: \((?:toliau|toliau vadinama)\s*[–-]\s*"
                                  r"(?:ir )?([^)]{1,40})\))?(?:" + TAIL + ")?", re.I) if gens else None
 
     def cites(self, text: str, date: str) -> list[dict]:

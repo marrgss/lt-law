@@ -55,11 +55,17 @@
 <h2>Ko nedarome</h2>
 <ul>
   <li>Neįrašome pakeitimų į tekstą patys (nekonsoliduojame).</li>
-  <li>Nekuriame teksto dirbtiniu intelektu ir nepateikiame santraukų kaip teisės akto.</li>
+  <li>Teisės akto teksto nekuriame ir nekeičiame dirbtiniu intelektu.{% if explained %} Dirbtinio intelekto paaiškinimai rodomi tik atskirame, pažymėtame bloke po oficialiu tekstu (<a href="#di">kaip tai padaryta</a>).{% endif %}</li>
   <li>Neskelbiame individualių aktų, kuriuose minimi asmenys (pilietybės, malonės, apdovanojimų, skyrimų).</li>
   <li>Nereikalaujame registracijos, nenaudojame slapukų ir lankytojų sekimo.</li>
 </ul>
 
+{% if explained %}<h2 id="di">Paaiškinimai paprastai: kaip tai padaryta</h2>
+<p>Kai kurių straipsnių puslapiuose po oficialiu tekstu yra blokas „Paaiškinimas paprastai“ su žyma <span class="badge b-ai">DI / AI – sugeneruota</span>. Jį parašė dirbtinio intelekto modelis, gavęs <strong>tik</strong> to straipsnio tekstą ir jame vartojamų sąvokų apibrėžtis; kiekvienas sakinys baigiasi nuoroda į straipsnio dalį, kuria remiasi. Paaiškinimas nėra teisės akto tekstas ir ne teisinė konsultacija; jis rodomas tik tol, kol straipsnio tekstas nepasikeitė (pasikeitus – blokas dingsta, kol bus parašytas ir patikrintas naujas).</p>
+<p><strong>Tikrinimas.</strong> Kitas dirbtinio intelekto modelis, nematęs rašymo eigos, kiekvieną paaiškinimą skaido į atskirus teiginius ir kiekvieną lygina su oficialiu tekstu: teisingas, klaidingas, klaidinantis (praleista sąlyga ar išimtis), nepagrįstas. Žyma „tikslumas patikrintas imtimi“ rodoma tik tada, kai visos partijos teiginių imtis leidžia teigti (95 % patikimumu), kad teisingi bent 98 % teiginių: 149 teiginiai be klaidų arba 313 teiginių su ne daugiau kaip 2 klaidomis. Kitaip rodoma „tikslumas dar neįvertintas“. Teisininkai šių paaiškinimų dar neperžiūrėjo.</p>
+<ul>{% for e in explained %}{% for b in e.batches %}<li>{{ e.act | upper }}: {{ e.articles }} straipsniai; partija {{ b.id }}, parašyta {{ b.written_on }}, patikrinta {{ b.audit.audited_on if b.audit else "–" }}: {{ b.audit.claims if b.audit else 0 }} teiginių, klaidų {{ b.audit.errors if b.audit else "–" }} – {{ "kartelė pasiekta" if b.passed else "kartelė nepasiekta" }}.</li>{% endfor %}{% endfor %}</ul>
+<p>Pastebėjote klaidą? Rašykite <a href="mailto:kontaktai@atviri-teises-aktai.lt">kontaktai@atviri-teises-aktai.lt</a> – registracijos nereikia.</p>
+{% endif %}
 <h2 id="programoms">Dirbtinio intelekto asistentams ir programoms</h2>
 <p>Tie patys duomenys prieinami ir mašinoms, be registracijos ir rakto:</p>
 <ul>

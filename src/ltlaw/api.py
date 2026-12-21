@@ -75,6 +75,8 @@ def _article(x: dict) -> dict:
             "defined_terms": x.get("defined_terms") or [],
             # others' open findings about this article, with the project's tier and our check (D-081)
             **({"third_party_findings": x["third_party_findings"]} if x.get("third_party_findings") else {}),
+            # a labelled, audited plain-language explanation (D-080): AI-written, never the law text
+            **({"explanation": x["explanation"]} if x.get("explanation") else {}),
             **({"chapters": x["chapters"]} if x.get("chapters") else {}),  # a long annex's chapters: text offsets (D-069)
             "cite": x.get("cite")}
 
