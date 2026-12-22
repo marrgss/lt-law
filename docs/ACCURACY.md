@@ -52,7 +52,7 @@ A failure is anything that breaks (a), (b) or (c) while the page looks confident
 | B5 | **Laws that re-date other laws.** | M | H | When a later law amends an amending law, that law's consolidated text is refetched (its new dates); its articles show "Nepatikrinta" for a year after a re-dating (official consolidations disagreed for CPK, B8). Since 2026-10-19 also while our copy doesn't yet include a law that amends its entry article (title "… įstatymo Nr. X 43 straipsnio pakeitimo", or no article named): amending laws are often never reconsolidated. A wording-only amender (XV-1027 → XV-549 art. 2) doesn't flag (tests). | partly: depends on the later law's title naming the amended law | bt |
 | B6 | **Amending laws before 2020 use their metadata date** (D-011). | L | H | validate_currency, by hand | partly | 0 |
 | B7 | **Wrong or missing amendment notes in the consolidation.** | L | H | Laws naming the act vs laws in its notes. | partly | 0 |
-| B8 | **Disputed official consolidation** (CPK XIV-2317/XV-1028). | L | M | `health.unexplained_version_dates`; "Nepatikrinta". | handled for CPK | 0 |
+| B8 | **Disputed official consolidation** (CPK XIV-2317/XV-1028). | L | M | `health.unexplained_version_dates`; "Nepatikrinta". 2026-12-22: the pages show the wording in force from the 2026-07-01 text. XV-1028 moved XIV-2317's articles 1, 8, 10, 11, 12(1), 19, 25, 38 and 39 (CPK 82, 601, 609, 610, 611, 634, 656, 732, 753) to 2027-09-01, and XIV-2317 as consolidated says so; the CPK consolidation from 2026-09-01 already prints them. `validate_today_text` therefore reports 8 "wrong" for CPK: the law supports ours. | handled for CPK | 0 |
 | B9 | **TAR notes inside an article or a whole chapter/section** ("N dalis įsigalioja D", "įsigalioja praėjus 9 mėnesiams nuo …", "pradedamos taikyti, kai …", two wordings "N dalies redakcija nuo D"). 353 notes, 195 forms; 25 such articles were "Galioja šiandien" (MokĮ 61, EĮ 36, ABTĮ 17…). | H | H | Read by `currency.tar_note_effects`: future part → "Įsigalios D" with a precise box; condition or two wordings → "Nepatikrinta". Transitional notes are left alone. | handled: a part with a later date keeps the article current with a part-level badge and end date (not 'Įsigalios'); an older second wording is told, not flagged; section-level notes count too (tests) |  2 |
 | B10 | **A law adding a new article, or amending a chapter, not yet in the text.** | M | H | Act-level notice and a stub page for the new article; chapter-level notes attach to the chapter. | partly: chapter replacements without article lists | 1 |
 | B11 | **Labels drifting back to "current"** as the 1-year look-back moves on (41 articles would have flipped by 2026-12-31). | M | H | The look-back is anchored on the day the stored version was first seen; 0 unexplained flips remain. | handled | 1 |
@@ -283,3 +283,8 @@ This is an upper bound, published on `/apie/`. Re-run after every change to the 
 - all source text shown;
 - at most 5% unnecessary flags;
 - data at most 2 days old.
+
+**Weekly check of 2026-12-22** (400 acts, 196 for the first time; every Lithuanian act now checked at least once). `validate_currency`
+reported 9 silent errors in 3 acts. ATĮ 2, 30, 34¹, 34²³, 34²⁵, 34²⁶, 34²⁸: real, XV-1322 was published on 12-15 and applied from 12-16
+while data.gov.lt gave no data (12-20 to 12-22; last fresh data 12-15). VPĮ 47 and STR 1.05.01 34: false alarms, the law text is word for
+word e-tar's (a repealed part's note, and a section's notes, are read into the text on one side).

@@ -87,15 +87,18 @@
         if (!r.ok) throw new Error("status " + r.status);
         return r.json();
       }).then(function (d) {
+        var said = {}, bare = function (u) { return u.split("#")[0]; };  // the sentences the page came with (D-093): kept, and first
+        had.querySelectorAll("li").forEach(function (li) { var q = li.querySelector(".rq"), a = li.querySelector("a"); if (q && a) said[bare(a.href)] = [q, a.href]; });
         div.textContent = "";
         var c = d.counts || {}, group = function (title, list, total) {
           if (!list || !list.length) return;
           var h = document.createElement("p"), ul = document.createElement("ul");
           h.innerHTML = "<strong></strong>"; h.firstChild.textContent = title + " (" + total + ")";
-          list.forEach(function (x) {
-            var li = document.createElement("li"), a = document.createElement("a");
-            a.href = x.url; a.textContent = x.title && (x.kind === "decision" || x.basis) ? x.title : (x.cite || "") + " " + (x.number || x.label || "") + (x.title ? ". " + x.title : "");
+          list.filter(function (x) { return said[bare(x.url)]; }).concat(list.filter(function (x) { return !said[bare(x.url)]; })).forEach(function (x) {
+            var li = document.createElement("li"), a = document.createElement("a"), s = title.indexOf("Mini") === 0 && said[bare(x.url)];
+            a.href = s ? s[1] : x.url; a.textContent = x.title && (x.kind === "decision" || x.basis) ? x.title : (x.cite || "") + " " + (x.number || x.label || "") + (x.title ? ". " + x.title : "");
             li.appendChild(a);
+            if (s) li.appendChild(s[0].cloneNode(true));
             ul.appendChild(li);
           });
           div.appendChild(h); div.appendChild(ul);

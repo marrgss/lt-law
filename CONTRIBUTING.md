@@ -6,12 +6,12 @@ Thank you for helping. The most valuable contribution is a **report of a wrong t
 These rules are what makes the site trustworthy. Changes that break them can't be merged.
 1. **Never consolidate texts ourselves.** We show the Seimas Chancellery's consolidations unchanged and flag what they don't include yet (D-002, D-016).
 2. **Uncertain means flagged.** An article is "Galioja šiandien" only when that can be established. Any new rule must keep `bin/validate_currency.py` at 0 silent errors (D-010).
-3. **No machine-generated text on pages.** No LLM summaries or explanations presented next to the law (D-007).
+3. **Machine-written text only in the labelled explanation block.** It sits below the law, is marked "DI / AI", is audited twice against the text and disappears when the text changes (D-080, D-083, D-090). Nowhere else on a page (D-007).
 4. **Every word of law is in the HTML.** JavaScript may only add behaviour (D-017).
 5. **Normative acts only.** No individual acts that name people.
 6. **Be polite to the sources.**
    - data.gov.lt: one request at a time, with backoff; outages are normal.
-   - e-tar.lt: only the hand-run validators, rarely (D-004).
+   - e-tar.lt: no automatic requests; it asks programs to use the open data (D-092).
 7. **Production doesn't depend on anyone's computer** (D-006). Repeatable operations are scripts in `bin/` with `--help`.
 
 ## Development

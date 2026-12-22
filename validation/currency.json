@@ -1,8 +1,15 @@
 {
- "day": "2026-12-15",
+ "day": "2026-12-22",
  "answer_key": "e-tar.lt version in force on day",
- "silent_errors": 8,
- "unverified": [],
+ "silent_errors": 15,
+ "unverified": [
+  "DGKNPODA",
+  "MPMDJUPT",
+  "SGGSPĮT",
+  "VAS37",
+  "VAS38",
+  "VAS7"
+ ],
  "first_day": "2026-12-13",
  "acts": {
   "1MAKDKBA": {
@@ -215,6 +222,16 @@
    "etar_version": "2026-07-03..",
    "day": "2026-12-15"
   },
+  "AAKTLRPR": {
+   "articles": 12,
+   "silent_errors": 0,
+   "current_ok": 12,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2010-04-28..",
+   "day": "2026-12-22"
+  },
   "AAKTVŽPA": {
    "articles": 14,
    "silent_errors": 0,
@@ -223,7 +240,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-05-11..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "AAPPIPGA": {
    "articles": 45,
@@ -233,7 +250,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2018-12-28..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "AAPSTRNT": {
    "articles": 118,
@@ -273,7 +290,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-08-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "AATLOPTA": {
    "articles": 26,
@@ -304,6 +321,16 @@
    "false_alarm_list": [],
    "etar_version": "2015-01-01..",
    "day": "2026-12-15"
+  },
+  "AATSAŪOT": {
+   "articles": 29,
+   "silent_errors": 0,
+   "current_ok": 27,
+   "flagged": 2,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-01-01..",
+   "day": "2026-12-22"
   },
   "AAVAA": {
    "articles": 3,
@@ -424,7 +451,7 @@
     ]
    ],
    "etar_version": "2026-06-30..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "ABUABOSĮ": {
    "articles": 15,
@@ -462,7 +489,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2023-07-25..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "ADDTSADA": {
    "articles": 8,
@@ -558,7 +585,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-10-01..2029-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "ADĮBADĮR": {
    "articles": 40,
@@ -809,6 +836,26 @@
    "etar_version": "2022-04-29..",
    "day": "2026-12-15"
   },
+  "AIKMDLRA": {
+   "articles": 32,
+   "silent_errors": 0,
+   "current_ok": 32,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-03-23..",
+   "day": "2026-12-22"
+  },
+  "AILBRTT": {
+   "articles": 14,
+   "silent_errors": 0,
+   "current_ok": 14,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2017-01-01..",
+   "day": "2026-12-22"
+  },
   "AIMAMTAA": {
    "articles": 15,
    "silent_errors": 0,
@@ -997,7 +1044,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2024-06-28..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "ALLT": {
    "articles": 18,
@@ -1037,7 +1084,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-06-30..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "AMAA": {
    "articles": 38,
@@ -1047,7 +1094,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2025-11-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "AMDNPŠEM": {
    "articles": 18,
@@ -1077,7 +1124,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2025-07-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "AMPĮA": {
    "articles": 16,
@@ -1165,6 +1212,16 @@
    "etar_version": "2014-10-01..",
    "day": "2026-12-14"
   },
+  "ANMTT": {
+   "articles": 50,
+   "silent_errors": 0,
+   "current_ok": 45,
+   "flagged": 5,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2021-08-06..",
+   "day": "2026-12-22"
+  },
   "ANN11MOĮ": {
    "articles": 12,
    "silent_errors": 0,
@@ -1174,6 +1231,16 @@
    "false_alarm_list": [],
    "etar_version": "2024-07-01..",
    "day": "2026-12-14"
+  },
+  "ANPBT": {
+   "articles": 15,
+   "silent_errors": 0,
+   "current_ok": 15,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2005-02-06..",
+   "day": "2026-12-22"
   },
   "ANRĮ": {
    "articles": 10,
@@ -1351,6 +1418,16 @@
    "etar_version": "2025-04-15..",
    "day": "2026-12-15"
   },
+  "APMDFFJT": {
+   "articles": 37,
+   "silent_errors": 0,
+   "current_ok": 37,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-11-29..",
+   "day": "2026-12-22"
+  },
   "APNNVNAA": {
    "articles": 27,
    "silent_errors": 0,
@@ -1360,6 +1437,16 @@
    "false_alarm_list": [],
    "etar_version": "2024-07-01..",
    "day": "2026-12-15"
+  },
+  "APNVSDFT": {
+   "articles": 110,
+   "silent_errors": 0,
+   "current_ok": 110,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-10-01..",
+   "day": "2026-12-22"
   },
   "APOTMRRT": {
    "articles": 16,
@@ -1389,7 +1476,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2025-05-01..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "APPVIGNA": {
    "articles": 12,
@@ -1565,7 +1652,7 @@
     ]
    ],
    "etar_version": "2026-07-01..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "ASPPAA": {
    "articles": 16,
@@ -1575,7 +1662,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-07-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "ASPPAPSM": {
    "articles": 44,
@@ -1645,7 +1732,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2025-08-12..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "ASPPĮ": {
    "articles": 14,
@@ -2115,7 +2202,7 @@
     ]
    ],
    "etar_version": "2025-11-08..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "ATAPMT": {
    "articles": 11,
@@ -2135,7 +2222,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2020-07-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "ATGTĮ": {
    "articles": 151,
@@ -2145,7 +2232,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-06-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "ATKPIA": {
    "articles": 140,
@@ -2298,8 +2385,8 @@
   },
   "ATĮ": {
    "articles": 105,
-   "silent_errors": 0,
-   "current_ok": 91,
+   "silent_errors": 7,
+   "current_ok": 84,
    "flagged": 14,
    "false_alarms": 3,
    "false_alarm_list": [
@@ -2319,8 +2406,8 @@
      "Nuo 2025-10-07 galioja jį keičiantis įstatymas Nr. XV-444, kurio šiame tekste dar nėra"
     ]
    ],
-   "etar_version": "2026-10-01..2026-12-31",
-   "day": "2026-12-13"
+   "etar_version": "2026-12-16..2026-12-31",
+   "day": "2026-12-22"
   },
   "AVA": {
    "articles": 86,
@@ -2488,7 +2575,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2021-08-28..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "AVVTT": {
    "articles": 29,
@@ -2714,7 +2801,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-07-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "AŽŪNPNA": {
    "articles": 31,
@@ -2724,7 +2811,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-04-22..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "AŽŪP3Į": {
    "articles": 14,
@@ -2907,6 +2994,16 @@
    "etar_version": "2024-12-11..",
    "day": "2026-12-15"
   },
+  "BGST": {
+   "articles": 472,
+   "silent_errors": 0,
+   "current_ok": 432,
+   "flagged": 40,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-11-01..",
+   "day": "2026-12-22"
+  },
   "BGĮKĮETT": {
    "articles": 21,
    "silent_errors": 0,
@@ -2983,7 +3080,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2024-08-23..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "BLMVKIAT": {
    "articles": 37,
@@ -3062,8 +3159,26 @@
    "flagged": 0,
    "false_alarms": 0,
    "false_alarm_list": [],
-   "etar_version": "2020-09-01..",
-   "day": "2026-12-13"
+   "etar_version": "2020-09-01..2027-03-06",
+   "day": "2026-12-22"
+  },
+  "BOSGZNSA": {
+   "articles": 59,
+   "original_only": true,
+   "current_ok": 0,
+   "flagged": 0,
+   "silent_errors": 0,
+   "day": "2026-12-22"
+  },
+  "BOSVNBOA": {
+   "articles": 38,
+   "silent_errors": 0,
+   "current_ok": 38,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-07-08..",
+   "day": "2026-12-22"
   },
   "BPANPNBA": {
    "articles": 107,
@@ -3163,7 +3278,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-03-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "BSAKAR": {
    "articles": 47,
@@ -3190,6 +3305,16 @@
    "flagged": 11,
    "silent_errors": 0,
    "day": "2026-12-15"
+  },
+  "BSDSM": {
+   "articles": 46,
+   "silent_errors": 0,
+   "current_ok": 45,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-12-17..",
+   "day": "2026-12-22"
   },
   "BSHMSSSA": {
    "articles": 12,
@@ -3455,6 +3580,252 @@
    "etar_version": "2019-01-01..",
    "day": "2026-12-15"
   },
+  "CASSPKSA": {
+   "articles": 76,
+   "silent_errors": 0,
+   "current_ok": 29,
+   "flagged": 47,
+   "false_alarms": 47,
+   "false_alarm_list": [
+    [
+     "6",
+     "unknown",
+     "2-110/2024-08-08: nežinoma įsigaliojimo data"
+    ],
+    [
+     "9",
+     "unknown",
+     "2-24/2023-02-07: nežinoma įsigaliojimo data"
+    ],
+    [
+     "9-1",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "11-1",
+     "unknown",
+     "2-24/2023-02-07: nežinoma įsigaliojimo data"
+    ],
+    [
+     "19",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "20",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "21",
+     "unknown",
+     "2-24/2023-02-07: nežinoma įsigaliojimo data"
+    ],
+    [
+     "23",
+     "unknown",
+     "2-110/2024-08-08: nežinoma įsigaliojimo data"
+    ],
+    [
+     "25",
+     "unknown",
+     "2-110/2024-08-08: nežinoma įsigaliojimo data"
+    ],
+    [
+     "26",
+     "unknown",
+     "2-110/2024-08-08: nežinoma įsigaliojimo data"
+    ],
+    [
+     "27",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "27-1",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "28",
+     "unknown",
+     "2-110/2024-08-08: nežinoma įsigaliojimo data"
+    ],
+    [
+     "29",
+     "unknown",
+     "2-110/2024-08-08: nežinoma įsigaliojimo data"
+    ],
+    [
+     "30",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "30-1",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "36",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "37",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "38",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "39",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "40",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "41",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "42",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "43",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "44",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "45",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "46",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "47",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "48",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "49",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "50",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "51",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "52",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "53",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "54",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "55",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "56",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "56-1",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "63",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "64",
+     "unknown",
+     "2-110/2024-08-08: nežinoma įsigaliojimo data"
+    ],
+    [
+     "65",
+     "unknown",
+     "2-110/2024-08-08: nežinoma įsigaliojimo data"
+    ],
+    [
+     "66",
+     "unknown",
+     "2-110/2024-08-08: nežinoma įsigaliojimo data"
+    ],
+    [
+     "67",
+     "unknown",
+     "2-110/2024-08-08: nežinoma įsigaliojimo data"
+    ],
+    [
+     "67-1",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "68",
+     "unknown",
+     "2-110/2024-08-08: nežinoma įsigaliojimo data"
+    ],
+    [
+     "68-1",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ],
+    [
+     "69",
+     "unknown",
+     "2-90/2026-06-12: nežinoma įsigaliojimo data"
+    ]
+   ],
+   "etar_version": "2026-06-16..",
+   "day": "2026-12-22"
+  },
   "CAVPMPPA": {
    "articles": 23,
    "silent_errors": 0,
@@ -3541,7 +3912,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-12-09..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "CKUĮ": {
    "articles": 71,
@@ -3551,7 +3922,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-11-16..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "CMCMĮ": {
    "articles": 21,
@@ -3593,6 +3964,37 @@
    "etar_version": "2018-07-01..",
    "day": "2026-12-14"
   },
+  "COLSIT": {
+   "articles": 30,
+   "silent_errors": 0,
+   "current_ok": 26,
+   "flagged": 4,
+   "false_alarms": 4,
+   "false_alarm_list": [
+    [
+     "2",
+     "unknown",
+     "2-3031/2023-07-17: nežinoma įsigaliojimo data"
+    ],
+    [
+     "4",
+     "unknown",
+     "2-3031/2023-07-17: nežinoma įsigaliojimo data"
+    ],
+    [
+     "23",
+     "unknown",
+     "2-3031/2023-07-17: nežinoma įsigaliojimo data"
+    ],
+    [
+     "23-1",
+     "unknown",
+     "2-3031/2023-07-17: nežinoma įsigaliojimo data"
+    ]
+   ],
+   "etar_version": "2023-07-18..",
+   "day": "2026-12-22"
+  },
   "CORT": {
    "articles": 59,
    "silent_errors": 0,
@@ -3602,6 +4004,16 @@
    "false_alarm_list": [],
    "etar_version": "2026-11-26..",
    "day": "2026-12-15"
+  },
+  "COTSPTSA": {
+   "articles": 52,
+   "silent_errors": 0,
+   "current_ok": 52,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-09-04..",
+   "day": "2026-12-22"
   },
   "CPBT": {
    "articles": 81,
@@ -3672,7 +4084,7 @@
     ]
    ],
    "etar_version": "2026-09-01..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "CPKSTSA": {
    "articles": 10,
@@ -3693,6 +4105,16 @@
    "false_alarm_list": [],
    "etar_version": "2024-01-31..",
    "day": "2026-12-15"
+  },
+  "CPPAESRA": {
+   "articles": 23,
+   "silent_errors": 0,
+   "current_ok": 23,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2016-10-17..",
+   "day": "2026-12-22"
   },
   "CPPAKĮ": {
    "articles": 25,
@@ -3820,7 +4242,17 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2025-11-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
+  },
+  "DAADSSSA": {
+   "articles": 6,
+   "silent_errors": 0,
+   "current_ok": 6,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2018-06-28..",
+   "day": "2026-12-22"
   },
   "DAATGKTA": {
    "articles": 11,
@@ -4004,6 +4436,16 @@
    "etar_version": "2014-11-01..",
    "day": "2026-12-15"
   },
+  "DAPKNTVA": {
+   "articles": 60,
+   "silent_errors": 0,
+   "current_ok": 60,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-09-25..",
+   "day": "2026-12-22"
+  },
   "DAPPGTT": {
    "articles": 28,
    "silent_errors": 0,
@@ -4072,7 +4514,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2024-07-23..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "DDBPVVRĮ": {
    "articles": 27,
@@ -4172,6 +4614,21 @@
    "etar_version": "2026-10-09..",
    "day": "2026-12-15"
   },
+  "DGKNPODA": {
+   "articles": 25,
+   "unverified": true,
+   "day": "2026-12-22"
+  },
+  "DGKPGĮĮT": {
+   "articles": 26,
+   "silent_errors": 0,
+   "current_ok": 26,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-03-24..",
+   "day": "2026-12-22"
+  },
   "DGMDRTAA": {
    "articles": 19,
    "silent_errors": 0,
@@ -4250,7 +4707,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-07-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "DIAEIAVA": {
    "articles": 19,
@@ -4268,7 +4725,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-10-01..2027-06-30",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "DIILRT": {
    "articles": 21,
@@ -4288,7 +4745,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-11-01..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "DKPSSDA": {
    "articles": 20,
@@ -4310,6 +4767,16 @@
    "etar_version": "2026-06-14..",
    "day": "2026-12-15"
   },
+  "DKŽRSTAT": {
+   "articles": 8,
+   "silent_errors": 0,
+   "current_ok": 8,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2022-09-13..",
+   "day": "2026-12-22"
+  },
   "DLNKA": {
    "articles": 84,
    "silent_errors": 0,
@@ -4328,7 +4795,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2024-01-30..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "DLTPAA": {
    "articles": 34,
@@ -4359,6 +4826,16 @@
    "false_alarm_list": [],
    "etar_version": "2023-08-01..",
    "day": "2026-12-15"
+  },
+  "DMĮMTA": {
+   "articles": 16,
+   "silent_errors": 0,
+   "current_ok": 16,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-09-12..",
+   "day": "2026-12-22"
   },
   "DNAMIPRA": {
    "articles": 29,
@@ -4436,7 +4913,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2022-07-14..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "DPAGKIPA": {
    "articles": 21,
@@ -4456,7 +4933,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-05-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "DPAĮAERA": {
    "articles": 13,
@@ -4516,6 +4993,16 @@
    "etar_version": "2012-02-19..",
    "day": "2026-12-15"
   },
+  "DPMDFFJT": {
+   "articles": 27,
+   "silent_errors": 0,
+   "current_ok": 26,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-07-04..",
+   "day": "2026-12-22"
+  },
   "DPNADPLM": {
    "articles": 20,
    "silent_errors": 0,
@@ -4574,7 +5061,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2024-06-21..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "DPTBRPHA": {
    "articles": 127,
@@ -4616,6 +5103,16 @@
    "etar_version": "2019-11-29..",
    "day": "2026-12-15"
   },
+  "DSDNDAAA": {
+   "articles": 12,
+   "silent_errors": 0,
+   "current_ok": 12,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-10-01..",
+   "day": "2026-12-22"
+  },
   "DSEDDPA": {
    "articles": 21,
    "silent_errors": 0,
@@ -4625,6 +5122,67 @@
    "false_alarm_list": [],
    "etar_version": "2022-09-01..",
    "day": "2026-12-15"
+  },
+  "DSJLTA": {
+   "articles": 15,
+   "silent_errors": 0,
+   "current_ok": 4,
+   "flagged": 11,
+   "false_alarms": 10,
+   "false_alarm_list": [
+    [
+     "1",
+     "unknown",
+     "2BE-47/2026-04-08: nežinoma įsigaliojimo data"
+    ],
+    [
+     "4",
+     "unknown",
+     "2BE-52/2024-04-08: nežinoma įsigaliojimo data"
+    ],
+    [
+     "5",
+     "unknown",
+     "2BE-47/2026-04-08: nežinoma įsigaliojimo data"
+    ],
+    [
+     "6",
+     "unknown",
+     "2BE-52/2024-04-08: nežinoma įsigaliojimo data"
+    ],
+    [
+     "7",
+     "unknown",
+     "2BE-52/2024-04-08: nežinoma įsigaliojimo data"
+    ],
+    [
+     "8",
+     "unknown",
+     "2BE-47/2026-04-08: nežinoma įsigaliojimo data"
+    ],
+    [
+     "9",
+     "unknown",
+     "2BE-47/2026-04-08: nežinoma įsigaliojimo data"
+    ],
+    [
+     "11",
+     "unknown",
+     "2BE-247/2021-09-17: nežinoma įsigaliojimo data"
+    ],
+    [
+     "14",
+     "unknown",
+     "2BE-125/2022-05-17: nežinoma įsigaliojimo data"
+    ],
+    [
+     "15",
+     "unknown",
+     "2BE-125/2022-05-17: nežinoma įsigaliojimo data"
+    ]
+   ],
+   "etar_version": "2026-04-09..",
+   "day": "2026-12-22"
   },
   "DSPLA": {
    "articles": 23,
@@ -4650,7 +5208,7 @@
     ]
    ],
    "etar_version": "2024-07-23..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "DSPĮT": {
    "articles": 255,
@@ -4661,6 +5219,16 @@
    "false_alarm_list": [],
    "etar_version": "2020-09-02..",
    "day": "2026-12-14"
+  },
+  "DSSDTRTA": {
+   "articles": 12,
+   "silent_errors": 0,
+   "current_ok": 12,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-10-22..",
+   "day": "2026-12-22"
   },
   "DSSGA": {
    "articles": 26,
@@ -4858,7 +5426,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-07-02..2030-01-09",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "DĮ": {
    "articles": 62,
@@ -4889,6 +5457,26 @@
    "false_alarm_list": [],
    "etar_version": "2023-05-01..",
    "day": "2026-12-15"
+  },
+  "DĮKVPPPA": {
+   "articles": 45,
+   "silent_errors": 0,
+   "current_ok": 45,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-09-02..",
+   "day": "2026-12-22"
+  },
+  "DĮKVPPPT": {
+   "articles": 66,
+   "silent_errors": 0,
+   "current_ok": 66,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-12-08..",
+   "day": "2026-12-22"
   },
   "DĮMVSUAA": {
    "articles": 14,
@@ -4929,6 +5517,16 @@
    "false_alarm_list": [],
    "etar_version": "2025-07-01..",
    "day": "2026-12-14"
+  },
+  "E1EMJSAT": {
+   "articles": 3,
+   "silent_errors": 0,
+   "current_ok": 3,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-04-26..",
+   "day": "2026-12-22"
   },
   "EABŽIJIA": {
    "articles": 23,
@@ -4977,6 +5575,16 @@
    "false_alarm_list": [],
    "etar_version": "2023-10-01..",
    "day": "2026-12-15"
+  },
+  "EDASNT": {
+   "articles": 47,
+   "silent_errors": 0,
+   "current_ok": 47,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-05-09..",
+   "day": "2026-12-22"
   },
   "EDATA": {
    "articles": 42,
@@ -5054,7 +5662,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2023-12-20..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "EEKRGIEM": {
    "articles": 48,
@@ -5135,7 +5743,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-10-07..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "EETSUPA": {
    "articles": 29,
@@ -5143,7 +5751,7 @@
    "current_ok": 0,
    "flagged": 0,
    "silent_errors": 0,
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "EEĮ": {
    "articles": 124,
@@ -5408,6 +6016,16 @@
    "etar_version": "2025-07-01..",
    "day": "2026-12-14"
   },
+  "EPGKESVT": {
+   "articles": 56,
+   "silent_errors": 0,
+   "current_ok": 0,
+   "flagged": 56,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-11-25..",
+   "day": "2026-12-22"
+  },
   "EPLSAFPT": {
    "articles": 301,
    "silent_errors": 0,
@@ -5417,6 +6035,16 @@
    "false_alarm_list": [],
    "etar_version": "2022-05-26..",
    "day": "2026-12-15"
+  },
+  "EPLSDPPT": {
+   "articles": 25,
+   "silent_errors": 0,
+   "current_ok": 22,
+   "flagged": 3,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-11-24..",
+   "day": "2026-12-22"
   },
   "EPPEPFĮ": {
    "articles": 5,
@@ -5465,6 +6093,26 @@
    "false_alarm_list": [],
    "etar_version": "2025-03-04..",
    "day": "2026-12-15"
+  },
+  "ERDPEDAT": {
+   "articles": 23,
+   "silent_errors": 0,
+   "current_ok": 23,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-08-22..",
+   "day": "2026-12-22"
+  },
+  "ERDĮADA": {
+   "articles": 22,
+   "silent_errors": 0,
+   "current_ok": 22,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-03-18..",
+   "day": "2026-12-22"
   },
   "ERĮ": {
    "articles": 100,
@@ -5883,6 +6531,16 @@
    "etar_version": "2020-12-09..",
    "day": "2026-12-15"
   },
+  "FAGSPSDA": {
+   "articles": 26,
+   "silent_errors": 0,
+   "current_ok": 26,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-01-01..",
+   "day": "2026-12-22"
+  },
   "FAKLIIAT": {
    "articles": 5,
    "silent_errors": 0,
@@ -5928,6 +6586,16 @@
    "false_alarm_list": [],
    "etar_version": "2019-06-20..",
    "day": "2026-12-15"
+  },
+  "FAŠNTMDT": {
+   "articles": 16,
+   "silent_errors": 0,
+   "current_ok": 16,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-01-01..",
+   "day": "2026-12-22"
   },
   "FBLRTESĮ": {
    "articles": 9,
@@ -6375,7 +7043,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-08-20..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "GDATA": {
    "articles": 99,
@@ -6589,6 +7257,16 @@
    "etar_version": "2024-11-01..2026-12-31",
    "day": "2026-12-14"
   },
+  "GGMPTGSA": {
+   "articles": 42,
+   "silent_errors": 0,
+   "current_ok": 42,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-01-01..",
+   "day": "2026-12-22"
+  },
   "GGPAĮ": {
    "articles": 16,
    "silent_errors": 0,
@@ -6650,6 +7328,16 @@
    "etar_version": "2018-07-17..",
    "day": "2026-12-15"
   },
+  "GIIMMTPT": {
+   "articles": 46,
+   "silent_errors": 0,
+   "current_ok": 43,
+   "flagged": 3,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2018-03-01..",
+   "day": "2026-12-22"
+  },
   "GIKLRVRA": {
    "articles": 19,
    "silent_errors": 0,
@@ -6696,7 +7384,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-08-14..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "GKDN": {
    "articles": 18,
@@ -6716,7 +7404,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-04-23..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "GKSKKĮPA": {
    "articles": 23,
@@ -6966,6 +7654,16 @@
    "etar_version": "2025-09-01..",
    "day": "2026-12-15"
   },
+  "GPGST": {
+   "articles": 54,
+   "silent_errors": 0,
+   "current_ok": 54,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-11-07..",
+   "day": "2026-12-22"
+  },
   "GPINT": {
    "articles": 19,
    "silent_errors": 0,
@@ -7134,7 +7832,17 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-05-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
+  },
+  "GSPR": {
+   "articles": 174,
+   "silent_errors": 0,
+   "current_ok": 167,
+   "flagged": 7,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-01-08..",
+   "day": "2026-12-22"
   },
   "GSPT": {
    "articles": 211,
@@ -7225,6 +7933,16 @@
    "false_alarm_list": [],
    "etar_version": "2025-06-10..",
    "day": "2026-12-15"
+  },
+  "GSŽNĮĮON": {
+   "articles": 21,
+   "silent_errors": 0,
+   "current_ok": 21,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2014-06-05..",
+   "day": "2026-12-22"
   },
   "GTDĮ": {
    "articles": 13,
@@ -7320,7 +8038,7 @@
    "current_ok": 0,
    "flagged": 0,
    "silent_errors": 0,
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "GVGKKHVN": {
    "articles": 23,
@@ -7362,6 +8080,16 @@
    "etar_version": "2021-03-01..",
    "day": "2026-12-14"
   },
+  "GVPĮDPPT": {
+   "articles": 15,
+   "silent_errors": 0,
+   "current_ok": 15,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2022-03-22..",
+   "day": "2026-12-22"
+  },
   "GVTGRVVA": {
    "articles": 40,
    "original_only": true,
@@ -7378,7 +8106,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2024-01-18..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "GVTNTIPT": {
    "articles": 49,
@@ -7478,7 +8206,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-02-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "GŽŪVSNM": {
    "articles": 9,
@@ -7536,7 +8264,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2025-04-08..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "HN112": {
    "articles": 31,
@@ -7574,7 +8302,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2022-01-04..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "HN118": {
    "articles": 61,
@@ -7602,7 +8330,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2025-11-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "HN125": {
    "articles": 54,
@@ -7712,7 +8440,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-05-13..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "HN17": {
    "articles": 23,
@@ -7752,7 +8480,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-11-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "HN23": {
    "articles": 43,
@@ -7834,7 +8562,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-02-13..2027-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "HN35": {
    "articles": 13,
@@ -7884,7 +8612,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-05-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "HN47A": {
    "articles": 160,
@@ -7894,7 +8622,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-11-01..2028-04-30",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "HN50": {
    "articles": 19,
@@ -7955,7 +8683,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2016-05-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "HN61": {
    "articles": 52,
@@ -8237,6 +8965,57 @@
    "etar_version": "2016-04-01..",
    "day": "2026-12-15"
   },
+  "IAKLRVIA": {
+   "articles": 20,
+   "silent_errors": 0,
+   "current_ok": 12,
+   "flagged": 8,
+   "false_alarms": 8,
+   "false_alarm_list": [
+    [
+     "1",
+     "unknown",
+     "1B-289/2018-04-11: nežinoma įsigaliojimo data"
+    ],
+    [
+     "10",
+     "unknown",
+     "1B-289/2018-04-11: nežinoma įsigaliojimo data"
+    ],
+    [
+     "12",
+     "unknown",
+     "1B-289/2018-04-11: nežinoma įsigaliojimo data"
+    ],
+    [
+     "13",
+     "unknown",
+     "1B-289/2018-04-11: nežinoma įsigaliojimo data"
+    ],
+    [
+     "14",
+     "unknown",
+     "1B-289/2018-04-11: nežinoma įsigaliojimo data"
+    ],
+    [
+     "15",
+     "unknown",
+     "1B-289/2018-04-11: nežinoma įsigaliojimo data"
+    ],
+    [
+     "16",
+     "unknown",
+     "1B-289/2018-04-11: nežinoma įsigaliojimo data"
+    ],
+    [
+     "17",
+     "unknown",
+     "1B-289/2018-04-11: nežinoma įsigaliojimo data"
+    ]
+   ],
+   "etar_version": "2018-04-17..",
+   "day": "2026-12-22"
+  },
   "IALPTSR": {
    "articles": 19,
    "silent_errors": 0,
@@ -8307,6 +9086,16 @@
    "etar_version": "2021-01-01..",
    "day": "2026-12-14"
   },
+  "IATVĮĮAA": {
+   "articles": 6,
+   "silent_errors": 0,
+   "current_ok": 6,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2017-09-05..",
+   "day": "2026-12-22"
+  },
   "IAUBRTVA": {
    "articles": 13,
    "silent_errors": 0,
@@ -8367,13 +9156,33 @@
    "etar_version": "2018-07-01..",
    "day": "2026-12-13"
   },
+  "IBTBĮDAT": {
+   "articles": 44,
+   "silent_errors": 0,
+   "current_ok": 44,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-01-01..",
+   "day": "2026-12-22"
+  },
+  "IDPEDAPT": {
+   "articles": 18,
+   "silent_errors": 0,
+   "current_ok": 18,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-11-07..",
+   "day": "2026-12-22"
+  },
   "IEEIVAAM": {
    "articles": 134,
    "original_only": true,
    "current_ok": 0,
    "flagged": 0,
    "silent_errors": 0,
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "IESFEIBA": {
    "articles": 24,
@@ -8430,6 +9239,16 @@
    ],
    "etar_version": "2023-07-28..",
    "day": "2026-12-14"
+  },
+  "IGNNTTT": {
+   "articles": 42,
+   "silent_errors": 0,
+   "current_ok": 42,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-01-01..",
+   "day": "2026-12-22"
   },
   "IIKISĮ": {
    "articles": 67,
@@ -8521,6 +9340,16 @@
    "etar_version": "2016-01-12..",
    "day": "2026-12-15"
   },
+  "INTPMĮT": {
+   "articles": 51,
+   "silent_errors": 0,
+   "current_ok": 49,
+   "flagged": 2,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-10-22..",
+   "day": "2026-12-22"
+  },
   "IOAA": {
    "articles": 21,
    "silent_errors": 0,
@@ -8593,7 +9422,17 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-11-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
+  },
+  "IPSTSIPA": {
+   "articles": 5,
+   "silent_errors": 0,
+   "current_ok": 5,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-07-01..",
+   "day": "2026-12-22"
   },
   "IPTIKSMA": {
    "articles": 24,
@@ -8975,6 +9814,16 @@
    "etar_version": "2015-01-01..",
    "day": "2026-12-15"
   },
+  "JANTMMDT": {
+   "articles": 34,
+   "silent_errors": 0,
+   "current_ok": 34,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2004-09-11..",
+   "day": "2026-12-22"
+  },
   "JANĮ": {
    "articles": 169,
    "silent_errors": 0,
@@ -8990,6 +9839,16 @@
    ],
    "etar_version": "2026-06-13..2026-12-31",
    "day": "2026-12-14"
+  },
+  "JARMMRDT": {
+   "articles": 31,
+   "silent_errors": 0,
+   "current_ok": 0,
+   "flagged": 31,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-11-25..",
+   "day": "2026-12-22"
   },
   "JARN": {
    "articles": 358,
@@ -9036,6 +9895,78 @@
    "false_alarm_list": [],
    "etar_version": "2024-06-29..",
    "day": "2026-12-15"
+  },
+  "JKPDPT": {
+   "articles": 17,
+   "silent_errors": 0,
+   "current_ok": 8,
+   "flagged": 9,
+   "false_alarms": 8,
+   "false_alarm_list": [
+    [
+     "3",
+     "unknown",
+     "2BE-126/2022-05-17: nežinoma įsigaliojimo data"
+    ],
+    [
+     "6",
+     "unknown",
+     "2BE-126/2022-05-17: nežinoma įsigaliojimo data"
+    ],
+    [
+     "7",
+     "unknown",
+     "2BE-217/2024-11-26: nežinoma įsigaliojimo data"
+    ],
+    [
+     "8",
+     "unknown",
+     "2BE-217/2024-11-26: nežinoma įsigaliojimo data"
+    ],
+    [
+     "10",
+     "unknown",
+     "2BE-9/2023-01-11: nežinoma įsigaliojimo data"
+    ],
+    [
+     "11",
+     "unknown",
+     "2BE-126/2022-05-17: nežinoma įsigaliojimo data"
+    ],
+    [
+     "13",
+     "unknown",
+     "2BE-126/2022-05-17: nežinoma įsigaliojimo data"
+    ],
+    [
+     "15",
+     "unknown",
+     "2BE-126/2022-05-17: nežinoma įsigaliojimo data"
+    ]
+   ],
+   "etar_version": "2025-09-12..",
+   "day": "2026-12-22"
+  },
+  "JKĮEVA": {
+   "articles": 42,
+   "silent_errors": 0,
+   "current_ok": 40,
+   "flagged": 2,
+   "false_alarms": 2,
+   "false_alarm_list": [
+    [
+     "26",
+     "unknown",
+     "2BE-238/2022-10-03: nežinoma įsigaliojimo data"
+    ],
+    [
+     "27",
+     "unknown",
+     "2BE-238/2022-10-03: nežinoma įsigaliojimo data"
+    ]
+   ],
+   "etar_version": "2022-10-04..",
+   "day": "2026-12-22"
   },
   "JLSJKPDA": {
    "articles": 126,
@@ -9191,7 +10122,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-06-01..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "KATCAA": {
    "articles": 5,
@@ -9351,6 +10282,16 @@
    "etar_version": "2024-01-01..",
    "day": "2026-12-14"
   },
+  "KDLSMPT": {
+   "articles": 11,
+   "silent_errors": 0,
+   "current_ok": 11,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2016-05-01..",
+   "day": "2026-12-22"
+  },
   "KDVĮKĮKA": {
    "articles": 10,
    "silent_errors": 0,
@@ -9428,7 +10369,7 @@
     ]
    ],
    "etar_version": "2026-11-12..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "KGSPKT": {
    "articles": 40,
@@ -9520,6 +10461,16 @@
    "etar_version": "2019-01-29..",
    "day": "2026-12-15"
   },
+  "KITVMIT": {
+   "articles": 84,
+   "silent_errors": 0,
+   "current_ok": 80,
+   "flagged": 4,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-12-12..",
+   "day": "2026-12-22"
+  },
   "KIŪMPŪVT": {
    "articles": 8,
    "silent_errors": 0,
@@ -9555,6 +10506,16 @@
    "false_alarm_list": [],
    "etar_version": "2023-10-01..",
    "day": "2026-12-14"
+  },
+  "KKANLMPA": {
+   "articles": 7,
+   "silent_errors": 0,
+   "current_ok": 7,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-05-01..",
+   "day": "2026-12-22"
   },
   "KKFAĮDPT": {
    "articles": 4,
@@ -9680,7 +10641,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2023-03-20..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "KKPPDNVA": {
    "articles": 69,
@@ -9978,7 +10939,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2024-01-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "KLRDTOA": {
    "articles": 60,
@@ -9988,7 +10949,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-10-13..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "KLSPT": {
    "articles": 34,
@@ -10176,6 +11137,42 @@
    "etar_version": "2023-12-30..",
    "day": "2026-12-15"
   },
+  "KOBSLRAA": {
+   "articles": 43,
+   "silent_errors": 0,
+   "current_ok": 38,
+   "flagged": 5,
+   "false_alarms": 5,
+   "false_alarm_list": [
+    [
+     "3",
+     "unknown",
+     "2BE-130/2024-07-17: nežinoma įsigaliojimo data"
+    ],
+    [
+     "4",
+     "unknown",
+     "2BE-130/2024-07-17: nežinoma įsigaliojimo data"
+    ],
+    [
+     "5",
+     "unknown",
+     "2BE-130/2024-07-17: nežinoma įsigaliojimo data"
+    ],
+    [
+     "19",
+     "unknown",
+     "2BE-202/2023-08-21: nežinoma įsigaliojimo data"
+    ],
+    [
+     "33",
+     "unknown",
+     "2BE-130/2024-07-17: nežinoma įsigaliojimo data"
+    ]
+   ],
+   "etar_version": "2024-07-18..",
+   "day": "2026-12-22"
+  },
   "KOMIT": {
    "articles": 25,
    "silent_errors": 0,
@@ -10190,7 +11187,7 @@
     ]
    ],
    "etar_version": "2026-10-01..2027-06-30",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "KOPIKOPA": {
    "articles": 15,
@@ -10534,7 +11531,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-07-01..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "KRAPVVTA": {
    "articles": 9,
@@ -10830,6 +11827,26 @@
    "etar_version": "2026-08-14..",
    "day": "2026-12-15"
   },
+  "KTPERKPA": {
+   "articles": 25,
+   "silent_errors": 0,
+   "current_ok": 25,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-10-19..",
+   "day": "2026-12-22"
+  },
+  "KTPSKGMA": {
+   "articles": 44,
+   "silent_errors": 0,
+   "current_ok": 44,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-07-03..",
+   "day": "2026-12-22"
+  },
   "KTPTAA": {
    "articles": 117,
    "silent_errors": 0,
@@ -10868,7 +11885,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-05-29..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "KUĮ": {
    "articles": 87,
@@ -11018,7 +12035,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2024-09-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "KVTRPVSA": {
    "articles": 15,
@@ -11074,7 +12091,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2022-05-22..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "KrŽĮ": {
    "articles": 26,
@@ -11158,7 +12175,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-11-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "KŽMTKTMA": {
    "articles": 14,
@@ -11276,6 +12293,32 @@
    "etar_version": "2023-09-12..",
    "day": "2026-12-15"
   },
+  "LAĮNSR": {
+   "articles": 63,
+   "silent_errors": 0,
+   "current_ok": 60,
+   "flagged": 3,
+   "false_alarms": 3,
+   "false_alarm_list": [
+    [
+     "3",
+     "unknown",
+     "2BE-142/2024-08-06: nežinoma įsigaliojimo data"
+    ],
+    [
+     "4",
+     "unknown",
+     "2BE-142/2024-08-06: nežinoma įsigaliojimo data"
+    ],
+    [
+     "50",
+     "unknown",
+     "2BE-142/2024-08-06: nežinoma įsigaliojimo data"
+    ]
+   ],
+   "etar_version": "2024-08-07..",
+   "day": "2026-12-22"
+  },
   "LBKN": {
    "articles": 34,
    "silent_errors": 0,
@@ -11285,6 +12328,14 @@
    "false_alarm_list": [],
    "etar_version": "2024-05-18..",
    "day": "2026-12-15"
+  },
+  "LBOSNPIA": {
+   "articles": 17,
+   "original_only": true,
+   "current_ok": 0,
+   "flagged": 0,
+   "silent_errors": 0,
+   "day": "2026-12-22"
   },
   "LBTN": {
    "articles": 33,
@@ -11504,7 +12555,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2024-01-09..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "LIKNGLSA": {
    "articles": 7,
@@ -11516,6 +12567,67 @@
    "etar_version": "2020-01-03..",
    "day": "2026-12-15"
   },
+  "LISSZNUA": {
+   "articles": 40,
+   "silent_errors": 0,
+   "current_ok": 30,
+   "flagged": 10,
+   "false_alarms": 10,
+   "false_alarm_list": [
+    [
+     "1",
+     "unknown",
+     "2BE-231/2025-12-09: nežinoma įsigaliojimo data"
+    ],
+    [
+     "2",
+     "unknown",
+     "2BE-231/2025-12-09: nežinoma įsigaliojimo data"
+    ],
+    [
+     "27",
+     "unknown",
+     "2BE-231/2025-12-09: nežinoma įsigaliojimo data"
+    ],
+    [
+     "33",
+     "unknown",
+     "2BE-231/2025-12-09: nežinoma įsigaliojimo data"
+    ],
+    [
+     "35",
+     "unknown",
+     "2BE-231/2025-12-09: nežinoma įsigaliojimo data"
+    ],
+    [
+     "36",
+     "unknown",
+     "2BE-231/2025-12-09: nežinoma įsigaliojimo data"
+    ],
+    [
+     "37",
+     "unknown",
+     "2BE-231/2025-12-09: nežinoma įsigaliojimo data"
+    ],
+    [
+     "38",
+     "unknown",
+     "2BE-231/2025-12-09: nežinoma įsigaliojimo data"
+    ],
+    [
+     "39",
+     "unknown",
+     "2BE-231/2025-12-09: nežinoma įsigaliojimo data"
+    ],
+    [
+     "40",
+     "unknown",
+     "2BE-231/2025-12-09: nežinoma įsigaliojimo data"
+    ]
+   ],
+   "etar_version": "2025-12-10..",
+   "day": "2026-12-22"
+  },
   "LIUVFJAA": {
    "articles": 15,
    "silent_errors": 0,
@@ -11525,6 +12637,14 @@
    "false_alarm_list": [],
    "etar_version": "2017-07-13..",
    "day": "2026-12-15"
+  },
+  "LIVSNBOA": {
+   "articles": 20,
+   "original_only": true,
+   "current_ok": 0,
+   "flagged": 0,
+   "silent_errors": 0,
+   "day": "2026-12-22"
   },
   "LKDSP2Į": {
    "articles": 106,
@@ -11652,7 +12772,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-10-13..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "LLIA": {
    "articles": 25,
@@ -11999,6 +13119,16 @@
    "etar_version": "2026-01-01..2026-12-31",
    "day": "2026-12-14"
   },
+  "LRAAKRST": {
+   "articles": 52,
+   "silent_errors": 0,
+   "current_ok": 52,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-04-24..",
+   "day": "2026-12-22"
+  },
   "LRAMISDN": {
    "articles": 47,
    "silent_errors": 0,
@@ -12028,6 +13158,82 @@
    "false_alarm_list": [],
    "etar_version": "2026-10-13..",
    "day": "2026-12-15"
+  },
+  "LRAŪKVPT": {
+   "articles": 31,
+   "silent_errors": 0,
+   "current_ok": 31,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-10-11..",
+   "day": "2026-12-22"
+  },
+  "LRCOĮNPA": {
+   "articles": 36,
+   "silent_errors": 0,
+   "current_ok": 24,
+   "flagged": 12,
+   "false_alarms": 11,
+   "false_alarm_list": [
+    [
+     "2",
+     "unknown",
+     "2BE-123/2022-05-13: nežinoma įsigaliojimo data"
+    ],
+    [
+     "8",
+     "unknown",
+     "2BE-123/2022-05-13: nežinoma įsigaliojimo data"
+    ],
+    [
+     "10",
+     "unknown",
+     "2BE-123/2022-05-13: nežinoma įsigaliojimo data"
+    ],
+    [
+     "12",
+     "unknown",
+     "2BE-123/2022-05-13: nežinoma įsigaliojimo data"
+    ],
+    [
+     "13",
+     "unknown",
+     "2BE-123/2022-05-13: nežinoma įsigaliojimo data"
+    ],
+    [
+     "16",
+     "unknown",
+     "2BE-123/2022-05-13: nežinoma įsigaliojimo data"
+    ],
+    [
+     "18",
+     "unknown",
+     "2BE-123/2022-05-13: nežinoma įsigaliojimo data"
+    ],
+    [
+     "28",
+     "unknown",
+     "2BE-123/2022-05-13: nežinoma įsigaliojimo data"
+    ],
+    [
+     "30",
+     "unknown",
+     "2BE-123/2022-05-13: nežinoma įsigaliojimo data"
+    ],
+    [
+     "31",
+     "unknown",
+     "2BE-123/2022-05-13: nežinoma įsigaliojimo data"
+    ],
+    [
+     "35",
+     "unknown",
+     "2BE-239/2024-12-06: nežinoma įsigaliojimo data"
+    ]
+   ],
+   "etar_version": "2024-12-07..",
+   "day": "2026-12-22"
   },
   "LRDAUVLA": {
    "articles": 104,
@@ -12125,7 +13331,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2025-01-01..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "LRGPPŠNA": {
    "articles": 33,
@@ -12163,7 +13369,17 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2023-04-05..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
+  },
+  "LRITNLRT": {
+   "articles": 12,
+   "silent_errors": 0,
+   "current_ok": 12,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-03-20..",
+   "day": "2026-12-22"
   },
   "LRIĮPPPT": {
    "articles": 18,
@@ -12379,7 +13595,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-06-09..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "LRSIPAIT": {
    "articles": 8,
@@ -12547,6 +13763,26 @@
    "etar_version": "2025-01-24..",
    "day": "2026-12-15"
   },
+  "LRVDIIVA": {
+   "articles": 14,
+   "silent_errors": 0,
+   "current_ok": 13,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2017-07-06..",
+   "day": "2026-12-22"
+  },
+  "LRVDIŪST": {
+   "articles": 62,
+   "silent_errors": 0,
+   "current_ok": 62,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-11-01..",
+   "day": "2026-12-22"
+  },
   "LRVKN": {
    "articles": 23,
    "silent_errors": 0,
@@ -12605,7 +13841,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2022-12-16..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "LRVVTSLA": {
    "articles": 84,
@@ -12725,6 +13961,16 @@
    "etar_version": "2026-06-20..",
    "day": "2026-12-15"
   },
+  "LSLPIT": {
+   "articles": 26,
+   "silent_errors": 0,
+   "current_ok": 25,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2005-02-17..",
+   "day": "2026-12-22"
+  },
   "LSPKVJUA": {
    "articles": 10,
    "silent_errors": 0,
@@ -12824,6 +14070,26 @@
    "false_alarm_list": [],
    "etar_version": "2026-06-02..",
    "day": "2026-12-13"
+  },
+  "LTLSSIPT": {
+   "articles": 47,
+   "silent_errors": 0,
+   "current_ok": 44,
+   "flagged": 3,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2019-04-26..",
+   "day": "2026-12-22"
+  },
+  "LTMSSPGT": {
+   "articles": 49,
+   "silent_errors": 0,
+   "current_ok": 43,
+   "flagged": 6,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2019-04-26..",
+   "day": "2026-12-22"
   },
   "LTPĮPDFA": {
    "articles": 38,
@@ -12999,6 +14265,42 @@
    "etar_version": "2022-09-10..",
    "day": "2026-12-15"
   },
+  "LVSKSNBA": {
+   "articles": 28,
+   "silent_errors": 0,
+   "current_ok": 23,
+   "flagged": 5,
+   "false_alarms": 5,
+   "false_alarm_list": [
+    [
+     "2",
+     "unknown",
+     "2-3092/2023-12-01: nežinoma įsigaliojimo data"
+    ],
+    [
+     "23",
+     "unknown",
+     "2-3092/2023-12-01: nežinoma įsigaliojimo data"
+    ],
+    [
+     "26",
+     "unknown",
+     "2-3092/2023-12-01: nežinoma įsigaliojimo data"
+    ],
+    [
+     "27",
+     "unknown",
+     "2-3092/2023-12-01: nežinoma įsigaliojimo data"
+    ],
+    [
+     "28",
+     "unknown",
+     "2-3092/2023-12-01: nežinoma įsigaliojimo data"
+    ]
+   ],
+   "etar_version": "2023-12-02..",
+   "day": "2026-12-22"
+  },
   "LVŽKDIPA": {
    "articles": 29,
    "silent_errors": 0,
@@ -13069,6 +14371,16 @@
    "etar_version": "2015-05-06..",
    "day": "2026-12-14"
   },
+  "LĮPPĮDPT": {
+   "articles": 14,
+   "silent_errors": 0,
+   "current_ok": 14,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2020-12-04..",
+   "day": "2026-12-22"
+  },
   "LĮSN": {
    "articles": 85,
    "silent_errors": 0,
@@ -13087,7 +14399,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2025-01-01..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "LŪGGIIPT": {
    "articles": 38,
@@ -13108,6 +14420,16 @@
    "false_alarm_list": [],
    "etar_version": "2026-11-01..",
    "day": "2026-12-15"
+  },
+  "LŽRRŠSĮM": {
+   "articles": 26,
+   "silent_errors": 0,
+   "current_ok": 26,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-04-01..",
+   "day": "2026-12-22"
   },
   "LŽS22MP2T": {
    "articles": 286,
@@ -13167,7 +14489,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-01-24..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "LŽŪKP2212T": {
    "articles": 51,
@@ -13187,7 +14509,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-07-10..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "LŽŪKP2214T": {
    "articles": 83,
@@ -13263,7 +14585,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-10-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "LŽŪKP2221T": {
    "articles": 61,
@@ -13353,7 +14675,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-06-30..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "LŽŪKP223T": {
    "articles": 54,
@@ -13433,7 +14755,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-10-27..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "LŽŪMPRIN": {
    "articles": 65,
@@ -13454,6 +14776,16 @@
    "false_alarm_list": [],
    "etar_version": "2026-11-20..",
    "day": "2026-12-15"
+  },
+  "MAKINIST": {
+   "articles": 82,
+   "silent_errors": 0,
+   "current_ok": 79,
+   "flagged": 3,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2018-03-01..",
+   "day": "2026-12-22"
   },
   "MAKSVPĮ": {
    "articles": 10,
@@ -13485,6 +14817,16 @@
    "etar_version": "2026-07-31..",
    "day": "2026-12-15"
   },
+  "MAMMSDMT": {
+   "articles": 37,
+   "silent_errors": 0,
+   "current_ok": 37,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-01-01..",
+   "day": "2026-12-22"
+  },
   "MANADIPT": {
    "articles": 34,
    "silent_errors": 0,
@@ -13493,7 +14835,17 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2022-05-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
+  },
+  "MANAPPAT": {
+   "articles": 25,
+   "silent_errors": 0,
+   "current_ok": 25,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2017-10-11..",
+   "day": "2026-12-22"
   },
   "MAOPPPTA": {
    "articles": 15,
@@ -13525,6 +14877,14 @@
    "etar_version": "2023-10-24..",
    "day": "2026-12-15"
   },
+  "MATSST": {
+   "articles": 27,
+   "original_only": true,
+   "current_ok": 0,
+   "flagged": 0,
+   "silent_errors": 0,
+   "day": "2026-12-22"
+  },
   "MATĮ": {
    "articles": 12,
    "silent_errors": 0,
@@ -13553,7 +14913,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2021-07-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "MBKR": {
    "articles": 22,
@@ -13603,7 +14963,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-01-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "MD2N": {
    "articles": 61,
@@ -13695,6 +15055,16 @@
    "etar_version": "2025-01-01..",
    "day": "2026-12-15"
   },
+  "MDPĮDTAT": {
+   "articles": 66,
+   "silent_errors": 0,
+   "current_ok": 66,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2020-06-02..",
+   "day": "2026-12-22"
+  },
   "MDVKMNĮM": {
    "articles": 42,
    "silent_errors": 0,
@@ -13725,6 +15095,16 @@
    "etar_version": "2012-06-02..",
    "day": "2026-12-15"
   },
+  "MEPTT": {
+   "articles": 97,
+   "silent_errors": 0,
+   "current_ok": 97,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-06-05..",
+   "day": "2026-12-22"
+  },
   "MFPAKSMA": {
    "articles": 49,
    "silent_errors": 0,
@@ -13734,6 +15114,16 @@
    "false_alarm_list": [],
    "etar_version": "2024-03-16..",
    "day": "2026-12-15"
+  },
+  "MFPMDPFT": {
+   "articles": 13,
+   "silent_errors": 0,
+   "current_ok": 13,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2017-11-22..",
+   "day": "2026-12-22"
   },
   "MFŠPIAMA": {
    "articles": 22,
@@ -13754,6 +15144,16 @@
    "false_alarm_list": [],
    "etar_version": "2026-04-22..",
    "day": "2026-12-14"
+  },
+  "MGIIPABT": {
+   "articles": 70,
+   "silent_errors": 0,
+   "current_ok": 70,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-03-28..",
+   "day": "2026-12-22"
   },
   "MGKLRVN": {
    "articles": 16,
@@ -13937,6 +15337,26 @@
    "silent_errors": 0,
    "day": "2026-12-14"
   },
+  "MMMNMPBM": {
+   "articles": 11,
+   "silent_errors": 0,
+   "current_ok": 11,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2018-12-04..",
+   "day": "2026-12-22"
+  },
+  "MMMSSĮT": {
+   "articles": 14,
+   "silent_errors": 0,
+   "current_ok": 14,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2007-12-05..",
+   "day": "2026-12-22"
+  },
   "MMSASPĮA": {
    "articles": 27,
    "silent_errors": 0,
@@ -13956,6 +15376,26 @@
    "false_alarm_list": [],
    "etar_version": "2024-02-15..",
    "day": "2026-12-13"
+  },
+  "MMSNT": {
+   "articles": 17,
+   "silent_errors": 0,
+   "current_ok": 16,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2016-12-16..",
+   "day": "2026-12-22"
+  },
+  "MMSSPPKT": {
+   "articles": 27,
+   "silent_errors": 0,
+   "current_ok": 27,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-01-01..",
+   "day": "2026-12-22"
   },
   "MMĮKTSAT": {
    "articles": 15,
@@ -13977,6 +15417,16 @@
    "etar_version": "2023-11-14..",
    "day": "2026-12-15"
   },
+  "MNLGPMDT": {
+   "articles": 38,
+   "silent_errors": 0,
+   "current_ok": 38,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2019-12-21..",
+   "day": "2026-12-22"
+  },
   "MNMVMA": {
    "articles": 22,
    "silent_errors": 0,
@@ -13986,6 +15436,14 @@
    "false_alarm_list": [],
    "etar_version": "2021-07-01..",
    "day": "2026-12-15"
+  },
+  "MNNPVAT": {
+   "articles": 22,
+   "original_only": true,
+   "current_ok": 0,
+   "flagged": 0,
+   "silent_errors": 0,
+   "day": "2026-12-22"
   },
   "MNPAT": {
    "articles": 52,
@@ -14065,6 +15523,16 @@
    "etar_version": "2026-08-01..2026-12-31",
    "day": "2026-12-15"
   },
+  "MPDGFJPT": {
+   "articles": 206,
+   "silent_errors": 0,
+   "current_ok": 205,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2019-01-19..",
+   "day": "2026-12-22"
+  },
   "MPLT": {
    "articles": 79,
    "silent_errors": 0,
@@ -14075,6 +15543,41 @@
    "etar_version": "2025-05-10..",
    "day": "2026-12-14"
   },
+  "MPMDGFJA": {
+   "articles": 25,
+   "silent_errors": 0,
+   "current_ok": 25,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-11-21..",
+   "day": "2026-12-22"
+  },
+  "MPMDJUPT": {
+   "articles": 239,
+   "unverified": true,
+   "day": "2026-12-22"
+  },
+  "MPMDPPPT": {
+   "articles": 219,
+   "silent_errors": 0,
+   "current_ok": 207,
+   "flagged": 12,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-09-30..",
+   "day": "2026-12-22"
+  },
+  "MPMNAKPT": {
+   "articles": 34,
+   "silent_errors": 0,
+   "current_ok": 34,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2017-12-21..",
+   "day": "2026-12-22"
+  },
   "MPMSIPAN": {
    "articles": 97,
    "silent_errors": 0,
@@ -14083,7 +15586,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2024-09-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "MPNA": {
    "articles": 51,
@@ -14093,7 +15596,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2025-05-26..2027-05-25",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "MPNORĮ": {
    "articles": 7,
@@ -14114,6 +15617,32 @@
    "false_alarm_list": [],
    "etar_version": "2019-02-26..",
    "day": "2026-12-14"
+  },
+  "MPPSOLRA": {
+   "articles": 50,
+   "silent_errors": 0,
+   "current_ok": 45,
+   "flagged": 5,
+   "false_alarms": 1,
+   "false_alarm_list": [
+    [
+     "1",
+     "outdated",
+     "Nuo 2026-12-07 galioja jį keičiantis įsakymas 1BE-715/2026-11-27, kurio šiame tekste dar nėra"
+    ]
+   ],
+   "etar_version": "2026-12-07..",
+   "day": "2026-12-22"
+  },
+  "MPPSVLPT": {
+   "articles": 48,
+   "silent_errors": 0,
+   "current_ok": 47,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2022-01-10..",
+   "day": "2026-12-22"
   },
   "MPRADA": {
    "articles": 37,
@@ -14286,6 +15815,16 @@
    "etar_version": "2010-07-01..",
    "day": "2026-12-15"
   },
+  "MPVMDFFT": {
+   "articles": 45,
+   "silent_errors": 0,
+   "current_ok": 45,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-01-01..",
+   "day": "2026-12-22"
+  },
   "MPĮNVDĮ": {
    "articles": 19,
    "silent_errors": 0,
@@ -14295,6 +15834,16 @@
    "false_alarm_list": [],
    "etar_version": "2026-06-30..",
    "day": "2026-12-14"
+  },
+  "MPĮUĮGVT": {
+   "articles": 102,
+   "silent_errors": 0,
+   "current_ok": 102,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-11-27..",
+   "day": "2026-12-22"
   },
   "MPŽGVPPA": {
    "articles": 44,
@@ -14314,7 +15863,27 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-05-26..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
+  },
+  "MRDPEDAA": {
+   "articles": 80,
+   "silent_errors": 0,
+   "current_ok": 80,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-02-07..",
+   "day": "2026-12-22"
+  },
+  "MRDPEDAT": {
+   "articles": 32,
+   "silent_errors": 0,
+   "current_ok": 17,
+   "flagged": 15,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-12-01..",
+   "day": "2026-12-22"
   },
   "MRPPTA": {
    "articles": 20,
@@ -14334,7 +15903,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2024-10-12..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "MRSORSPA": {
    "articles": 31,
@@ -14344,7 +15913,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2023-01-26..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "MRVTN": {
    "articles": 134,
@@ -14492,7 +16061,7 @@
     ]
    ],
    "etar_version": "2026-06-09..2029-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "MSUPVUPA": {
    "articles": 45,
@@ -14548,7 +16117,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2023-04-08..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "MTETM": {
    "articles": 21,
@@ -14570,6 +16139,32 @@
    "etar_version": "2026-10-03..",
    "day": "2026-12-14"
   },
+  "MTPPKNTA": {
+   "articles": 8,
+   "silent_errors": 0,
+   "current_ok": 5,
+   "flagged": 3,
+   "false_alarms": 3,
+   "false_alarm_list": [
+    [
+     "4",
+     "unknown",
+     "2BE-38/2024-03-19: nežinoma įsigaliojimo data"
+    ],
+    [
+     "5",
+     "unknown",
+     "2BE-38/2024-03-19: nežinoma įsigaliojimo data"
+    ],
+    [
+     "6",
+     "unknown",
+     "2BE-112/2024-06-25: nežinoma įsigaliojimo data"
+    ]
+   ],
+   "etar_version": "2024-08-01..",
+   "day": "2026-12-22"
+  },
   "MTPPRT": {
    "articles": 105,
    "silent_errors": 0,
@@ -14578,7 +16173,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-10-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "MTPRMASA": {
    "articles": 40,
@@ -14608,7 +16203,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-11-05..2027-03-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "MTPVPIT": {
    "articles": 76,
@@ -14738,6 +16333,26 @@
    "etar_version": "2025-12-31..",
    "day": "2026-12-14"
   },
+  "MVPAT": {
+   "articles": 93,
+   "silent_errors": 0,
+   "current_ok": 93,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-03-01..",
+   "day": "2026-12-22"
+  },
+  "MVSDMTMA": {
+   "articles": 16,
+   "silent_errors": 0,
+   "current_ok": 16,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-07-04..",
+   "day": "2026-12-22"
+  },
   "MVSVPĮFA": {
    "articles": 80,
    "silent_errors": 0,
@@ -14796,7 +16411,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2025-01-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "MedžĮ": {
    "articles": 26,
@@ -14826,7 +16441,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-06-30..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "MiškĮ": {
    "articles": 29,
@@ -14847,7 +16462,7 @@
     ]
    ],
    "etar_version": "2026-09-01..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "MobĮ": {
    "articles": 28,
@@ -15208,7 +16823,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2024-12-31..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "NAVPGVTR": {
    "articles": 31,
@@ -15306,7 +16921,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-08-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "NDMPTAPT": {
    "articles": 57,
@@ -15317,6 +16932,16 @@
    "false_alarm_list": [],
    "etar_version": "2023-08-04..",
    "day": "2026-12-15"
+  },
+  "NDSKSVNA": {
+   "articles": 12,
+   "silent_errors": 0,
+   "current_ok": 12,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-11-28..",
+   "day": "2026-12-22"
   },
   "NDTPR": {
    "articles": 77,
@@ -15554,7 +17179,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-11-01..2028-06-30",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "NKPOASST": {
    "articles": 12,
@@ -15646,6 +17271,16 @@
    "etar_version": "2026-09-27..",
    "day": "2026-12-14"
   },
+  "NLGMPMDT": {
+   "articles": 67,
+   "silent_errors": 0,
+   "current_ok": 67,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-09-10..",
+   "day": "2026-12-22"
+  },
   "NLNKA": {
    "articles": 66,
    "silent_errors": 0,
@@ -15654,7 +17289,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2025-08-20..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "NLSKIPA": {
    "articles": 21,
@@ -15724,7 +17359,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-09-03..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "NMPPUPPA": {
    "articles": 26,
@@ -15863,7 +17498,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-02-01..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "NPCAPDT": {
    "articles": 62,
@@ -15913,7 +17548,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2024-11-30..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "NPMKĮ": {
    "articles": 44,
@@ -15994,6 +17629,14 @@
    "false_alarm_list": [],
    "etar_version": "2024-10-25..",
    "day": "2026-12-15"
+  },
+  "NPPĮUVOA": {
+   "articles": 23,
+   "original_only": true,
+   "current_ok": 0,
+   "flagged": 0,
+   "silent_errors": 0,
+   "day": "2026-12-22"
   },
   "NPPŽŪĮ": {
    "articles": 25,
@@ -16318,7 +17961,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-07-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "NSPĮ": {
    "articles": 6,
@@ -16379,6 +18022,16 @@
    "false_alarm_list": [],
    "etar_version": "2024-06-01..",
    "day": "2026-12-15"
+  },
+  "NSĮPTVIT": {
+   "articles": 19,
+   "silent_errors": 0,
+   "current_ok": 19,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-10-22..",
+   "day": "2026-12-22"
   },
   "NSŠTMPFA": {
    "articles": 64,
@@ -16446,7 +18099,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-08-01..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "NTKĮ": {
    "articles": 62,
@@ -16458,6 +18111,16 @@
    "etar_version": "2026-06-19..",
    "day": "2026-12-14"
   },
+  "NTMDKFJT": {
+   "articles": 33,
+   "silent_errors": 0,
+   "current_ok": 32,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-01-01..",
+   "day": "2026-12-22"
+  },
   "NTMĮ": {
    "articles": 14,
    "silent_errors": 0,
@@ -16467,6 +18130,16 @@
    "false_alarm_list": [],
    "etar_version": "2026-05-01..2030-12-31",
    "day": "2026-12-14"
+  },
+  "NTPIKEST": {
+   "articles": 11,
+   "silent_errors": 0,
+   "current_ok": 11,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2022-01-01..",
+   "day": "2026-12-22"
   },
   "NTR": {
    "articles": 46,
@@ -16486,7 +18159,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-03-04..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "NTRPVM": {
    "articles": 38,
@@ -16520,7 +18193,7 @@
    "current_ok": 0,
    "flagged": 14,
    "silent_errors": 0,
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "NTRĮ": {
    "articles": 13,
@@ -16530,7 +18203,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2024-01-01..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "NTVMADK2A": {
    "articles": 14,
@@ -16621,7 +18294,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2012-03-09..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "NVNPIAPA": {
    "articles": 8,
@@ -16771,6 +18444,16 @@
    "etar_version": "2024-11-14..",
    "day": "2026-12-15"
   },
+  "OAGSRTAA": {
+   "articles": 97,
+   "silent_errors": 0,
+   "current_ok": 96,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-11-19..",
+   "day": "2026-12-22"
+  },
   "OASPPKTA": {
    "articles": 34,
    "silent_errors": 0,
@@ -16877,6 +18560,16 @@
    "etar_version": "2023-01-01..",
    "day": "2026-12-14"
   },
+  "OPARĮTT": {
+   "articles": 51,
+   "silent_errors": 0,
+   "current_ok": 44,
+   "flagged": 7,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-04-27..",
+   "day": "2026-12-22"
+  },
   "OPBPPĮ": {
    "articles": 13,
    "silent_errors": 0,
@@ -16982,6 +18675,62 @@
    "false_alarm_list": [],
    "etar_version": "2020-09-09..",
    "day": "2026-12-15"
+  },
+  "OVPIA": {
+   "articles": 73,
+   "silent_errors": 0,
+   "current_ok": 64,
+   "flagged": 9,
+   "false_alarms": 9,
+   "false_alarm_list": [
+    [
+     "3",
+     "unknown",
+     "2-16/2025-01-22: nežinoma įsigaliojimo data"
+    ],
+    [
+     "21",
+     "unknown",
+     "2-16/2025-01-22: nežinoma įsigaliojimo data"
+    ],
+    [
+     "22",
+     "unknown",
+     "2-16/2025-01-22: nežinoma įsigaliojimo data"
+    ],
+    [
+     "50",
+     "unknown",
+     "2-16/2025-01-22: nežinoma įsigaliojimo data"
+    ],
+    [
+     "51",
+     "unknown",
+     "2-16/2025-01-22: nežinoma įsigaliojimo data"
+    ],
+    [
+     "58",
+     "unknown",
+     "2-16/2025-01-22: nežinoma įsigaliojimo data"
+    ],
+    [
+     "59",
+     "unknown",
+     "2-97/2026-06-17: nežinoma įsigaliojimo data"
+    ],
+    [
+     "60",
+     "unknown",
+     "2-97/2026-06-17: nežinoma įsigaliojimo data"
+    ],
+    [
+     "73",
+     "unknown",
+     "2-16/2025-01-22: nežinoma įsigaliojimo data"
+    ]
+   ],
+   "etar_version": "2026-06-18..",
+   "day": "2026-12-22"
   },
   "P11MODT3Į": {
    "articles": 7,
@@ -17097,7 +18846,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2025-11-24..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "PAIAINT": {
    "articles": 10,
@@ -17155,6 +18904,14 @@
    "etar_version": "2017-10-31..",
    "day": "2026-12-15"
   },
+  "PAPAPTVA": {
+   "articles": 18,
+   "original_only": true,
+   "current_ok": 0,
+   "flagged": 0,
+   "silent_errors": 0,
+   "day": "2026-12-22"
+  },
   "PAPASKRA": {
    "articles": 103,
    "silent_errors": 0,
@@ -17173,7 +18930,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-11-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "PAPSPPTA": {
    "articles": 40,
@@ -17220,6 +18977,16 @@
    "false_alarm_list": [],
    "etar_version": "2023-01-01..",
    "day": "2026-12-14"
+  },
+  "PASMA": {
+   "articles": 43,
+   "silent_errors": 0,
+   "current_ok": 43,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-01-01..",
+   "day": "2026-12-22"
   },
   "PASPSPGA": {
    "articles": 14,
@@ -17319,7 +19086,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-05-16..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "PBNBVĮBT": {
    "articles": 66,
@@ -17329,7 +19096,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2022-11-16..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "PBPTPPTT": {
    "articles": 32,
@@ -17368,6 +19135,16 @@
    "false_alarm_list": [],
    "etar_version": "2024-07-01..",
    "day": "2026-12-14"
+  },
+  "PDMDASTT": {
+   "articles": 17,
+   "silent_errors": 0,
+   "current_ok": 16,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-03-02..",
+   "day": "2026-12-22"
   },
   "PDPTĮAEA": {
    "articles": 31,
@@ -17416,6 +19193,16 @@
    "false_alarm_list": [],
    "etar_version": "2024-09-01..",
    "day": "2026-12-14"
+  },
+  "PDŽT": {
+   "articles": 37,
+   "silent_errors": 0,
+   "current_ok": 37,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-06-12..",
+   "day": "2026-12-22"
   },
   "PEBSSPIA": {
    "articles": 19,
@@ -17504,7 +19291,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-07-25..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "PESTMPFA": {
    "articles": 104,
@@ -17672,7 +19459,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2025-01-21..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "PGPTOT": {
    "articles": 37,
@@ -17784,6 +19571,16 @@
    "etar_version": "2026-01-24..",
    "day": "2026-12-15"
   },
+  "PIIITAMA": {
+   "articles": 12,
+   "silent_errors": 0,
+   "current_ok": 12,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2019-04-03..",
+   "day": "2026-12-22"
+  },
   "PIKTPPDA": {
    "articles": 13,
    "silent_errors": 0,
@@ -17793,6 +19590,16 @@
    "false_alarm_list": [],
    "etar_version": "2026-05-11..",
    "day": "2026-12-14"
+  },
+  "PILSGNVA": {
+   "articles": 71,
+   "silent_errors": 0,
+   "current_ok": 71,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-03-27..",
+   "day": "2026-12-22"
   },
   "PIPISAŽA": {
    "articles": 9,
@@ -17823,6 +19630,16 @@
    "false_alarm_list": [],
    "etar_version": "2023-04-07..",
    "day": "2026-12-13"
+  },
+  "PIUPTA": {
+   "articles": 55,
+   "silent_errors": 0,
+   "current_ok": 55,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-06-30..",
+   "day": "2026-12-22"
   },
   "PIVM": {
    "articles": 16,
@@ -18048,7 +19865,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2024-08-29..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "PKVAGKPA": {
    "articles": 19,
@@ -18069,6 +19886,37 @@
    "false_alarm_list": [],
    "etar_version": "2012-01-01..",
    "day": "2026-12-14"
+  },
+  "PKVOTISA": {
+   "articles": 18,
+   "silent_errors": 0,
+   "current_ok": 14,
+   "flagged": 4,
+   "false_alarms": 4,
+   "false_alarm_list": [
+    [
+     "9",
+     "unknown",
+     "2BE-86/2023-04-20: nežinoma įsigaliojimo data"
+    ],
+    [
+     "16",
+     "unknown",
+     "2BE-86/2023-04-20: nežinoma įsigaliojimo data"
+    ],
+    [
+     "17",
+     "unknown",
+     "2BE-86/2023-04-20: nežinoma įsigaliojimo data"
+    ],
+    [
+     "18",
+     "unknown",
+     "2BE-86/2023-04-20: nežinoma įsigaliojimo data"
+    ]
+   ],
+   "etar_version": "2023-04-21..",
+   "day": "2026-12-22"
   },
   "PKVPOA": {
    "articles": 40,
@@ -18146,7 +19994,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-01-01..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "PKŽPFPIA": {
    "articles": 2,
@@ -18324,7 +20172,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-07-31..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "PMFPMPPA": {
    "articles": 59,
@@ -18345,6 +20193,16 @@
    "false_alarm_list": [],
    "etar_version": "2022-06-15..",
    "day": "2026-12-14"
+  },
+  "PMISDĮŠT": {
+   "articles": 42,
+   "silent_errors": 0,
+   "current_ok": 42,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-03-29..",
+   "day": "2026-12-22"
   },
   "PMKN": {
    "articles": 33,
@@ -18523,6 +20381,16 @@
    "false_alarm_list": [],
    "etar_version": "2021-06-04..",
    "day": "2026-12-15"
+  },
+  "PNIAMMPT": {
+   "articles": 25,
+   "silent_errors": 0,
+   "current_ok": 24,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-07-01..",
+   "day": "2026-12-22"
   },
   "PNJAPVSA": {
    "articles": 11,
@@ -18754,7 +20622,17 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2024-05-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
+  },
+  "PNTVMĮPT": {
+   "articles": 19,
+   "silent_errors": 0,
+   "current_ok": 19,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2011-08-13..",
+   "day": "2026-12-22"
   },
   "PNVNAĮ": {
    "articles": 15,
@@ -18921,7 +20799,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2024-11-30..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "PPKSNPSA": {
    "articles": 10,
@@ -19059,6 +20937,16 @@
    "etar_version": "2026-03-21..",
    "day": "2026-12-15"
   },
+  "PPPT2T": {
+   "articles": 73,
+   "silent_errors": 0,
+   "current_ok": 73,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-08-18..",
+   "day": "2026-12-22"
+  },
   "PPPTSA": {
    "articles": 11,
    "silent_errors": 0,
@@ -19118,6 +21006,72 @@
    "false_alarm_list": [],
    "etar_version": "2020-11-04..",
    "day": "2026-12-14"
+  },
+  "PPT": {
+   "articles": 11,
+   "silent_errors": 0,
+   "current_ok": 0,
+   "flagged": 11,
+   "false_alarms": 11,
+   "false_alarm_list": [
+    [
+     "1",
+     "unknown",
+     "1B-803/2017-09-26 (galioja nuo 2017-09-28) dar neįtrauktas į tekstą"
+    ],
+    [
+     "2",
+     "unknown",
+     "1B-803/2017-09-26 (galioja nuo 2017-09-28) dar neįtrauktas į tekstą"
+    ],
+    [
+     "3",
+     "unknown",
+     "1B-803/2017-09-26 (galioja nuo 2017-09-28) dar neįtrauktas į tekstą"
+    ],
+    [
+     "4",
+     "unknown",
+     "1B-803/2017-09-26 (galioja nuo 2017-09-28) dar neįtrauktas į tekstą"
+    ],
+    [
+     "5",
+     "unknown",
+     "1B-803/2017-09-26 (galioja nuo 2017-09-28) dar neįtrauktas į tekstą"
+    ],
+    [
+     "6",
+     "unknown",
+     "1B-803/2017-09-26 (galioja nuo 2017-09-28) dar neįtrauktas į tekstą"
+    ],
+    [
+     "7",
+     "unknown",
+     "1B-803/2017-09-26 (galioja nuo 2017-09-28) dar neįtrauktas į tekstą"
+    ],
+    [
+     "8",
+     "unknown",
+     "1B-803/2017-09-26 (galioja nuo 2017-09-28) dar neįtrauktas į tekstą"
+    ],
+    [
+     "9",
+     "unknown",
+     "1B-803/2017-09-26 (galioja nuo 2017-09-28) dar neįtrauktas į tekstą"
+    ],
+    [
+     "10",
+     "unknown",
+     "1B-803/2017-09-26 (galioja nuo 2017-09-28) dar neįtrauktas į tekstą"
+    ],
+    [
+     "11",
+     "unknown",
+     "1B-803/2017-09-26 (galioja nuo 2017-09-28) dar neįtrauktas į tekstą"
+    ]
+   ],
+   "etar_version": "2016-05-01..",
+   "day": "2026-12-22"
   },
   "PPTA": {
    "articles": 20,
@@ -19235,7 +21189,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2020-05-01..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "PRASPPGA": {
    "articles": 19,
@@ -19246,6 +21200,47 @@
    "false_alarm_list": [],
    "etar_version": "2025-04-15..",
    "day": "2026-12-15"
+  },
+  "PRASVRA": {
+   "articles": 29,
+   "silent_errors": 0,
+   "current_ok": 23,
+   "flagged": 6,
+   "false_alarms": 6,
+   "false_alarm_list": [
+    [
+     "3",
+     "unknown",
+     "2BE-37/2026-03-25: nežinoma įsigaliojimo data"
+    ],
+    [
+     "3-1",
+     "unknown",
+     "2BE-37/2026-03-25: nežinoma įsigaliojimo data"
+    ],
+    [
+     "4",
+     "unknown",
+     "2BE-37/2026-03-25: nežinoma įsigaliojimo data"
+    ],
+    [
+     "5",
+     "unknown",
+     "2BE-37/2026-03-25: nežinoma įsigaliojimo data"
+    ],
+    [
+     "6",
+     "unknown",
+     "2BE-37/2026-03-25: nežinoma įsigaliojimo data"
+    ],
+    [
+     "16",
+     "unknown",
+     "2BE-37/2026-03-25: nežinoma įsigaliojimo data"
+    ]
+   ],
+   "etar_version": "2026-03-26..",
+   "day": "2026-12-22"
   },
   "PRGRVA": {
    "articles": 38,
@@ -19333,7 +21328,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2022-09-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "PRTPASKA": {
    "articles": 135,
@@ -19393,7 +21388,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2025-09-10..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "PSDFBRLA": {
    "articles": 7,
@@ -19414,6 +21409,16 @@
    "false_alarm_list": [],
    "etar_version": "2025-07-01..",
    "day": "2026-12-15"
+  },
+  "PSDMTMPT": {
+   "articles": 38,
+   "silent_errors": 0,
+   "current_ok": 37,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-07-03..",
+   "day": "2026-12-22"
   },
   "PSDNĮ": {
    "articles": 19,
@@ -19495,6 +21500,16 @@
    "etar_version": "2026-11-17..",
    "day": "2026-12-14"
   },
+  "PSNAALRT": {
+   "articles": 52,
+   "silent_errors": 0,
+   "current_ok": 52,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-07-31..",
+   "day": "2026-12-22"
+  },
   "PSNDBDPA": {
    "articles": 80,
    "silent_errors": 0,
@@ -19544,6 +21559,16 @@
    "false_alarm_list": [],
    "etar_version": "2026-07-03..",
    "day": "2026-12-15"
+  },
+  "PSPVMDTT": {
+   "articles": 14,
+   "silent_errors": 0,
+   "current_ok": 14,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2022-04-12..",
+   "day": "2026-12-22"
   },
   "PSPĮ": {
    "articles": 28,
@@ -19602,6 +21627,16 @@
    "false_alarm_list": [],
    "etar_version": "2026-06-30..",
    "day": "2026-12-15"
+  },
+  "PSVPVDKA": {
+   "articles": 20,
+   "silent_errors": 0,
+   "current_ok": 20,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-06-26..",
+   "day": "2026-12-22"
   },
   "PSĮ": {
    "articles": 25,
@@ -19677,7 +21712,7 @@
     ]
    ],
    "etar_version": "2013-06-28..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "PSŽPVA": {
    "articles": 54,
@@ -19749,6 +21784,16 @@
    "etar_version": "2019-08-21..",
    "day": "2026-12-15"
   },
+  "PTISPT": {
+   "articles": 60,
+   "silent_errors": 0,
+   "current_ok": 57,
+   "flagged": 3,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2021-01-04..",
+   "day": "2026-12-22"
+  },
   "PTKLBSPT": {
    "articles": 37,
    "silent_errors": 0,
@@ -19768,6 +21813,16 @@
    "false_alarm_list": [],
    "etar_version": "2025-07-01..",
    "day": "2026-12-15"
+  },
+  "PTMAFFPT": {
+   "articles": 32,
+   "silent_errors": 0,
+   "current_ok": 29,
+   "flagged": 3,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-04-18..",
+   "day": "2026-12-22"
   },
   "PTMETORA": {
    "articles": 56,
@@ -19857,7 +21912,23 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2023-11-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
+  },
+  "PTPTARAA": {
+   "articles": 29,
+   "silent_errors": 0,
+   "current_ok": 28,
+   "flagged": 1,
+   "false_alarms": 1,
+   "false_alarm_list": [
+    [
+     "6",
+     "unknown",
+     "2BE-257/2023-12-04: nežinoma įsigaliojimo data"
+    ]
+   ],
+   "etar_version": "2023-12-05..",
+   "day": "2026-12-22"
   },
   "PTPTFASM": {
    "articles": 3,
@@ -19935,7 +22006,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-06-10..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "PUMĮA": {
    "articles": 62,
@@ -20053,6 +22124,34 @@
    "etar_version": "2024-07-13..",
    "day": "2026-12-15"
   },
+  "PVMDKŠMA": {
+   "articles": 112,
+   "silent_errors": 0,
+   "current_ok": 112,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-01-01..",
+   "day": "2026-12-22"
+  },
+  "PVMGUKDT": {
+   "articles": 39,
+   "original_only": true,
+   "current_ok": 0,
+   "flagged": 0,
+   "silent_errors": 0,
+   "day": "2026-12-22"
+  },
+  "PVMMTSVT": {
+   "articles": 23,
+   "silent_errors": 0,
+   "current_ok": 23,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-01-01..",
+   "day": "2026-12-22"
+  },
   "PVMPŽMMA": {
    "articles": 74,
    "silent_errors": 0,
@@ -20061,7 +22160,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-09-11..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "PVMSEBST": {
    "articles": 4,
@@ -20115,7 +22214,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-02-05..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "PVPŠDBPA": {
    "articles": 31,
@@ -20225,7 +22324,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2023-04-27..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "PVTVPUBR": {
    "articles": 31,
@@ -20458,7 +22557,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2023-10-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "PŪSPA": {
    "articles": 31,
@@ -20488,7 +22587,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2024-05-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "PŪVPAVĮ": {
    "articles": 16,
@@ -20538,7 +22637,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2021-05-25..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "PŽNPBNKA": {
    "articles": 22,
@@ -20692,7 +22791,7 @@
    "current_ok": 0,
    "flagged": 0,
    "silent_errors": 0,
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "RATPPPA": {
    "articles": 10,
@@ -20748,7 +22847,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2023-05-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "RBSSMA": {
    "articles": 28,
@@ -20790,6 +22889,16 @@
    "false_alarm_list": [],
    "etar_version": "2022-04-20..",
    "day": "2026-12-14"
+  },
+  "RESST": {
+   "articles": 17,
+   "silent_errors": 0,
+   "current_ok": 17,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2019-11-22..",
+   "day": "2026-12-22"
   },
   "RGDSLSOR": {
    "articles": 19,
@@ -21501,7 +23610,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2024-09-02..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "RŽNTKŽŠA": {
    "articles": 101,
@@ -21805,6 +23914,16 @@
    "etar_version": "2023-09-01..",
    "day": "2026-12-15"
   },
+  "SADRTSTA": {
+   "articles": 20,
+   "silent_errors": 0,
+   "current_ok": 20,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-01-01..",
+   "day": "2026-12-22"
+  },
   "SAGPPTR": {
    "articles": 31,
    "silent_errors": 0,
@@ -21939,7 +24058,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2025-12-25..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "SATRNKDA": {
    "articles": 9,
@@ -22019,7 +24138,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-11-17..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "SDATPBBA": {
    "articles": 8,
@@ -22147,7 +24266,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2025-01-10..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "SDVAMNTT": {
    "articles": 9,
@@ -22309,6 +24428,11 @@
    "etar_version": "2023-01-02..",
    "day": "2026-12-14"
   },
+  "SGGSPĮT": {
+   "articles": 28,
+   "unverified": true,
+   "day": "2026-12-22"
+  },
   "SGGTPPTR": {
    "articles": 121,
    "silent_errors": 0,
@@ -22343,7 +24467,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2025-12-11..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "SGTVPISA": {
    "articles": 30,
@@ -22490,6 +24614,16 @@
    "false_alarm_list": [],
    "etar_version": "2013-06-09..",
    "day": "2026-12-14"
+  },
+  "SKPAIAM": {
+   "articles": 10,
+   "silent_errors": 0,
+   "current_ok": 10,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-03-26..",
+   "day": "2026-12-22"
   },
   "SKPOAA": {
    "articles": 27,
@@ -22639,7 +24773,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-07-04..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "SLTKĮ": {
    "articles": 9,
@@ -22914,6 +25048,16 @@
    "etar_version": "2017-07-01..",
    "day": "2026-12-15"
   },
+  "SPAITAMT": {
+   "articles": 18,
+   "silent_errors": 0,
+   "current_ok": 18,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2022-03-29..",
+   "day": "2026-12-22"
+  },
   "SPAPĮ": {
    "articles": 17,
    "silent_errors": 0,
@@ -22923,6 +25067,34 @@
    "false_alarm_list": [],
    "etar_version": "2026-05-01..",
    "day": "2026-12-14"
+  },
+  "SPBNT": {
+   "articles": 24,
+   "silent_errors": 0,
+   "current_ok": 24,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-05-28..",
+   "day": "2026-12-22"
+  },
+  "SPDOTKTA": {
+   "articles": 44,
+   "silent_errors": 0,
+   "current_ok": 44,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-04-25..",
+   "day": "2026-12-22"
+  },
+  "SPDPPA": {
+   "articles": 32,
+   "original_only": true,
+   "current_ok": 0,
+   "flagged": 0,
+   "silent_errors": 0,
+   "day": "2026-12-22"
   },
   "SPDSPTIA": {
    "articles": 24,
@@ -22982,7 +25154,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-09-23..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "SPGSSPVA": {
    "articles": 53,
@@ -23060,7 +25232,17 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2025-05-10..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
+  },
+  "SPMDLRFN": {
+   "articles": 38,
+   "silent_errors": 0,
+   "current_ok": 38,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2020-06-05..",
+   "day": "2026-12-22"
   },
   "SPMRFA": {
    "articles": 8,
@@ -23070,7 +25252,17 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-05-07..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
+  },
+  "SPMSTNĮT": {
+   "articles": 134,
+   "silent_errors": 0,
+   "current_ok": 131,
+   "flagged": 3,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2022-10-22..",
+   "day": "2026-12-22"
   },
   "SPMokĮ": {
    "articles": 19,
@@ -23090,7 +25282,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2022-07-13..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "SPPPTAA": {
    "articles": 31,
@@ -23296,7 +25488,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2023-04-05..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "SRADGVKA": {
    "articles": 17,
@@ -23436,7 +25628,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-04-09..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "SSADTS": {
    "articles": 45,
@@ -23444,7 +25636,7 @@
    "current_ok": 0,
    "flagged": 0,
    "silent_errors": 0,
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "SSDDBPRA": {
    "articles": 115,
@@ -23594,7 +25786,7 @@
    "current_ok": 0,
    "flagged": 0,
    "silent_errors": 0,
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "STANPĮLM": {
    "articles": 18,
@@ -24033,7 +26225,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-07-09..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "STR10104": {
    "articles": 112,
@@ -24063,7 +26255,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-09-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "STR10301": {
    "articles": 36,
@@ -24093,7 +26285,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2024-11-01..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "STR10501": {
    "articles": 184,
@@ -24109,7 +26301,7 @@
     ]
    ],
    "etar_version": "2025-11-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "STR10601": {
    "articles": 119,
@@ -24119,7 +26311,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2025-05-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "STR10703": {
    "articles": 133,
@@ -24139,7 +26331,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2003-01-30..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "STR201013": {
    "articles": 61,
@@ -24165,7 +26357,7 @@
    "current_ok": 0,
    "flagged": 0,
    "silent_errors": 0,
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "STR201016": {
    "articles": 26,
@@ -24183,7 +26375,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-01-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "STR20105": {
    "articles": 40,
@@ -24209,7 +26401,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2024-11-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "STR20112": {
    "articles": 12,
@@ -24227,7 +26419,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2022-02-25..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "STR20203": {
    "articles": 78,
@@ -24289,7 +26481,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2018-02-08..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "STR20211": {
    "articles": 62,
@@ -24305,7 +26497,7 @@
    "current_ok": 0,
    "flagged": 171,
    "silent_errors": 0,
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "STR20301": {
    "articles": 82,
@@ -24315,7 +26507,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2023-06-09..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "STR20302": {
    "articles": 118,
@@ -24325,7 +26517,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2017-08-25..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "STR20303": {
    "articles": 161,
@@ -24343,7 +26535,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2024-11-27..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "STR20503": {
    "articles": 75,
@@ -24464,15 +26656,10 @@
   "STR20604": {
    "articles": 257,
    "silent_errors": 0,
-   "current_ok": 228,
-   "flagged": 29,
-   "false_alarms": 5,
+   "current_ok": 229,
+   "flagged": 28,
+   "false_alarms": 4,
    "false_alarm_list": [
-    [
-     "41",
-     "outdated",
-     "Nuo 2026-06-02 galioja jį keičiantis įsakymas D1-97/2026-06-01, kurio šiame tekste dar nėra"
-    ],
     [
      "107-6",
      "pending",
@@ -24495,7 +26682,7 @@
     ]
    ],
    "etar_version": "2026-06-02..2028-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "STR20701": {
    "articles": 493,
@@ -24534,7 +26721,7 @@
    "current_ok": 0,
    "flagged": 0,
    "silent_errors": 0,
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "STR20902": {
    "articles": 43,
@@ -25047,13 +27234,21 @@
    "etar_version": "2026-11-01..2026-12-31",
    "day": "2026-12-14"
   },
+  "SĮDKFJPA": {
+   "articles": 25,
+   "original_only": true,
+   "current_ok": 0,
+   "flagged": 0,
+   "silent_errors": 0,
+   "day": "2026-12-22"
+  },
   "SĮKTBGVA": {
    "articles": 20,
    "original_only": true,
    "current_ok": 0,
    "flagged": 0,
    "silent_errors": 0,
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "SĮTR": {
    "articles": 193,
@@ -25141,7 +27336,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-01-06..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "TAARĮ": {
    "articles": 16,
@@ -25173,6 +27368,16 @@
    "etar_version": "2026-08-26..",
    "day": "2026-12-15"
   },
+  "TAMMST": {
+   "articles": 11,
+   "silent_errors": 0,
+   "current_ok": 11,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-08-01..",
+   "day": "2026-12-22"
+  },
   "TANPSEŽT": {
    "articles": 40,
    "silent_errors": 0,
@@ -25199,7 +27404,7 @@
    "current_ok": 0,
    "flagged": 0,
    "silent_errors": 0,
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "TAUKNSŠA": {
    "articles": 22,
@@ -25240,6 +27445,16 @@
    "false_alarm_list": [],
    "etar_version": "2018-01-01..",
    "day": "2026-12-14"
+  },
+  "TDAISTST": {
+   "articles": 47,
+   "silent_errors": 0,
+   "current_ok": 0,
+   "flagged": 47,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-11-25..",
+   "day": "2026-12-22"
   },
   "TDERSLRA": {
    "articles": 8,
@@ -25359,7 +27574,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2024-09-14..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "TIGSSKOA": {
    "articles": 24,
@@ -25431,6 +27646,16 @@
    "etar_version": "2026-12-01..2026-12-31",
    "day": "2026-12-14"
   },
+  "TKAMT": {
+   "articles": 42,
+   "silent_errors": 0,
+   "current_ok": 42,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2018-11-28..",
+   "day": "2026-12-22"
+  },
   "TKDDDDTA": {
    "articles": 62,
    "silent_errors": 0,
@@ -25440,6 +27665,87 @@
    "false_alarm_list": [],
    "etar_version": "2020-07-01..",
    "day": "2026-12-15"
+  },
+  "TKIA": {
+   "articles": 57,
+   "silent_errors": 0,
+   "current_ok": 40,
+   "flagged": 17,
+   "false_alarms": 14,
+   "false_alarm_list": [
+    [
+     "7",
+     "unknown",
+     "2BE-226/2022-09-16: nežinoma įsigaliojimo data"
+    ],
+    [
+     "11",
+     "unknown",
+     "2BE-215/2024-11-21: nežinoma įsigaliojimo data"
+    ],
+    [
+     "12",
+     "unknown",
+     "2BE-281/2023-12-27: nežinoma įsigaliojimo data"
+    ],
+    [
+     "16",
+     "unknown",
+     "2BE-226/2022-09-16: nežinoma įsigaliojimo data"
+    ],
+    [
+     "16-1",
+     "unknown",
+     "2BE-281/2023-12-27: nežinoma įsigaliojimo data"
+    ],
+    [
+     "19",
+     "unknown",
+     "2BE-281/2023-12-27: nežinoma įsigaliojimo data"
+    ],
+    [
+     "21",
+     "unknown",
+     "2BE-226/2022-09-16: nežinoma įsigaliojimo data"
+    ],
+    [
+     "26",
+     "unknown",
+     "2BE-281/2023-12-27: nežinoma įsigaliojimo data"
+    ],
+    [
+     "30",
+     "unknown",
+     "2BE-281/2023-12-27: nežinoma įsigaliojimo data"
+    ],
+    [
+     "31",
+     "unknown",
+     "2BE-281/2023-12-27: nežinoma įsigaliojimo data"
+    ],
+    [
+     "32",
+     "unknown",
+     "2BE-281/2023-12-27: nežinoma įsigaliojimo data"
+    ],
+    [
+     "33",
+     "unknown",
+     "2BE-281/2023-12-27: nežinoma įsigaliojimo data"
+    ],
+    [
+     "39",
+     "unknown",
+     "2BE-281/2023-12-27: nežinoma įsigaliojimo data"
+    ],
+    [
+     "42",
+     "unknown",
+     "2BE-226/2022-09-16: nežinoma įsigaliojimo data"
+    ]
+   ],
+   "etar_version": "2024-12-01..",
+   "day": "2026-12-22"
   },
   "TKNNVGPA": {
    "articles": 58,
@@ -25470,6 +27776,16 @@
    "false_alarm_list": [],
    "etar_version": "2022-09-03..",
    "day": "2026-12-15"
+  },
+  "TKPT": {
+   "articles": 21,
+   "silent_errors": 0,
+   "current_ok": 20,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2009-07-15..",
+   "day": "2026-12-22"
   },
   "TKRĮRA": {
    "articles": 70,
@@ -25620,6 +27936,16 @@
    "false_alarm_list": [],
    "etar_version": "2026-11-05..",
    "day": "2026-12-15"
+  },
+  "TMTPPR": {
+   "articles": 16,
+   "silent_errors": 0,
+   "current_ok": 16,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-07-08..",
+   "day": "2026-12-22"
   },
   "TMTPPT": {
    "articles": 35,
@@ -25796,7 +28122,7 @@
    "current_ok": 0,
    "flagged": 0,
    "silent_errors": 0,
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "TPMPĮRVA": {
    "articles": 9,
@@ -25960,7 +28286,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2024-05-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "TPUSVIDA": {
    "articles": 27,
@@ -26142,6 +28468,16 @@
    "etar_version": "2026-06-30..",
    "day": "2026-12-14"
   },
+  "TSĮLRMA": {
+   "articles": 18,
+   "silent_errors": 0,
+   "current_ok": 18,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2023-12-09..",
+   "day": "2026-12-22"
+  },
   "TSŽŪMPRT": {
    "articles": 62,
    "silent_errors": 0,
@@ -26156,7 +28492,7 @@
     ]
    ],
    "etar_version": "2026-09-24..2027-03-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "TTIGPASA": {
    "articles": 33,
@@ -26344,7 +28680,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2025-11-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "TŠPPKPNA": {
    "articles": 33,
@@ -26442,6 +28778,16 @@
    "etar_version": "2025-08-12..",
    "day": "2026-12-14"
   },
+  "UPSLRMAT": {
+   "articles": 21,
+   "silent_errors": 0,
+   "current_ok": 21,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-04-04..",
+   "day": "2026-12-22"
+  },
   "URPĮSA": {
    "articles": 96,
    "silent_errors": 0,
@@ -26486,7 +28832,7 @@
     ]
    ],
    "etar_version": "2026-11-01..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "UVDAKĮTN": {
    "articles": 28,
@@ -26517,6 +28863,16 @@
    "false_alarm_list": [],
    "etar_version": "2025-02-05..",
    "day": "2026-12-15"
+  },
+  "UVLVTKVA": {
+   "articles": 29,
+   "silent_errors": 0,
+   "current_ok": 29,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-01-01..",
+   "day": "2026-12-22"
   },
   "UVPSOPFA": {
    "articles": 42,
@@ -26564,7 +28920,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-07-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "VA2Į": {
    "articles": 77,
@@ -26642,6 +28998,40 @@
    "etar_version": "2025-02-21..",
    "day": "2026-12-15"
   },
+  "VAS1": {
+   "articles": 57,
+   "silent_errors": 0,
+   "current_ok": 57,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2016-01-01..",
+   "day": "2026-12-22"
+  },
+  "VAS10": {
+   "articles": 44,
+   "original_only": true,
+   "current_ok": 0,
+   "flagged": 0,
+   "silent_errors": 0,
+   "day": "2026-12-22"
+  },
+  "VAS11": {
+   "articles": 40,
+   "original_only": true,
+   "current_ok": 0,
+   "flagged": 0,
+   "silent_errors": 0,
+   "day": "2026-12-22"
+  },
+  "VAS12": {
+   "articles": 102,
+   "original_only": true,
+   "current_ok": 0,
+   "flagged": 102,
+   "silent_errors": 0,
+   "day": "2026-12-22"
+  },
   "VAS13": {
    "articles": 79,
    "silent_errors": 0,
@@ -26652,6 +29042,16 @@
    "etar_version": "2016-01-01..",
    "day": "2026-12-15"
   },
+  "VAS14": {
+   "articles": 69,
+   "silent_errors": 0,
+   "current_ok": 69,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2016-01-01..",
+   "day": "2026-12-22"
+  },
   "VAS15": {
    "articles": 34,
    "silent_errors": 0,
@@ -26661,6 +29061,42 @@
    "false_alarm_list": [],
    "etar_version": "2016-01-01..",
    "day": "2026-12-15"
+  },
+  "VAS17": {
+   "articles": 28,
+   "silent_errors": 0,
+   "current_ok": 28,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2016-01-01..",
+   "day": "2026-12-22"
+  },
+  "VAS18": {
+   "articles": 70,
+   "silent_errors": 0,
+   "current_ok": 70,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2016-01-01..",
+   "day": "2026-12-22"
+  },
+  "VAS19": {
+   "articles": 33,
+   "original_only": true,
+   "current_ok": 0,
+   "flagged": 0,
+   "silent_errors": 0,
+   "day": "2026-12-22"
+  },
+  "VAS2": {
+   "articles": 52,
+   "original_only": true,
+   "current_ok": 0,
+   "flagged": 0,
+   "silent_errors": 0,
+   "day": "2026-12-22"
   },
   "VAS20": {
    "articles": 56,
@@ -26722,6 +29158,16 @@
    "etar_version": "2013-01-01..",
    "day": "2026-12-15"
   },
+  "VAS26": {
+   "articles": 71,
+   "silent_errors": 0,
+   "current_ok": 71,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2016-01-01..",
+   "day": "2026-12-22"
+  },
   "VAS27": {
    "articles": 32,
    "silent_errors": 0,
@@ -26731,6 +29177,36 @@
    "false_alarm_list": [],
    "etar_version": "2013-11-10..",
    "day": "2026-12-15"
+  },
+  "VAS28": {
+   "articles": 46,
+   "silent_errors": 0,
+   "current_ok": 46,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2016-01-01..",
+   "day": "2026-12-22"
+  },
+  "VAS29": {
+   "articles": 28,
+   "silent_errors": 0,
+   "current_ok": 28,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2016-01-01..",
+   "day": "2026-12-22"
+  },
+  "VAS3": {
+   "articles": 36,
+   "silent_errors": 0,
+   "current_ok": 36,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2016-03-01..",
+   "day": "2026-12-22"
   },
   "VAS31": {
    "articles": 56,
@@ -26742,6 +29218,107 @@
    "etar_version": "2013-01-01..",
    "day": "2026-12-15"
   },
+  "VAS32": {
+   "articles": 50,
+   "original_only": true,
+   "current_ok": 0,
+   "flagged": 0,
+   "silent_errors": 0,
+   "day": "2026-12-22"
+  },
+  "VAS34": {
+   "articles": 21,
+   "silent_errors": 0,
+   "current_ok": 21,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2010-01-01..",
+   "day": "2026-12-22"
+  },
+  "VAS35": {
+   "articles": 43,
+   "silent_errors": 0,
+   "current_ok": 42,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2016-01-01..",
+   "day": "2026-12-22"
+  },
+  "VAS37": {
+   "articles": 25,
+   "unverified": true,
+   "day": "2026-12-22"
+  },
+  "VAS38": {
+   "articles": 148,
+   "unverified": true,
+   "day": "2026-12-22"
+  },
+  "VAS39": {
+   "articles": 211,
+   "silent_errors": 0,
+   "current_ok": 211,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2014-12-30..",
+   "day": "2026-12-22"
+  },
+  "VAS4": {
+   "articles": 13,
+   "original_only": true,
+   "current_ok": 0,
+   "flagged": 0,
+   "silent_errors": 0,
+   "day": "2026-12-22"
+  },
+  "VAS41": {
+   "articles": 26,
+   "silent_errors": 0,
+   "current_ok": 26,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2016-01-01..",
+   "day": "2026-12-22"
+  },
+  "VAS43": {
+   "articles": 66,
+   "silent_errors": 0,
+   "current_ok": 66,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2013-02-10..",
+   "day": "2026-12-22"
+  },
+  "VAS5": {
+   "articles": 39,
+   "silent_errors": 0,
+   "current_ok": 39,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2016-01-01..",
+   "day": "2026-12-22"
+  },
+  "VAS6": {
+   "articles": 94,
+   "silent_errors": 0,
+   "current_ok": 94,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2016-01-01..",
+   "day": "2026-12-22"
+  },
+  "VAS7": {
+   "articles": 30,
+   "unverified": true,
+   "day": "2026-12-22"
+  },
   "VAS8": {
    "articles": 68,
    "silent_errors": 0,
@@ -26751,6 +29328,14 @@
    "false_alarm_list": [],
    "etar_version": "2016-01-01..",
    "day": "2026-12-15"
+  },
+  "VAS9": {
+   "articles": 46,
+   "original_only": true,
+   "current_ok": 0,
+   "flagged": 0,
+   "silent_errors": 0,
+   "day": "2026-12-22"
   },
   "VASVSA": {
    "articles": 12,
@@ -26770,7 +29355,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-10-01..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "VBASVGRA": {
    "articles": 22,
@@ -26926,7 +29511,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-03-13..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "VBSTDSVA": {
    "articles": 18,
@@ -27016,7 +29601,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-11-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "VEDRŽNA": {
    "articles": 40,
@@ -27473,6 +30058,16 @@
    "etar_version": "2026-07-01..",
    "day": "2026-12-14"
   },
+  "VIIĮSAT": {
+   "articles": 17,
+   "silent_errors": 0,
+   "current_ok": 17,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-03-28..",
+   "day": "2026-12-22"
+  },
   "VIKDPSDN": {
    "articles": 28,
    "silent_errors": 0,
@@ -27480,8 +30075,8 @@
    "flagged": 0,
    "false_alarms": 0,
    "false_alarm_list": [],
-   "etar_version": "2026-07-01..",
-   "day": "2026-12-13"
+   "etar_version": "2026-07-01..2026-12-31",
+   "day": "2026-12-22"
   },
   "VIKMGPPA": {
    "articles": 17,
@@ -27639,6 +30234,16 @@
    "etar_version": "2023-02-09..",
    "day": "2026-12-15"
   },
+  "VKKGDDTT": {
+   "articles": 40,
+   "silent_errors": 0,
+   "current_ok": 40,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-10-10..",
+   "day": "2026-12-22"
+  },
   "VKKIA": {
    "articles": 24,
    "silent_errors": 0,
@@ -27759,6 +30364,16 @@
    "etar_version": "2024-01-01..",
    "day": "2026-12-14"
   },
+  "VKVGNPKT": {
+   "articles": 26,
+   "silent_errors": 0,
+   "current_ok": 26,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-07-19..",
+   "day": "2026-12-22"
+  },
   "VKVJUŽNA": {
    "articles": 58,
    "silent_errors": 0,
@@ -27797,7 +30412,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-11-20..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "VLIUVNŠA": {
    "articles": 12,
@@ -27879,6 +30494,16 @@
    "etar_version": "2019-12-03..",
    "day": "2026-12-15"
   },
+  "VMIPEVAT": {
+   "articles": 25,
+   "silent_errors": 0,
+   "current_ok": 25,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-11-25..",
+   "day": "2026-12-22"
+  },
   "VMOA": {
    "articles": 52,
    "silent_errors": 0,
@@ -27887,7 +30512,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-09-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "VMPLRPNA": {
    "articles": 19,
@@ -27973,7 +30598,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2024-12-06..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "VNT": {
    "articles": 64,
@@ -27991,7 +30616,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-05-07..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "VNTPMSMT": {
    "articles": 20,
@@ -28209,7 +30834,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2023-04-08..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "VPPSPPTA": {
    "articles": 80,
@@ -28219,7 +30844,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2025-01-23..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "VPPT": {
    "articles": 78,
@@ -28249,7 +30874,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2022-05-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "VPSAĮT": {
    "articles": 149,
@@ -28319,7 +30944,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-10-13..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "VPTN": {
    "articles": 17,
@@ -28399,7 +31024,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-11-01..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "VPĮBIVPT": {
    "articles": 220,
@@ -28429,7 +31054,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-09-12..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "VPĮR": {
    "articles": 32,
@@ -28591,6 +31216,26 @@
    "etar_version": "2025-07-01..",
    "day": "2026-12-14"
   },
+  "VSDFAĮRA": {
+   "articles": 17,
+   "silent_errors": 0,
+   "current_ok": 17,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-07-10..",
+   "day": "2026-12-22"
+  },
+  "VSDPAGPT": {
+   "articles": 14,
+   "silent_errors": 0,
+   "current_ok": 14,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2020-05-26..",
+   "day": "2026-12-22"
+  },
   "VSDRFSVN": {
    "articles": 36,
    "silent_errors": 0,
@@ -28621,6 +31266,16 @@
    "etar_version": "2010-01-01..",
    "day": "2026-12-15"
   },
+  "VSDVLA": {
+   "articles": 65,
+   "silent_errors": 0,
+   "current_ok": 64,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2026-10-03..",
+   "day": "2026-12-22"
+  },
   "VSDĮ": {
    "articles": 47,
    "silent_errors": 0,
@@ -28636,6 +31291,16 @@
    ],
    "etar_version": "2026-07-01..2026-12-31",
    "day": "2026-12-14"
+  },
+  "VSDĮPSDM": {
+   "articles": 11,
+   "silent_errors": 0,
+   "current_ok": 11,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2022-06-01..",
+   "day": "2026-12-22"
   },
   "VSEOPPRA": {
    "articles": 17,
@@ -28702,6 +31367,26 @@
    "false_alarm_list": [],
    "etar_version": "2025-03-01..",
    "day": "2026-12-14"
+  },
+  "VSGS2T": {
+   "articles": 87,
+   "silent_errors": 0,
+   "current_ok": 86,
+   "flagged": 1,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-11-07..",
+   "day": "2026-12-22"
+  },
+  "VSGST": {
+   "articles": 118,
+   "silent_errors": 0,
+   "current_ok": 116,
+   "flagged": 2,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-11-01..",
+   "day": "2026-12-22"
   },
   "VSGŽŪPGT": {
    "articles": 53,
@@ -29068,7 +31753,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-11-01..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "VSVA": {
    "articles": 48,
@@ -29330,7 +32015,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-08-15..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "VUPTA": {
    "articles": 7,
@@ -29350,7 +32035,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2024-09-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "VUVT": {
    "articles": 44,
@@ -29400,7 +32085,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2023-04-29..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "VVPĮT": {
    "articles": 94,
@@ -29410,7 +32095,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2025-11-07..2026-12-31",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "VVPŽŽIAA": {
    "articles": 25,
@@ -29530,7 +32215,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-10-09..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "VandĮ": {
    "articles": 29,
@@ -29586,7 +32271,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-06-07..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "VĮLOUVOĮ": {
    "articles": 8,
@@ -29752,6 +32437,16 @@
    "silent_errors": 0,
    "day": "2026-12-14"
   },
+  "ĮBDMDRPT": {
+   "articles": 10,
+   "silent_errors": 0,
+   "current_ok": 10,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2025-02-20..",
+   "day": "2026-12-22"
+  },
   "ĮBLRNKVA": {
    "articles": 36,
    "silent_errors": 0,
@@ -29790,6 +32485,16 @@
    "etar_version": "2026-08-19..",
    "day": "2026-12-15"
   },
+  "ĮGPPMĮT": {
+   "articles": 7,
+   "silent_errors": 0,
+   "current_ok": 7,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2009-12-01..",
+   "day": "2026-12-22"
+  },
   "ĮGVINVVT": {
    "articles": 15,
    "silent_errors": 0,
@@ -29819,6 +32524,14 @@
    "false_alarm_list": [],
    "etar_version": "2019-12-11..",
    "day": "2026-12-14"
+  },
+  "ĮKSNKPDA": {
+   "articles": 14,
+   "original_only": true,
+   "current_ok": 0,
+   "flagged": 0,
+   "silent_errors": 0,
+   "day": "2026-12-22"
   },
   "ĮLRVPJKT": {
    "articles": 15,
@@ -30119,7 +32832,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-06-23..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "ŠGRVTAA": {
    "articles": 25,
@@ -30317,7 +33030,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2017-08-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "ŠPĮ": {
    "articles": 22,
@@ -30407,7 +33120,7 @@
     ]
    ],
    "etar_version": "2026-10-01..2027-04-30",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "ŠTŠVĮPET": {
    "articles": 517,
@@ -30417,7 +33130,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2025-01-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "ŠVPKŠVTA": {
    "articles": 28,
@@ -30495,7 +33208,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2026-11-01..2027-04-30",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "ŪAPPPPŪA": {
    "articles": 15,
@@ -30636,6 +33349,16 @@
    "false_alarm_list": [],
    "etar_version": "2026-07-11..",
    "day": "2026-12-15"
+  },
+  "ŪSVKTVKA": {
+   "articles": 13,
+   "silent_errors": 0,
+   "current_ok": 13,
+   "flagged": 0,
+   "false_alarms": 0,
+   "false_alarm_list": [],
+   "etar_version": "2024-10-04..",
+   "day": "2026-12-22"
   },
   "ŪTDTVUDT": {
    "articles": 22,
@@ -30867,7 +33590,7 @@
    "false_alarms": 0,
    "false_alarm_list": [],
    "etar_version": "2022-07-01..",
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "ŽKIFT": {
    "articles": 46,
@@ -30981,7 +33704,7 @@
    "current_ok": 0,
    "flagged": 0,
    "silent_errors": 0,
-   "day": "2026-12-13"
+   "day": "2026-12-22"
   },
   "ŽPAUT": {
    "articles": 26,

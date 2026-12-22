@@ -1,6 +1,6 @@
 # Operations
 
-GitHub Actions builds the site every second night, and on any night a label changes (D-050); the Cloudflare Worker `lt-law-mcp` serves it as static assets together with the MCP/REST API and the dated pages (Workers Paid, $5/month, D-032); another Worker relays requests to data.gov.lt. There is no server of our own. Secrets are entered by the maintainer on the GitHub and Cloudflare websites and never committed. Accounts, tokens and limits: [INFRASTRUCTURE.md](INFRASTRUCTURE.md).
+GitHub Actions in the public repository builds the site every night (D-079), and again by day when the source answers after an outage (D-084); the Cloudflare Worker `lt-law-mcp` serves it as static assets together with the MCP/REST API and the dated pages (Workers Paid, $5/month, D-032); another Worker relays requests to data.gov.lt. There is no server of our own. Secrets are entered by the maintainer on the GitHub and Cloudflare websites and never committed. Accounts, tokens and limits: [INFRASTRUCTURE.md](INFRASTRUCTURE.md).
 
 ## Settings
 
@@ -147,8 +147,8 @@ with "1". Everything else, including all of `api/v1/` that the MCP code reads, s
 | `checkup.py`: github billing WARN, or a Dependabot alert | GitHub → Billing; Security → Dependabot | Minutes: fewer manual runs (the budget stops at $5). An alert in `deploy/`: bump or override the package (`overrides` in `deploy/package.json`), `wrangler deploy --dry-run`, release. |
 | the state asset is lost or bad (history gone, an act's archive broken) | Releases: `state` and the weekly copies `state-YYYY-Www` (newest 12) | Restore a weekly copy over `state`: `gh release download state-2026-W43 --pattern state.tar.zst --dir /tmp` then `gh release upload state /tmp/state.tar.zst --clobber`, and run `nightly`. Days since that copy are re-fetched; only their daily snapshots are lost. |
 
-## Validation (by hand, rarely)
-These read e-tar.lt, so they run locally and rarely, never in CI (D-004):
+## Validation (paused, D-092)
+These compare with e-tar.lt, which asks programs not to browse it: they work only on pages fetched before 2026-12-22 and stop at the first one they lack:
 ```
 uv run bin/validate_scope.py scope/v1.yaml        # our text = e-tar's same version
 uv run bin/validate_currency.py scope/v1.yaml     # "current" labels vs e-tar's version in force: must be 0 silent

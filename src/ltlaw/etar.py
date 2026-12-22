@@ -15,7 +15,7 @@ import urllib.error
 import urllib.request
 
 ETAR = "https://www.e-tar.lt"
-UA = "Mozilla/5.0 (lt-law validation; hand-picked acts only)"
+UA = "Mozilla/5.0 (lt-law validation)"
 ROOT = pathlib.Path("data/etar")
 PAUSE = 3.0
 
@@ -23,10 +23,31 @@ _jar = http.cookiejar.CookieJar()
 _opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(_jar))
 
 
+class Refused(RuntimeError):
+    """Nothing is asked of e-tar by a program (D-092): only pages already in data/etar are read."""
+
+
+# e-tar.lt/llms.txt, 2026-12-22: "Do not browse the portal automatically. All data is in the copy."; robots.txt admits only
+# Googlebot. Set to True only after a decision that replaces D-092.
+FETCH = False
+
+
 def _get(url: str) -> str:
+    if not FETCH:
+        raise Refused("e-tar asks programs not to browse it (D-092); compare with the open data, or open the page by hand")
+    mark, today = ROOT / "refused.txt", time.strftime("%Y-%m-%d")
+    if mark.exists() and mark.read_text().startswith(today):
+        raise Refused(f"e-tar refused a request today ({mark.read_text().strip()}); try another day")
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with _opener.open(req, timeout=300) as r:
-        body = r.read().decode("utf-8", "replace")
+    try:
+        with _opener.open(req, timeout=300) as r:
+            body = r.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        if e.code not in (403, 429, 503):
+            raise
+        mark.parent.mkdir(parents=True, exist_ok=True)
+        mark.write_text(f"{today} HTTP {e.code}\n")
+        raise Refused(f"e-tar answered HTTP {e.code}; stopping for today") from e
     time.sleep(PAUSE)
     return body
 

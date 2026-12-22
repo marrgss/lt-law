@@ -30,6 +30,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 WORK = ROOT / "out" / "public"
 PRIVATE_PATTERNS = ROOT / "private" / "public_scan.txt"
 SKIP = {"uv.lock", "deploy/package-lock.json"}
+DOT_OK = {".github", ".gitignore"}  # every other dot name is refused
 # binary files looked at by hand (pixels and metadata), by their SHA-256: a changed file stops the run again
 CHECKED = {"src/ltlaw/templates/og.png": "7bcee8950fd4dbbc41a58404f623955b5e40318f6381ee64e81cec714ef341f6"}
 # mail addresses that are public on purpose: the project's, sources' and examples'
@@ -64,6 +65,8 @@ def scan(root: pathlib.Path, message: str) -> list[str]:
     texts = [("(commit message)", message)]
     for f in sorted(p for p in root.rglob("*") if p.is_file() and ".git" not in p.relative_to(root).parts):
         rel = f.relative_to(root).as_posix()
+        if any(part.startswith(".") and part not in DOT_OK for part in f.relative_to(root).parts):
+            hits.append(f"{rel}: a hidden file or folder (editor settings, credentials); if it belongs, add it to DOT_OK")
         if rel in SKIP:
             continue
         try:

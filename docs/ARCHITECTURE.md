@@ -142,7 +142,7 @@ Operating it: [OPERATIONS.md](OPERATIONS.md). Accounts, data locations and limit
 ## 7. Limits and cost
 - Worker static assets (Workers Paid): 100,000 files per version per Worker (the site has ~117k over two Workers, D-051), 25 MiB per file; requests for static files are free. A third Worker is a route and a config away (`bin/split_site.py`).
 - The Worker's own requests (MCP, REST, dated pages, unmatched paths): 10 million a month included; a CPU cap of 50 ms a request; a rate limit (50 requests per 10 s per address) and a firewall rule keeping crawlers off `/kaip-buvo/`.
-- GitHub Actions: 2,000 free minutes a month (private repository), budget $5 with a stop; a build every third day (D-050, D-062).
+- GitHub Actions: the public repository builds every night with free minutes (D-079).
 - Cost: the domain (about €10 a year) and Workers Paid ($5/month); usage alerts on Workers requests, CPU and R2 reads.
 
 ## 8. Seimas votes (D-054; MCP tools, released 2026-11-15)

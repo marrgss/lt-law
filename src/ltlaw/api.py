@@ -176,12 +176,19 @@ def write_refs(write, base: str, acts: list[dict], search_items: list[list], sea
     # what each reference is for (citerole: exception, procedure, deadline …): an article citing another several times
     # keeps the strongest role (ROLES' order); "scope" and "mention" only name it and are left out
     best: dict[tuple, str] = {}
+    # the sentence shown with a reference on the cited article's page (D-093): one per article pair, a limiting one first
+    said: dict[tuple, tuple] = {}
     for src, dst, *why in refs:
         if why and why[0] not in ("mention", "scope"):
             k = (src.partition("#")[0], dst.partition("#")[0])
             if k not in best or citerole.ROLES.index(why[0]) < citerole.ROLES.index(best[k]):
                 best[k] = why[0]
-    for src, dst, *why in refs:  # why: [role] for a link in an article's text (xref.Linker), none for basis/decisions
+    for src, dst, *why in refs:
+        if len(why) > 1 and why[1]:
+            k, limits = (src.partition("#")[0], dst.partition("#")[0]), bool(citerole.LIMITS.search(why[1]))
+            if k not in said or limits and not said[k][0]:
+                said[k] = (limits, why[1], src.partition("#")[2])
+    for src, dst, *why in refs:  # why: [role, sentence] for a link in an article's text (xref.Linker), none for basis/decisions
         s, d = info(src), info(dst)
         r0 = best.get((src.partition("#")[0], dst.partition("#")[0]))
         rl = {"role": r0} if r0 else {}
@@ -197,7 +204,9 @@ def write_refs(write, base: str, acts: list[dict], search_items: list[list], sea
                 {k: v for k, v in dict(s, to_part=d.get("part")).items() if v is not None and k != "part"} | (
                     {"basis": True} if basis else {"from_part": s["part"]} if s.get("part") else {}) | rl)
             if d.get("label"):
-                incoming.setdefault(d["url"], {"act": d["act"], "by": []})["by"].append(dict(s, **rl))
+                sq = said.get((s["url"], d["url"]))
+                incoming.setdefault(d["url"], {"act": d["act"], "by": []})["by"].append(
+                    dict(s, **rl, **({"quote": sq[1], "limits": sq[0], "part": sq[2] or None} if sq else {})))
             if rl and s.get("act") and s.get("label") and d.get("act"):  # what this article itself points to, and what for
                 incoming.setdefault(s["url"], {"act": s["act"], "by": []}).setdefault("out", []).append(dict(d, **rl))
             if basis and d.get("label") and s.get("act") and str(d.get("status") or "").startswith("Neteko galios"):

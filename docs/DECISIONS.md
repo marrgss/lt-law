@@ -1581,3 +1581,31 @@ or revert the merge.
 - **It relaxes a rule after seeing the numbers**, so /apie/ says what changed and when, and still prints the drafts' errors.
 - **Limit, stated on /apie/:** the writer and the auditors are models of one maker, for part of the texts the same model;
   they can miss the same thing. No lawyer has read them.
+
+## D-091 (2026-12-22): What we read from e-tar, as practised (amends D-004)
+- **Found:** D-004 foresaw polite fetching for about 30 acts. The validators have since read every act in scope, and D-004 did not
+  say so. The rule should describe what is done.
+- **Decided:** e-tar pages are read only to check our labels and texts. One request every 3 seconds, one run at a time, started by
+  hand, never from CI; about 400 acts a week, each act a few times a year. Nothing read there is published: pages show the open
+  data's text, and `validation/` holds counts and provision numbers. If e-tar refuses or slows down, the run stops and isn't retried
+  that day. If the Chancellery asks us to stop, we stop.
+- **Unchanged:** no text on the site comes from e-tar, and copying from it stays out (D-034).
+
+## D-092 (2026-12-22): No automatic requests to e-tar (replaces D-091 and D-004's third point)
+- **Found:** e-tar.lt/llms.txt, published the same day, says "Do not browse the portal automatically. All data is in the copy." and
+  points to the open data set; robots.txt admits only Googlebot. D-091 had been written that day without reading either.
+- **Decided:** no program of ours requests a page from e-tar. The validators read only what was fetched before and stop otherwise
+  (`etar.FETCH`). People can open e-tar as before, and our pages keep linking to it.
+- **Cost:** e-tar was our answer key. The last full comparison is 2026-12-22 (every Lithuanian act at least once since 12-13). Until there
+  is another key, a change to the label rules is checked against the open data's own consolidations and by opening single pages by hand.
+
+## D-093 (2026-12-22): A link says why it matters, in the law's own sentence
+- **Why:** the page of DK 57 (dismissal without fault) listed DK 61 as a bare title near the end. DK 61 forbids that
+  dismissal while the employee raises a child under three. A reader or an assistant had no reason to open it. Our labels
+  for what a reference is for are 66–100% right by kind (D-075), too few to show most of them.
+- **So:** in "Kur šis straipsnis minimas" each citing provision carries the sentence that names this one, word for word
+  (at most ~320 characters, cuts marked with "…"), and the link opens that part. One sentence per provision: one that
+  limits or forbids ("išskyrus", "netaikoma", "draudžiama", "negali" …) if there is one, and those come first. A citing
+  provision that is not in force says so. Up to 10 provisions of the same act instead of 5.
+- **We make no claim** about what the sentence means: the order is by words, and the text is the law's.
+- **Not in the API files:** `related` keeps its size and its roles for now.

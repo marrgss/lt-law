@@ -19,7 +19,7 @@ What isn't built yet, in order. How the current system works is in [ARCHITECTURE
 1. Current law before 1 January 2027: a full refresh as soon as the source answers, then the 1 January changes checked
    against e-tar.
 2. Explanations where people read most: points of building, cadastre and health rules, not only the codes. The accuracy
-   mark returns when the writer's whole record meets the 98% bar.
+   mark rests on second, blind audits of the corrected texts (D-090).
 3. Case law per article: how often and by which court an article was applied (citations only, no names or texts).
 4. Seimas proposals per article: what is being considered, next to what is adopted.
 5. The rest of the national rules in force, in large checked waves.
@@ -33,7 +33,7 @@ The items below are the older list, kept for their details; the order above come
 2. **The regulator's price tables** (D-034 option B): the annexes are on e-tar only. Ask the Chancellery whether copying them is acceptable (with the follow-up letter); until then each decision links to them.
 3. **The back-test for the acts added since 2026-10-23** (and KET: its Suvestine versions aren't in `suvestine_scope.jsonl`), once the open data's Suvestine table answers again (it times out nightly since 2026-10-24).
 4. **Fewer unnecessary flags:** 137 articles and points (0.6%, 2026-10-28, after B63 and B64; 258 on 2026-10-27) are flagged although e-tar shows them unchanged; most are true warnings now (MSĮ: the Chancellery's lag; ŠTVT: a past stored text).
-5. **A weekly e-tar sample check.** Validation runs by hand after big changes (D-004); ask the Chancellery whether a small weekly automated check is acceptable.
+5. **An answer key without e-tar** (D-092): check labels against the open data's own consolidations.
 6. **SEO from data** (after 2–4 weeks of Search Console): titles and descriptions for the queries that bring people (done 2026-10-28: act titles say "aktuali redakcija", snippets continue past a colon); `bin/search_console.py` reads the numbers with the read-only key (OPERATIONS); the AI panel re-run (`research/ai_panel/queries.md`).
    - Demand seen 2026-10-22..26: STR 1.07.03:2017 (statinių techninė priežiūra). ~~Added 2026-10-29~~ with 8 more of the most-amended STRs; STR 2.02.01:2004 (gyvenamieji pastatai) left out: its text prints points 1–10 twice and point 259 decodes as 2⁵⁹ (a silent error); it is repealed from 2027-01-01 (`scope/queued_seed.yaml`). Its replacement STR 2.02.12:2026 „Pastatai“ (from 2027-01-01) added 2026-10-30. Re-check positions for "statinių priežiūra" in a week.
 

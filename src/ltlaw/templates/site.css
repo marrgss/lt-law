@@ -65,7 +65,7 @@ details.rel>summary::before,details.alt>summary::before{content:"▸";display:in
 details.rel[open]>summary::before,details.alt[open]>summary::before{content:"▾"}
 details.rel>summary::-webkit-details-marker,details.alt>summary::-webkit-details-marker{display:none}
 details.rel>div,details.alt>p,details.alt>.law{padding:0 1rem}
-details.rel>div{padding-bottom:.5rem}details.rel ul{padding-left:1.1rem;margin:.25rem 0}
+details.rel>div{padding-bottom:.5rem}details.rel ul{padding-left:1.1rem;margin:.25rem 0}.rq{display:block;color:var(--muted);margin:.1rem 0 .5rem;overflow-wrap:anywhere}
 .notes a{color:var(--muted)}
 .law img{max-width:100%;height:auto;background:#fff;vertical-align:middle}.law .tbl{overflow-x:auto;margin:.6em 0}main>.tbl{overflow-x:auto}
 .law .tbl table{margin:0;font-size:14px}

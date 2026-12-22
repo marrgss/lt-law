@@ -1722,7 +1722,7 @@ class Site:
                  "basis": ("Pagrindas", "remiamasi juo", "remiasi šia nuostata"),
                  "sanction": ("Atsakomybė", "atsakomybė nustatyta ten", "nustato atsakomybę pagal šią nuostatą")}
     REL_CAP = (("Priimti vadovaujantis šiuo straipsniu", 10), ("Mini kiti teisės aktai", 10), ("Mini reguliuotojo sprendimai", 5),
-               ("Mini kiti šio akto straipsniai", 5))
+               ("Mini kiti šio akto straipsniai", 10))
 
     def _static_obs(self, obs: dict[str, list], acts: list[dict]) -> None:
         """Our rule-made observations about an act (D-075), on its page under the strip: what the texts show, in fixed
@@ -1811,7 +1811,10 @@ class Site:
                     t = x["title"] if x.get("kind") == "decision" or basis(x) else " ".join(
                         filter(None, [x.get("cite"), x.get("number") or x.get("label")])) + (". " + x["title"] if x.get("title") else "")
                     return t if len(t) <= 160 else t[:159].rsplit(" ", 1)[0] + " …"
-                li = "".join(f'<li><a href="{escape(x["url"])}">{escape(text(x))}</a></li>' for x in items[:cap])
+                items = sorted(items, key=lambda x: not x.get("limits"))  # a sentence that limits or forbids comes first
+                li = "".join(f'<li><a href="{escape(x["url"])}{"#" + escape(x["part"]) if x.get("quote") and x.get("part") else ""}">{escape(text(x))}</a>'
+                             + (f' ({escape(x["status"][:1].lower() + x["status"][1:])})' if str(x.get("status") or "").startswith(("Neteko", "Įsigalios", "Dar ")) else "")
+                             + (f'<span class="rq">„{escape(x["quote"])}“</span>' if x.get("quote") else "") + "</li>" for x in items[:cap])
                 more = f'<p class="aka">Rodoma {cap} iš {len(items)}.</p>' if len(items) > cap else ""
                 body.append(f"<p><strong>{title} ({len(items)})</strong></p><ul>{li}</ul>{more}")
             if not body:
@@ -1819,7 +1822,7 @@ class Site:
                     p.write_text(page)
                 continue
             body.append('<p class="aka">Pagal teisės aktų tekstuose esančias nuorodas į šiame puslapyje esančius aktus; '
-                        "kitaip suformuluotų nuorodų sąraše nėra.</p>")
+                        "kitaip suformuluotų nuorodų sąraše nėra. Kabutėse – to akto sakinys, kuriame minimas šis tekstas; „…“ žymi praleistą dalį.</p>")
             n = sum(len(items) for items in groups)
             new = (f'<details class="rel" id="kur-minimas" {m.group(1)}{"" if cut else " data-done=\"1\""}><summary>{m.group(2)} ({n})</summary>'
                    f'<div>{"".join(body)}</div></details>')

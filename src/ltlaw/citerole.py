@@ -96,6 +96,35 @@ def text(html: str) -> str:
     return re.sub(r"\s+", " ", unescape(TAG.sub("", html)))
 
 
+# a sentence ends at ". " before a capital, but not after a number ("3. Su …") or an abbreviation or an initial
+SENT = re.compile(r"(?<![0-9])(?<!\b\w)(?<!\bstr)(?<!\bNr)(?<!\bpvz)(?<!\bproc)\.\s+(?=[A-ZĄČĘĖĮŠŲŪŽ])")
+LEAD = re.compile(r"^\s*\d+(?:\.\d+)*[¹²³⁴⁵⁶⁷⁸⁹⁰]*[.)]\s+")  # the part's or point's own number: the link says it
+# words by which a sentence limits or forbids: such a sentence comes first in the list on the cited article's page
+LIMITS = re.compile(r"\bišskyrus\b|\bišimt(?:is|ys|į|ies|imis)\b|\bnetaik|\bdraudžiam|\bnegali\b|\bnegalima\b|\bneleidžiam|\bneturi teisės\b", re.I)
+
+
+def quote(plain: str, s: int, e: int, cap: int = 320) -> str:
+    """The law's own sentence around the reference plain[s:e], word for word (D-093): why the link matters, without us
+    saying it. A longer one is cut at words, the reference inside; "…" marks every cut."""
+    starts = [m.end() for m in SENT.finditer(plain, 0, s)]
+    a = starts[-1] if starts else 0
+    if a == 0 and (m := LEAD.match(plain)) and m.end() <= s:
+        a = m.end()
+    m = SENT.search(plain, e)
+    b = m.start() + 1 if m else len(plain)
+    pre = post = ""
+    if b - a > cap:
+        a2 = max(a, s - max(0, cap - (e - s)) // 2)
+        b2 = max(e, min(b, a2 + cap))
+        a2 = max(a, min(a2, b2 - cap))
+        if a2 > a and plain[a2 - 1] != " ":  # not in the middle of a word
+            a2 = plain.find(" ", a2, s) + 1 or s
+        if b2 < b and plain[b2] != " ":
+            b2 = max(e, plain.rfind(" ", e, b2))
+        pre, post, a, b = "… " if a2 > a else "", " …" if b2 < b else "", a2, b2
+    return pre + re.sub(r"\s+", " ", plain[a:b]).strip() + post
+
+
 def references(part_html: str):
     """The references in one part's HTML: (start, end, [urls]) in the part's plain text, consecutive links of one
     reference ("18 straipsnio 1, 2 ir 4 dalyse") grouped, and the plain text."""

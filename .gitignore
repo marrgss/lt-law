@@ -11,6 +11,9 @@ out/
 .claude/
 node_modules/
 .DS_Store
+.obsidian/
+.vscode/
+.idea/
 
 # kept local, never published (D-022)
 private/

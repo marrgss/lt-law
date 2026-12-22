@@ -67,6 +67,18 @@ def sup(words: str, href: str) -> str:
     a, b = m.groups()
     return re.sub(rf"(?<![\d.]){a}{b}(?=\s+straipsn)", f"{a}<sup>{b}</sup>", w, count=1)
 
+_UP = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
+
+
+def raised(words: str, hrefs: list[str]) -> str:
+    """The same for plain text (a quoted sentence, D-093): "42 straipsnio" is "4² straipsnio" when its link says 4-2."""
+    for h in hrefs:
+        if m := re.search(r"/(\d+)-(\d+)/(?:#|$)", h):
+            a, b = m.groups()
+            words = re.sub(rf"(?<![\d.]){a}{b}(?=\s+straipsn)", a + b.translate(_UP), words)
+    return words
+
+
 class Others:
     """References to other acts in scope: "Lietuvos Respublikos darbo kodekso 52 straipsnio" → DK 52, and without
     "Lietuvos Respublikos" when the name starts with a capital ("Energetikos įstatymo 23 straipsnio", the usual form in
@@ -197,6 +209,6 @@ class Linker:
             if record and self.sink is not None and not href.startswith("#"):  # a part of the same article: not a reference
                 # what the reference is for (exception, procedure, deadline …), from the words of its clause (citerole)
                 self.sink.append((f"{self.base}{self.seg}/{here}/" + (f"#{anchor}" if anchor else ""), href,
-                                  citerole.role(text, s, e)[0]))
+                                  citerole.role(text, s, e)[0], raised(citerole.quote(text, s, e), [h for *_, h in spans])))
         out.append(str(escape(text[pos:])))
         return Markup("".join(out))
