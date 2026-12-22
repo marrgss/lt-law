@@ -38,7 +38,7 @@
 </header>
 <div class="layout">
 <main id="turinys"{% if main_class %} class="{{ main_class }}"{% endif %}{% if cite %} data-cite="{{ cite }}"{% endif %}{% if shown_state %} data-state="{{ shown_state }}" data-status-day="{{ day }}"{% if changes_on %} data-changes-on="{{ changes_on }}"{% endif %}{% endif %}>
-{% if stale %}<div class="box box-stale" role="alert"><strong>Teisės aktų registro atvirus duomenis (data.gov.lt) paskutinį kartą pavyko patikrinti {{ stale }}.</strong> Vėliau paskelbti pakeitimai čia dar neįvertinti – žymas tikrinkite <a href="https://www.e-tar.lt">e-tar.lt</a>.</div>{% endif %}
+{% if stale %}<div class="box box-stale" role="alert"><strong>Registro duomenys (data.gov.lt) paskutinį kartą patikrinti {{ stale }}.</strong> Vėlesni pakeitimai čia dar neįvertinti – tikrinkite <a href="https://www.e-tar.lt">e-tar.lt</a>.</div>{% endif %}
 {% block main %}{% endblock %}
 </main>
 <nav class="side" id="narsymas" aria-label="Naršymas">

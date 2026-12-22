@@ -246,7 +246,8 @@ ul.hits .act-n{display:block;color:var(--muted);font-size:var(--fs-meta)}
   nav.crumbs{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .meta{margin:.375rem 0 .5rem}
   .art-warn .box{padding:8px 12px}
-  .box-stale{font-size:var(--fs-small)}
+  .box-stale{font-size:var(--fs-small);line-height:1.35;padding:5px 10px;margin:0 0 8px}
+  .strip .src-note{font-size:.75rem;line-height:1.3}
   header.site{padding:.375rem 1rem;min-height:3rem}
   .nav-a,.hdr-search{min-height:2.75rem;display:inline-flex;align-items:center}
   button,.btn-official,.copyrow button,.chip,form.search input{min-height:2.75rem}
