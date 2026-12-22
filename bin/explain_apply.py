@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Merge an audited batch of plain-language explanations into explanations/<act>.json (D-080, D-083).
 
-Usage: uv run bin/explain_apply.py private/explain/<batch> [--writer "Claude Sonnet"] [--dry-run]
+Usage: uv run bin/explain_apply.py private/explain/<batch> [--writer "Claude Opus"] [--dry-run]
 
 The batch folder holds packets/ (from bin/explain_queue.py --packets), final.json (the corrected drafts: a list of
 {"act", "label", "fingerprint", "summary"}) and audit.json ({"claims", "errors", "wrong", "misleading",
 "unsupported", "grammar", "full": true, "fixed": true, "audited_on"}). Each explanation is stored with the
 fingerprint and the text (by part) of the article it explains, so that a later change of the article can be shown to
 the writer as a diff. An entry whose fingerprint differs from its packet's is refused: the article changed after
-the packet was made, so the draft explains a text that is no longer shown.
+the packet was made, so the draft explains a text that is no longer shown. Checked drafts that are NOT published are
+recorded all the same, by hand, in explanations/unpublished/<batch>.json: {"writer", "written_on", "why", "audit"}.
 """
 from __future__ import annotations
 
@@ -26,7 +27,7 @@ from ltlaw import explain  # noqa: E402
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("batch", type=pathlib.Path)
-    ap.add_argument("--writer", default="Claude Sonnet")
+    ap.add_argument("--writer", default="Claude Opus", help="who wrote it: each writer has its own accuracy record")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     final = json.loads((a.batch / "final.json").read_text())
@@ -65,9 +66,9 @@ def main() -> None:
               f"{len(doc['articles'])} in all")
         if not a.dry_run:
             p.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
-    r = explain.record()
-    print(f"the writer's record: {r['claims']} claims, {r['errors']} errors, bound {explain.lower_bound(r['claims'], r['errors']):.4f}"
-          f" ({'meets' if explain.passes(r) else 'below'} 98 %)" + (" before this batch" if a.dry_run else ""))
+    for w, r in explain.records().items():
+        print(f"{w}'s record: {r['claims']} claims, {r['errors']} errors, bound {explain.lower_bound(r['claims'], r['errors']):.4f}"
+              f" ({'meets' if explain.passes(r) else 'below'} 98 %)" + (" before this batch" if a.dry_run else ""))
     for r in refused:
         print("REFUSED", r)
 

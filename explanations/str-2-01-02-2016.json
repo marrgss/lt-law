@@ -1,0 +1,291 @@
+{
+ "method": {
+  "writer": "Claude Opus (general-purpose agent), given only the article's text and its defined terms",
+  "auditor": "Claude Opus, independent agent: atomic claims checked against the official text",
+  "rules": "every sentence ends with its basis; qualifiers kept; no advice; no outside knowledge"
+ },
+ "batches": {
+  "q-2026-12-22b-2": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Opus",
+   "audit": {
+    "claims": 25,
+    "errors": 2,
+    "wrong": 0,
+    "misleading": 1,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 113,
+     "errors": 1,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its finding was corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
+  }
+ },
+ "articles": {
+  "39": {
+   "summary": "Pastato sandarumas matuojamas, kai pastatas jau baigtas statyti, bet jo energinio naudingumo sertifikavimas dar neatliktas (punktas). Matuojant pastate turi būti baigti visi statybos darbai, kurie gali pabloginti jo sandarumo rodiklius (punktas). Nuo sandarumo matavimo datos, nurodytos bandymų protokole, iki energinio naudingumo sertifikato išdavimo datos turi praeiti ne daugiau kaip 1 metai (punktas). Visų paskirčių A, A+ ir A++ energinio naudingumo klasių pastatų sandarumas turi būti išmatuotas, išskyrus Reglamento 2 priedo 90.6 ir 90.7 papunkčiuose numatytus atvejus (punktas). Kokie tai atvejai, vien iš šio punkto suprasti negalima (—).",
+   "fingerprint": "354f7553776a",
+   "batch": "q-2026-12-22b-2",
+   "text": [
+    [
+     "",
+     "39. Sandarumas turi būti matuojamas baigtame statyti pastate prieš atliekant pastato energinio naudingumo sertifikavimą. Pastato sandarumo matavimo metu pastate turi būti baigti visi statybos darbai, kurie gali pabloginti pastato sandarumo rodiklius. Laiko tarpas tarp pastato sandarumo bandymų protokole nurodytos sandarumo matavimo datos ir pastato energinio naudingumo sertifikato išdavimo datos turi būti ne didesnis nei 1 metai. , Visų paskirčių A, A+ ir A++ energinio naudingumo klasių pastatų sandarumas turi būti išmatuotas, išskyrus Reglamento 2 priedo 90.6 ir 90.7 papunkčiuose numatytus atvejus."
+    ]
+   ]
+  },
+  "14": {
+   "summary": "Energinio naudingumo klasė nuo E iki A++ pastatui ar jo daliai priskiriama, jei atitinkami visi tai klasei 1 lentelėje išvardyti reikalavimai (punktas). E ir D klasėms tikrinama energijos vartojimo efektyvumo rodiklio C1 vertė ir atitvarų skaičiuojamieji savitieji šilumos nuostoliai (1.1–1.2, 2.1–2.2 p.). Nuo C klasės reikalavimai taikomi ir sandarumui bei pirminės energijos sąnaudoms (3.3–3.4, 4.3, 4.5, 5.5, 5.7, 6.5, 6.7, 7.5, 7.9 p.). Nuo B klasės papildomai tikrinama rodiklio C2 vertė ir šiluminės energijos sąnaudos šildyti, o nuo A klasės – ir pertvarų bei tarpaukštinių perdenginių šiluminės savybės (4.1, 4.4, 5.1, 5.4, 5.6, 6.1, 6.4, 6.6, 7.1, 7.4, 7.6 p.). Pastatuose suvartojamas suminis atsinaujinančios pirminės energijos kiekis turi sudaryti ne mažiau kaip 25 % (C klasė), 30 % (B), 35 % (A) arba 40 % (A+) pastatui šildyti suvartojamos neatsinaujinančios pirminės energijos kiekio, o A++ klasės pastate atsinaujinančių išteklių energija turi sudaryti didžiąją sunaudojamos energijos dalį (3.5, 4.6, 5.8, 6.8, 7.8 p.). Jei įrengta mechaninio vėdinimo su rekuperacija sistema, rekuperatoriaus naudingumo koeficientas turi būti ne mažesnis už 0,65 (A), 0,75 (A+) arba 0,80 (A++), o A+ ir A++ klasių pastatų atskirų srautų rekuperatoriams, kuriuos galima įrengti pastate (jo dalyje), kurio mikroklimatui ir oro kokybei keliami specialūs higienos reikalavimai, – ne mažesnis kaip 0,68 (5.3, 6.3, 7.3 p.). Ribojamas ir rekuperatoriaus ventiliatorių elektros energijos naudojimas, tačiau šie rekuperacijos reikalavimai netaikomi sandėliavimo, garažų, gamybos ir pramonės paskirties pastatams (5.3, 6.3, 7.3 p.).",
+   "fingerprint": "f0d720084b30",
+   "batch": "q-2026-12-22b-2",
+   "text": [
+    [
+     "",
+     "14. E, D, C, B, A, A+ ir A++ energinio naudingumo klasės pastatams (jų dalims) priskiriamos, jei atitinka visus 1 lentelėje išvardintus reikalavimus:"
+    ],
+    [
+     "",
+     "Reikalavimai E, D, C, B, A, A+ ir A++ energinio naudingumo klasės pastatams (jų dalims)"
+    ],
+    [
+     "",
+     "1 lentelė"
+    ],
+    [
+     "",
+     "Eil. Nr."
+    ],
+    [
+     "",
+     "Pastatų (jų dalių) energinio naudingumo klasė"
+    ],
+    [
+     "",
+     "Reikalavimai atitinkamos energinio naudingumo klasės pastatams (jų dalims)"
+    ],
+    [
+     "",
+     "1."
+    ],
+    [
+     "",
+     "E klasės pastatai (jų dalys)"
+    ],
+    [
+     "p1.1",
+     "1.1. pastato (jo dalies) energijos vartojimo efektyvumo rodiklio C1 vertė turi atitikti Reglamento 15 punkto reikalavimus"
+    ],
+    [
+     "p1.2",
+     "1.2. pastato (jo dalies) atitvarų skaičiuojamieji savitieji šilumos nuostoliai turi atitikti Reglamento 2 priedo 84 punkto reikalavimus"
+    ],
+    [
+     "",
+     "2."
+    ],
+    [
+     "",
+     "D klasės pastatai (jų dalys)"
+    ],
+    [
+     "p2.1",
+     "2.1. pastato (jo dalies) energijos vartojimo efektyvumo rodiklio C1 vertė turi atitikti Reglamento 15 punkto reikalavimus"
+    ],
+    [
+     "p2.2",
+     "2.2. pastato (jo dalies) atitvarų skaičiuojamieji savitieji šilumos nuostoliai turi atitikti Reglamento 2 priedo 84 punkto reikalavimus"
+    ],
+    [
+     "",
+     "3."
+    ],
+    [
+     "",
+     "C klasės pastatai (jų dalys)"
+    ],
+    [
+     "p3.1",
+     "3.1. pastato (jo dalies) energijos vartojimo efektyvumo rodiklio C1 vertė turi atitikti Reglamento 15 punkto reikalavimus"
+    ],
+    [
+     "p3.2",
+     "3.2. pastato (jo dalies) atitvarų skaičiuojamieji savitieji šilumos nuostoliai turi atitikti Reglamento 2 priedo 85 punkto reikalavimus"
+    ],
+    [
+     "p3.3",
+     "3.3. pastato (jo dalies) sandarumas turi atitikti Reglamento X skyriaus reikalavimus"
+    ],
+    [
+     "p3.4",
+     "3.4. pastato pirminės energijos sąnaudos turi atitikti Reglamento 2 priedo XXIX skyriaus 93.2 punkto reikalavimus"
+    ],
+    [
+     "p3.5",
+     "3.5. pastatuose suvartojamas suminis atsinaujinančios pirminės energijos kiekis turi sudaryti ne mažiau kaip 25 % pastatui šildyti suvartojamos neatsinaujinančios pirminės energijos kiekio"
+    ],
+    [
+     "",
+     "4."
+    ],
+    [
+     "",
+     "B klasės pastatai (jų dalys)"
+    ],
+    [
+     "p4.1",
+     "4.1. pastato (jo dalies) energijos vartojimo efektyvumo rodiklių C1 ir C2 vertės turi atitikti Reglamento 15 punkto reikalavimus"
+    ],
+    [
+     "p4.2",
+     "4.2. pastato (jo dalies) atitvarų skaičiuojamieji savitieji šilumos nuostoliai turi atitikti Reglamento 2 priedo 85 punkto reikalavimus"
+    ],
+    [
+     "p4.3",
+     "4.3. pastato (jo dalies) sandarumas turi atitikti Reglamento X skyriaus reikalavimus"
+    ],
+    [
+     "p4.4",
+     "4.4. šiluminės energijos sąnaudos pastatui (jo daliai) šildyti turi atitikti Reglamento 2 priedo XXIX skyriaus 93.1 punkto reikalavimus"
+    ],
+    [
+     "p4.5",
+     "4.5. pastato pirminės energijos sąnaudos turi atitikti Reglamento 2 priedo XXIX skyriaus 93.2 punkto reikalavimus"
+    ],
+    [
+     "p4.6",
+     "4.6. pastatuose suvartojamas suminis atsinaujinančios pirminės energijos kiekis turi sudaryti ne mažiau kaip 30 % pastatui šildyti suvartojamos neatsinaujinančios pirminės energijos kiekio"
+    ],
+    [
+     "",
+     "5."
+    ],
+    [
+     "",
+     "A klasės pastatai (jų dalys)"
+    ],
+    [
+     "p5.1",
+     "5.1. pastato (jo dalies) energijos vartojimo efektyvumo rodiklių C1 ir C2 vertės turi atitikti Reglamento 15 punkto reikalavimus"
+    ],
+    [
+     "p5.2",
+     "5.2. pastato (jo dalies) atitvarų skaičiuojamieji savitieji šilumos nuostoliai turi atitikti Reglamento 2 priedo 86 punkto reikalavimus"
+    ],
+    [
+     "p5.3",
+     "5.3. jei pastate (jo dalyje) įrengta mechaninio vėdinimo su rekuperacija sistema, rekuperatoriaus naudingumo koeficientas turi būti ne mažesnis už 0,65, o rekuperatoriaus ventiliatorių naudojamas elektros energijos kiekis neturi viršyti 0,75 Wh/m³. Šis reikalavimas netaikomas sandėliavimo, garažų, gamybos ir pramonės paskirties pastatams"
+    ],
+    [
+     "p5.4",
+     "5.4. pastato (jo dalių) pertvarų ir tarpaukštinių perdenginių šiluminės savybės turi atitikti Reglamento IX skyriaus reikalavimus"
+    ],
+    [
+     "p5.5",
+     "5.5. pastato (jo dalies) sandarumas turi atitikti Reglamento X skyriaus reikalavimus"
+    ],
+    [
+     "p5.6",
+     "5.6. šiluminės energijos sąnaudos pastatui (jo daliai) šildyti turi atitikti Reglamento 2 priedo XXIX skyriaus 93.1 punkto reikalavimus"
+    ],
+    [
+     "p5.7",
+     "5.7. pastato pirminės energijos sąnaudos turi atitikti Reglamento 2 priedo XXIX skyriaus 93.2 punkto reikalavimus"
+    ],
+    [
+     "p5.8",
+     "5.8. pastatuose suvartojamas suminis atsinaujinančios pirminės energijos kiekis turi sudaryti ne mažiau kaip 35 % pastatui šildyti suvartojamos neatsinaujinančios pirminės energijos kiekio"
+    ],
+    [
+     "",
+     "6."
+    ],
+    [
+     "",
+     "A+ klasės pastatai (jų dalys)"
+    ],
+    [
+     "p6.1",
+     "6.1. pastato (jo dalies) energijos vartojimo efektyvumo rodiklių C1 ir C2 vertės turi atitikti Reglamento 15 punkto reikalavimus"
+    ],
+    [
+     "p6.2",
+     "6.2. pastato (jo dalies) atitvarų skaičiuojamieji savitieji šilumos nuostoliai turi atitikti Reglamento 2 priedo 87 punkto reikalavimus"
+    ],
+    [
+     "p6.3",
+     "6.3. jei pastate (jo dalyje) įrengta mechaninio vėdinimo su rekuperacija sistema, rekuperatoriaus naudingumo koeficientas turi būti ne mažesnis už 0,75 (išskyrus atskirų srautų rekuperatorius, jų naudingumo koeficientas turi būti ne mažesnis kaip 0,68)*, o rekuperatoriaus ventiliatorių naudojamas elektros energijos kiekis neturi viršyti 0,55 Wh/m³. Šis reikalavimas netaikomas sandėliavimo, garažų, gamybos ir pramonės paskirties pastatams"
+    ],
+    [
+     "p6.4",
+     "6.4. pastato (jo dalių) pertvarų ir tarpaukštinių perdenginių šiluminės savybės turi atitikti Reglamento IX skyriaus reikalavimus"
+    ],
+    [
+     "p6.5",
+     "6.5. pastato (jo dalies) sandarumas turi atitikti Reglamento X skyriaus reikalavimus"
+    ],
+    [
+     "p6.6",
+     "6.6. šiluminės energijos sąnaudos pastatui (jo daliai) šildyti turi atitikti Reglamento 2 priedo XXIX skyriaus 93.1 punkto reikalavimus"
+    ],
+    [
+     "p6.7",
+     "6.7. pastato pirminės energijos sąnaudos turi atitikti Reglamento 2 priedo XXIX skyriaus 93.2 punkto reikalavimus"
+    ],
+    [
+     "p6.8",
+     "6.8. pastatuose suvartojamas suminis atsinaujinančios pirminės energijos kiekis turi sudaryti ne mažiau kaip 40 % pastatui šildyti suvartojamos neatsinaujinančios pirminės energijos kiekio"
+    ],
+    [
+     "",
+     "7."
+    ],
+    [
+     "",
+     "Energijos beveik nevartojantys pastatai (jų dalys), t. y. A++ klasės pastatai (jų dalys)"
+    ],
+    [
+     "p7.1",
+     "7.1. pastato (jo dalies) energijos vartojimo efektyvumo rodiklių C1 ir C2 vertės turi atitikti Reglamento 15 punkto reikalavimus"
+    ],
+    [
+     "p7.2",
+     "7.2. pastato (jo dalies) atitvarų skaičiuojamieji savitieji šilumos nuostoliai turi atitikti Reglamento 2 priedo 88 punkto reikalavimus"
+    ],
+    [
+     "p7.3",
+     "7.3. jei pastate (jo dalyje) įrengta mechaninio vėdinimo su rekuperacija sistema, rekuperatoriaus naudingumo koeficientas turi būti ne mažesnis už 0,80 (išskyrus atskirų srautų rekuperatorius, jų naudingumo koeficientas turi būti ne mažesnis kaip 0,68)*, o rekuperatoriaus ventiliatorių naudojamas elektros energijos kiekis neturi viršyti 0,45 Wh/m³. Šis reikalavimas netaikomas sandėliavimo, garažų, gamybos ir pramonės paskirties pastatams"
+    ],
+    [
+     "p7.4",
+     "7.4. pastato (jo dalių) pertvarų ir tarpaukštinių perdenginių šiluminės savybės turi atitikti Reglamento IX skyriaus reikalavimus"
+    ],
+    [
+     "p7.5",
+     "7.5. pastato (jo dalies) sandarumas turi atitikti Reglamento X skyriaus reikalavimus"
+    ],
+    [
+     "p7.6",
+     "7.6. šiluminės energijos sąnaudos pastatui (jo daliai) šildyti turi atitikti Reglamento 2 priedo XXIX skyriaus 93.1 punkto reikalavimus"
+    ],
+    [
+     "p7.8",
+     "7.8. pastate (jo dalyje) sunaudota energijos dalis iš atsinaujinančių išteklių turi atitikti Reglamento 2 priedo 89 punkto reikalavimus, t. y. didžiąją sunaudojamos energijos dalį turi sudaryti atsinaujinančių išteklių energija"
+    ],
+    [
+     "p7.9",
+     "7.9. pastato pirminės energijos sąnaudos turi atitikti Reglamento 2 priedo XXIX skyriaus 93.2 punkto reikalavimus"
+    ],
+    [
+     "",
+     "* pastate (jo dalyje), kurio mikroklimatui ir oro kokybei keliami specialūs higienos reikalavimai, galima įrengti atskirų srautų rekuperatorių."
+    ]
+   ]
+  }
+ }
+}

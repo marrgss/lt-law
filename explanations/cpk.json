@@ -27,6 +27,28 @@
     },
     "note": "every claim checked; the errors found were corrected before publication"
    }
+  },
+  "q-2026-12-22b-1": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Sonnet",
+   "audit": {
+    "claims": 19,
+    "errors": 1,
+    "wrong": 0,
+    "misleading": 0,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 131,
+     "errors": 1,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its finding was corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
   }
  },
  "articles": {
@@ -386,6 +408,49 @@
     [
      "d8",
      "8. Jeigu prieš kreipdamosi į teismą šalys ginčą sprendė mediacijos būdu, mokama 75 procentai šio straipsnio 1 dalyje nurodytos mokėtinos žyminio mokesčio sumos, bet ne mažiau kaip penki eurai. Šioje dalyje nurodytu atveju teismui turi būti pateikti rašytiniai įrodymai apie ginčo sprendimą mediacijos būdu. Šioje dalyje nurodyta žyminio mokesčio lengvata netaikoma, jeigu paaiškėja, kad šalis prašymą perduoti ginčą spręsti mediacijos būdu pareiškė nesąžiningai arba nesąžiningai naudojosi mediacija, arba mediacijos metu reiškė nesąžiningus prašymus. Šioje dalyje nurodyta žyminio mokesčio lengvata taip pat netaikoma, kai Lietuvos Respublikos mediacijos įstatymo nustatyta tvarka buvo vykdoma privalomoji mediacija."
+    ]
+   ]
+  },
+  "510": {
+   "summary": "Antstolio procesinius veiksmus ar atsisakymą juos atlikti galima apskųsti, skundą paduodant pačiam antstoliui per 512 straipsnyje nustatytą terminą, o prašant laikinųjų apsaugos priemonių – vieną egzempliorių pateikiant ir apylinkės teismui pagal antstolio kontoros buveinę (1–2 d.). Antstolis skundą išnagrinėja per penkias darbo dienas nuo jo gavimo ir, visiškai ar iš dalies jo netenkinęs, ne vėliau kaip kitą darbo dieną nuo patvarkymo priėmimo persiunčia tam apylinkės teismui su patvarkymu ir vykdomąja byla, išskyrus 5 dalyje nurodytą atvejį dėl praleisto termino (3 d.). Jei antstolis skundo laiku neišnagrinėja ar neperduoda teismui, galima tam pačiam apylinkės teismui skųsti antstolio neveikimą, kartu pateikiant ir pradinį skundą (4 d.). Pavėluoto skundo atveju antstolis vienu patvarkymu sprendžia dėl termino atnaujinimo ir paties skundo; atsisakymą atnaujinti terminą ir tenkinti skundą galima apskųsti teismui per 512 straipsnyje nustatytus terminus, pridedant netenkintą skundą (5 d.). Už šiuos skundus žyminis mokestis nemokamas, o skundo padavimas teismui vykdymo nesustabdo, nors teismas, pripažinęs tai reikalinga, gali jį sustabdyti rašytinio proceso tvarka (6, 8 d.). Skundo nepadavimas neatima teisės teisme reikalauti atlyginti antstolio neteisėtais veiksmais padarytą žalą (9 d.).",
+   "fingerprint": "c00f28d699cd",
+   "batch": "q-2026-12-22b-1",
+   "text": [
+    [
+     "d1",
+     "1. Šiame skyriuje nustatyta tvarka gali būti skundžiami antstolių procesiniai veiksmai ar atsisakymas procesinius veiksmus atlikti."
+    ],
+    [
+     "d2",
+     "2. Skundas dėl antstolio procesinių veiksmų ar atsisakymo atlikti procesinius veiksmus pateikiamas antstoliui per šio Kodekso 512 straipsnyje nustatytą terminą. Jeigu skundą teikiantis asmuo pageidauja, kad nagrinėjant skundą būtų taikomos laikinosios apsaugos priemonės, jis vieną skundo egzempliorių taip pat pateikia apylinkės teismui, kurio veiklos teritorijoje yra antstolio kontoros buveinė. Teismas laikinųjų apsaugos priemonių taikymo klausimą išsprendžia šio Kodekso nustatyta tvarka."
+    ],
+    [
+     "d3",
+     "3. Šio straipsnio 2 dalyje nurodytą skundą antstolis išnagrinėja per penkias darbo dienas nuo jo gavimo ir dėl to priima patvarkymą. Jeigu antstolis atsisako visiškai ar iš dalies patenkinti skundą, skundas, išskyrus šio straipsnio 5 dalyje nurodytą atvejį, kartu su antstolio patvarkymu ir vykdomąja byla ne vėliau kaip kitą darbo dieną nuo patvarkymo priėmimo persiunčiamas apylinkės teismui, kurio veiklos teritorijoje yra antstolio kontoros buveinė. Antstolio patvarkymas, kuriuo nepatenkintas skundas persiunčiamas teismui, yra neskundžiamas."
+    ],
+    [
+     "d4",
+     "4. Jeigu antstolis neišnagrinėjo skundo per šio straipsnio 3 dalyje nustatytą terminą arba patvarkymo, kuriuo visiškai ar iš dalies atsisakė patenkinti skundą, su vykdomąja byla ir skundu neperdavė teismui, asmuo turi teisę skundą dėl antstolio neveikimo pateikti apylinkės teismui, kurio veiklos teritorijoje yra antstolio kontoros buveinė. Kartu su skundu dėl antstolio neveikimo asmuo teismui turi pateikti ir skundą dėl antstolio procesinių veiksmų ar atsisakymo atlikti procesinius veiksmus, kurio antstolis neišnagrinėjo arba visiškai ar iš dalies nepatenkinęs neperdavė teismui. Teismas, nagrinėdamas skundą dėl antstolio neveikimo, toje pačioje byloje išnagrinėja ir skundą dėl antstolio procesinių veiksmų ar atsisakymo procesinius veiksmus atlikti."
+    ],
+    [
+     "d5",
+     "5. Jeigu skundas antstoliui paduodamas praleidus šio Kodekso 512 straipsnyje nustatytus terminus, antstolis vienu patvarkymu išsprendžia praleisto skundo padavimo termino atnaujinimo klausimą ir skundą dėl antstolio procesinių veiksmų ar atsisakymo procesinius veiksmus atlikti. Jeigu antstolis atsisako atnaujinti praleistą skundo padavimo terminą ir skundo nepatenkina, skundas ne vėliau kaip kitą darbo dieną grąžinamas skundą padavusiam asmeniui. Antstolio patvarkymas atsisakyti atnaujinti praleistą skundo padavimo terminą ir netenkinti skundo gali būti skundžiamas teismui, kurio veiklos teritorijoje yra antstolio kontoros buveinė, laikantis šio Kodekso 512 straipsnyje nustatytų terminų. Kartu su skundu dėl antstolio atsisakymo atnaujinti praleistą skundo padavimo terminą ir netenkinti skundo asmuo teismui turi pateikti ir antstolio netenkintą skundą dėl antstolio procesinių veiksmų ar atsisakymo atlikti procesinius veiksmus. Nusprendęs atnaujinti praleistą skundo padavimo terminą, teismas toje pačioje byloje išnagrinėja ir skundą dėl antstolio procesinių veiksmų ar atsisakymo procesinius veiksmus atlikti."
+    ],
+    [
+     "d6",
+     "6. Už šiame straipsnyje nurodytus skundus žyminis mokestis nemokamas."
+    ],
+    [
+     "d7",
+     "7. Visi šiame straipsnyje numatyti antstolio patvarkymai šio Kodekso nustatyta tvarka siunčiami skundą padavusiam asmeniui."
+    ],
+    [
+     "d8",
+     "8. Skundo padavimas teismui vykdymo veiksmų nesustabdo, tačiau teismas, pripažinęs, kad tai reikalinga, vykdymo veiksmus turi teisę sustabdyti rašytinio proceso tvarka."
+    ],
+    [
+     "d9",
+     "9. Šiame straipsnyje numatytų skundų nepadavimas neatima teisės kreiptis į teismą dėl antstolio neteisėtais veiksmais padarytos žalos atlyginimo."
     ]
    ]
   }

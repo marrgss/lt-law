@@ -27,6 +27,28 @@
     },
     "note": "every claim checked; the errors found were corrected before publication"
    }
+  },
+  "q-2026-12-22b-1": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Sonnet",
+   "audit": {
+    "claims": 33,
+    "errors": 1,
+    "wrong": 0,
+    "misleading": 1,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 131,
+     "errors": 1,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its finding was corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
   }
  },
  "articles": {
@@ -293,6 +315,60 @@
     [
      "d6",
      "6. Garantiniam terminui skaičiuoti taikomos šio kodekso 6.335 straipsnio 2–6 dalyse nustatytos taisyklės, jeigu ko kita nenustato įstatymai, rangos sutartis ar kitokia išvada nedarytina atsižvelgiant į konkrečios rangos sutarties esmę."
+    ]
+   ]
+  },
+  "6.607": {
+   "summary": "Pasibaigus gyvenamosios patalpos nuomos terminui, sutartį tinkamai vykdęs nuomininkas turi pirmenybę sudaryti ją naujam tokiam pat terminui, o jei ankstesnis terminas viršijo dvylika mėnesių – dvylikai mėnesių, jei šalys nesusitaria kitaip (1 d.). Ne vėliau kaip prieš tris mėnesius iki pabaigos nuomotojas turi raštu pasiūlyti naują sutartį arba pranešti, kad jos nepratęs, jeigu tų patalpų bent vienerius metus nenumato nuomoti; neįvykdžius šios pareigos ir nuomininkui neatsisakius pratęsti, sutartis laikoma pratęsta tokiam pat terminui tomis pačiomis sąlygomis (2 d.). Jei atsisakęs pratęsti nuomotojas per metus po sutarties pasibaigimo išnuomoja tą patalpą kitam tokiomis pat sąlygomis, nuomininkas gali reikalauti pripažinti tą sutartį negaliojančia ir atlyginti nuostolius, išskyrus atvejį, kai jis pats atsisakė pratęsti nuomotojo siūlytomis sąlygomis ir nesikreipė į teismą dėl sąlygų patvirtinimo (3 d.). Apie keičiamas sąlygas, įskaitant terminą ar mokestį, nuomotojas turi aiškiai raštu pranešti likus ne daugiau kaip šešiems ir ne mažiau kaip trims mėnesiams iki pabaigos, o kai nuomos terminas trumpesnis nei dvylika mėnesių – įteikti pranešimą ne vėliau kaip prieš mėnesį (4 d.). Nesutinkantis nuomininkas per mėnesį nuo pranešimo gavimo turi raštu pranešti apie nesutikimą ar sutarties nutraukimą, kitaip laikoma, kad jis sutiko su naujomis sąlygomis (5 d.). Gavęs nesutikimą, nuomotojas, norintis pratęsti naujomis sąlygomis, gali per mėnesį kreiptis į teismą, o to nepadarius sutartis laikoma pratęsta ankstesnėmis sąlygomis (6 d.).",
+   "fingerprint": "2285fa6d2c2c",
+   "batch": "q-2026-12-22b-1",
+   "text": [
+    [
+     "d1",
+     "1. Pasibaigus gyvenamosios patalpos nuomos sutarties terminui, nuomininkas turi pirmenybės teisę sudaryti gyvenamosios patalpos nuomos sutartį naujam terminui, jeigu jis tinkamai vykdė sutarties sąlygas. Sutartis pratęsiama tokiam pat terminui, o jeigu ankstesnis sutarties terminas buvo ilgesnis nei dvylika mėnesių, tai sutartis pratęsiama dvylikai mėnesių, jeigu šalys nesusitaria kitaip."
+    ],
+    [
+     "d2",
+     "2. Ne vėliau kaip prieš tris mėnesius iki nuomos sutarties pabaigos nuomotojas privalo raštu pranešti nuomininkui apie pasiūlymą sudaryti naują nuomos sutartį tokiomis pat arba kitomis sąlygomis arba apie atsisakymą pratęsti sutartį, jeigu tų patalpų ne trumpiau kaip vienerius metus jis nenumato nuomoti. Jeigu šios pareigos nuomotojas neįvykdo, o nuomininkas neatsisako pratęsti sutartį, nuomos sutartis pripažįstama pratęsta tokiam pat terminui tomis pačiomis sąlygomis."
+    ],
+    [
+     "d3",
+     "3. Jeigu atsisakęs pratęsti sutartį nuomotojas nepraėjus vieneriems metams po nuomos sutarties pasibaigimo tą pačią gyvenamąją patalpą išnuomoja kitam asmeniui tokiomis pat sąlygomis, tai nuomininkas turi teisę reikalauti pripažinti tą sutartį negaliojančia ir atlyginti jam atsisakymu pratęsti sutartį padarytus nuostolius. Ši taisyklė netaikoma, jeigu nuomininkas atsisakė pratęsti nuomos sutartį nuomotojo pasiūlytomis sąlygomis ir nesikreipė į teismą dėl sutarties sąlygų patvirtinimo."
+    ],
+    [
+     "d4",
+     "4. Pratęsdamas sutartį, nuomotojas turi teisę pakeisti nuomos sutarties sąlygas, taip pat nuomos sutarties terminą ir nuomos mokesčio dydį, jeigu apie tokį sąlygų pakeitimą jis raštu pranešė nuomininkui ne vėliau kaip prieš tris mėnesius iki nuomos sutarties termino pabaigos ir ne anksčiau kaip prieš šešis mėnesius iki nuomos sutarties termino pabaigos. Jeigu nuomos terminas buvo trumpesnis nei dvylika mėnesių, pranešimas turi būti įteiktas nuomininkui ne vėliau kaip prieš vieną mėnesį iki nuomos sutarties termino pabaigos. Pranešime turi būti aiškiai nurodytos naujos nuomos sutarties sąlygos."
+    ],
+    [
+     "d5",
+     "5. Jeigu nuomininkas nesutinka su nuomotojo siūlomu nuomos sutarties sąlygų pakeitimu, jis privalo per vieną mėnesį nuo pranešimo gavimo raštu pranešti nuomotojui apie nesutikimą arba apie nuomos sutarties nutraukimą. Jeigu nuomininkas to nepadaro, laikoma, jog jis sutiko su nuomos sutarties pratęsimu naujomis nuomotojo pasiūlytomis sąlygomis."
+    ],
+    [
+     "d6",
+     "6. Jeigu nuomininkas nesutinka su nuomotojo pasiūlytu nuomos sutarties sąlygų pakeitimu ir apie tai praneša nuomotojui šio straipsnio 5 dalyje nustatytais terminais ir tvarka, nuomotojas, norintis pratęsti nuomos sutartį naujomis sąlygomis, turi teisę per vieną mėnesį nuo pranešimo iš nuomininko gavimo dienos kreiptis į teismą dėl nuomos sutarties sąlygų nustatymo teismo tvarka. Jeigu nuomotojas to nepadaro, laikoma, kad nuomos sutartis pratęsta ankstesnėmis sąlygomis."
+    ]
+   ]
+  },
+  "6.609": {
+   "summary": "Gyvenamosios patalpos nuomininkas gali nutraukti nuomos sutartį, prieš mėnesį raštu įspėjęs nuomotoją, o neįvykdžius šio reikalavimo nuomotojas turi teisę į susidariusių nuostolių atlyginimą (1 d.). Kol įspėjimo terminas nepasibaigęs, nuomininkas gali įspėjimą atšaukti, jeigu nuomotojas dar nėra sudaręs tos patalpos nuomos sutarties su kitu nuomininku (2 d.). Kai nuomininkas, jo šeimos nariai ir buvę šeimos nariai išvyksta gyventi kitur, sutartis laikoma nutraukta nuo išvykimo dienos (3 d.). Gavęs pranešimą apie nutraukimą, nuomotojas gali patikrinti patalpos būklę ir parodyti ją būsimam nuomininkui, apie datą ir laiką iš anksto pranešdamas dabartiniam nuomininkui (4 d.). Nuo 21 iki 9 valandos tikrinti patalpos ar jos rodyti nuomotojas negali, išskyrus neatidėliotinus atvejus (4 d.).",
+   "fingerprint": "7d22d7312fb8",
+   "batch": "q-2026-12-22b-1",
+   "text": [
+    [
+     "d1",
+     "1. Gyvenamosios patalpos nuomininkas turi teisę nutraukti nuomos sutartį, prieš mėnesį raštu įspėjęs nuomotoją. Jeigu nuomininkas neįvykdo šio reikalavimo, nuomotojas turi teisę į susidariusių nuostolių atlyginimą."
+    ],
+    [
+     "d2",
+     "2. Iki įspėjimo termino pabaigos nuomininkas gali atšaukti įspėjimą, jei nuomotojas su kitu nuomininku nėra sudaręs tos gyvenamosios patalpos nuomos sutarties."
+    ],
+    [
+     "d3",
+     "3. Kai nuomininkas, jo šeimos nariai ir buvę šeimos nariai išvyksta gyventi kitur, gyvenamosios patalpos nuomos sutartis laikoma nutraukta nuo išvykimo dienos."
+    ],
+    [
+     "d4",
+     "4. Nuomotojas, gavęs nuomininko pranešimą apie sutarties nutraukimą, turi teisę patikrinti gyvenamosios patalpos būklę, iš anksto pranešęs nuomininkui apie tikrinimo datą ir laiką. Tokiu atveju nuomotojas taip pat turi teisę parodyti gyvenamąją patalpą būsimam nuomininkui, apie aprodymo datą ir laiką iš anksto pranešdamas nuomininkui. Išskyrus neatidėliotinus atvejus, nuomotojas neturi teisės tikrinti gyvenamosios patalpos ar jos rodyti būsimam nuomininkui nuo dvidešimt pirmos valandos iki devintos valandos."
     ]
    ]
   }

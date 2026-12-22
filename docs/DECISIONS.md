@@ -1531,3 +1531,22 @@ or revert the merge.
   consolidation, the article doesn't change). Those article pages said "Keičiasi nuo …" and "bus taip" over an
   identical text. They now say that the text stays the same (`same_text`), and the page only counts them.
 - **Limit:** the page says when the register's data was last checked; what was published later isn't in it.
+
+## D-086 (2026-12-22): Support by donation, not by grant
+- **Decided:** no NLnet application. Such grants pay for milestones promised in advance; this project follows what
+  readers and assistants turn out to need, and what is already built isn't what they pay for.
+- **Instead:** a plain link to a donation page, for people who want to give: a line in the footer and a paragraph on the
+  about page. No banner, widget, script or perks, and nothing in the API, MCP or llms.txt: assistants are not asked to
+  pass on requests for money. `scope/support.yaml` holds the address; empty, nothing is shown.
+- **Expected:** small sums. The point is that whoever wants to can.
+
+## D-087 (2026-12-22): Another writer for the explanations, a record for each
+- **Found:** the first round on points of rules and dense provisions had 12 errors in 141 claims (8.5%) in one half and
+  4 in 149 in the other, every one a dropped condition, none a wrong number. Written again from the same packets with
+  the same instructions by a stronger model and audited the same way: 4 in 153 (2.6%).
+- **Decided:** that model writes from now on. Each writer has its own accuracy record, over every act, with the checked
+  drafts that weren't published (`explanations/unpublished/`), so that dropping a bad batch can't improve a figure.
+  2026-12-22: 879 claims with 24 errors, and 153 with 4; neither meets the 98% bar, and the pages say so.
+- **Unchanged:** two independent audits before publication, every finding corrected and counted.
+- **Fixed:** an explanation is matched to the text as the site prints it (42¹, where the data have 421); two of the
+  new ones would never have shown.

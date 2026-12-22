@@ -1,0 +1,44 @@
+{
+ "method": {
+  "writer": "Claude Sonnet (general-purpose agent), given only the article's text and its defined terms",
+  "auditor": "Claude Opus, independent agent: atomic claims checked against the official text",
+  "rules": "every sentence ends with its basis; qualifiers kept; no advice; no outside knowledge"
+ },
+ "batches": {
+  "q-2026-12-22b-1": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Sonnet",
+   "audit": {
+    "claims": 3,
+    "errors": 0,
+    "wrong": 0,
+    "misleading": 0,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 131,
+     "errors": 1,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its finding was corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
+  }
+ },
+ "articles": {
+  "18": {
+   "summary": "Mokytojas ar pagalbos mokiniui specialistas, ketinantis atestuotis, pateikia prašymą įrašyti jį į mokytojų ir pagalbos mokiniui specialistų atestacijos programą (punktas). Prašymas teikiamas institucijos mokytojų ir pagalbos mokiniui specialistų atestacijos komisijai (punktas). Iš šio punkto neaišku, iki kada ir kokia forma prašymą reikia pateikti (—).",
+   "fingerprint": "dfe581f73a67",
+   "batch": "q-2026-12-22b-1",
+   "text": [
+    [
+     "",
+     "18. Ketinantis atestuotis mokytojas ar pagalbos mokiniui specialistas pateikia institucijos mokytojų ir pagalbos mokiniui specialistų atestacijos komisijai (toliau – atestacijos komisija) prašymą įrašyti jį į mokytojų ir pagalbos mokiniui specialistų atestacijos programą (toliau – atestacijos programa)"
+    ]
+   ]
+  }
+ }
+}

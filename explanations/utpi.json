@@ -1,0 +1,231 @@
+{
+ "method": {
+  "writer": "Claude Opus (general-purpose agent), given only the article's text and its defined terms",
+  "auditor": "Claude Opus, independent agent: atomic claims checked against the official text",
+  "rules": "every sentence ends with its basis; qualifiers kept; no advice; no outside knowledge"
+ },
+ "batches": {
+  "q-2026-12-22b-2": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Opus",
+   "audit": {
+    "claims": 38,
+    "errors": 1,
+    "wrong": 0,
+    "misleading": 1,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 113,
+     "errors": 1,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its finding was corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
+  }
+ },
+ "articles": {
+  "26": {
+   "summary": "Leidimas gyventi gali būti išduodamas arba keičiamas, jeigu užsienietis atitinka Šengeno sienų kodekse nustatytas atvykimo sąlygas, turi pakankamai lėšų ir (ar) reguliarių pajamų pragyventi Lietuvoje, taip pat atitinka 1 dalies 2 punkto sąlygą dėl sveikatos draudimo arba įsipareigojimo apmokėti sveikatos priežiūros išlaidas (1 d. 1–3 p.). Jis turi raštu pasižadėti deklaruoti gyvenamąją vietą patalpoje, kurioje kiekvienam ją deklaravusiam pilnamečiam tenka ne mažiau kaip 7 kv. m gyvenamojo ploto, ir pateikti išvykų ir gyvenimo užsienio valstybėse sąrašą (1 d. 4–5 p.). Jei nepateikiama 1 dalies 6 punkte nurodyta išsami informacija apie save, ryšius su Lietuvoje gyvenančiais asmenimis ir užsienio valstybių žvalgybos, saugumo ir (ar) karinėmis institucijomis, prašymas išduoti leidimą nepriimamas (4 d.). Kai leidimas laikinai gyventi išduodamas ar keičiamas ketinančiam mokytis ar studijuoti, kiekvienam asmeniui, ketinančiam patalpoje deklaruoti gyvenamąją vietą ar jau ją ten deklaravusiam, turi tekti ne mažiau kaip 4 kv. m gyvenamojo ploto (3¹ d.). Dalis 1 dalies sąlygų netaikoma 2, 3 ir 3² dalyse nurodytais atvejais, o keičiant leidimą nuolat gyventi iš jų lieka tik pareiga turėti galiojantį kelionės dokumentą (2–3, 3², 5 d.). Jeigu kita Šengeno valstybė į Šengeno informacinę sistemą yra įtraukusi 6 dalyje nurodytą įspėjimą ar perspėjimą dėl užsieniečio, Migracijos departamentas turi su ja konsultuotis ir atsižvelgti į jos interesus, o leidimas gali būti išduodamas ar keičiamas tik dėl humanitarinių priežasčių arba tarptautinių įsipareigojimų (6 d.).",
+   "fingerprint": "0a44f922a995",
+   "batch": "q-2026-12-22b-2",
+   "text": [
+    [
+     "d1",
+     "1. Leidimas gyventi užsieniečiui gali būti išduodamas arba keičiamas, jeigu užsienietis:"
+    ],
+    [
+     "d1-p1",
+     "1) atitinka Šengeno sienų kodekse nustatytas atvykimo sąlygas;"
+    ],
+    [
+     "d1-p2",
+     "2) turi galiojantį sveikatos draudimą patvirtinantį dokumentą, kai Lietuvos Respublikos įstatymų numatytais atvejais nėra apdraustas privalomuoju sveikatos draudimu, arba Lietuvos Respublikos Vyriausybės nustatytais atvejais ir tvarka turi patvirtintą Lietuvos Respublikoje gyvenančio Lietuvos Respublikos piliečio arba užsieniečio įsipareigojimą apmokėti išlaidas už gyvenimo Lietuvos Respublikoje laikotarpiu jam suteiktas sveikatos priežiūros paslaugas;"
+    ],
+    [
+     "d1-p3",
+     "3) turi pakankamai lėšų ir (ar) gauna reguliarių pajamų, kurių pakanka pragyventi Lietuvos Respublikoje;"
+    ],
+    [
+     "d1-p4",
+     "4) pateikia rašytinį pasižadėjimą, kad deklaruos savo gyvenamąją vietą gyvenamojoje patalpoje, kurios gyvenamasis plotas, tenkantis kiekvienam pilnamečiam asmeniui, deklaravusiam joje gyvenamąją vietą, bus ne mažesnis kaip 7 kvadratiniai metrai;"
+    ],
+    [
+     "d1-p5",
+     "5) pateikia išvykų ir gyvenimo užsienio valstybėse sąrašą;"
+    ],
+    [
+     "d1-p6",
+     "6) pateikia išsamią informaciją apie save, ryšius (buvusius ir (ar) esamus) su Lietuvos Respublikoje gyvenančiais asmenimis (įskaitant kitų užsienio valstybių piliečius, gyvenančius Lietuvos Respublikoje), taip pat ryšius su užsienio valstybių žvalgybos, saugumo ir (ar) karinėmis institucijomis."
+    ],
+    [
+     "d2",
+     "2. Šio straipsnio 1 dalies 2–5 punktuose nustatytos sąlygos netaikomos užsieniečiui, kuriam leidimas laikinai gyventi išduodamas šio Įstatymo 40 straipsnio 1 dalies 1 ar 2 punkte nustatytu pagrindu, ir šio užsieniečio šeimos nariams arba užsieniečiui, kuriam išduodamas leidimas nuolat gyventi šio Įstatymo 53 straipsnio 1 dalies 1 ar 2 punkte nustatytu pagrindu. Šio straipsnio 1 dalies 1–5 punktuose nustatytos sąlygos netaikomos užsieniečiui, kuriam leidimas laikinai gyventi išduodamas šio Įstatymo 40 straipsnio 1 dalies 7 (kai užsieniečiui yra nustatyta globa (rūpyba), 8, 10, 11 ar 12 punkte nustatytu pagrindu."
+    ],
+    [
+     "d3",
+     "3. Šio straipsnio 1 dalies 2–5 punktuose nustatytos sąlygos netaikomos užsieniečiui, kuriam suteiktas prieglobstis Lietuvos Respublikoje arba laikinoji apsauga, taip pat užsieniečio, kuriam suteiktas prieglobstis Lietuvos Respublikoje, šeimos nariams, kurie kreipėsi dėl leidimo gyventi išdavimo šeimos susijungimo atveju per 6 mėnesius nuo prieglobsčio Lietuvos Respublikoje suteikimo."
+    ],
+    [
+     "d3-1",
+     "3¹. Kai leidimas laikinai gyventi išduodamas užsieniečiui, kuris ketina mokytis ar studijuoti, taip pat kai keičiamas šio užsieniečio leidimas laikinai gyventi, tinkamos gyvenamosios patalpos gyvenamasis plotas, tenkantis kiekvienam asmeniui, ketinančiam toje patalpoje deklaruoti savo gyvenamąją vietą (įskaitant asmenis, jau deklaravusius gyvenamąją vietą toje patalpoje), turi būti ne mažesnis kaip 4 kvadratiniai metrai."
+    ],
+    [
+     "d3-2",
+     "3². Užsieniečiui, kuriam leidimas laikinai gyventi išduotas ar pakeistas šio Įstatymo 40 straipsnio 1 dalies 4 punkte nustatytu pagrindu, šio straipsnio 1 dalies 4 punkte nustatytas tinkamos gyvenamosios patalpos gyvenamojo ploto reikalavimas netaikomas, jeigu darbdavys jį įdarbina pagal darbo sutartį dirbti darbo, kuris susijęs su nuolatiniais važinėjimais tarptautiniais maršrutais, arba jeigu darbdavys jį išsiunčia dirbti į kitą Europos Sąjungos ar Europos laisvosios prekybos asociacijos valstybę narę pagal sutartį dėl paslaugų teikimo ar darbų atlikimo toje valstybėje narėje, šio užsieniečio darbo joje laikotarpiu."
+    ],
+    [
+     "d4",
+     "4. Jeigu užsienietis nepateikia šio straipsnio 1 dalies 6 punkte nurodytos informacijos ar atsisako ją pateikti, jo prašymas išduoti leidimą gyventi nepriimamas."
+    ],
+    [
+     "d5",
+     "5. Šio straipsnio 1 dalies nuostatos, išskyrus šio Įstatymo 6 straipsnio 1 dalyje numatytą pareigą užsieniečiui turėti galiojantį kelionės dokumentą, netaikomos leidimo nuolat gyventi keitimo atveju."
+    ],
+    [
+     "d6",
+     "6. Jeigu išduodant ar keičiant leidimą gyventi nustatoma, kad kita Šengeno valstybė į Šengeno informacinę sistemą yra įtraukusi įspėjimą dėl užsieniečio neįsileidimo pagal Reglamento (EB) Nr. 1987/2006 nuostatas, perspėjimą dėl draudimo užsieniečiui atvykti ir apsigyventi pagal Reglamento (ES) 2018/1861 nuostatas arba perspėjimą dėl užsieniečio grąžinimo pagal Reglamento (ES) 2018/1860 nuostatas kartu su draudimu atvykti, Migracijos departamentas turi konsultuotis su šia Šengeno valstybe ir atsižvelgti į jos interesus. Leidimas gyventi gali būti išduodamas ar keičiamas tik dėl humanitarinių priežasčių arba dėl tarptautinių įsipareigojimų."
+    ],
+    [
+     "d7",
+     "7. Migracijos departamentas konsultuoja kitas Šengeno valstybes dėl leidimo gyventi ar nacionalinės vizos išdavimo užsieniečiui, kai įspėjimą dėl jo neįsileidimo pagal Reglamento (EB) Nr. 1987/2006 nuostatas, perspėjimą dėl draudimo užsieniečiui atvykti ir apsigyventi pagal Reglamento (ES) 2018/1861 nuostatas arba perspėjimą dėl užsieniečio grąžinimo pagal Reglamento (ES) 2018/1860 nuostatas kartu su draudimu atvykti yra pateikusi Lietuvos Respublika. Jeigu kita Šengeno valstybė po konsultacijų su Lietuvos Respublika užsieniečiui išduoda leidimą gyventi ar nacionalinę vizą arba jeigu šis jau turi vienos iš susitariančiųjų šalių išduotą galiojantį leidimą gyventi ar galiojančią nacionalinę vizą, įspėjimas dėl neįsileidimo pagal Reglamento (EB) Nr. 1987/2006 nuostatas ar perspėjimas dėl draudimo užsieniečiui atvykti ir apsigyventi pagal Reglamento (ES) 2018/1861 nuostatas ištrinamas iš Šengeno informacinės sistemos."
+    ]
+   ]
+  },
+  "53": {
+   "summary": "Leidimas nuolat gyventi gali būti išduodamas 1 dalyje išvardytais pagrindais, pavyzdžiui, užsieniečiui, kuris Pilietybės įstatymo nustatyta tvarka turi teisę atkurti Lietuvos pilietybę, yra lietuvių kilmės, atvyko gyventi į Lietuvą kartu su Lietuvos piliečiu kaip jo šeimos narys arba gavo pabėgėlio statusą Lietuvoje (1 d. 1–3, 7 p.). Kitas pagrindas – pastarieji 5 metai, teisėtai ir be pertraukos pragyventi Lietuvoje turint 1 dalies 8 punkte nurodytą dokumentą (1 d. 8 p.). Šiuo pagrindu, taip pat 8¹ ir 8² punktų pagrindais leidimas gali būti išduotas, jeigu užsienietis išlaikė valstybinės kalbos ir Konstitucijos pagrindų egzaminus, išskyrus 8 dalyje nurodytus asmenis (6, 8 d.). Taikant 8 punktą, 5 metų laikotarpio nepertraukia buvimas už Lietuvos ribų, jeigu jis trunka ne ilgiau kaip 6 mėnesius iš eilės ir iš viso per 5 metus ne daugiau kaip 10 mėnesių; komandiruotės į šį laiką neįskaičiuojamos, jeigu nuolatinė gyvenamoji vieta lieka Lietuvoje (10 d.). Skaičiuojant šį laikotarpį taikomos ir 8¹, 9, 9¹ bei 11 dalių taisyklės: tam tikri laikotarpiai neįskaičiuojami arba gali būti įskaičiuojama tik jų pusė, o teismo paskirtos laisvės atėmimo bausmės atlikimo laikas šį laikotarpį nutraukia (8¹–9¹, 11 d.). Leidimą gaunantis užsienietis turi atitikti ir 26 straipsnio 1 dalies 1–3 punktų sąlygas, o leidimas išduodamas ir keičiamas 5 metams, išskyrus 2 dalies 6 punkte nurodytą atvejį (3–4 d.). Kreiptis dėl leidimo pakeitimo privaloma 2 dalyje nurodytais atvejais, tarp jų pakeitus asmens duomenis, pasibaigus leidimo galiojimui ar jį praradus (2 d. 1, 3, 5 p.).",
+   "fingerprint": "ecfeb65863df",
+   "batch": "q-2026-12-22b-2",
+   "text": [
+    [
+     "d1",
+     "1. Leidimas nuolat gyventi gali būti išduodamas užsieniečiui, jeigu:"
+    ],
+    [
+     "d1-p1",
+     "1) jis turi teisę atkurti Lietuvos Respublikos pilietybę Lietuvos Respublikos pilietybės įstatymo nustatyta tvarka;"
+    ],
+    [
+     "d1-p2",
+     "2) jis yra lietuvių kilmės asmuo;"
+    ],
+    [
+     "d1-p3",
+     "3) jis atvyko gyventi į Lietuvos Respubliką kartu su Lietuvos Respublikos piliečiu kaip jo šeimos narys;"
+    ],
+    [
+     "d1-p4",
+     "4) jis neteko Lietuvos Respublikos pilietybės, tačiau gyvena Lietuvos Respublikoje;"
+    ],
+    [
+     "d1-p5",
+     "5) jis yra nepilnametis užsienietis, gimęs Lietuvos Respublikoje, ir jo tėvai arba vienas iš jų yra Lietuvos Respublikos piliečiai, kurių gyvenamoji vieta deklaruota Lietuvos Respublikoje, arba turi leidimą nuolat gyventi;"
+    ],
+    [
+     "d1-p6",
+     "6) jis yra nepilnametis užsienietis, gimęs ne Lietuvos Respublikoje, ir jo tėvai arba vienas iš jų yra Lietuvos Respublikos piliečiai, kurių gyvenamoji vieta deklaruota Lietuvos Respublikoje, arba turi leidimą nuolat gyventi;"
+    ],
+    [
+     "d1-p7",
+     "7) jis gavo pabėgėlio statusą Lietuvos Respublikoje;"
+    ],
+    [
+     "d1-p8",
+     "8) jis pragyveno Lietuvos Respublikoje teisėtai be pertraukos pastaruosius 5 metus turėdamas šiame Įstatyme nurodytą teisę gyventi Lietuvos Respublikoje suteikiantį ar patvirtinantį dokumentą, nacionalinę vizą arba teisę likti Lietuvos Respublikos teritorijoje patvirtinantį dokumentą, išduotą šio Įstatymo 221 straipsnio 1 dalies 5 punkte nustatytu atveju;"
+    ],
+    [
+     "d1-p8-1",
+     "8¹) pragyveno Europos Sąjungos valstybėje narėje be pertraukos pastaruosius 5 metus, iš kurių ne mažiau kaip 2 metus be pertraukos – Lietuvos Respublikoje, ir turėjo leidimą laikinai gyventi, išduotą pagal šio Įstatymo 40 straipsnio 1 dalies 41 punktą;"
+    ],
+    [
+     "d1-p8-2",
+     "8²) pragyveno Europos Sąjungos valstybėje narėje be pertraukos pastaruosius 5 metus, iš kurių ne mažiau kaip 2 metus be pertraukos – Lietuvos Respublikoje, ir turėjo leidimą laikinai gyventi kaip leidimą laikinai gyventi (Europos Sąjungos mėlynąją kortelę) turinčio užsieniečio šeimos narys;"
+    ],
+    [
+     "d1-p9",
+     "9) Lietuvos Respublikos įstatymo „Dėl užsieniečių teisinės padėties“ įgyvendinimo įstatymo 2 straipsnyje numatytu atveju;"
+    ],
+    [
+     "d1-p10",
+     "10) pragyveno užsienio valstybėje laikotarpį, ne ilgesnį negu nurodytą šio Įstatymo 54 straipsnio 1 dalies 3 ir 4 punktuose, kitoje Europos Sąjungos valstybėje narėje neįgijo ilgalaikio gyventojo statuso, o iki apsigyvenimo užsienio valstybėje gyveno Lietuvos Respublikoje ir turėjo leidimą nuolat gyventi."
+    ],
+    [
+     "d2",
+     "2. Užsienietis privalo kreiptis dėl leidimo nuolat gyventi pakeitimo, jeigu:"
+    ],
+    [
+     "d2-p1",
+     "1) užsienietis pakeičia asmens duomenis;"
+    ],
+    [
+     "d2-p2",
+     "2) leidimas nuolat gyventi tapo netinkamas naudoti;"
+    ],
+    [
+     "d2-p3",
+     "3) pasibaigia leidimo nuolat gyventi galiojimas;"
+    ],
+    [
+     "d2-p4",
+     "4) leidime nuolat gyventi yra netikslių įrašų;"
+    ],
+    [
+     "d2-p5",
+     "5) leidimas nuolat gyventi yra prarastas;"
+    ],
+    [
+     "d2-p6",
+     "6) leidimas nuolat gyventi buvo panaikintas ir paskelbtas negaliojančiu, tačiau, apskundus sprendimą panaikinti leidimą nuolat gyventi, teismas pritaikė reikalavimo užtikrinimo priemones dėl apskųsto sprendimo vykdymo sustabdymo."
+    ],
+    [
+     "d3",
+     "3. Užsienietis, kuriam išduodamas leidimas nuolat gyventi, turi atitikti šio Įstatymo 26 straipsnio 1 dalies 1–3 punktuose nustatytas sąlygas. Teisėtai pragyvento laikotarpio nustatymo ir apskaičiavimo tvarką išduodant užsieniečiui leidimą nuolat gyventi šio straipsnio 1 dalies 8–82 punktuose nustatytais pagrindais nustato vidaus reikalų ministras."
+    ],
+    [
+     "d4",
+     "4. Leidimas nuolat gyventi užsieniečiui išduodamas ir keičiamas 5 metams, išskyrus šio straipsnio 2 dalies 6 punkte nurodytą atvejį – leidimas nuolat gyventi keičiamas užsieniečio turėto leidimo nuolat gyventi galiojimo laikotarpiui."
+    ],
+    [
+     "d5",
+     "5. Neteko galios nuo 2015-03-01"
+    ],
+    [
+     "d6",
+     "6. Leidimas nuolat gyventi, išduodamas šio straipsnio 1 dalies 8–82 punktuose nustatytais pagrindais, gali būti išduotas, jeigu užsienietis išlaikė valstybinės kalbos egzaminą ir Lietuvos Respublikos Konstitucijos pagrindų egzaminą. Valstybinės kalbos ir Lietuvos Respublikos Konstitucijos pagrindų egzaminų ir pažymėjimų išdavimo tvarką nustato Lietuvos Respublikos Vyriausybė."
+    ],
+    [
+     "d7",
+     "7. Šeimos nariams, atvykstantiems gyventi kartu su užsieniečiu, nurodytu šio straipsnio 1 dalies 1 ir 2 punktuose, ir kartu gyvenantiems, išduodamas leidimas nuolat gyventi."
+    ],
+    [
+     "d8",
+     "8. Asmenims, kuriems sukako 65 metai, asmenims, kuriems nustatytas 0–55 procentų dalyvumo lygis (iki 2023 m. gruodžio 31 d. – 0–55 procentų darbingumo lygis), ir asmenims, kuriems Lietuvos Respublikos asmens su negalia teisių apsaugos pagrindų įstatymo nustatyta tvarka yra nustatyti individualieji pagalbos poreikiai (iki 2023 m. gruodžio 31 d. – specialieji poreikiai), taip pat sunkių lėtinių psichikos ir elgesio sutrikimų turintiems asmenims, vaikams ir užsieniečiams, kurių anksčiau turėtas leidimas nuolat gyventi buvo panaikintas šio Įstatymo 54 straipsnio 1 dalies 3 ar 4 punkte nustatytais pagrindais, šio straipsnio 6 dalyje nustatyti reikalavimai netaikomi."
+    ],
+    [
+     "d8-1",
+     "8¹. Leidimą nuolat gyventi išduodant užsieniečiui šio straipsnio 1 dalies 8 punkte nustatytu pagrindu, į pragyventą Lietuvos Respublikoje laikotarpį neįskaičiuojami laikotarpiai, kai užsieniečio atvykimo į Lietuvos Respubliką tikslas yra trumpalaikis, susijęs su laikina nenuolatinio pobūdžio veikla."
+    ],
+    [
+     "d9",
+     "9. Leidimą nuolat gyventi išduodant užsieniečiui šio straipsnio 1 dalies 8 punkte nustatytu pagrindu, į pragyventą Lietuvos Respublikoje laikotarpį įskaičiuojama tik pusė laiko, pragyvento Lietuvos Respublikoje turint leidimą laikinai gyventi, išduotą vadovaujantis šio Įstatymo 40 straipsnio 1 dalies 6 punkto ir 46 straipsnio nuostatomis. Ši nuostata netaikoma užsieniečiui, kuris Lietuvos Respublikoje baigė studijas ir įgijo aukštojo mokslo kvalifikaciją."
+    ],
+    [
+     "d9-1",
+     "9¹. Leidimą nuolat gyventi išduodant šio straipsnio 1 dalies 8 punkte nustatytu pagrindu užsieniečiui, kuriam suteikta papildoma apsauga Lietuvos Respublikoje, į pragyventą Lietuvos Respublikoje laikotarpį įskaičiuojama pusė laiko, kuris praėjo nuo prašymo suteikti prieglobstį Lietuvos Respublikoje pateikimo dienos iki leidimo laikinai gyventi išdavimo vadovaujantis šio Įstatymo 40 straipsnio 1 dalies 9 punkto ir 48 straipsnio nuostatomis dienos, arba visas šis laikas, jeigu jis truko ilgiau kaip 18 mėnesių."
+    ],
+    [
+     "d10",
+     "10. Leidimą nuolat gyventi išduodant užsieniečiui šio straipsnio 1 dalies 8 punkte nustatytu pagrindu, pragyvento laikotarpio nepertraukia buvimo už Lietuvos Respublikos ribų laikas, jeigu jis netrunka ilgiau kaip 6 mėnesius iš eilės ir iš viso per 5 metų laikotarpį nesudaro daugiau kaip 10 mėnesių. Jeigu užsienietis leidimą nuolat gyventi siekia gauti šio straipsnio 1 dalies 81 ar 82 punkte nustatytu pagrindu, pragyvento laikotarpio nepertraukia buvimo už Lietuvos Respublikos ar kitos Europos Sąjungos valstybės narės teritorijos ribų laikas, jeigu jis netrunka ilgiau kaip 12 mėnesių iš eilės ir iš viso per 5 metų laikotarpį nesudaro daugiau kaip 18 mėnesių. Užsieniečio komandiruočių trukmė neįskaičiuojama į šioje dalyje nustatytą ilgiausią leidžiamą buvimo už atitinkamai Lietuvos Respublikos ar kitos Europos Sąjungos valstybės narės teritorijos ribų laiką, jeigu užsieniečio nuolatinė gyvenamoji vieta lieka Lietuvos Respublikoje."
+    ],
+    [
+     "d11",
+     "11. Leidimą nuolat gyventi išduodant užsieniečiui šio straipsnio 1 dalies 8–82 punktuose nustatytais pagrindais, pragyventą laikotarpį nutraukia teismo paskirtos laisvės atėmimo bausmės atlikimo laikas."
+    ]
+   ]
+  }
+ }
+}

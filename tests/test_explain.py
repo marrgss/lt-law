@@ -15,7 +15,7 @@ def test_the_audit_bound():
 
 
 def test_only_for_the_text_it_explains_and_only_in_force():
-    ok = {"claims": 160, "errors": 0}
+    ok = {"m": {"claims": 160, "errors": 0}}
     assert for_article(DOC, "52", "abc", "current", ok)["audited"] is True
     assert for_article(DOC, "52", "changed", "current") is None  # the article changed: no block until rewritten
     assert for_article(DOC, "52", "abc", "pending") is None and for_article(DOC, "52", "abc", "repealed") is None
@@ -31,12 +31,16 @@ def test_basis_links_to_the_parts():
 
 def test_the_mark_rests_on_the_writers_whole_record():
     full = {"claims": 40, "errors": 0, "full": True, "fixed": True}
-    dk = {"batches": {"a": {"audit": {"claims": 399, "errors": 3, "full": True, "fixed": True}}, "c": {"audit": {"claims": 90, "errors": 0}}}}
-    ck = {"batches": {"b": {"audit": {**full, "errors": 1}}}}
-    assert explain.pooled([dk]) == (399, 3) and explain.pooled([dk, ck]) == (439, 4)  # a batch not checked in full: not counted
+    dk = {"batches": {"a": {"writer": "S", "audit": {"claims": 399, "errors": 3, "full": True, "fixed": True}},
+                      "c": {"writer": "S", "audit": {"claims": 90, "errors": 0}}}}
+    ck = {"batches": {"b": {"writer": "S", "audit": {**full, "errors": 1}}, "d": {"writer": "O", "audit": full}}}
+    assert explain.pooled([dk]) == {"S": {"claims": 399, "errors": 3}}  # a batch not checked in full: not counted
+    dropped = {"writer": "S", "why": "another draft was used", "audit": {**full, "errors": 5}}
+    assert explain.pooled([dk, ck, dropped]) == {"S": {"claims": 479, "errors": 9}, "O": {"claims": 40, "errors": 0}}
     assert explain.shown_audited(full, {"claims": 439, "errors": 3})
     assert not explain.shown_audited(full, {"claims": 439, "errors": 4})  # another act's errors lower the mark here too
     assert not explain.shown_audited({"claims": 400, "errors": 0}, {"claims": 439, "errors": 3})  # itself not checked in full
+    assert not explain.shown_audited(full, None)
 
 
 def test_queue_rules():
@@ -63,4 +67,36 @@ def test_queue_looks_in_the_most_read_acts():
 def test_basis_forms_link_to_their_part_or_point():
     h = str(linked("A (1 d. 2, 5–6 p.). B (1–2 p.). C (str.). D (3–4 d.)."))
     assert '(<a href="#d1-p2">1 d. 2, 5–6 p.</a>)' in h and '(<a href="#p1">1–2 p.</a>)' in h
+    assert '(<a href="#d8">8, 10 d.</a>)' in str(linked("X (8, 10 d.)."))
     assert "C (str.)." in h and '(<a href="#d3">3–4 d.</a>)' in h
+
+
+def test_basis_in_a_rules_point_links_to_its_sub_point():
+    h = str(linked("A (42.1 p.). B (42¹.1–42¹.2 p.). C (61.1, 61.3 p.). D (punktas). E (3 p.)."))
+    assert '(<a href="#p42.1">42.1 p.</a>)' in h and '(<a href="#p421.1">42¹.1–42¹.2 p.</a>)' in h
+    assert '(<a href="#p61.1">61.1, 61.3 p.</a>)' in h and "D (punktas)." in h and '(<a href="#p3">3 p.</a>)' in h
+
+
+def test_basis_links_only_to_places_on_the_page():
+    here = {"d1", "d1-p1", "d3", "d3-1", "d4", "p42.1"}
+    h = str(linked("A (1 d. 1–6 p., 4 d.). B (3¹–3² d.). C (1 d. 9 p.). D (43.1 p.). E (punktas, 42.1 p.). F (3 d., 6 d.). G (2027 m.).", here))
+    assert '(<a href="#d1-p1">1 d. 1–6 p., 4 d.</a>)' in h and '(<a href="#d3-1">3¹–3² d.</a>)' in h
+    assert '(<a href="#d1">1 d. 9 p.</a>)' in h and "D (43.1 p.)." in h and "G (2027 m.)." in h
+    assert '(<a href="#p42.1">punktas, 42.1 p.</a>)' in h and '(<a href="#d3">3 d., 6 d.</a>)' in h
+
+
+def test_an_explanation_attaches_to_the_text_as_printed():
+    """42¹ on the site is 421 in the data: the queue reads the printed text, so the build compares the printed text too
+    (2026-12-22: explanations of two such provisions never showed)."""
+    import importlib.util, pathlib
+    from ltlaw.ledger import fingerprint
+    from ltlaw.parse import Article, Block
+    from ltlaw.render import display_text, printed_fingerprint
+    spec = importlib.util.spec_from_file_location("q", pathlib.Path(__file__).resolve().parents[1] / "bin/explain_queue.py")
+    q = importlib.util.module_from_spec(spec); spec.loader.exec_module(q)
+    for blocks in ([Block("part", "42-1", "421. Projektas keičiamas, jei:"), Block("point", "1", "1) taip;", anchor="p1")],
+                   [Block("part", "3", "3. Be viršutinių.")]):
+        a = Article(num=None, title="", blocks=blocks)
+        published = {"title": None, "blocks": [{"kind": b.kind, "anchor": b.anchor, "text": display_text(b)} for b in blocks]}
+        assert printed_fingerprint(a) == q.fp(published)
+        assert (printed_fingerprint(a) == fingerprint(a)) == (blocks[0].num == "3")  # the raw one differs for 42¹

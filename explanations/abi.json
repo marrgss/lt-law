@@ -1,0 +1,367 @@
+{
+ "method": {
+  "writer": "Claude Sonnet (general-purpose agent), given only the article's text and its defined terms",
+  "auditor": "Claude Opus, independent agent: atomic claims checked against the official text",
+  "rules": "every sentence ends with its basis; qualifiers kept; no advice; no outside knowledge"
+ },
+ "batches": {
+  "q-2026-12-22b-1": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Sonnet",
+   "audit": {
+    "claims": 41,
+    "errors": 1,
+    "wrong": 0,
+    "misleading": 1,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 131,
+     "errors": 1,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its finding was corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
+  }
+ },
+ "articles": {
+  "34": {
+   "summary": "Valdyba svarsto ir tvirtina vadovybės ataskaitą, bendrovės valdymo struktūrą ir darbuotojų pareigybes, pareigybes, į kurias priimama konkurso tvarka, filialų ir atstovybių nuostatus bei dalyvavimo ir balsavimo visuotiniame akcininkų susirinkime elektroninių ryšių priemonėmis tvarkos aprašą (1 d. 2, 4–7 p.). Ji renka ir atšaukia bendrovės vadovą, nustato jo atlygį ir kitas darbo sutarties sąlygas, tvirtina pareiginius nuostatus, skatina jį ir skiria nuobaudas (2 d.). Valdyba taip pat sprendžia dėl tapimo kitų juridinių asmenų steigėja ar dalyve, filialų ir atstovybių steigimo ir priima kitus jos kompetencijai priskirtus sprendimus (4 d. 1–2, 8 p.). Jei įstatuose nenurodyta kitokia vertė, suma ar kaina, ji sprendžia dėl ilgalaikio turto, kurio balansinė vertė viršija 1/20 įstatinio kapitalo, investavimo, perleidimo ir nuomos (skaičiuojant atskirai kiekvienai sandorio rūšiai), įkeitimo ir hipotekos (skaičiuojant bendrą sandorių sumą), dėl didesnių nei 1/20 įstatinio kapitalo kitų asmenų prievolių laidavimo ar garantavimo ir dėl ilgalaikio turto įsigijimo už didesnę nei 1/20 įstatinio kapitalo kainą (4 d. 3–6 p.). Įstatuose gali būti numatyta, kad šiems turto ir garantijų sprendimams iš anksto reikia visuotinio akcininkų susirinkimo ar stebėtojų tarybos pritarimo, tačiau jis nepanaikina valdybos atsakomybės (5 d.). Prieš nuspręsdama investuoti lėšas ar kitą turtą į kitą juridinį asmenį, valdyba turi apie tai pranešti kreditoriams, su kuriais bendrovė neatsiskaitė per nustatytą terminą, jeigu bendra skola jiems viršija 1/20 įstatinio kapitalo (6 d.).",
+   "fingerprint": "7d8191f51f09",
+   "batch": "q-2026-12-22b-1",
+   "text": [
+    [
+     "d1",
+     "1. Valdyba svarsto ir tvirtina:"
+    ],
+    [
+     "d1-p1",
+     "1) neteko galios nuo 2017-11-29;"
+    ],
+    [
+     "d1-p2",
+     "2) vadovybės ataskaitą;"
+    ],
+    [
+     "d1-p3",
+     "3) Neteko galios nuo 2024-07-01"
+    ],
+    [
+     "d1-p4",
+     "4) bendrovės valdymo struktūrą ir darbuotojų pareigybes;"
+    ],
+    [
+     "d1-p5",
+     "5) pareigybes, į kurias darbuotojai priimami konkurso tvarka;"
+    ],
+    [
+     "d1-p6",
+     "6) bendrovės filialų ir atstovybių nuostatus;"
+    ],
+    [
+     "d1-p7",
+     "7) dalyvavimo ir balsavimo visuotiniame akcininkų susirinkime elektroninių ryšių priemonėmis tvarkos aprašą."
+    ],
+    [
+     "d2",
+     "2. Valdyba renka ir atšaukia bendrovės vadovą, nustato jo atlygį, kitas darbo sutarties sąlygas, tvirtina pareiginius nuostatus, skatina jį ir skiria nuobaudas."
+    ],
+    [
+     "d2-1",
+     "2¹. Akcinės bendrovės, kurios akcijomis leista prekiauti reguliuojamoje rinkoje, valdyba, nustatydama bendrovės vadovo atlygį, vadovaujasi atlygio politika, kaip nustatyta šio Įstatymo 373 straipsnyje."
+    ],
+    [
+     "d3",
+     "3. Valdyba nustato informaciją, kuri laikoma bendrovės komercine (gamybine) paslaptimi ir konfidencialia informacija. Komercine (gamybine) paslaptimi ir konfidencialia informacija negali būti laikoma informacija, kuri pagal šį ir kitus įstatymus turi būti vieša."
+    ],
+    [
+     "d3-1",
+     "3¹. Valdybai patvirtinus vadovybės ataskaitą, visuotinis akcininkų susirinkimas turi teisę priimti sprendimą pritarti informacijai apie atlygį. Visuotinio akcininkų susirinkimo pritarimas nepanaikina valdybos atsakomybės už priimtą sprendimą. Jeigu visuotinis akcininkų susirinkimas priima sprendimą nepritarti informacijai apie atlygį, valdyba, tvirtindama kitų metų informaciją apie atlygį, joje nurodo, kaip buvo atsižvelgta į visuotinio akcininkų susirinkimo nepritarimo argumentus."
+    ],
+    [
+     "d4",
+     "4. Valdyba priima:"
+    ],
+    [
+     "d4-p1",
+     "1) sprendimus bendrovei tapti kitų juridinių asmenų steigėja, dalyve;"
+    ],
+    [
+     "d4-p2",
+     "2) sprendimus steigti bendrovės filialus ir atstovybes;"
+    ],
+    [
+     "d4-p3",
+     "3) sprendimus dėl ilgalaikio turto, kurio balansinė vertė didesnė kaip 1/20 bendrovės įstatinio kapitalo, investavimo, perleidimo, nuomos (skaičiuojama atskirai kiekvienai sandorio rūšiai), jeigu įstatuose nenurodyta kitokia vertė;"
+    ],
+    [
+     "d4-p4",
+     "4) sprendimus dėl ilgalaikio turto, kurio balansinė vertė didesnė kaip 1/20 bendrovės įstatinio kapitalo, įkeitimo ir hipotekos (skaičiuojama bendra sandorių suma), jeigu įstatuose nenurodyta kitokia vertė;"
+    ],
+    [
+     "d4-p5",
+     "5) sprendimus dėl kitų asmenų prievolių, kurių suma didesnė kaip 1/20 bendrovės įstatinio kapitalo, įvykdymo laidavimo ar garantavimo, jeigu įstatuose nenurodyta kitokia suma;"
+    ],
+    [
+     "d4-p6",
+     "6) sprendimus įsigyti ilgalaikio turto už kainą, didesnę kaip 1/20 bendrovės įstatinio kapitalo, jeigu įstatuose nenurodyta kitokia kaina;"
+    ],
+    [
+     "d4-p7",
+     "7) neteko galios nuo 2014-06-17;"
+    ],
+    [
+     "d4-p8",
+     "8) kitus šiame Įstatyme, bendrovės įstatuose ar visuotinio akcininkų susirinkimo sprendimuose valdybos kompetencijai priskirtus sprendimus."
+    ],
+    [
+     "d5",
+     "5. Įstatuose gali būti numatyta, kad valdyba, prieš priimdama šio straipsnio 4 dalies 3, 4, 5 ir 6 punktuose nurodytus sprendimus, turi gauti visuotinio akcininkų susirinkimo ar stebėtojų tarybos pritarimą. Visuotinio akcininkų susirinkimo ar stebėtojų tarybos pritarimas nepanaikina valdybos atsakomybės už priimtus sprendimus."
+    ],
+    [
+     "d6",
+     "6. Valdyba, prieš priimdama sprendimą investuoti lėšas ar kitą turtą į kitą juridinį asmenį, turi apie tai pranešti kreditoriams, su kuriais bendrovė yra neatsiskaičiusi per nustatytą terminą, jeigu bendra įsiskolinimo suma šiems kreditoriams yra didesnė kaip 1/20 bendrovės įstatinio kapitalo."
+    ],
+    [
+     "d7",
+     "7. Valdyba analizuoja ir vertina bendrovės vadovo pateiktą medžiagą apie:"
+    ],
+    [
+     "d7-p1",
+     "1) neteko galios nuo 2017-11-29;"
+    ],
+    [
+     "d7-p2",
+     "2) bendrovės veiklos organizavimą;"
+    ],
+    [
+     "d7-p3",
+     "3) bendrovės finansinę būklę;"
+    ],
+    [
+     "d7-p4",
+     "4) ūkinės veiklos rezultatus."
+    ],
+    [
+     "d8",
+     "8. Bendrovės, kurioje sudaroma stebėtojų taryba, valdyba analizuoja, vertina bendrovės vadovo pateiktą veiklos strategijos projektą ir informaciją apie bendrovės veiklos strategijos įgyvendinimą ir juos kartu su atsiliepimais ir pasiūlymais dėl jų teikia stebėtojų tarybai, o bendrovės, kurioje nesudaroma stebėtojų taryba, valdyba atlieka šio Įstatymo 32 straipsnio 1 dalies 1 punkte nustatytą funkciją."
+    ],
+    [
+     "d9",
+     "9. Valdyba analizuoja, vertina bendrovės metinių finansinių ataskaitų rinkinį, pelno (nuostolių) paskirstymo projektą ir kartu su atsiliepimais ir pasiūlymais dėl jų bei vadovybės ataskaita teikia stebėtojų tarybai ir visuotiniam akcininkų susirinkimui."
+    ],
+    [
+     "d9-1",
+     "9¹. Valdyba analizuoja, vertina Akcijų suteikimo taisyklių projektą, kurį kartu su atsiliepimais ir pasiūlymais dėl jo teikia stebėtojų tarybai ir visuotiniam akcininkų susirinkimui."
+    ],
+    [
+     "d9-2",
+     "9². Valdyba analizuoja ir vertina akcinių bendrovių, kurių akcijomis leista prekiauti reguliuojamoje rinkoje, atlygio politikos projektą ir jį kartu su atsiliepimais ir pasiūlymais dėl jo teikia stebėtojų tarybai ir visuotiniam akcininkų susirinkimui."
+    ],
+    [
+     "d10",
+     "10. Valdyba analizuoja, vertina sprendimo dėl dividendų už trumpesnį negu finansiniai metai laikotarpį skyrimo projektą ir jam priimti parengtą tarpinių finansinių ataskaitų rinkinį, o kai sprendimą priima visuotinis akcininkų susirinkimas, juos kartu su atsiliepimais ir pasiūlymais dėl jų teikia stebėtojų tarybai ir visuotiniam akcininkų susirinkimui."
+    ],
+    [
+     "d11",
+     "11. Bendrovės, kurioje stebėtojų taryba nesudaroma, įstatuose gali būti nustatyta, kad valdyba atlieka visas šias priežiūros funkcijas:"
+    ],
+    [
+     "d11-p1",
+     "1) priima sprendimus dėl sandorių su susijusiomis šalimis, kaip nustatyta šio Įstatymo 372 straipsnyje;"
+    ],
+    [
+     "d11-p2",
+     "2) tvirtina sandorių su susijusiomis šalimis, kurie sudaromi įprastinėmis rinkos sąlygomis verčiantis įprasta ūkine veikla, kaip nustatyta šio Įstatymo 372 straipsnio 11 dalyje, vertinimo tvarkos ir sąlygų aprašą;"
+    ],
+    [
+     "d11-p3",
+     "3) prižiūri bendrovės vadovo veiklą, pateikia visuotiniam akcininkų susirinkimui atsiliepimus ir pasiūlymus dėl bendrovės vadovo veiklos;"
+    ],
+    [
+     "d11-p4",
+     "4) svarsto, ar bendrovės vadovas tinka eiti pareigas, jeigu bendrovė dirba nuostolingai;"
+    ],
+    [
+     "d11-p5",
+     "5) teikia siūlymus bendrovės vadovui atšaukti jo sprendimus, kurie prieštarauja įstatymams ir kitiems teisės aktams, bendrovės įstatams, visuotinio akcininkų susirinkimo ar valdybos sprendimams;"
+    ],
+    [
+     "d11-p6",
+     "6) sprendžia kitus bendrovės įstatuose, taip pat visuotinio akcininkų susirinkimo sprendimuose valdybos kompetencijai priskirtus bendrovės ir bendrovės vadovo veiklos priežiūros klausimus."
+    ],
+    [
+     "d12",
+     "12. Neteko galios 2020-01-01."
+    ],
+    [
+     "d13",
+     "13. Valdyba atsako už visuotinių akcininkų susirinkimų sušaukimą ir rengimą laiku."
+    ],
+    [
+     "d14",
+     "14. Valdyba privalo pateikti stebėtojų tarybai jos prašomus su bendrovės veikla susijusius dokumentus, duomenis ir kitą informaciją."
+    ],
+    [
+     "d15",
+     "15. Valdybos nariai privalo saugoti bendrovės komercines (gamybines) paslaptis, konfidencialią informaciją, kurias sužinojo būdami valdybos nariais."
+    ],
+    [
+     "d16",
+     "16. Valdybos darbo tvarką nustato jos priimtas valdybos darbo reglamentas."
+    ]
+   ]
+  },
+  "37": {
+   "summary": "Bendrovės vadovas yra vienasmenis valdymo organas, ir juo gali būti tik fizinis asmuo, kuriam teisės aktai nedraudžia eiti tokių pareigų (1–2 d.). Jį renka, atšaukia ir atleidžia valdyba (jei ji nesudaroma – stebėtojų taryba, o jei nesudaroma ir ši – visuotinis akcininkų susirinkimas), o su vadovu sudaroma darbo sutartis (3–4 d.). Vadovas organizuoja kasdieninę veiklą, priima į darbą ir atleidžia darbuotojus, veikia bendrovės vardu ir gali vienvaldiškai sudaryti sandorius, išskyrus atvejus, kai įstatuose nustatytas kiekybinis atstovavimas (8, 10 d.). Šio įstatymo 34 straipsnio 4 dalies 3–6 punktuose nurodytus sandorius bendrovėje, kurioje sudaroma valdyba, jis gali sudaryti tik esant valdybos sprendimui (10 d.). Vadovas gali atsistatydinti raštu pranešęs jį išrinkusiam organui; jei tai valdyba ar stebėtojų taryba, ji turi per 15 dienų nuo pranešimo gavimo priimti sprendimą jį atšaukti, o jo nepriėmus, darbo sutartis pasibaigia šešioliktą dieną nuo pranešimo gavimo (5 d. 1 p.). Visuotinio akcininkų susirinkimo išrinktas atsistatydinantis vadovas turi pats sušaukti susirinkimą, į kurio darbotvarkę būtų įtraukti jo atšaukimo ir naujo vadovo rinkimo klausimai, ir jei sprendimas atšaukti nepriimamas, sutartis pasibaigia kitą dieną po susirinkimo, o šiam neįvykus – kitą dieną po pakartotinio susirinkimo dienos (5 d. 2 p.).",
+   "fingerprint": "13d2913e0cfa",
+   "batch": "q-2026-12-22b-1",
+   "text": [
+    [
+     "d1",
+     "1. Bendrovės vadovas yra vienasmenis bendrovės valdymo organas."
+    ],
+    [
+     "d2",
+     "2. Bendrovės vadovu turi būti fizinis asmuo. Bendrovės vadovu negali būti asmuo, kuris pagal teisės aktus neturi teisės eiti tokių pareigų."
+    ],
+    [
+     "d3",
+     "3. Bendrovės vadovą renka ir atšaukia bei atleidžia iš pareigų, nustato jo atlygį, tvirtina pareiginius nuostatus, skatina jį ir skiria nuobaudas bendrovės valdyba (jeigu valdyba nesudaroma, – stebėtojų taryba, o jeigu nesudaroma ir stebėtojų taryba, – visuotinis akcininkų susirinkimas). Bendrovės vadovas pradeda eiti pareigas nuo jo išrinkimo dienos, jeigu su juo sudarytoje sutartyje nenustatyta kitaip."
+    ],
+    [
+     "d4",
+     "4. Su bendrovės vadovu sudaroma darbo sutartis. Sutartį su bendrovės vadovu bendrovės vardu pasirašo valdybos pirmininkas ar kitas valdybos įgaliotas narys (jei valdyba nesudaroma – stebėtojų tarybos pirmininkas ar kitas stebėtojų tarybos įgaliotas narys, o jei nesudaroma ir stebėtojų taryba – visuotinio akcininkų susirinkimo įgaliotas asmuo). Sutartį su bendrovės vadovu, kuris yra bendrovės valdybos pirmininkas, pasirašo valdybos įgaliotas valdybos narys. Su bendrovės vadovu gali būti sudaryta jo visiškos materialinės atsakomybės sutartis. Bendrovės vadovą išrinkusiam organui priėmus sprendimą atšaukti vadovą, su juo sudaryta darbo sutartis nutraukiama. Darbo ginčai tarp bendrovės vadovo ir bendrovės nagrinėjami teisme."
+    ],
+    [
+     "d5",
+     "5. Bendrovės vadovas turi teisę atsistatydinti pateikdamas rašytinį atsistatydinimo pranešimą jį išrinkusiam bendrovės organui. Bendrovės vadovą išrinkusi valdyba ar stebėtojų taryba sprendimą atšaukti bendrovės vadovą turi priimti per 15 dienų nuo atsistatydinimo pranešimo gavimo dienos. Visuotinio akcininkų susirinkimo išrinktas bendrovės vadovas turi sušaukti visuotinį akcininkų susirinkimą, į kurio darbotvarkę būtų įtraukti bendrovės vadovo atšaukimo ir naujo bendrovės vadovo rinkimo klausimai. Jeigu vadovą išrinkęs bendrovės organas nepriima sprendimo atšaukti bendrovės vadovą, su juo sudaryta darbo sutartis pasibaigia:"
+    ],
+    [
+     "d5-p1",
+     "1) šešioliktą dieną nuo atsistatydinimo pranešimo gavimo dienos, jeigu bendrovės vadovą išrinko valdyba arba stebėtojų taryba;"
+    ],
+    [
+     "d5-p2",
+     "2) kitą dieną po visuotinio akcininkų susirinkimo, šiam neįvykus, – kitą dieną po pakartotinio visuotinio akcininkų susirinkimo dienos, jeigu bendrovės vadovą išrinko visuotinis akcininkų susirinkimas."
+    ],
+    [
+     "d6",
+     "6. Apie bendrovės vadovo išrinkimą, atšaukimą, taip pat darbo sutarties su juo pasibaigimą kitais pagrindais bendrovės vadovą išrinkusio bendrovės organo įgaliotas asmuo ne vėliau kaip per 5 dienas privalo pranešti juridinių asmenų registro duomenų tvarkytojui. Jeigu bendrovės vadovą išrinkęs bendrovės organas nepriima sprendimo atšaukti atsistatydinimo pranešimą pateikusį vadovą, apie darbo sutarties su juo pasibaigimą juridinių asmenų registro duomenų tvarkytojui praneša atsistatydinęs bendrovės vadovas ir pateikia dokumentus, patvirtinančius atsistatydinimo pranešimo pateikimą vadovą išrinkusiai valdybai ar stebėtojų tarybai, arba tuo atveju, kai vadovą išrinko visuotinis akcininkų susirinkimas, – dokumentus, patvirtinančius visuotinio akcininkų susirinkimo sušaukimą, šiam neįvykus, – patvirtinančius ir pakartotinio visuotinio akcininkų susirinkimo sušaukimą."
+    ],
+    [
+     "d7",
+     "7. Bendrovės vadovas savo veikloje vadovaujasi įstatymais, kitais teisės aktais, bendrovės įstatais, visuotinio akcininkų susirinkimo sprendimais, stebėtojų tarybos bei valdybos sprendimais ir pareiginiais nuostatais."
+    ],
+    [
+     "d8",
+     "8. Bendrovės vadovas organizuoja kasdieninę bendrovės veiklą, priima į darbą ir atleidžia darbuotojus, sudaro ir nutraukia su jais darbo sutartis, skatina juos ir skiria nuobaudas."
+    ],
+    [
+     "d9",
+     "9. Neteko galios nuo 2008 m. lapkričio 25 d."
+    ],
+    [
+     "d10",
+     "10. Bendrovės vadovas veikia bendrovės vardu ir turi teisę vienvaldiškai sudaryti sandorius, išskyrus atvejus, kai bendrovės įstatuose nustatytas kiekybinis atstovavimas bendrovei. Šio Įstatymo 34 straipsnio 4 dalies 3, 4, 5 ir 6 punktuose nurodytus sandorius bendrovės vadovas gali sudaryti, kai yra bendrovės valdybos (jeigu bendrovėje valdyba sudaroma) sprendimas šiuos sandorius sudaryti. Jeigu bendrovėje valdyba nesudaroma, bendrovės vadovas priima sprendimus ir atlieka veiksmus, nustatytus šio Įstatymo 34 straipsnio 1, 3, 4, 5, 6, 9, 10, 13 ir 14 dalyse. Bendrovės, kurioje nesudaroma nei valdyba, nei stebėtojų taryba, vadovas priima sprendimus ir atlieka veiksmus, nustatytus šio Įstatymo 32 straipsnio 1 dalies 1 punkte."
+    ],
+    [
+     "d11",
+     "11. Bendrovės vadovas privalo saugoti bendrovės komercines (gamybines) paslaptis, konfidencialią informaciją, kurias sužinojo eidamas šias pareigas."
+    ],
+    [
+     "d12",
+     "12. Bendrovės vadovas atsako už:"
+    ],
+    [
+     "d12-p1",
+     "1) bendrovės veiklos organizavimą bei jos tikslų įgyvendinimą;"
+    ],
+    [
+     "d12-p2",
+     "2) metinių finansinių ataskaitų rinkinio ir vadovybės ataskaitos parengimą ir metinių finansinių ataskaitų rinkinio arba audituoto metinių finansinių ataskaitų rinkinio, jeigu bendrovės metinių finansinių ataskaitų auditas yra privalomas pagal įstatymus, pateikimą tvirtinti visuotiniam akcininkų susirinkimui;"
+    ],
+    [
+     "d12-p3",
+     "3) dalyvavimo ir balsavimo visuotiniame akcininkų susirinkime elektroninių ryšių priemonėmis tvarkos aprašo projekto parengimą;"
+    ],
+    [
+     "d12-p4",
+     "4) sandorių su susijusiomis šalimis, kurie sudaromi įprastinėmis rinkos sąlygomis verčiantis įprasta ūkine veikla, vertinimo tvarkos ir sąlygų aprašo projekto parengimą;"
+    ],
+    [
+     "d12-p5",
+     "5) atlygio politikos projekto parengimą;"
+    ],
+    [
+     "d12-p6",
+     "6) informacijos apie atlygį projekto parengimą;"
+    ],
+    [
+     "d12-p7",
+     "7) atlygio politikos ir informacijos apie atlygį viešą paskelbimą akcinės bendrovės, kurios akcijomis leista prekiauti reguliuojamoje rinkoje, interneto svetainėje;"
+    ],
+    [
+     "d12-p8",
+     "8) sprendimo dėl dividendų už trumpesnį negu finansiniai metai laikotarpį skyrimo projekto parengimą, tarpinių finansinių ataskaitų rinkinio parengimą;"
+    ],
+    [
+     "d12-p9",
+     "9) Akcijų suteikimo taisyklių projekto parengimą;"
+    ],
+    [
+     "d12-p10",
+     "10) sutarties su auditoriumi ar audito įmone sudarymą, kai auditas privalomas pagal įstatymus, ir sutarties su auditoriumi, audito įmone ar nepriklausomu tvarumo atskaitomybės užtikrinimo paslaugos teikėju sudarymą, kai į vadovybės ataskaitą pagal Įmonių ir įmonių grupių atskaitomybės įstatymą privalo būti įtraukta informacija tvarumo klausimais;"
+    ],
+    [
+     "d12-p11",
+     "11) informacijos ir dokumentų pateikimą visuotiniam akcininkų susirinkimui, stebėtojų tarybai ir valdybai šio Įstatymo nustatytais atvejais ar jų prašymu;"
+    ],
+    [
+     "d12-p12",
+     "12) bendrovės dokumentų ir duomenų pateikimą juridinių asmenų registro duomenų tvarkytojui;"
+    ],
+    [
+     "d12-p13",
+     "13) akcinės bendrovės dokumentų pateikimą Lietuvos bankui ir Centriniam vertybinių popierių depozitoriumui;"
+    ],
+    [
+     "d12-p14",
+     "14) šiame Įstatyme nustatytos informacijos viešą paskelbimą įstatuose nurodytame šaltinyje;"
+    ],
+    [
+     "d12-p15",
+     "15) pranešimą akcininkams, stebėtojų tarybai ir valdybai apie svarbiausius įvykius, turinčius reikšmės bendrovės veiklai;"
+    ],
+    [
+     "d12-p16",
+     "16) informacijos pateikimą akcininkams;"
+    ],
+    [
+     "d12-p17",
+     "17) neteko galios nuo 2017-07-13;"
+    ],
+    [
+     "d12-p18",
+     "18) kitų šiame ir kituose įstatymuose bei teisės aktuose, taip pat bendrovės įstatuose ir bendrovės vadovo pareiginiuose nuostatuose nustatytų pareigų vykdymą."
+    ],
+    [
+     "d13",
+     "13. Uždarosios akcinės bendrovės vadovas atsako už akcininkų nematerialių akcijų savininkų asmeninių vertybinių popierių sąskaitų tvarkymą ir materialių akcijų savininkų registravimą bendrovėje, išskyrus atvejus, kai nematerialių akcijų apskaita yra perduota sąskaitų tvarkytojams juridiniams asmenims, kurie, vadovaujantis Lietuvos Respublikos finansinių priemonių rinkų įstatymu, turi teisę atidaryti ir tvarkyti finansinių priemonių asmenines sąskaitas."
+    ],
+    [
+     "d14",
+     "14. Kai visas akcinės bendrovės akcijas įgyja vienas asmuo arba bendrovės visų akcijų savininkas perleidžia visas ar dalį bendrovės akcijų kitiems asmenims, asmuo įgyja dalį akcinės bendrovės akcijų iš šios akcinės bendrovės visų akcijų savininko, akcinės bendrovės vadovas apie tai ne vėliau kaip per 5 dienas nuo šio Įstatymo 14 straipsnio 4 dalyje nurodyto pranešimo gavimo dienos turi pranešti juridinių asmenų registro duomenų tvarkytojui."
+    ],
+    [
+     "d15",
+     "15. Bendrovės vadovas turi užtikrinti, kad auditoriui, užtikrinimo specialistui būtų pateikti visi sutartyje su auditoriumi, audito įmone ar nepriklausomu užtikrinimo paslaugos teikėju nurodytam patikrinimui reikalingi bendrovės dokumentai."
+    ]
+   ]
+  }
+ }
+}

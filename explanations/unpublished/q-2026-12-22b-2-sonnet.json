@@ -1,0 +1,67 @@
+{
+ "writer": "Claude Sonnet",
+ "written_on": "2026-12-22",
+ "why": "the same ten provisions were written again by another model with fewer errors (D-087); that version was used",
+ "audit": {
+  "claims": 141,
+  "ok": 128,
+  "wrong": 0,
+  "misleading": 12,
+  "unsupported": 0,
+  "basis": 1,
+  "grammar": 2,
+  "by_article": {
+   "str-1-04-04-2017 43-1": {
+    "claims": 6,
+    "errors": 0
+   },
+   "str-1-04-04-2017 43": {
+    "claims": 10,
+    "errors": 0
+   },
+   "str-1-04-04-2017 48": {
+    "claims": 6,
+    "errors": 1
+   },
+   "str-1-04-04-2017 61": {
+    "claims": 23,
+    "errors": 3
+   },
+   "str-1-04-04-2017 63": {
+    "claims": 19,
+    "errors": 0
+   },
+   "str-1-04-04-2017 65": {
+    "claims": 10,
+    "errors": 1
+   },
+   "str-2-01-02-2016 14": {
+    "claims": 15,
+    "errors": 2
+   },
+   "str-2-01-02-2016 39": {
+    "claims": 6,
+    "errors": 0
+   },
+   "utpi 26": {
+    "claims": 22,
+    "errors": 4
+   },
+   "utpi 53": {
+    "claims": 24,
+    "errors": 1
+   }
+  },
+  "errors": 12,
+  "full": true,
+  "fixed": true,
+  "audited_on": "2026-12-22",
+  "written_on": "2026-12-22",
+  "second": {
+   "claims": 166,
+   "errors": 1,
+   "audited_on": "2026-12-22",
+   "note": "independent re-audit of the corrected text; its finding was corrected"
+  }
+ }
+}

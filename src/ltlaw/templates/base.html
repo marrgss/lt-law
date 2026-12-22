@@ -73,7 +73,7 @@
 <p>Šaltinis: EUR-Lex, © Europos Sąjunga, <a href="https://eur-lex.europa.eu">https://eur-lex.europa.eu</a> (Europos Sąjungos leidinių biuro atviri duomenys; pakartotinis naudojimas – Komisijos sprendimas 2011/833/ES), suskirstyta į straipsnius; tekstas nekeistas, išskyrus antraščių raidžių dydį.</p>
 {% else %}<p><strong>Neoficialus tekstas, ne teisinė konsultacija.</strong> Oficialiai skelbiama tik Teisės aktų registre (<a href="https://www.e-tar.lt">e-tar.lt</a>); prieš remdamiesi tekstu, patikrinkite jį ten. Už sprendimus, priimtus remiantis šiuo tekstu, atsakote jūs.</p>
 <p>Šaltinis: Lietuvos Respublikos Seimo kanceliarijos Teisės aktų registro atviri duomenys (<a href="https://data.gov.lt/datasets/2613/">data.gov.lt</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.lt">CC BY 4.0</a>), suskirstyti į straipsnius; tekstas nekeistas, išskyrus antraščių raidžių dydį.</p>{% endif %}
-<p>Žymos nustatytos {{ day }}{% if fetched %} · duomenys tikrinti {{ fetched }}{% endif %}{% if watermark %} · naujausi atviruose duomenyse teisės aktai paskelbti {{ watermark }}{% endif %}<br><a href="{{ root }}/apie/">kaip tai veikia</a><br>pastebėjote klaidą? <a href="mailto:{{ contact }}">{{ contact }}</a></p>
+<p>Žymos nustatytos {{ day }}{% if fetched %} · duomenys tikrinti {{ fetched }}{% endif %}{% if watermark %} · naujausi atviruose duomenyse teisės aktai paskelbti {{ watermark }}{% endif %}<br><a href="{{ root }}/apie/">kaip tai veikia</a><br>pastebėjote klaidą? <a href="mailto:{{ contact }}">{{ contact }}</a>{% if support_url %}<br><a href="{{ root }}/apie/#parama">paremti svetainę</a>{% endif %}</p>
 </footer>
 </div>
 <script src="{{ root }}/app.js" defer></script>

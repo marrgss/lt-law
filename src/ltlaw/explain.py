@@ -14,6 +14,7 @@ D-080's bound (149 claims with no error, or 313 with at most 2; D-083); otherwis
 from __future__ import annotations
 
 import json
+import re
 import pathlib
 
 DIR = pathlib.Path(__file__).resolve().parents[2] / "explanations"
@@ -40,20 +41,27 @@ def passes(audit: dict | None) -> bool:
     return lower_bound(audit.get("claims", 0), audit.get("errors", 10**9)) >= 0.98
 
 
-def pooled(docs: list[dict]) -> tuple[int, int]:
-    """Claims and errors of every batch, of every act, whose every claim was checked (D-083)."""
-    au = [b["audit"] for d in docs for b in d.get("batches", {}).values() if (b.get("audit") or {}).get("full")]
-    return sum(x.get("claims", 0) for x in au), sum(x.get("errors", 0) for x in au)
+def pooled(docs: list[dict]) -> dict[str, dict]:
+    """Writer -> {claims, errors} over every batch, of every act, whose every claim was checked (D-083). A document is
+    an act's explanations or one unpublished batch: {"writer", "audit"}."""
+    out: dict[str, dict] = {}
+    for b in [b for d in docs for b in (d["batches"].values() if "batches" in d else [d])]:
+        if (b.get("audit") or {}).get("full"):
+            r = out.setdefault(b.get("writer") or "", {"claims": 0, "errors": 0})
+            for k in r:
+                r[k] += b["audit"].get(k, 0)
+    return out
 
 
-def record() -> dict:
-    """The writer's whole record. The bound is a statement about the writer, and the writer and its rules are the same
-    for every act: counted act by act, the best act would carry a mark the method as a whole hasn't earned."""
-    c, e = pooled([json.loads(p.read_text()) for p in sorted(DIR.glob("*.json"))] if DIR.exists() else [])
-    return {"claims": c, "errors": e}
+def records() -> dict[str, dict]:
+    """Each writer's whole record. The bound is a statement about the writer, so every act counts together (act by act,
+    the best act would carry a mark the writer hasn't earned), and so do its checked drafts that were never published
+    (explanations/unpublished/): dropping a bad batch must not improve the figure."""
+    files = [*sorted(DIR.glob("*.json")), *sorted((DIR / "unpublished").glob("*.json"))] if DIR.exists() else []
+    return pooled([json.loads(p.read_text()) for p in files])
 
 
-def shown_audited(audit: dict | None, rec: dict) -> bool:
+def shown_audited(audit: dict | None, rec: dict | None) -> bool:
     """Checked in full, its findings fixed, and the writer's whole record meets D-080's bound."""
     return bool(audit and audit.get("full") and audit.get("fixed")) and passes(rec)
 
@@ -63,7 +71,7 @@ def load(act_key: str) -> dict | None:
     return json.loads(p.read_text()) if p.exists() else None
 
 
-def for_article(doc: dict | None, label: str, fingerprint: str, shown_state: str, rec: dict | None = None) -> dict | None:
+def for_article(doc: dict | None, label: str, fingerprint: str, shown_state: str, recs: dict[str, dict] | None = None) -> dict | None:
     if not doc or shown_state != "current":
         return None
     a = doc.get("articles", {}).get(label)
@@ -71,28 +79,40 @@ def for_article(doc: dict | None, label: str, fingerprint: str, shown_state: str
         return None
     b = doc.get("batches", {}).get(a.get("batch"), {})
     audit = b.get("audit")
-    return {"summary": a["summary"], "html": linked(a["summary"]), "sentences": [linked(x) for x in sentences(a["summary"])],
+    here = {k for k, _ in a["text"] if k} if a.get("text") else None  # the text it explains, stored with it
+    return {"summary": a["summary"], "html": linked(a["summary"], here), "sentences": [linked(x, here) for x in sentences(a["summary"])],
             "written_on": b.get("written_on"), "writer": b.get("writer"),
-            "audited": shown_audited(audit, rec if rec is not None else record()), "audit": audit}
+            "audited": shown_audited(audit, (records() if recs is None else recs).get(b.get("writer") or "")), "audit": audit}
 
 
-def linked(summary: str) -> "Markup":
-    """The summary escaped, each basis "(2 d.)", "(2 d. 3 p.)", "(3–4 d.)", "(1 d. 2, 5–6 p.)", "(3 p.)" linked to its
-    part or point on the page; "(str.)" (an article without parts) and "(—)" stay plain."""
-    import re
+_NUM = r"\d+[⁰¹²³⁴⁵⁶⁷⁸⁹]*(?:\.\d+[⁰¹²³⁴⁵⁶⁷⁸⁹]*)*"
+_LIST = rf"{_NUM}(?:(?:[–-]|, ){_NUM})*"  # "3", "3–4", "2, 5–6", "42¹.1–42¹.2"
+_BASIS = re.compile(rf"\((?:punktas, )?{_LIST} [dp]\.(?:,? {_LIST} [dp]\.)*\)")
+_FIRST = re.compile(rf"({_NUM})(?:(?:[–-]|, ){_NUM})* ([dp])\.(?: ({_NUM})(?:(?:[–-]|, ){_NUM})* p\.)?")
+_SUP = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
+
+
+def _anchor_forms(num: str) -> list[str]:
+    """A number's forms in the page's anchors: 8¹ -> "8-1"; a rule's sub-point 42¹.1 -> "421.1", as the data print it."""
+    flat = num.translate(_SUP)
+    dashed = re.sub(r"[⁰¹²³⁴⁵⁶⁷⁸⁹]+", lambda m: "-" + m.group(0).translate(_SUP), num)
+    return [flat, dashed] if "." in num else [dashed, flat]
+
+
+def linked(summary: str, anchors: set[str] | None = None) -> "Markup":
+    """The summary escaped, each basis linked to the first part or point it names: "(2 d. 3 p.)", "(3–4 d.)", "(8¹ d.)",
+    "(3 p.)", "(42.1 p.)", "(1 d. 2, 5–6 p., 4 d.)". `anchors`: those on the page; a basis whose place has none there
+    goes to its part, or stays plain. "(str.)", "(punktas)" (its own text) and "(—)" are plain."""
     from markupsafe import Markup, escape
 
     def one(m: "re.Match") -> str:
-        part, point = m.group(1), m.group(2)
-        href = f"#d{part}" + (f"-p{point}" if point else "")
-        return f'(<a href="{href}">{escape(m.group(0)[1:-1])}</a>)'
-
-    def pts(m: "re.Match") -> str:  # points straight under the article, no parts: "(3 p.)", "(1–2 p.)"
-        return f'(<a href="#p{m.group(1)}">{escape(m.group(0)[1:-1])}</a>)'
-    pl = r"(\d+)(?:[–-]\d+)?(?:, \d+(?:[–-]\d+)?)* p\."  # "2 p.", "1–2 p.", "2, 5–6 p." (linked to the first)
-    rx = re.compile(r"\((\d+)(?:[–-]\d+)? d\.(?: " + pl + r")?\)")
-    out = rx.sub(one, str(escape(summary)))
-    return Markup(re.compile(r"\(" + pl + r"\)").sub(pts, out))
+        num, unit, point = _FIRST.search(m.group(0)).groups()
+        forms = [("d" if unit == "d" else "p") + x for x in _anchor_forms(num)]
+        if unit == "d" and point:
+            forms = [f"{f}-p{x}" for f in forms for x in _anchor_forms(point)] + forms
+        href = forms[0] if anchors is None else next((f for f in forms if f in anchors), None)
+        return f'(<a href="#{href}">{m.group(0)[1:-1]}</a>)' if href else m.group(0)
+    return Markup(_BASIS.sub(one, str(escape(summary))))
 
 
 def summary() -> list[dict]:
@@ -106,6 +126,6 @@ def summary() -> list[dict]:
 
 def sentences(summary: str) -> list[str]:
     """The summary split after each basis mark ("… (2 d.)." / "… (—).") for one sentence a line; the words unchanged."""
-    import re
+
     parts = re.split(r"(?<=\))\.\s+(?=[A-ZĄČĘĖĮŠŲŪŽ„])", summary.strip())
     return [x if x.endswith(".") else x + "." for x in parts if x]

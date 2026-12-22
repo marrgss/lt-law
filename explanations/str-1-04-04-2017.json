@@ -1,0 +1,345 @@
+{
+ "method": {
+  "writer": "Claude Sonnet (general-purpose agent), given only the article's text and its defined terms",
+  "auditor": "Claude Opus, independent agent: atomic claims checked against the official text",
+  "rules": "every sentence ends with its basis; qualifiers kept; no advice; no outside knowledge"
+ },
+ "batches": {
+  "q-2026-12-22b-1": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Sonnet",
+   "audit": {
+    "claims": 53,
+    "errors": 1,
+    "wrong": 0,
+    "misleading": 2,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 131,
+     "errors": 1,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its finding was corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
+  },
+  "q-2026-12-22b-2": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Opus",
+   "audit": {
+    "claims": 90,
+    "errors": 1,
+    "wrong": 0,
+    "misleading": 2,
+    "unsupported": 0,
+    "grammar": 1,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 113,
+     "errors": 1,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its finding was corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
+  }
+ },
+ "articles": {
+  "24": {
+   "summary": "Projektinių pasiūlymų apimtis ir detalumas turi būti pakankami statytojo sumanymui suprasti, statybą leidžiančiam dokumentui gauti ir techniniam darbo projektui parengti, tačiau juose nepateikiami pastato vidaus inžinerinių sistemų ir (ar) komunikacijų išdėstymo sprendiniai, konkrečios techninės specifikacijos, detalūs skaičiavimai ir juos pagrindžiančios schemos (punktas). Jų sudedamosios dalys bendruoju atveju nurodytos reglamento 8 priede ir papildomos pagal statinio specifiką bei išduotus specialiuosius reikalavimus, o vandentiekio ir nuotekų, kelių ir gatvių bei energetikos sritims sudedamosios dalys nurodytos atskiruose prieduose; uosto ir laivininkystės statinio projekto sudedamosios dalys pateiktos 17 priede (punktas). Techninio darbo projekto dalių sudėtis bendruoju atveju nustatoma pagal 9 priedą ir gali būti tikslinama, o pastatų aukštų planuose visais atvejais privaloma atitinkamu masteliu pavaizduoti projekto dalių sprendinius su elementų dydžiais, padėties matmenimis ir kita informacija (punktas). Vyriausybės nutarime Nr. 1061 numatytais atvejais abu šiuos dokumentus privaloma rengti taikant statinio informacinį modeliavimą (BIM) (punktas). Taikant BIM, net ir nutarime nenumatytais atvejais, suvestiniai sprendiniai teikiami atskiromis atviro BIM formato bylomis per „Infostatybą“ (punktas). Kai rengiamas Statybos įstatymo 24 straipsnio 1 dalies 1, 2, 6 ar 7 punkte nurodytas projektas ir privaloma gauti statybą leidžiantį dokumentą, teikiami ir sklype projektuojamų statinių išdėstymo plano erdviniai duomenys (punktas).",
+   "fingerprint": "37110de097bb",
+   "batch": "q-2026-12-22b-1",
+   "text": [
+    [
+     "",
+     "24. Projektinių pasiūlymų apimtis ir detalumas turi būti pakankamas statytojo sumanymui suprasti, gauti statybą leidžiantį dokumentą ir parengti techninį darbo projektą."
+    ],
+    [
+     "",
+     "Bendruoju atveju projektinių pasiūlymų sudedamosios dalys nurodytos šio reglamento 8 priede, tačiau kiekvienu konkrečiu atveju papildomos projektinių pasiūlymų sudedamosios dalys nustatomos atsižvelgus į projektuojamo statinio specifiką ir specialiuosius reikalavimus, kai jie išduoti. Projektinių pasiūlymų sudedamųjų dalių sprendiniuose nurodomi projektuojamo statinio architektūros, infrastruktūros, želdynų ir kiti pagrindiniai sprendiniai, pakankami statytojo sumanymui suprasti, statinių funkcijai ir paskirčiai pagrįsti, be vidinių pastato inžinerinių sistemų ir (ar) komunikacijų išdėstymo sprendinių, konkrečių techninių specifikacijų, detalių skaičiavimų ir juos pagrindžiančių schemų."
+    ],
+    [
+     "",
+     "Statybos įstatymo 271 straipsnyje nurodytos institucijos tikrina projektinių pasiūlymų sprendinius pagal šiame reglamente nustatytą projektinių pasiūlymų sudėtį."
+    ],
+    [
+     "",
+     "Bendruoju atveju rengiant techninį darbo projektą, jo dalių sudėtis nustatoma vadovaujantis šio reglamento 9 priedu ir gali būti tikslinama įvertinus konkrečių statinių paskirties, kuriam rengiamas statinio projektas, specifiką, statinio projekto rengimo dokumentų reikalavimus. Visais atvejais techniniame darbo projekte privaloma pastatų (patalpų) aukštų planuose atitinkamu masteliu pavaizduoti atitinkamų projekto dalių projektinius sprendinius nurodant projektuojamų statinio architektūros ir konstrukcinių elementų, įrenginių, inžinerinių sistemų elementų dydį, padėties matmenis ir kitą informaciją. Pastatų (patalpų) aukštų planuose (arba kituose inžinerinių sistemų projekto dalių brėžiniuose) pateikiami charakteringi pastatų architektūros ir konstrukcinių elementų, inžinerinių sistemų suvestiniai pjūviai, šiuos sprendinius pagrindžiantys skaičiavimai, techninės charakteristikos ir sąnaudų kiekių žiniaraščiai (sąnaudų kiekių žiniaraštis – dokumentas, kuriame nurodomas projekto dalių sprendiniuose numatytų statybos produktų kiekis, įrenginių, mechanizmų skaičius ir statybos darbų (statinio, jo elementų baigtinių darbų ir jiems atlikti reikalingų resursų) apimtis)."
+    ],
+    [
+     "",
+     "Projektinius pasiūlymus ir techninį darbo projektą privaloma rengti taikant statinio informacinio modeliavimo metodus vadovaujantis Lietuvos Respublikos Vyriausybės 2021 m. gruodžio 8 d. nutarimu Nr. 1061 „Dėl statinio informacinio modeliavimo metodų taikymo atvejų nustatymo” (toliau – Nutarimas). Tokiu atveju projekto dalių suvestiniai sprendiniai pateikiami atskiromis bylomis atviru skaitmeniniu BIM duomenų formatu per IS „Infostatyba“ www.planuojustatau.lt aplinkos ministro nustatyta tvarka. Informacijos reikalavimus projekto dalims, pateikiamoms atvirais skaitmeniniais BIM duomenų formatais, numato statytojas (užsakovas) aplinkos ministro nustatyta tvarka."
+    ],
+    [
+     "",
+     "Jei projektiniai pasiūlymai ir techninis darbo projektas rengiami taikant statinio informacinio modeliavimo metodus Nutarime nenumatytais atvejais, projekto dalių suvestiniai sprendiniai pateikiami atskiromis bylomis atviru skaitmeniniu BIM duomenų formatu per IS „Infostatyba“ www.planuojustatau.lt aplinkos ministro nustatyta tvarka. Informacijos reikalavimus projekto dalims, pateikiamoms atvirais skaitmeniniais BIM duomenų formatais, numato statytojas (užsakovas) techninėje užduotyje."
+    ],
+    [
+     "",
+     "Vandentiekio ir nuotekų šalinimo projektinių pasiūlymų sudedamosios dalys nurodytos šio reglamento 10 priede."
+    ],
+    [
+     "",
+     "Kelių ir gatvių projektinių pasiūlymų sudedamosios dalys pateiktos reglamento 12 priede."
+    ],
+    [
+     "",
+     "Energetikos objektų ir energetikos įrenginių projektinių pasiūlymų sudedamosios dalys nurodytos šio reglamento 13 priede."
+    ],
+    [
+     "",
+     "Vandens (jūrų) uosto ir laivininkystės statinio projekto sudedamosios dalys pateiktos reglamento 17 priede."
+    ],
+    [
+     "",
+     "Kai rengiamas Statybos įstatymo 24 straipsnio 1 dalies 1, 2, 6 ir 7 punktuose nurodytas statinio projektas ir šiame įstatyme nustatyta tvarka privaloma gauti statybą leidžiantį dokumentą, šių projektų rengimo etapų metu teikiami sklype projektuojamų statinių išdėstymo plano erdviniai duomenys aplinkos ministro nustatyta tvarka."
+    ]
+   ]
+  },
+  "41": {
+   "summary": "Projektuotojas perduoda projektą statytojui pagal perdavimo–priėmimo aktą: elektroniniais parašais pasirašytą projektą (jei tai numatyta projektavimo darbų rangos sutartyje), sutartyje numatytą skaičių laikmenų su pasirašyta kopija ir įrašytus į laikmeną projekto dalių bei pastato energinio naudingumo skaičiavimus (punktas). Statytojas jam parengtą pasirašytą projektą ar laikmeną su pasirašyta kopija saugo iki perdavimo naujam turto valdytojui (punktas). Projektiniuose pasiūlymuose ir techniniame darbo projekte projektuotojas įrašo statinio architektą, kuris dalyvauja rengiant projektą tęstinai ir, pritardamas architektūros sprendiniams, pasirašo architektūrinėje dalyje (punktas). Kai architektas nėra nei tos dalies, nei projekto vadovas, jo parašas patvirtina tik tai, kad nepažeistos autoriaus teisės, bet ne atitiktį teisės aktų reikalavimams (punktas). Nesutikimas pasirašyti turi būti motyvuotas autoriaus teisių apsauga, o ginčai dėl nemotyvuoto atsakymo nagrinėjami teisės aktų nustatyta tvarka, taip pat galima kreiptis į Lietuvos architektų rūmų Profesinės etikos tarybą (punktas).",
+   "fingerprint": "38a4de8d8aa1",
+   "batch": "q-2026-12-22b-1",
+   "text": [
+    [
+     "",
+     "41. Projektuotojas statytojui projektą perduoda pagal perdavimo–priėmimo aktą. Statytojui perduodamas elektroniniais parašais pasirašytas projektas (jei numatyta projektavimo darbų rangos sutartyje), projektavimo darbų rangos sutartyje numatytas kompiuterinių laikmenų su įrašyta elektroniniu parašu pasirašyta projekto kopija skaičius, projekto dalių sprendinių skaičiavimų, pastato energinio naudingumo skaičiavimų, įrašytų į kompiuterinę laikmeną, skaičius."
+    ],
+    [
+     "",
+     "Kompiuterinėje laikmenoje įrašomos projekto kopijos minimaliosios raiškos reikalavimas, maksimalus rinkmenos dydis, galimi rinkmenos tekstinių ar grafinių dokumentų formatai, kiti reikalavimai, nustatyti STR 1.05.01:2017 „Statybą leidžiantys dokumentai, statybos užbaigimas. Nebaigto statinio registravimas ir perleidimas. Statybos sustabdymas. Savavališkos statybos padarinių šalinimas. Statybos pagal neteisėtai išduotą statybą leidžiantį dokumentą padarinių šalinimas“ [5.39]. Projekto dalių sprendinių skaičiavimai ir BEOS projekto sprendinių skaičiavimai statytojui perduodami įrašyti į kompiuterinę laikmeną."
+    ],
+    [
+     "",
+     "Statytojas elektroniniais parašais pasirašytą projektą, jei jis buvo parengtas statytojui, ar kompiuterinę laikmeną su įrašyta elektroniniu parašu pasirašyta projekto kopija (‑omis) saugo iki perdavimo naujam turto valdytojui [5.32]."
+    ],
+    [
+     "",
+     "Projektuotojas projektiniuose pasiūlymuose ir techniniame darbo projekte įrašo statinio architektą (architektūros kūrinio autoriaus), kurio teisės įgyvendinamos ir ginamos Lietuvos Respublikos autorių teisių ir gretutinių teisių įstatyme nustatyta tvarka."
+    ],
+    [
+     "",
+     "Statinio architekto (architektūros kūrinio autoriaus) dalyvavimas rengiant statinio projektą yra tęstinis, pritardamas statinio architektūros sprendiniams statinio projekte nurodytas statinio architektas (architektūros kūrinio autorius) pasirašo atitinkamai statinio projekto ar jo etapo architektūrinėje dalyje. Kai statinio architektas nėra statinio projekto architektūrinės dalies vadovas ar projekto vadovas, pasirašydamas statinio projekto arba jo etapo architektūrinėje dalyje patvirtina, kad nepažeistos jo kaip kūrinio autoriaus teisės, bet ne atitiktis normatyvinių teisės aktų reikalavimams. Jei statinio projekte nurodytas statinio architektas (architektūros kūrinio autorius) nesutinka pasirašyti projekto turi būti nurodyti motyvai susiję su autoriaus teisių apsauga. Ginčai dėl nemotyvuoto atsakymo nagrinėjami teisės aktų nustatyta tvarka, taip pat gali būti kreipiamasi į Lietuvos architektų rūmų Profesinės etikos tarybą."
+    ]
+   ]
+  },
+  "42-1": {
+   "summary": "Šis punktas nurodo, kada pastatams neprivaloma rengti naujos laidos projekto ar projekto sprendinių dokumento (punktas). Pirmuoju atveju turi būti nepažeisti norminiai atstumai iki sklypo ribų arba gauti gretimų sklypų savininkų ar valdytojų rašytiniai sutikimai, taip pat nepažeisti atstumai iki kitų statinių arba gauti tų statinių savininkų ar valdytojų rašytiniai sutikimai (42¹.1 p.). Šiuo atveju kalbama apie pastatų išorės matmenų pakeitimą iki 0,2 m ir pastatų vietos sklype (teritorijoje) pakeitimą iki 0,2 m (42¹.1 p.). Antrasis atvejis – koreguojami kiti trečiųjų asmenų teisių ir pagrįstų interesų nepažeidžiantys nukrypimai, kai statybos darbams, būtiniems tame pačiame užbaigtame pastate šiems nukrypimams ištaisyti, nereikėtų nei statybą leidžiančio dokumento, nei projekto (42¹.2 p.).",
+   "fingerprint": "2aced86344bf",
+   "batch": "q-2026-12-22b-1",
+   "text": [
+    [
+     "",
+     "42¹. Naujos (-ų) laidos (-ų) projektų ar projekto sprendinių dokumento pastatams rengti neprivaloma, jei:"
+    ],
+    [
+     "p421.1",
+     "421.1. nepažeidžiami nustatyti norminiai atstumai nuo pastatų iki žemės sklypo ribų ar yra besiribojančių žemės sklypų savininkų ar valdytojų rašytiniai sutikimai, nepažeidžiami nustatyti norminiai atstumai iki kitų statinių ar yra tokių statinių savininkų ar valdytojų rašytiniai sutikimai ir:"
+    ],
+    [
+     "p421.1.1",
+     "421.1.1. keičiami pastatų išorės matmenys iki 0,2 m;"
+    ],
+    [
+     "p421.1.2",
+     "421.1.2. keičiama pastatų vieta žemės sklype (teritorijoje) iki 0,2 m;"
+    ],
+    [
+     "p421.2",
+     "421.2. koreguojami kiti trečiųjų asmenų teisių ir pagrįstų interesų nepažeidžiantys nukrypimai, kai, norint tame pačiame užbaigtame pastate atlikti statybos darbus, būtinus šiems nukrypimams ištaisyti, nereikia nei gauti statybą leidžiančio dokumento, nei parengti projekto."
+    ]
+   ]
+  },
+  "42": {
+   "summary": "Projektas keičiamas sudarius papildomą sutartį su projektuotoju ir statytojui patvirtinus papildomą techninę užduotį (punktas). Statinio architektui sutikus reglamento 41 punkte nurodyta tvarka, keitimus atlieka projektą parengęs projektuotojas, parengdamas naujos laidos projektą ar projekto sprendinių dokumentą, o pakeitimai turi atitikti esminius statinių ir architektūros bei normatyvinių dokumentų reikalavimus (punktas). Toliau nurodytos taisyklės taikomos, kai jau išdavus statybą leidžiantį dokumentą keičiami esminiai projekto sprendiniai ir pagal Statybos įstatymą reikia naujo tokio dokumento (punktas). Tada naujos laidos projektas turi būti parengtas ir naujas dokumentas gautas iki pranešimo apie statybos pradžią, o kai keičiama rengiant techninį darbo projektą – iki teisės pradėti statybos darbus įgijimo (42.1 p.). Jei keičiama jau pradėjus statybą, prieš vykdant ar norint tęsti darbus reikia naujos laidos projekto, naujo statybą leidžiančio dokumento ir pakeitimų registravimo „Infostatyboje“ kartu su pranešimu apie statybos pradžią (42.2 p.).",
+   "fingerprint": "4618ece04ac7",
+   "batch": "q-2026-12-22b-1",
+   "text": [
+    [
+     "",
+     "42. Projektas keičiamas sudarius papildomą sutartį su projektuotoju ir statytojui patvirtinus papildomą techninę užduotį. Statinio architektui (architektūros kūrinio autoriui) sutikus (šio reglamento 41 punkte nurodyta tvarka, projekto keitimus ir (ar) papildymus atlieka projektą parengęs projektuotojas parengdamas naujos laidos projektą ar projekto sprendinių dokumentą (-us)."
+    ],
+    [
+     "",
+     "Projekto sprendinių pakeitimai privalo atitikti Reglamente (ES) Nr. 305/2011 [5.17] nurodytus esminius statinių reikalavimus, esminius architektūros reikalavimus, normatyvinių statybos techninių ir normatyvinių statinio saugos ir paskirties dokumentų reikalavimus."
+    ],
+    [
+     "",
+     "Jeigu išdavus statybą leidžiantį dokumentą atliekami Statybos įstatymo 2 straipsnio 11 dalyje nurodyti esminių statinio projekto sprendinių keitimai ir vadovaujantis Statybos įstatymo 27 straipsnio 33 dalimi reikia gauti naują statybą leidžiantį dokumentą:"
+    ],
+    [
+     "p42.1",
+     "42.1. naujos laidos projektas turi būti rengiamas ir naujas statybą leidžiantis dokumentas turi būti gautas iki pranešimo apie statybos pradžią (kai keitimai atliekami techninio darbo projekto rengimo metu, – iki statytojo teisės pradėti statybos darbus įgijimo);"
+    ],
+    [
+     "p42.2",
+     "42.2. prieš vykdant arba norint tęsti tokio statinio statybos darbus, turi būti rengiamas naujos laidos projektas, gautas naujas statybą leidžiantis dokumentas, statinio projekto pakeitimai turi būti užregistruoti Lietuvos Respublikos statybos leidimų ir statybos valstybinės priežiūros informacinėje sistemoje „Infostatyba“ kartu su pranešimu apie statybos pradžią (kai keitimai atliekami po statybos darbų pradžios) [5.39]."
+    ]
+   ]
+  },
+  "43-1": {
+   "summary": "Šis punktas taikomas, kai statybą leidžiantis dokumentas jau išduotas, o statinio projekto sprendiniai keičiami, išskyrus 42¹ ir 42² punktuose nurodytus atvejus (punktas). Tada turi būti rengiamas naujos laidos projekto sprendinių dokumentas arba keli tokie dokumentai (punktas). Reikalavimas neapima projektinių pasiūlymų, pagal kuriuos gautas statybą leidžiantis dokumentas (punktas). Naujos laidos dokumentai turi būti užregistruoti informacinėje sistemoje „Infostatyba“ kartu su pranešimu apie statybos pradžią (punktas). Kokie atvejai nurodyti 42¹ ir 42² punktuose, vien iš šio punkto suprasti negalima (—).",
+   "fingerprint": "86ce0cece8f1",
+   "batch": "q-2026-12-22b-2",
+   "text": [
+    [
+     "",
+     "43¹. Jeigu išdavus statybą leidžiantį dokumentą atliekami statinio projekto sprendinių pakeitimai, išskyrus 421 ir 42² punktuose nurodytus atvejus, turi būti rengiamas naujos laidos (ų) projekto sprendinių dokumentas (-ai) (išskyrus projektinius pasiūlymus, pagal kuriuos gautas statybą leidžiantis dokumentas), kuris (-ie) turi būti užregistruotas (-i) IS „Infostatyba“ kartu su pranešimu apie statybos pradžią [5.39]."
+    ]
+   ]
+  },
+  "43": {
+   "summary": "Šis punktas taikomas, kai jau išdavus statybą leidžiantį dokumentą keičiami Statybos įstatymo 27 straipsnio 33 dalyje nurodyti esminiai statinio projekto sprendiniai, bet pagal tą pačią dalį naujo statybą leidžiančio dokumento gauti nereikia; tekste nurodyta išimtis – projektiniai pasiūlymai, pagal kuriuos gautas statybą leidžiantis dokumentas (punktas). Naujos laidos projektas turi būti parengtas iki pranešimo apie statybos pradžią, o projekto pakeitimai užregistruoti sistemoje „Infostatyba“ kartu su šiuo pranešimu (43.1 p.). Kai keitimai atliekami rengiant techninį darbo projektą, pakeitimus būtina užregistruoti iki statytojas įgyja teisę pradėti statybos darbus (43.1 p.). Prieš vykdant tokio statinio statybos darbus arba norint juos tęsti, naujos laidos projektas turi būti parengtas ir patvirtintas, o kai pakeisto techninio darbo projekto ekspertizė privaloma, – atlikta ir ji (43.2 p.). Šiuo atveju pakeitimai taip pat registruojami „Infostatyboje“ kartu su pranešimu apie statybos pradžią (43.2 p.). Kurie sprendiniai laikomi esminiais, vien iš šio punkto suprasti negalima (—).",
+   "fingerprint": "30369e385514",
+   "batch": "q-2026-12-22b-2",
+   "text": [
+    [
+     "",
+     "43. Jeigu išdavus statybą leidžiantį dokumentą atliekami Statybos įstatymo 27 straipsnio 33 dalyje nurodyti esminių statinio projekto sprendinių keitimai ir vadovaujantis Statybos įstatymo 27 straipsnio 33 dalimi nereikia gauti naujo statybą leidžiančio dokumento (išskyrus projektinius pasiūlymus, pagal kuriuos gautas statybą leidžiantis dokumentas);"
+    ],
+    [
+     "",
+     "43.1 naujos laidos projektas turi būti parengtas iki pranešimo apie statybos pradžią, statinio projekto pakeitimus (naujos laidos (ų) projektą) būtina užregistruoti Lietuvos Respublikos statybos leidimų ir statybos valstybinės priežiūros informacinėje sistemoje „Infostatyba“ kartu su pranešimu apie statybos pradžią (kai keitimai atliekami techninio darbo projekto rengimo metu, – iki statytojo teisės pradėti statybos darbus įgijimo) [5.39];"
+    ],
+    [
+     "",
+     "43.2 prieš vykdant arba norint tęsti tokio statinio statybos darbus, turi būti rengiamas naujos laidos projektas, pakeistas projektas turi būti patvirtintas, turi būti atlikta pakeisto techninio darbo projekto ekspertizė, kai ji privaloma, statinio projekto pakeitimai turi būti užregistruoti Lietuvos Respublikos statybos leidimų ir statybos valstybinės priežiūros informacinėje sistemoje „Infostatyba“ kartu su pranešimu apie statybos pradžią [5.39]."
+    ]
+   ]
+  },
+  "48": {
+   "summary": "Kai statybą leidžiantis dokumentas jau išduotas, projekto keitimai ir (ar) taisymai po ekspertizės metu pateiktų pastabų atliekami parengiant naujos laidos projektą arba naujos laidos projekto sprendinių dokumentus (punktas). Jei projektas ar jo sprendinių dokumentai keičiami ir (ar) taisomi kelis kartus, nauja laida jiems suteikiama kiekvieną kartą (punktas). Keitimai ir (ar) taisymai įforminami LST 1516:2015 nustatyta tvarka (punktas). Kitaip žymimi taisymai, kurie atliekami dar statybą leidžiančio dokumento išdavimo procese pagal derinančių institucijų pastabas: nurodomas projekto taisymo versijos numeris ir data (punktas). Pakeistas naujos laidos projektas ar naujos laidos projekto sprendinių dokumentai pasirašomi reglamente nustatyta tvarka (punktas).",
+   "fingerprint": "c17c2bf3082b",
+   "batch": "q-2026-12-22b-2",
+   "text": [
+    [
+     "",
+     "48. Po statybą leidžiančio dokumento išdavimo projekto keitimai ir (ar) taisymai po ekspertizės metu pateiktų pastabų atliekami parengiant naujos laidos projektą ar projekto sprendinių dokumentą (-us), šiam projektui ar projekto sprendinių dokumentui (-ams) suteikiama nauja laida. Jei projektas ar projekto sprendinių dokumentas (-ai) keičiami ir (ar) taisomi kelis kartus, kiekvieną kartą projektui ar projekto sprendinių dokumentui (-ams) suteikiama nauja laida. Projekto, projekto sprendinių dokumentų keitimai ir (ar) taisymai įforminami LST 1516:2015 [5.34] nustatyta tvarka. Atliekant projekto taisymus pagal derinančių institucijų pateiktas pastabas statybos leidžiančio dokumento išdavimo procese, nurodomos projekto taisymo versijos numeris ir data. Pakeistas naujos laidos projektas ar naujos laidos projekto sprendinių dokumentas (-ai) pasirašomas reglamente nustatyta tvarka."
+    ]
+   ]
+  },
+  "61": {
+   "summary": "Savivaldybės meras ar jo įgaliotas savivaldybės administracijos valstybės tarnautojas patikrina, ar su prašymu ir projektiniais pasiūlymais pateikti visi privalomi dokumentai, ir per 3 darbo dienas nuo jų gavimo paskelbia informaciją sistemoje „Infostatyba“ arba atmeta prašymą, informuodamas statytoją apie trūkstamus dokumentus (punktas). Nuasmeninti projektiniai pasiūlymai ir pranešimas skelbiami ir savivaldybės interneto svetainėje, o visuomenė siūlymus statytojui per „Infostatybą“ gali teikti iki viešo susirinkimo dėl projektinių pasiūlymų svarstymo (punktas). Susipažinti su projektiniais pasiūlymais skiriama ne mažiau kaip 10 darbo dienų nuo pranešimo paskelbimo savivaldybės svetainėje (61.6 p.). Per 3 darbo dienas po šio paskelbimo statytojas privalo punkte nurodytoje vietoje įrengti bent 0,5 kv. m ploto informacinį stendą, laikyti jį ne trumpiau kaip 10 darbo dienų nuo įrengimo, o stendo informaciją Viešojo administravimo įstatymo 9 straipsnyje nurodytais atvejais per E. pristatymo sistemą arba registruotais laiškais pateikti punkte nurodytiems žemės sklypų, įskaitant kaimyninius, valdytojams ir naudotojams (punktas). Jeigu į tokį sklypą patenka gyvenamosios paskirties daugiabutis pastatas, informuojama jo savininkų bendrija ar kitas bendrojo naudojimo objektų valdytojas (punktas). Stendas neprivalomas, kai informuojama apie parengtus statinių dalių paskirties keitimo projektinius pasiūlymus: tada informacija ne trumpiau kaip 10 darbo dienų laikoma matomoje vietoje šalia statinio, pavyzdžiui, prie pagrindinio įėjimo į pastatą (punktas). Stende, be kita ko, nurodoma statybvietės vieta, statinių esama ir (ar) numatoma pagrindinė naudojimo paskirtis, statytojo – juridinio asmens – duomenys ir viešo susirinkimo vieta bei laikas arba transliacijos nuoroda (61.1–61.2, 61.5, 61.8 p.).",
+   "fingerprint": "438665f4c6c3",
+   "batch": "q-2026-12-22b-2",
+   "text": [
+    [
+     "",
+     "61. Savivaldybės meras ar jo įgaliotas savivaldybės administracijos valstybės tarnautojas, patikrina, ar su prašymu ir projektiniais pasiūlymais pateikti visi privalomi dokumentai, išvardyti šio reglamento 612 punkte, ir per 3 darbo dienas nuo jų gavimo dienos paskelbia IS „Infostatyba“ arba atmeta prašymą informuodamas statytoją apie trūkstamus dokumentus. IS „Infostatyba“ viešinimo skiltyje skelbiami prašymo informuoti visuomenę ir su prašymu pateiktų projektinių pasiūlymų duomenys (draudžiama skelbti vardą ir pavardę statytojo (užsakovo), kuris yra fizinis asmuo, ir kitų fizinių asmenų, išskyrus statinio projekto vadovą, statinio projekto dalių vadovus, statinio architektus, statinio projekto rengėjus, statinio projekto dalių rengėjus, asmenis, dalyvaujančius išduodant specialiuosius reikalavimus, prisijungimo prie inžinerinių tinklų ar susisiekimo komunikacijų sąlygas, tikrinant statinio projektą. Draudžiama skelbti fizinių asmenų asmens kodą, gimimo datą, gyvenamąją vietą)."
+    ],
+    [
+     "",
+     "Savivaldybės interneto svetainės pirmajame puslapyje paskelbia (arba jame pateikia nuorodą į atitinkamą svetainės skiltį) projektinius pasiūlymus ir pranešimą. Į savivaldybės interneto svetainę keliami projektiniai pasiūlymai ir pranešimas turi būti nuasmeninti: draudžiama skelbti vardą ir pavardę statytojo (užsakovo), kuris yra fizinis asmuo, kitų fizinių asmenų, išskyrus statinio projekto vadovą, statinio projekto dalių vadovus, statinio architektus, statinio projekto rengėjus, statinio projekto dalių rengėjus, asmenis, dalyvaujančius išduodant specialiuosius reikalavimus, prisijungimo prie inžinerinių tinklų ar susisiekimo komunikacijų sąlygas, tikrinant statinio projektą. Draudžiama skelbti fizinių asmenų asmens kodą, gimimo datą, gyvenamąją vietą. Už IS „Infostatyba“ duomenų pateikimą be draudžiamų skelbti asmens duomenų atsako asmenys, teikiantys skelbti duomenis (dokumentus)."
+    ],
+    [
+     "",
+     "Visuomenė, sužinojusi apie numatomą statybą, turi teisę IS „Infostatyba“ teikti siūlymus statytojui (užsakovui) iki viešo susirinkimo dėl projektinių pasiūlymų svarstymo."
+    ],
+    [
+     "",
+     "Statytojas po pranešimo paskelbimo savivaldybės interneto svetainėje per 3 darbo dienas privalo įrengti žemės sklype ar bet kuriame viename žemės sklype, kai planuojama statyti keliuose žemės sklypuose, ar teritorijoje, kai žemės sklypas nesuformuotas, stendą su šiame punkte išvardinta informacija ir šią informaciją Lietuvos Respublikos viešojo administravimo įstatymo 9 straipsnyje nurodytais atvejais per Nacionalinę elektroninių siuntų pristatymo, naudojant pašto tinklą, informacinę sistemą (toliau – E. pristatymo sistema) arba registruotais laiškais pateikti planuojamo statyti objekto žemės sklypo (-ų) ir kaimyninių (susiekimo komunikacijų projektavimo atveju – tik kaimyninių sklypų, besiribojančių su planuojama statybos zona) [5.22] žemės sklypų valdytojams, naudotojams, (išskyrus statytoją) registruotiems Nekilnojamojo turto registre; jei į planuojamo statyti objekto žemės sklypą ir (ar) kaimyninį žemės sklypą patenka gyvenamosios paskirties daugiabutis pastatas, informuojama daugiabučio gyvenamojo namo savininkų bendrija ar kitas bendrojo naudojimo objektų valdytojas. Stendas turi būti pakankamo dydžio (ne mažesnio kaip 0,5 kv. m ploto), kad tilptų visa šiame punkte nurodyta informacija, nurodytos stendo įrengimo ir išmontavimo datos. Informacija stende turi būti pateikta aiškiai ir įskaitomai. Stendo vieta prie statybos objekto parenkama gerai matomoje vietoje (statybos sklypo ar teritorijos dalyje, besiribojančioje su statybos sklypo adrese nurodyta gatve), kad būtų užtikrintas projektinių pasiūlymų viešinimas ir visuomenės informavimas. Stendas turi būti pagamintas iš aplinkos poveikiui atsparių medžiagų. Stendas laikomas ne trumpiau kaip 10 darbo dienų nuo jo įrengimo. Stendo įrengti neprivaloma informuojant visuomenę apie parengtus statinių dalių paskirties keitimo projektinius pasiūlymus, – informacija pateikiama matomoje vietoje šalia statinio (prie pagrindinio įėjimo į pastatą ar skelbimų lentoje pastato viduje, ar pan.) ir laikoma ne trumpiau kaip 10 darbo dienų. Stende skelbiama informacija:"
+    ],
+    [
+     "p61.1",
+     "61.1. statinių statybvietės adresas ir žemės sklypo kadastro numeris arba statinių padėties koordinatės valstybinėje koordinačių sistemoje LKS-94 (kai nesuformuotas žemės sklypas);"
+    ],
+    [
+     "p61.2",
+     "61.2. statinių esama ir (ar) numatoma pagrindinė naudojimo paskirtis, statinių tipai, statinių išdėstymo sklype su gretima urbanistine aplinka vizualizacija (kai ji parengta). Rengiant pastato (jo dalies) projektinius pasiūlymus, statinių išdėstymo sklype su gretima urbanistine aplinka vizualizacija privaloma;"
+    ],
+    [
+     "p61.3",
+     "61.3. žemės sklypo pagrindinė žemės naudojimo paskirtis ir naudojimo būdas;"
+    ],
+    [
+     "p61.4",
+     "61.4. projektinius pasiūlymus parengusio projektuotojo (juridinio ar fizinio asmens) įgalioto atstovo (-ų), galinčio informuoti apie projektinius pasiūlymus, vardas, pavardė, elektroninis paštas ir telefono numeris; projektinius pasiūlymus parengusio statinio architekto (architektūros kūrinio autoriaus) (vardas, pavardė, elektroninis paštas). Jei projektinių pasiūlymų autorystė priklauso fizinių asmenų grupei, statinio architekto (architektūros kūrinio autorių) vardai, pavardės, elektroninis paštas);"
+    ],
+    [
+     "p61.5",
+     "61.5. statytojas (juridinio asmens pavadinimas, juridinio asmens buveinės adresas, elektroninis paštas, telefono numeris);"
+    ],
+    [
+     "p61.6",
+     "61.6. susipažinimo su projektiniais pasiūlymais adresas, telefono numeris ir laikas, savivaldybės interneto svetainės adresas. Visuomenei susipažinti su projektiniais pasiūlymais skiriama ne mažiau kaip 10 darbo dienų nuo pranešimo savivaldybės interneto svetainėje paskelbimo dienos;"
+    ],
+    [
+     "p61.7",
+     "61.7. informacija, iki kada ir kokiu būdu iki viešo susirinkimo visuomenės atstovai projektuotojui gali teikti pasiūlymus dėl projektinių pasiūlymų, kurie bus pristatomi viešo susirinkimo metu, vadovaujantis reglamento 63.4 papunkčio reikalavimais (dėl iki viešo susirinkimo pradžios gautų visuomenės atstovų pasiūlymų);"
+    ],
+    [
+     "p61.8",
+     "61.8. kur ir kada vyks viešas susirinkimas (adresas, laikas) arba transliacijos nuoroda."
+    ]
+   ]
+  },
+  "63": {
+   "summary": "Prieš paskelbiant informaciją statytojas viešo susirinkimo datą, laiką ir vietą suderina su savivaldybės administracija (seniūnija), kurios teritorijoje numatoma projektuoti statinį (63.1 p.). Susirinkimas rengiamas pasibaigus terminui susipažinti su projektiniais pasiūlymais ir vyksta savivaldybės administracijos (seniūnijos) patalpose visuomenei patogiu laiku, ne anksčiau kaip 15 valandą, o jei organizuojamas nuotoliniu būdu, pateikiama tiesioginės transliacijos nuoroda (63.1 p.). Projektuotojas iki susirinkimo ar jo metu paskiria pirmininką ir sekretorių, dalyviai registruojami, o statytojas ar jo įgaliotas atstovas privalo dalyvauti (63.2–63.3 p.). Projektuotojas pristato statytoją ir projektinius pasiūlymus, praneša, kiek ir kokių pasiūlymų gauta iki susirinkimo pradžios, įvertina iki tol gautus visuomenės atstovų pasiūlymus, paaiškina, kurie ir kodėl nepriimtini, ir atsako į dalyvių klausimus (63.4 p.). Daromas garso įrašas, o ne vėliau kaip per 3 darbo dienas po susirinkimo surašomas protokolas, kurį pasirašo pirmininkas ir sekretorius (63.5 p.). Protokole, be kita ko, nurodomi raštu ir (ar) žodžiu pasiūlymus pateikę dalyviai ir susirinkimo metu žodžiu pateikti pasiūlymai (63.5.3–63.5.4 p.).",
+   "fingerprint": "a97293caa5a1",
+   "batch": "q-2026-12-22b-2",
+   "text": [
+    [
+     "",
+     "63. Reikalavimai viešam susirinkimui:"
+    ],
+    [
+     "p63.1",
+     "63.1. prieš paskelbiant informaciją, viešo susirinkimo datą, laiką ir vietą, su savivaldybės administracija (seniūnija), kurios teritorijoje numatoma projektuoti statinį, suderina statytojas. Viešas susirinkimas rengiamas pasibaigus su projektiniais pasiūlymais susipažinti skirtam terminui ir turi vykti savivaldybės administracijos (seniūnijos) patalpose, visuomenei patogiu laiku (ne anksčiau kaip 15 valandą). Organizuojant susirinkimą elektroninėje erdvėje tiesioginės garso ir vaizdo transliacijos (toliau – transliacija) būdu (toliau – nuotoliniu būdu) šiame skyriuje nustatyta tvarka, pateikiama transliacijos nuoroda;"
+    ],
+    [
+     "p63.2",
+     "63.2. iki viešo susirinkimo ar jo metu projektuotojas turi paskirti viešo susirinkimo pirmininką ir sekretorių – 2 asmenis (rekomenduotina, kad jais būtų projektuotojo įgalioti atstovai);"
+    ],
+    [
+     "p63.3",
+     "63.3. viešo susirinkimo dalyviai registruojami. Viešo susirinkimo dalyvių sąrašą (su dalyvių vardais, pavardėmis, elektroninio pašto adresais, telefono numeriais ir parašais) pasirašo viešo susirinkimo pirmininkas ir sekretorius. Sąrašas pridedamas prie viešo susirinkimo protokolo (jo priedas). Viešame susirinkime privalo dalyvauti statytojas ar jo įgaliotas atstovas;"
+    ],
+    [
+     "p63.4",
+     "63.4. projektuotojas viešam susirinkimui turi pristatyti statytoją, supažindinti susirinkimo dalyvius su projektiniais pasiūlymais, informuoti susirinkimo dalyvius, kiek ir kokių pasiūlymų gauta iki viešo susirinkimo pradžios, įvertinti iki susirinkimo pradžios gautus visuomenės atstovų pasiūlymus, paaiškinti, kodėl ir kokie pasiūlymai nepriimtini ir atsakyti į viešo susirinkimo dalyvių klausimus;"
+    ],
+    [
+     "p63.5",
+     "63.5. viešo susirinkimo metu daromas garso įrašas, kuris pridedamas prie viešo susirinkimo protokolo (skaitmeninės laikmenos priedas). Viešo susirinkimo dalyvių raštu pateikti pasiūlymai registruojami. Pasiūlymų sąrašas pridedamas prie viešo susirinkimo protokolo (jo priedas). Viešo susirinkimo protokolas surašomas ne vėliau kaip per 3 darbo dienas po viešo susirinkimo. Protokolą pasirašo susirinkimo pirmininkas ir sekretorius."
+    ],
+    [
+     "",
+     "Protokole nurodoma:"
+    ],
+    [
+     "p63.5.1",
+     "63.5.1. viešo susirinkimo data, adresas, pristatomų projektinių pasiūlymų pavadinimas;"
+    ],
+    [
+     "p63.5.2",
+     "63.5.2. viešo susirinkimo pirmininkas, sekretorius, projektinius pasiūlymus parengęs projektuotojas ir statytojas;"
+    ],
+    [
+     "p63.5.3",
+     "63.5.3. viešame susirinkime raštu ir (ar) žodžiu pasiūlymus pateikę dalyviai;"
+    ],
+    [
+     "p63.5.4",
+     "63.5.4. viešo susirinkimo metu dalyvių žodžiu pateikti pasiūlymai."
+    ]
+   ]
+  },
+  "65": {
+   "summary": "Per 5 darbo dienas po viešo susirinkimo projektuotojas išnagrinėja visus visuomenės atstovų pasiūlymus, gautus iki susirinkimo ir jo metu, ir juos priima arba motyvuotai atmeta (punktas). Jei reikia, jis patikslina projektinius pasiūlymus (punktas). Projektuotojas taip pat parengia projektinių pasiūlymų viešinimo ataskaitą, kurioje aprašo viešo svarstymo eigą ir motyvuotai paaiškina, kaip atsižvelgta į visuomenės atstovų pasiūlymus (punktas). Prie ataskaitos pridedama stendo nuotrauka (kai stendas buvo įrengtas), registruotų laiškų ir visuomenės atstovų pasiūlymų kopijos, viešo susirinkimo protokolas su priedais ir kita su visuomenės informavimu ir dalyvavimu susijusi medžiaga (punktas). Pasiūlymus pateikusiems visuomenės atstovams projektuotojas atsako raštu ne vėliau kaip per 5 darbo dienas po viešo susirinkimo, o atmesdamas pasiūlymą nurodo atmetimo motyvus (punktas).",
+   "fingerprint": "c629a9925290",
+   "batch": "q-2026-12-22b-2",
+   "text": [
+    [
+     "",
+     "65. Projektuotojas, po viešo susirinkimo per 5 darbo dienas išnagrinėjęs visus (iki viešo susirinkimo ir viešame susirinkime) gautus visuomenės atstovų pasiūlymus, juos priima arba motyvuotai atmeta; patikslina (jei reikia) projektinius pasiūlymus; parengia projektinių pasiūlymų viešinimo ataskaitą (toliau šiame skyriuje – ataskaita), kurioje aprašo projektinių pasiūlymų viešo svarstymo eigą, pateikia motyvuotus paaiškinimus, kaip atsižvelgta į visuomenės atstovų pasiūlymus; prideda priedus (stendo nuotrauką (kai jis buvo įrengtas), registruotų laiškų kopijas, visuomenės atstovų pateiktų pasiūlymų kopijas, viešo susirinkimo protokolą (protokolus) su jo (jų) priedais, kitą su visuomenės informavimu ir dalyvavimu susijusią medžiagą). Pasiūlymus pateikusiems visuomenės atstovams projektuotojas ne vėliau kaip per 5 darbo dienas po viešo susirinkimo atsako raštu. Atmesdamas pasiūlymą, projektuotojas nurodo pasiūlymo atmetimo motyvus."
+    ]
+   ]
+  }
+ }
+}
