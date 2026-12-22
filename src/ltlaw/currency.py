@@ -123,6 +123,7 @@ class AmendingLaw:
     preamble_only: bool = False                                  # it changes only the resolution's preamble, not the approved rules
     item_lead: dict[int, list[str]] = field(default_factory=dict)  # own item -> its and its parents' openings, nearest first
     other_doc: bool = False                                      # (per document) it changes only other documents of the resolution
+    new_points: dict[int, list[str]] = field(default_factory=dict)  # own item -> whole points it adds ("Papildyti 31 punktu")
     item_points: dict[str, list[str]] = field(default_factory=dict)    # a resolution's item label -> points it changes
     staged_item_points: dict[str, list[str]] = field(default_factory=dict)  # a staged item ("7") -> its points
 
@@ -280,6 +281,36 @@ def for_document(law: AmendingLaw, documents: list[str], ours: str) -> AmendingL
     return replace(law, targets=keep, rewrite_own=rewrite, other_doc=bool(law.targets) and not keep and rewrite is None)
 
 
+def read_added_points(law: AmendingLaw, arts: list) -> AmendingLaw:
+    """An order adds "31 punktu" to an act that has a point 31: a point can't be added twice, so it is 3¹, flattened in
+    the source (RASĮĮTPA 3¹, VSFBSVT 5¹, 2026-12: 31 and 51 were called outdated and nothing said that 3¹ and 5¹ are
+    missing). Read so only when the text's own point isn't this law's and one superscript is this law's in the text
+    already (STR20701 32³), or else is next in line. A repealed
+    point could be brought back under its number, so there the order's own sequence must decide: "51 punktu" between
+    changes to points 1 and 6 is 5¹ (VSFBSVT, whose 51 was repealed in 2026-04)."""
+    if not law.new_points:
+        return law
+    from dataclasses import replace
+    have = {a.label: a for a in arts}
+    known, targets = set(have), dict(law.targets)
+    for own, toks in law.new_points.items():
+        for t in toks:
+            if t not in have or any(r.nr == law.nr for r in have[t].all_refs()):
+                continue
+            fits = [(t[:-k], int(t[-k:])) for k in (1, 2) if t[:-k] in known and t[-k] != "0"]
+            ours = [x for b, n in fits if (x := f"{b}-{n}") in have and any(r.nr == law.nr for r in have[x].all_refs())]
+            fits = ours or [f"{b}-{n}" for b, n in fits if f"{b}-{n}" not in known and (n == 1 or f"{b}-{n - 1}" in known)]
+            if len(fits) == 1 and not ours and _article_repealed(have[t])[0]:
+                before = [int(x) for o in sorted(law.targets) if o < own for x in law.targets[o] if x.isdigit()][-1:]
+                after = [int(x) for o in sorted(law.targets) if o > own for x in law.targets[o] if x.isdigit()][:1]
+                if not (before and after and before[0] <= int(fits[0].split("-")[0]) <= after[0] < int(t)):
+                    continue
+            if len(fits) == 1:
+                targets[own] = [fits[0] if x == t else x for x in targets.get(own, [])]
+                known.add(fits[0])
+    return replace(law, targets=targets) if targets != law.targets else law
+
+
 def _item_points(own_of: dict[str, int], targets: dict[int, list[str]]) -> dict[str, list[str]]:
     """Top-level item label ("1") -> the points its sub-items change."""
     out: dict[str, list[str]] = {}
@@ -307,6 +338,9 @@ def _with_subitems(labels: list[str], own_of: dict[str, int]) -> list[int]:
 _CHANGE = r"(?:Pakeisti|Pakeičiu)"  # a resolution's infinitive, a minister's order's first person
 _REPEAL = r"(?:Pripažinti|Pripažįstu) netekusi(?:u|ais) galios"
 _ADD = r"(?:Papildyti|Papildau)"
+# whole points added: "Papildyti 31 punktu", "Papildau I skyrių 51 punktu", "Papildyti 31 ir 32 punktais"; not a part of a
+# point ("Papildyti 34.11 papunkčiu", "Papildyti 5 punktą …"), not a range
+RE_NEW_POINTS = re.compile(rf"\b{_ADD}\s(?:(?!punkt|papunk)[^;:]){{0,120}}?(?<![\d.–-])(\d+(?:(?:,\s*|\s+ir\s+)\d+)*)\s+punkt(?:u|ais)\b")
 
 
 # "Buvusius III‒X skyrius laikau atitinkamai IV‒XI skyriais": the order's later items name chapters by their new numbers
@@ -401,6 +435,8 @@ def parse_amending_resolution(key: str, text: str, meta_date: str | None, publis
                     law.targets.setdefault(own, []).extend(str(x) for x in range(int(a), int(b) + 1))
                 else:
                     law.targets.setdefault(own, []).extend([a.split(".")[0]] + ([b.split(".")[0]] if b else []))
+        for m in RE_NEW_POINTS.finditer(t):
+            law.new_points.setdefault(own, []).extend(re.findall(r"\d+", m.group(1)))
         # a chapter replaced or repealed as a whole ("Pakeisti III skyrių", "Pripažinti netekusiu galios II skyrių"), not a
         # chapter named as a place ("Papildyti III skyriaus trečiąjį skirsnį 711 punktu", No. 848/2025) or its title
         # (a minister's order says it in the first person: "Pakeičiu VI skyrių ir jį išdėstau taip", 1-144/2025 for
@@ -1305,6 +1341,7 @@ def assess(act: Act, scope_act: dict, laws: Laws, day: str, seen: str | None = N
     consolidated = {ref_key(x["nr"], x.get("adopted") or "") for x in act.amendments if x.get("nr")}
     if scope_act.get("document") and len(act.documents) > 1:  # one of several documents of a resolution (D-027)
         cands = [(for_document(law, act.documents, scope_act["document"]), d) for law, d in cands]
+    cands = [(read_added_points(law, act.main.articles), d) for law, d in cands]
     labels = [a.label for a in act.main.articles]
     rulings = _rulings(act, scope_act, laws, day, seen)
     selfs = _self_amendments(act)
@@ -1335,9 +1372,10 @@ def assess(act: Act, scope_act: dict, laws: Laws, day: str, seen: str | None = N
             sup = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
             shown = [(x.split("-")[0] + x.split("-")[1].translate(sup) if "-" in x else x) if x else t
                      for x, t in zip(dec, sorted(set(new)))]
-            one = len(shown) == 1
+            one, pts = len(shown) == 1, _unit_word(act) == "punktas"
             st.notices.append(f"{law.nr} (galioja nuo {ent}) papildo {', '.join(shown[:6])} "
-                              f"{'straipsniu, kurio' if one else 'straipsniais, kurių'} šiame tekste dar nėra")
+                              f"{('punktu' if pts else 'straipsniu') + ', kurio' if one else ('punktais' if pts else 'straipsniais') + ', kurių'} "
+                              f"šiame tekste dar nėra")
             st.added += [{"label": x, "law": law.nr, "from": ent} for x in dec if x]
     if S > day:  # a future text lacks an article that a law's addition put in force today (GKĮ 31¹: added from
         # 2026-08-01 by XV-1073, gone from its 2027 wording; B49): it exists today, with no text here
@@ -1352,7 +1390,8 @@ def assess(act: Act, scope_act: dict, laws: Laws, day: str, seen: str | None = N
                     if x and x not in have:
                         st.added.append({"label": x, "law": law.nr, "from": min(ds)})
                         sx = x.split("-")[0] + x.split("-")[1].translate(str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")) if "-" in x else x
-                        st.notices.append(f"{law.nr} (galioja nuo {min(ds)}) papildė {sx} straipsniu, kurio šiame (būsimame) tekste nėra")
+                        st.notices.append(f"{law.nr} (galioja nuo {min(ds)}) papildė {sx} "
+                                          f"{'punktu' if _unit_word(act) == 'punktas' else 'straipsniu'}, kurio šiame (būsimame) tekste nėra")
                         have.add(x)
     st.unexplained = _unexplained_boundaries(act, cands, laws, day)
     expired = _expired_articles(act, day)

@@ -401,3 +401,51 @@ def test_a_document_selector_tells_numbered_documents_apart():
     assert doc_matches(title, "13-asis verslo apskaitos standartas")
     assert not doc_matches("8-ASIS VERSLO APSKAITOS STANDARTAS „NUOSAVAS KAPITALAS“", "13-asis verslo apskaitos standartas")
     assert not doc_matches(title, "1-asis verslo apskaitos standartas")
+
+
+def test_a_point_added_twice_is_the_superscript_one():
+    """"Papildyti 31 punktu" to an act that has a point 31 adds 3¹ (RASĮĮTPA, resolution 906/2026; VSFBSVT 5¹)."""
+    from ltlaw.currency import parse_amending_resolution, read_added_points
+    from ltlaw.parse import Article, Block, Num
+    arts = [Article(num=Num(0, n), title="", blocks=[Block("para", None, f"{n}. Tekstas.")]) for n in range(1, 41)]
+    law = parse_amending_resolution("906/2026-11-25", """1. Pakeisti nurodytą aprašą:
+1.1. Pakeisti 3 punktą ir jį išdėstyti taip:
+„3. Naujas tekstas.“
+1.2. Papildyti 31 punktu:
+„31. Kartu su planu …“
+1.3. Papildyti 34.11 papunkčiu:
+„34.11. kita;“
+1.4. Pakeisti 37.1 papunktį ir jį išdėstyti taip:
+„37.1. trečia.“""", "2026-11-26")
+    assert [t for ts in law.new_points.values() for t in ts] == ["31"]
+    assert law.targets_article("31")  # before the act is known
+    law = read_added_points(law, arts)
+    assert law.targets_article("3-1") and not law.targets_article("31")
+    assert all(law.targets_article(x) for x in ("3", "34", "37"))
+    # an order's first person, a chapter named as the place; two points at once; a changed 31 stays 31
+    def one(t):
+        x = read_added_points(parse_amending_resolution("A1-1/2026-12-02", "1. Pakeičiu taisykles:\n" + t, "2026-12-03"), arts)
+        return sorted(k for ts in x.targets.values() for k in ts)
+    assert one("1.1. Papildau I skyrių 31 punktu:\n„31. Tekstas.“") == ["3-1"]
+    assert one("1.1. Papildau 31 ir 32 punktais:\n„31. Tekstas.“") == ["3-1", "3-2"]
+    assert one("1.1. Pakeičiu 31 punktą ir jį išdėstau taip:\n„31. Tekstas.“") == ["31"]
+    assert one("1.1. Papildau 41 punktu:\n„41. Tekstas.“") == ["41"]  # not in the act: read as before
+    assert one("1.1. Papildau 32 punktu:\n„32. Tekstas.“") == ["32"]  # 3² without a 3¹: not decided
+    # 31 was repealed: only the order's own sequence (2, 31, 6) says that it is 3¹, not 31 brought back
+    arts[30] = Article(num=Num(0, 31), title="Neteko galios nuo 2026-04-08", blocks=[])
+    assert one("1.1. Papildau 31 punktu:\n„31. Tekstas.“") == ["31"]
+    assert one("1.1. Pakeičiu 2 punktą ir jį išdėstau taip:\n„2. A.“\n1.2. Papildau I skyrių 31 punktu:\n„31. Tekstas.“\n"
+               "1.3. Pakeičiu 6.2 punktą ir jį išdėstau taip:\n„6.2. b;“") == ["2", "3-1", "6"]
+
+
+def test_an_added_point_already_in_the_text_is_known_by_its_note():
+    """D1-195/2026 adds "323 punktu"; the text already has 32³ with that order's note, so 323 didn't change (STR 2.07.01)."""
+    from ltlaw.currency import parse_amending_resolution, read_added_points
+    from ltlaw.parse import Article, Block, Note, Num, Ref
+    law = parse_amending_resolution("D1-195/2026-10-27", "1. Pakeičiu reglamentą:\n1.1. Papildau 323 punktu:\n„323. A.“", "2026-10-28")
+    arts = [Article(num=Num(0, n), title="", blocks=[]) for n in (32, 323)]
+    own = Article(num=Num(0, 32, 3), title="", blocks=[], notes=[Note(label="Papildyta punktu", refs=[Ref("D1-195/2026-10-27", "2026-10-27", None, None)])])
+    assert read_added_points(law, [*arts, own]).targets_article("32-3")
+    assert not read_added_points(law, [*arts, own]).targets_article("323")
+    own.notes = []
+    assert read_added_points(law, [*arts, own]).targets_article("323")  # another order's 32³: not decided
