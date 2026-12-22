@@ -1506,3 +1506,16 @@ or revert the merge.
   - the "checked" mark rests on the writer's whole record over all acts, not on each act's own: the bound is a
     statement about the writer. On 2026-12-22 that record is 589 claims with 8 errors, a bound of 97.6%, so no
     explanation carries the mark yet. All 589 claims were checked and the errors found were corrected.
+
+## D-084 (2026-12-22): Fresh data as soon as the source answers
+- **Why:** data.gov.lt has mostly not answered since 2026-12-20, apart from short windows. The nightly gave up after
+  11 minutes, and once its site was live every later run that day was skipped, so a window by day was never used. The
+  laws in force from 1 January are published in these weeks.
+- **Decided:** every 2 hours from 06:20 to 18:20 UTC the workflow's `plan` job looks at the live build. Only if that
+  build's own warnings say data.gov.lt didn't answer it, and two new queries are answered now, a build runs. It stops
+  by itself once a build has had its answers. What a build did fetch is kept in the state asset even if the source
+  stops again halfway, so windows add up.
+- **Limits:** at most 7 extra builds a day, free in the public repository. A daytime look never pings the heartbeat, so
+  it can't hide a night that failed. A build that failed is not repeated by day.
+- **With it:** our own bulk download of court rulings waits until the law data is fresh. Its first, faster run on
+  2026-12-20 came just before the outage; whether it played a part isn't known.

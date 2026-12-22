@@ -17,6 +17,8 @@ on:
     - cron: "10 22 * * *"
     - cron: "30 1 * * *"   # backup at 03:30 (winter) / 04:30 (summer): builds only if the first run didn't get today's site out
     - cron: "20 4 * * *"   # second backup, 06:20 / 07:20: on 12-21 the 22:10 run was never started and the backup came 2 h late
+    # by day, every 2 hours: only when the live build got no answer from data.gov.lt and it answers now (D-084)
+    - cron: "20 6-18/2 * * *"
   workflow_dispatch:
     inputs:
       accept:
@@ -43,14 +45,16 @@ jobs:
     # Is a build due tonight? (D-050: Actions minutes; a build is ~60 of the 2,000 free a month.) A build when
     # started by hand, when the live site is EVERY days old or its day can't be read, or when a label changes on a
     # day after the live build (upcoming.json). Otherwise nothing runs: pages say the day their labels were set, and
-    # app.js marks a page whose label ends before the next build. ~10 s, no checkout, no secrets but the heartbeat.
+    # app.js marks a page whose label ends before the next build. ~10 s, no checkout; secrets: the heartbeat, the relay.
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions: {}
     outputs:
       build: ${{ steps.plan.outputs.build }}
+      retry: ${{ steps.plan.outputs.retry }}
     env:
       TZ: Europe/Vilnius
+      DAYTIME: ${{ github.event.schedule == '20 6-18/2 * * *' }}
     steps:
       - id: plan
         env:
@@ -60,10 +64,28 @@ jobs:
           DEPLOY: ${{ vars.DEPLOY }}
           RETRY_STALE: ${{ vars.RETRY_STALE || '' }}
           EVERY: ${{ vars.EVERY || '3' }}   # days: a build at least every third day (D-062; 1 in the public repository, free minutes), so app.js's "labels set N days ago" box (> 3) stays off
+          RELAY_KEY: ${{ secrets.RELAY_KEY }}
+          RELAY_URL: ${{ secrets.RELAY_URL }}
         run: |
           today=$(date +%F)
           out() { echo "build=$1" >> "$GITHUB_OUTPUT"; echo "plan: build=$1 ($2)"; }
           if [ "$EVENT" != schedule ] && [ "$SCHEDULED_INPUT" != true ]; then out true "started by hand"; exit 0; fi
+          if [ "$DAYTIME" = true ]; then
+            # data retry (D-084): the live build's warnings say data.gov.lt didn't answer it, and two new queries are
+            # answered now (a new filter each: a repeated query gets nginx's old copy even while the service is down)
+            missed=$(curl -fsS -m 30 --retry 2 "$SITE_URL/status.json" \
+                     | jq -r '[.warnings[]? | select(startswith("data.gov.lt not answering ("))] | length' 2>/dev/null || true)
+            if [ "${missed:-0}" = 0 ]; then out false "daytime: the live build had its data"; exit 0; fi
+            K=$(printf %s "$RELAY_KEY" | tr -d '[:space:]'); url=$(printf %s "$RELAY_URL" | tr -d '[:space:]')
+            [ -n "$url" ] || { out false "daytime: no relay to ask through"; exit 0; }
+            for m in Dokumentas Suvestine; do
+              code=$(curl -s -o /dev/null -m 30 -w "%{http_code}" -H "x-relay-key: $K" \
+                "$url/datasets/gov/lrsk/teises_aktai/$m?select(dokumento_id)&limit(1)&_id!=%22$(cat /proc/sys/kernel/random/uuid)%22" || true)
+              if [ "$code" != 200 ]; then out false "daytime: data.gov.lt still not answering ($m: $code)"; exit 0; fi
+            done
+            echo "retry=true" >> "$GITHUB_OUTPUT"
+            out true "daytime: the live build had no answer from data.gov.lt, it answers now"; exit 0
+          fi
           if [ "$DEPLOY" != true ]; then out true "deploys off: the build's own skip decides"; exit 0; fi
           live=$(curl -fsS -m 30 --retry 2 "$SITE_URL/status.json" | jq -r '.day // empty' 2>/dev/null || true)
           case "$live" in
@@ -89,7 +111,7 @@ jobs:
           esac
 
       - name: Heartbeat on a night without a build (the schedule ran and the site is current enough)
-        if: ${{ steps.plan.outputs.build == 'false' }}
+        if: ${{ steps.plan.outputs.build == 'false' && env.DAYTIME != 'true' }}  # a daytime look says nothing about the night
         env:
           URL: ${{ secrets.HEALTHCHECK_URL }}
         run: |
@@ -170,6 +192,7 @@ jobs:
           ACCEPT: ${{ github.event.inputs.accept || '' }}
           DEPLOY: ${{ vars.DEPLOY }}
           SCHEDULED_INPUT: ${{ github.event.inputs.scheduled || '' }}
+          RETRY: ${{ needs.plan.outputs.retry }}  # today's site is live but without fresh data: build again
           SITE_ON_WORKER: ${{ vars.SITE_ON_WORKER }}  # the file limit: 100,000 on the Worker, 20,000 on Pages
           BUILD_WORKERS: ${{ vars.BUILD_WORKERS || '' }}  # render processes; unset: 2. The public runners have 4 CPUs and 16 GB (~2 GB a process)
         run: |
@@ -177,7 +200,7 @@ jobs:
           # a scheduled run skips when today's build exists AND (with deploys on) the live site shows today:
           # if the midnight deploy failed, the backup run builds and deploys again
           SKIP=""
-          if [ "$GITHUB_EVENT_NAME" = schedule ] || [ "$SCHEDULED_INPUT" = true ]; then
+          if [ "$RETRY" != true ] && { [ "$GITHUB_EVENT_NAME" = schedule ] || [ "$SCHEDULED_INPUT" = true ]; }; then
             if [ "$DEPLOY" != true ] || [ "$(curl -s -m 30 "$SITE_URL/status.json" | jq -r .day 2>/dev/null)" = "$(date +%F)" ]; then
               SKIP=--skip-if-done
             fi
