@@ -1,0 +1,88 @@
+{
+ "method": {
+  "writer": "Claude Opus (general-purpose agent), given only the article's text and its defined terms",
+  "auditor": "Claude Opus, independent agent: atomic claims checked against the official text",
+  "rules": "every sentence ends with its basis; qualifiers kept; no advice; no outside knowledge"
+ },
+ "batches": {
+  "q-2026-12-22c": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Opus",
+   "audit": {
+    "claims": 18,
+    "errors": 2,
+    "wrong": 0,
+    "misleading": 0,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 276,
+     "errors": 1,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its finding was corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
+  }
+ },
+ "articles": {
+  "34": {
+   "summary": "Statinio projekto ekspertizė privaloma ypatingojo statinio, statinio iš Vyriausybės ar jos įgaliotos institucijos patvirtinto statinių, kurie turi būti pritaikomi asmenų su negalia individualiesiems pagalbos poreikiams, sąrašo, statinio, kurio projektavimas ir (ar) statyba finansuojami 1 dalyje nurodytomis lėšomis (valstybės biudžeto, įskaitant Europos Sąjungos struktūrinių fondų ir kitos tarptautinės finansinės paramos lėšas, valstybės vardu pasiskolintomis, valstybės garantuotų paskolų, valstybės pinigų fondų ar savivaldybių biudžetų), taip pat ypatingojo ir neypatingojo daugiabučio namo, viešojo pastato, kai atliekant remontą įrengiamos, pertvarkomos, išmontuojamos pastato dujų, šildymo, apsirūpinimo karštu vandeniu ar elektros bendrosios inžinerinės sistemos, projektams (1 d.). Ji atliekama, be kita ko, dėl naujų statinių statybos, statinių rekonstravimo, kapitalinio remonto ir atnaujinimo (modernizavimo) projektų; 1 dalyje nustatyta ir išimtis dėl kai kurių nesudėtingųjų statinių krašto apsaugos tikslams skirtose teritorijose, o kitus privalomus atvejus nustato 1 dalyje nurodyti ministrai (1–2 d.). Kitais, negu nurodyti 1–4 dalyse, atvejais projekto ekspertizė ir statinio ekspertizė neprivalomos, tačiau gali būti atliekamos statytojo (užsakovo) ar statinio naudotojo iniciatyva (5 d.). Kai įvyko statinio avarija ar nustatyta jos grėsmė, gautas statytojo (užsakovo) ar statinio naudotojo skundas arba yra kitas 4 dalyje nurodytas pagrindas, statybos valstybinę priežiūrą arba statinių naudojimo priežiūrą atliekantys pareigūnai surašo statytojui (užsakovui) ar naudotojui privalomąjį nurodymą per nustatytą terminą, ne ilgesnį kaip vienas mėnuo, užsakyti statinio ekspertizę, tai yra jo techninės būklės įvertinimą (4–4¹ d.). Ekspertizė turi būti atlikta per nurodyme nustatytą terminą – ne trumpesnį kaip 10 darbo dienų ir ne ilgesnį kaip trys mėnesiai nuo jos užsakymo dienos, o gavus rašytinį motyvuotą prašymą, kad per tris mėnesius nuo užsakymo dienos jos atlikti neįmanoma, šis terminas gali būti pratęstas ne ilgiau kaip dviem mėnesiams (4¹ d.). Per nurodyme nustatytą terminą ekspertizės neužsakius, ją nedelsdamas, bet ne vėliau kaip per 5 darbo dienas, užsako priežiūrą atliekantis subjektas, už ją moka statytojas (užsakovas) ar statinio naudotojas, o nurodymo neįvykdžiusiam taikoma administracinė atsakomybė; tačiau 7 dalyje nustatyta, kad ekspertizės išlaidas apmoka statytojas (užsakovas) arba statinio naudotojas, išskyrus atvejus, kai ekspertizė atliekama statybos valstybinę priežiūrą atliekančio viešojo administravimo subjekto užsakymu (4¹, 7 d.).",
+   "fingerprint": "913fff1b72a8",
+   "batch": "q-2026-12-22c",
+   "text": [
+    [
+     "d1",
+     "1. Ypatingojo statinio, statinio, vadovaujantis šio įstatymo 6 straipsnio 3 dalimi, nurodyto Vyriausybės ar jos įgaliotos institucijos patvirtintame statinių, kurie turi būti pritaikomi asmenų su negalia individualiesiems pagalbos poreikiams, sąraše, ir statinio, kurio projektavimas ir (ar) statyba finansuojami Lietuvos Respublikos (įskaitant Europos Sąjungos struktūrinių fondų ir kitos tarptautinės finansinės paramos lėšas) biudžeto lėšomis, valstybės vardu pasiskolintomis arba valstybės garantuotų paskolų lėšomis, valstybės pinigų fondų lėšomis, savivaldybių biudžetų lėšomis, ypatingojo ir neypatingojo daugiabučio namo, viešojo pastato, kai atliekant remontą įrengiamos, pertvarkomos, išmontuojamos pastato dujų, šildymo, apsirūpinimo karštu vandeniu ar elektros bendrosios inžinerinės sistemos, projektų ekspertizė privaloma. Kultūros paveldo statinių tvarkomųjų statybos darbų projektų ekspertizės atlikimo privalomus atvejus nustato kultūros ministras, suderinęs su aplinkos ministru. Kitus statinio projekto ar atskirų statinio projekto dalių ekspertizės privalomus atvejus nustato aplinkos ministras. Statinio projekto ekspertizė neprivaloma krašto apsaugos tikslams skirtose teritorijose projektuojant nesudėtingąjį statinį, kurio projektavimas ir statyba finansuojami Lietuvos Respublikos (įskaitant Europos Sąjungos struktūrinių fondų ir kitos tarptautinės finansinės paramos lėšas) biudžeto lėšomis, valstybės vardu pasiskolintomis lėšomis arba valstybės garantuotų paskolų lėšomis, valstybės pinigų fondų lėšomis, savivaldybių biudžetų lėšomis."
+    ],
+    [
+     "d2",
+     "2. Šio straipsnio 1 dalyje nurodytų statinių projektų ekspertizė atliekama dėl naujų statinių statybos, statinių rekonstravimo, kapitalinio remonto, atnaujinimo (modernizavimo) projektų, statinių projektų, kuriuose numatyta nesudėtingąjį ar neypatingąjį statinį pertvarkyti į ypatingąjį statinį, ir statinių projektų, kuriuose numatyti kultūros paveldo statinio tvarkomieji paveldosaugos darbai, taip pat aplinkos ministro nustatytais atvejais, kai gavus statybą leidžiantį dokumentą keičiami šioje dalyje nurodytų projektų sprendiniai, kuriais įgyvendinami aplinkos prieinamumo reikalavimai."
+    ],
+    [
+     "d3",
+     "3. Statinio ekspertizę, išskyrus aplinkos ministro nustatytus atvejus, organizuoja statytojas (užsakovas)."
+    ],
+    [
+     "d4",
+     "4. Statinio ekspertizė atliekama viešojo administravimo subjektų, pagal kompetenciją atliekančių statybos valstybinę priežiūrą arba statinių naudojimo priežiūrą, iniciatyva, kai:"
+    ],
+    [
+     "d4-p1",
+     "1) įvyko statinio avarija ar yra nustatyta jos grėsmė, pastebėta statinio deformacijų;"
+    ],
+    [
+     "d4-p2",
+     "2) gautas statytojo (užsakovo) ar statinio naudotojo skundas arba yra prielaidų, kad statinys neatitinka esminių statinių reikalavimų, nustatytų Reglamente (ES) 2024/3110."
+    ],
+    [
+     "d4-1",
+     "4¹. Šio straipsnio 4 dalyje nurodytais atvejais pagal kompetenciją statybos valstybinę priežiūrą arba statinių naudojimo priežiūrą atliekančio viešojo administravimo subjekto pareigūnai surašo statytojui (užsakovui) ar statinio naudotojui privalomąjį nurodymą per nustatytą terminą, kuris negali būti ilgesnis kaip vienas mėnuo, užsakyti atlikti statinio ekspertizę. Šiuo atveju statinio ekspertizė turi būti atlikta per privalomajame nurodyme nustatytą terminą, kuris negali būti trumpesnis kaip 10 darbo dienų ir ilgesnis kaip trys mėnesiai nuo statinio ekspertizės užsakymo dienos. Šį terminą valstybinę priežiūrą arba statinių naudojimo priežiūrą atliekantis viešojo administravimo subjektas, gavęs statytojo (užsakovo) ar statinio naudotojo rašytinį motyvuotą prašymą, kad statinio ekspertizės neįmanoma atlikti per tris mėnesius nuo jos užsakymo dienos, gali pratęsti, bet ne ilgiau kaip dviem mėnesiams. Statytojui (užsakovui) ar statinio naudotojui, neįvykdžiusiam privalomojo nurodymo, taikoma administracinė atsakomybė už statybos valstybinę priežiūrą arba statinių naudojimo priežiūrą atliekančių pareigūnų nurodymų nevykdymą. Statytojui (užsakovui) ar statinio naudotojui per privalomajame nurodyme nustatytą terminą neužsakius statinio ekspertizės, ją nedelsdamas, bet ne vėliau kaip per 5 darbo dienas užsako pagal kompetenciją statybos valstybinę priežiūrą arba statinių naudojimo priežiūrą atliekantis viešojo administravimo subjektas. Už statinio ekspertizės atlikimą moka statytojas (užsakovas) ar statinio naudotojas."
+    ],
+    [
+     "d5",
+     "5. Kitais, negu nurodyti šio straipsnio 1, 2, 3 ir 4 dalyse, atvejais statinio projekto ekspertizė ir statinio ekspertizė neprivalomos, tačiau šios ekspertizės gali būti atliekamos statytojo (užsakovo) ar statinio naudotojo iniciatyva."
+    ],
+    [
+     "d6",
+     "6. Statinio projekto ekspertizės, statinio ekspertizės rūšis ir atlikimo tvarką nustato aplinkos ministras, o kultūros paveldo statinio tvarkomųjų statybos darbų projekto ekspertizės tvarką – kultūros ministras kartu su aplinkos ministru."
+    ],
+    [
+     "d7",
+     "7. Statinio projekto ar statinio ekspertizės išlaidas apmoka statytojas (užsakovas) arba statinio naudotojas, išskyrus atvejus, kai statinio projekto ar statinio ekspertizės atliekamos viešojo administravimo subjekto, atliekančio statybos valstybinę priežiūrą, užsakymu."
+    ],
+    [
+     "d8",
+     "8. Statinio projekto (jo dalies) ir statinio (jo dalies) ekspertizės aktai registruojami Lietuvos Respublikos statybos leidimų ir statybos valstybinės priežiūros informacinėje sistemoje „Infostatyba“ Vyriausybės įgaliotos institucijos nustatyta tvarka."
+    ],
+    [
+     "d9",
+     "9. Užregistravus statinio projekto (jo dalies) ir statinio (jo dalies) ekspertizės aktus, Lietuvos Respublikos statybos leidimų ir statybos valstybinės priežiūros informacinėje sistemoje „Infostatyba“ paskelbiami Vyriausybės įgaliotos institucijos nustatyti duomenys ir (ar) dokumentai. Draudžiama skelbti vardą ir pavardę statytojo (užsakovo), kuris yra fizinis asmuo, ir kitų fizinių asmenų, išskyrus statinio projekto vadovą, statinio projekto dalių vadovus, statinio architektus, statinio projekto rengėjus, statinio projekto dalių rengėjus, statinio projekto ekspertizės vadovą, statinio projekto dalių ekspertizės vadovus, asmenis, dalyvaujančius išduodant specialiuosius reikalavimus, prisijungimo prie inžinerinių tinklų ar susisiekimo komunikacijų sąlygas, tikrinant statinio projektą. Draudžiama skelbti fizinių asmenų asmens kodą, gimimo datą, gyvenamąją vietą. Už duomenų pateikimą be draudžiamų skelbti asmens duomenų atsako asmenys, teikiantys duomenis (dokumentus) Lietuvos Respublikos statybos leidimų ir statybos valstybinės priežiūros informacinei sistemai „Infostatyba“."
+    ]
+   ]
+  }
+ }
+}

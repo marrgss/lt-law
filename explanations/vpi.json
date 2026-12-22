@@ -1,0 +1,215 @@
+{
+ "method": {
+  "writer": "Claude Opus (general-purpose agent), given only the article's text and its defined terms",
+  "auditor": "Claude Opus, independent agent: atomic claims checked against the official text",
+  "rules": "every sentence ends with its basis; qualifiers kept; no advice; no outside knowledge"
+ },
+ "batches": {
+  "q-2026-12-22c": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Opus",
+   "audit": {
+    "claims": 41,
+    "errors": 1,
+    "wrong": 0,
+    "misleading": 0,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 276,
+     "errors": 1,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its finding was corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
+  }
+ },
+ "articles": {
+  "55": {
+   "summary": "Perkančioji organizacija ekonomiškai naudingiausią pasiūlymą išrenka pagal kainos ar sąnaudų ir kokybės santykį, pagal gyvavimo ciklo sąnaudų metodu apskaičiuotas sąnaudas arba pagal kainą (1 d.). Pirkimų, kuriuose renkamasi tik pagal kainą, vertė kiekvienais kalendoriniais metais negali viršyti 50 procentų bendros organizacijos pirkimų vertės, neįskaičiuojant mažos vertės pirkimų ir pagal 72 straipsnio 3 dalį atliktų pirkimų vertės (2 d.). Pirkimo dokumentuose nurodomas kiekvieno kriterijaus lyginamasis svoris, išskyrus atvejus, kai vertinama tik pagal kainą, o kai svorio dėl objektyvių priežasčių nustatyti neįmanoma, – kriterijų svarbos eiliškumas mažėjimo tvarka (6 d.). Norėdama priimti sprendimą dėl laimėjusio pasiūlymo, organizacija nedelsdama įvertina pasiūlymus ir nustato jų eilę ekonominio naudingumo mažėjimo tvarka (išskyrus atvejus, kai pasiūlymą pateikti kviečiamas, jį pateikia arba po vertinimo lieka tik vienas tiekėjas) (8 d.). Kai naudingumas vienodas, pirmesnis įrašomas anksčiausiai pasiūlymą pateikęs tiekėjas arba, kai taikoma 22 straipsnio 2 dalis, eilė sudaroma pagal pirkimo dokumentuose nustatytas pirmumo sąlygas (8 d.). Straipsnyje yra ir kitų taisyklių, tarp jų dėl fiksuotos kainos ar sąnaudų, reikalavimų vertinimo kriterijams, kiekybiškai nevertinamų techninių charakteristikų ir socialinio kriterijaus, susijusio su darbuotojų darbo užmokesčiu (3–5, 7, 12 d.).",
+   "fingerprint": "07b6beb040ef",
+   "batch": "q-2026-12-22c",
+   "text": [
+    [
+     "d1",
+     "1. Perkančioji organizacija ekonomiškai naudingiausią pasiūlymą išrenka pagal:"
+    ],
+    [
+     "d1-p1",
+     "1) kainos ar sąnaudų ir kokybės santykį. Vertinant atsižvelgiama į kainą arba sąnaudas ir kriterijus, susijusius su pirkimo objektu, įskaitant kokybinius, aplinkosaugos ir (arba) socialinius kriterijus, pavyzdžiui:"
+    ],
+    [
+     "",
+     "a) techninius pranašumus, estetines ir funkcines charakteristikas, prieinamumą, tinkamumą visiems vartotojams, socialines, aplinkosaugines ir inovatyvias charakteristikas bei sąžiningos prekybos sąlygas;"
+    ],
+    [
+     "",
+     "b) pirkimo sutarčiai įvykdyti paskirtų darbuotojų organizavimą, kvalifikaciją ir patirtį, kai tai daro reikšmingą įtaką pirkimo sutarties įvykdymo kokybei;"
+    ],
+    [
+     "",
+     "c) garantinę priežiūrą ir techninę pagalbą, pristatymo sąlygas (pavyzdžiui, pristatymo datą, procesą, trukmę arba įvykdymo laikotarpį);"
+    ],
+    [
+     "d1-p2",
+     "2) sąnaudas, kurios apskaičiuojamos pagal gyvavimo ciklo sąnaudų metodą, aprašytą šio įstatymo 56 straipsnyje;"
+    ],
+    [
+     "d1-p3",
+     "3) kainą."
+    ],
+    [
+     "d2",
+     "2. Pirkimų, kuriuos atliekant ekonomiškai naudingiausias pasiūlymas išrenkamas tik pagal kainą, vertė kiekvienais kalendoriniais metais negali sudaryti daugiau kaip 50 procentų bendros perkančiosios organizacijos pirkimų vertės, į kurią neįskaičiuojama mažos vertės pirkimų ir pagal šio įstatymo 72 straipsnio 3 dalį atliktų pirkimų vertė."
+    ],
+    [
+     "d3",
+     "3. Pasiūlymus vertindama pagal kainos ar sąnaudų ir kokybės santykį, perkančioji organizacija pirkimo dokumentuose gali iš anksto nustatyti fiksuotą kainą arba sąnaudas. Tokiu atveju tiekėjai konkuruoja ir ekonomiškai naudingiausias pasiūlymas išrenkamas tik kokybės kriterijų pagrindu."
+    ],
+    [
+     "d4",
+     "4. Laikoma, kad pasiūlymų vertinimo kriterijai yra susiję su pirkimo objektu, jeigu jie susiję su perkamais darbais, prekėmis ar paslaugomis bet kokiu atžvilgiu ir bet kuriame jų gyvavimo ciklo etape, įskaitant konkretaus gamybos, tiekimo, teikimo, atlikimo ar prekybos proceso arba kito gyvavimo ciklo etapo proceso veiksnius, net jeigu šie veiksniai neapima jų fizinių ypatybių."
+    ],
+    [
+     "d5",
+     "5. Pasirinkti pasiūlymų vertinimo kriterijai neturi perkančiajai organizacijai suteikti neribotos pasirinkimo laisvės ir turi užtikrinti veiksmingą tiekėjų konkurenciją. Pasiūlymų vertinimo kriterijai turi būti suformuluoti taip, kad tiekėjų pasiūlymuose pateiktos informacijos atitiktį nustatytiems pasiūlymų vertinimo kriterijams būtų galima patikrinti. Kilus abejonių, perkančioji organizacija turi patikrinti tiekėjo pateiktos informacijos tikslumą ir įrodymus."
+    ],
+    [
+     "d6",
+     "6. Perkančioji organizacija nurodo pirkimo dokumentuose ekonomiškai naudingiausiam pasiūlymui nustatyti pasirinkto kiekvieno kriterijaus lyginamąjį svorį, išskyrus atvejus, kai ekonomiškai naudingiausias pasiūlymas nustatomas tik pagal kainą. Kriterijų lyginamasis svoris išreiškiamas konkrečiu dydžiu arba nustatant intervalą, į kurį patenka kiekviena kriterijui priskiriama reikšmė. Kai dėl objektyvių priežasčių neįmanoma nustatyti kriterijų lyginamojo svorio, perkančioji organizacija turi nurodyti pirkimo dokumentuose taikomų kriterijų svarbos eiliškumą mažėjimo tvarka."
+    ],
+    [
+     "d7",
+     "7. Jeigu perkančioji organizacija pasiūlymus vertina pagal kainos ar sąnaudų ir kokybės santykį ir jos pasirinktos vertinti pasiūlymo techninės charakteristikos nėra kiekybiškai vertinamos, ji privalo iš pradžių patikrinti ir įvertinti tik pasiūlymų techninius duomenis ir paskui, dalyviams pranešusi apie šio patikrinimo ir įvertinimo rezultatus, atsižvelgdama į pasiūlymo kainą, atlikti bendrą pasiūlymo vertinimą."
+    ],
+    [
+     "d8",
+     "8. Perkančioji organizacija, norėdama priimti sprendimą dėl laimėjusio pasiūlymo, turi nedelsdama įvertinti pateiktus dalyvių pasiūlymus ir nustatyti pasiūlymų eilę (išskyrus atvejus, kai pasiūlymą pateikti kviečiamas arba pasiūlymą pateikia, arba įvertinus pasiūlymus liko tik vienas tiekėjas). Pasiūlymų eilė nustatoma ekonominio naudingumo mažėjimo tvarka. Kai kelių tiekėjų pasiūlymų ekonominis naudingumas yra vienodas, sudarant pasiūlymų eilę, pirmesnis į šią eilę įrašomas tiekėjas, kurio pasiūlymas pateiktas anksčiausiai, arba pagal pirkimo dokumentuose nustatytas pirmumo sąlygas, kai taikoma šio įstatymo 22 straipsnio 2 dalis."
+    ],
+    [
+     "d9",
+     "9. Neteko galios nuo 2023-01-01"
+    ],
+    [
+     "d10",
+     "10. Neteko galios nuo 2023-01-01"
+    ],
+    [
+     "d11",
+     "11. Neteko galios nuo 2022-01-01"
+    ],
+    [
+     "d12",
+     "12. Perkančioji organizacija gali nustatyti socialinį pasiūlymų vertinimo kriterijų ir įvertinti, kiek tiekėjo ir subtiekėjo, jeigu jis pasitelkiamas, darbuotojams mokamo darbo užmokesčio mediana per paskutinius 12 mėnesių (arba nuo įregistravimo dienos, jeigu veikla vykdoma trumpiau kaip 12 mėnesių) viršija jo ir subtiekėjo, kurio pajėgumais remiamasi, kilmės šalyje nustatytos atitinkamos ūkio šakos 0,8 vidutinės mėnesinės algos ar vidutinio valandinio atlygio. Jeigu tiekėjas ar subtiekėjas, kurio pajėgumais remiamasi, vykdo ekonomines veiklas, kurios nėra susijusios su konkrečiu viešuoju pirkimu, į darbuotojų sąrašą darbo užmokesčiui įvertinti tiekėjas negali įtraukti tų darbuotojų, kurie pagal ekonominės veiklos rūšies sekciją nėra susiję su konkrečiu viešuoju pirkimu."
+    ]
+   ]
+  },
+  "86": {
+   "summary": "Laimėjęs dalyvis sudaryti pirkimo ar preliminariosios sutarties kviečiamas raštu, nurodant laiką, iki kada jis turi ją sudaryti; išimtis – žodžiu sudaromos pirkimo sutartys, kurios galimos tik tada, kai supaprastinto pirkimo sutarties vertė neviršija 15 000 Eur be PVM (1, 7 d.). Jeigu tiekėjas atsisako sudaryti sutartį arba pagal 2 dalį laikoma, kad atsisakė (pavyzdžiui, nepasirašo jos iki nurodyto laiko), iki nurodyto termino nepateikia pirkimo dokumentuose nustatyto sutarties įvykdymo užtikrinimą patvirtinančio dokumento arba neįvykdo kitų pirkimo sutartyje nustatytų jos įsigaliojimo sąlygų, sutartis siūloma kitam pagal pasiūlymų eilę tiekėjui, jeigu tenkinamos šio įstatymo 45 straipsnio 1 dalies sąlygos (2 d.). Sudarant sutartį negali būti keičiama laimėjusio pasiūlymo kaina, sąnaudos ar kitos sąlygos (derybų ar dialogo atveju – galutinai suderėtos) ir pirkimo dokumentuose nustatytos pirkimo sąlygos; jeigu PVM į valstybės biudžetą turi sumokėti pati perkančioji organizacija, į pasiūlymo kainą ar sąnaudas įskaitytas PVM išskaičiuojamas (3 d.). Sutartis sudaroma nedelsiant, bet ne anksčiau, negu pasibaigė atidėjimo terminas (nuo kada jis skaičiuojamas, šioje dalyje nenurodyta): ne trumpesnis kaip 10 dienų, supaprastintų pirkimų atveju – ne trumpesnis kaip 5 darbo dienos, o jeigu pranešimas apie sprendimą nustatyti laimėjusį pasiūlymą nebuvo siunčiamas elektroninėmis priemonėmis, – ne trumpesnis kaip 15 dienų; šis terminas gali būti netaikomas 8 dalies 1–4 punktuose nustatytais atvejais (8 d.). Pirkimo sutartyje nustatomas prekių tiekimo, paslaugų teikimo ar darbų atlikimo laikotarpis negali būti ilgesnis kaip 3 metai nuo sutarties įsigaliojimo, o preliminarioji sutartis – ilgesnė kaip 4 metų, išskyrus pagrįstus atvejus, kaip nustatyta 5 ir 6 dalyse (5–6 d.). Raštu pateiktą laimėjusį pasiūlymą, raštu sudarytą pirkimo sutartį, preliminariąją sutartį ir šių sutarčių pakeitimus perkančioji organizacija turi paskelbti Centrinėje viešųjų pirkimų informacinėje sistemoje ne vėliau kaip per 15 dienų nuo sutarties sudarymo ar pakeitimo dienos, bet ne vėliau kaip iki pirmojo mokėjimo pagal ją pradžios, išskyrus 9 dalyje nustatytas išimtis (9 d.).",
+   "fingerprint": "98372a3c3751",
+   "batch": "q-2026-12-22c",
+   "text": [
+    [
+     "d1",
+     "1. Dalyvis, kurio pasiūlymas nustatytas laimėjęs, sudaryti pirkimo sutarties ar preliminariosios sutarties kviečiamas raštu (išskyrus šio įstatymo nustatytus atvejus, kai pirkimo sutartis sudaroma žodžiu) ir jam nurodomas laikas, iki kada jis turi sudaryti pirkimo sutartį ar preliminariąją sutartį."
+    ],
+    [
+     "d2",
+     "2. Jeigu tiekėjas, kuriam buvo pasiūlyta sudaryti pirkimo sutartį ar preliminariąją sutartį, raštu atsisako ją sudaryti arba iki perkančiosios organizacijos nurodyto laiko nepasirašo pirkimo sutarties ar preliminariosios sutarties, arba atsisako sudaryti pirkimo sutartį ar preliminariąją sutartį šiame įstatyme ir pirkimo dokumentuose nustatytomis sąlygomis arba tiekėjų grupė neįsteigia juridinio asmens, kaip nustatyta šio straipsnio 4 dalyje, laikoma, kad jis (jie) atsisakė sudaryti pirkimo sutartį ar preliminariąją sutartį. Tokiu atveju arba jeigu tiekėjas iki perkančiosios organizacijos nurodyto termino nepateikia pirkimo dokumentuose nustatyto pirkimo sutarties įvykdymo užtikrinimą patvirtinančio dokumento arba neįvykdo kitų pirkimo sutartyje nustatytų jos įsigaliojimo sąlygų, perkančioji organizacija siūlo sudaryti pirkimo sutartį ar preliminariąją sutartį tiekėjui, kurio pasiūlymas pagal nustatytą pasiūlymų eilę yra pirmas po tiekėjo, atsisakiusio sudaryti pirkimo sutartį ar preliminariąją sutartį, nepateikusio pirkimo sutarties įvykdymo užtikrinimo ar neįvykdžiusio kitų pirkimo sutarties įsigaliojimo sąlygų, jeigu tenkinamos šio įstatymo 45 straipsnio 1 dalyje išdėstytos sąlygos."
+    ],
+    [
+     "d3",
+     "3. Sudarant pirkimo sutartį ar preliminariąją sutartį, joje negali būti keičiama laimėjusio tiekėjo pasiūlymo kaina, sąnaudos ar kitos sąlygos, derybų ar dialogo atveju – galutinai suderėta kaina, sąnaudos ar kitos sąlygos ir pirkimo dokumentuose nustatytos pirkimo sąlygos. Tuo atveju, kai mokesčius reguliuojančių įstatymų ir jų įgyvendinamųjų teisės aktų nustatyta tvarka perkančioji organizacija pati turi sumokėti pridėtinės vertės mokestį į valstybės biudžetą už įsigytą pirkimo objektą, į pasiūlymo kainą ar sąnaudas įskaitytas šis mokestis sudarant pirkimo sutartį ar preliminariąją sutartį išskaičiuojamas."
+    ],
+    [
+     "d4",
+     "4. Jeigu perkančioji organizacija reikalauja, kad tiekėjų grupė, kurios pasiūlymas nustatytas laimėjęs, įsteigtų juridinį asmenį, ji pirkimo sutartį ar preliminariąją sutartį sudaro su šių ūkio subjektų įsteigtu juridiniu asmeniu. Juridinį asmenį įsteigę ūkio subjektai privalo laiduoti už jų įsteigto juridinio asmens prievoles, susijusias su pirkimo sutarties ar preliminariosios sutarties sąlygų įvykdymu."
+    ],
+    [
+     "d5",
+     "5. Sudaromoje pirkimo sutartyje turi būti nustatomas ne ilgesnis kaip 3 metų nuo sutarties įsigaliojimo prekių tiekimo, paslaugų teikimo, darbų atlikimo laikotarpis, išskyrus pagrįstus atvejus, kai atsižvelgiant į perkamo objekto ypatybes ir siekiant racionalaus lėšų panaudojimo būtina pailginti šį laikotarpį. Tokie atvejai gali apimti pirkimo sutartis dėl:"
+    ],
+    [
+     "d5-p1",
+     "1) elektros energijos ir šilumos, dujų, karšto ir šalto vandens, nuotekų ir atliekų tvarkymo paslaugų;"
+    ],
+    [
+     "d5-p2",
+     "2) bankų ir kitų finansinių institucijų teikiamų finansinių paslaugų;"
+    ],
+    [
+     "d5-p3",
+     "3) prekių nuomos, finansinės nuomos (lizingo), pirkimo išsimokėtinai;"
+    ],
+    [
+     "d5-p4",
+     "4) aptarnavimo, remonto ar priežiūros paslaugų, kai įsigyjamo objekto pirkimo sutartis apima ir šias paslaugas;"
+    ],
+    [
+     "d5-p5",
+     "5) dokumentų saugojimo paslaugų;"
+    ],
+    [
+     "d5-p6",
+     "6) darbų ar statinio statybos techninės priežiūros paslaugų;"
+    ],
+    [
+     "d5-p7",
+     "7) statinio projekto vykdymo priežiūros paslaugų arba statinio projektavimo ir statinio projekto vykdymo priežiūros paslaugų, kai šios paslaugos perkamos kartu;"
+    ],
+    [
+     "d5-p8",
+     "8) investicijų projektų įgyvendinimo;"
+    ],
+    [
+     "d5-p9",
+     "9) finansinių priemonių ar fondų fondo, kaip šios sąvokos apibrėžiamos 2013 m. gruodžio 17 d. Europos Parlamento ir Tarybos reglamento (ES) Nr. 1303/2013, kuriuo nustatomos Europos regioninės plėtros fondui, Europos socialiniam fondui, Sanglaudos fondui, Europos žemės ūkio fondui kaimo plėtrai ir Europos jūros reikalų ir žuvininkystės fondui bendros nuostatos ir Europos regioninės plėtros fondui, Europos socialiniam fondui, Sanglaudos fondui ir Europos jūros reikalų ir žuvininkystės fondui taikytinos bendrosios nuostatos ir panaikinamas Tarybos reglamentas (EB) Nr. 1083/2006, 2 straipsnio 11 ir 27 punktuose, Europos žemės ūkio garantijų fondo, kuriam taikytinos nuostatos, nustatytos 2013 m. gruodžio 17 d. Europos Parlamento ir Tarybos reglamente (ES) Nr. 1306/2013 dėl bendros žemės ūkio politikos finansavimo, valdymo ir stebėsenos, kuriuo panaikinami Tarybos reglamentai (EEB) Nr. 352/78, (EB) Nr. 165/94, (EB) Nr. 2799/98, (EB) Nr. 814/2000, (EB) Nr. 1290/2005 ir (EB) Nr. 485/2008, finansų inžinerijos priemonių, įskaitant kartu teikiamas subsidijas, valdymo ir (arba) įgyvendinimo paslaugų;"
+    ],
+    [
+     "d5-p10",
+     "10) miško sodmenų išauginimo paslaugų;"
+    ],
+    [
+     "d5-p11",
+     "11) kitų prekių ir (ar) paslaugų, kai ilgesnis kaip 3 metų prekių tiekimo ir (ar) paslaugų teikimo laikotarpis ekonominiu ar socialiniu požiūriu yra naudingesnis ir perkančioji organizacija tai pagrindžia."
+    ],
+    [
+     "d6",
+     "6. Preliminarioji sutartis negali būti sudaryta ilgesniam kaip 4 metų laikotarpiui, išskyrus pagrįstus, su pirkimo objektu susijusius atvejus, kurie nurodomi skelbime apie pirkimą arba kvietime patvirtinti susidomėjimą. Pirkimo sutartis preliminariosios sutarties pagrindu gali būti sudaryta ne vėliau kaip iki preliminariosios sutarties galiojimo termino pabaigos, tačiau pati pirkimo sutartis gali galioti ir ilgiau."
+    ],
+    [
+     "d7",
+     "7. Pirkimo sutartis žodžiu gali būti sudaroma tik tada, kai supaprastinto pirkimo sutarties vertė neviršija 15 000 Eur (penkiolikos tūkstančių eurų) (be pridėtinės vertės mokesčio)."
+    ],
+    [
+     "d8",
+     "8. Pirkimo sutartis ar preliminarioji sutartis turi būti sudaroma nedelsiant, bet ne anksčiau, negu pasibaigė atidėjimo terminas, kuris negali būti trumpesnis kaip 10 dienų (supaprastintų pirkimų atveju – ne trumpesnis kaip 5 darbo dienos), o jeigu pranešimas apie sprendimą nustatyti laimėjusį pirkimo pasiūlymą nebuvo siunčiamas elektroninėmis priemonėmis, negali būti trumpesnis kaip 15 dienų. Atidėjimo terminas gali būti netaikomas, kai:"
+    ],
+    [
+     "d8-p1",
+     "1) vienintelis suinteresuotas dalyvis yra tas, su kuriuo sudaroma pirkimo sutartis ar preliminarioji sutartis, ir nėra suinteresuotų kandidatų;"
+    ],
+    [
+     "d8-p2",
+     "2) pirkimo sutartis sudaroma dinaminės pirkimo sistemos pagrindu arba preliminariosios sutarties pagrindu;"
+    ],
+    [
+     "d8-p3",
+     "3) pirkimo sutartis sudaroma žodžiu;"
+    ],
+    [
+     "d8-p4",
+     "4) pirkimas atliekamas šio įstatymo 72 straipsnio 3 dalyje nustatytais atvejais."
+    ],
+    [
+     "d9",
+     "9. Perkančioji organizacija raštu pateiktą laimėjusį pasiūlymą (išskyrus atvejus, kai pirkimo sutartis sudaroma žodžiu), raštu sudarytą pirkimo sutartį, preliminariąją sutartį ir šių sutarčių pakeitimus, išskyrus informaciją, kuriai taikomi šio įstatymo 20 straipsnio 5 dalyje nurodyti konfidencialios informacijos apsaugos reikalavimai arba kurios atskleidimas prieštarautų informacijos ir duomenų apsaugą reguliuojantiems teisės aktams arba visuomenės interesams, pažeistų teisėtus konkretaus tiekėjo komercinius interesus arba turėtų neigiamą poveikį tiekėjų konkurencijai, ne vėliau kaip per 15 dienų nuo pirkimo sutarties ar preliminariosios sutarties sudarymo ar jų pakeitimo dienos, bet ne vėliau kaip iki pirmojo mokėjimo pagal jį pradžios, Viešųjų pirkimų tarnybos nustatyta tvarka turi paskelbti Centrinėje viešųjų pirkimų informacinėje sistemoje. Šis reikalavimas netaikomas pirkimams, kurie atlikti neskelbiamų derybų būdu (mažos vertės pirkimų atveju – neskelbiant apie pirkimą) esant šio įstatymo 71 straipsnio 1 dalies 2 punkto b ir c papunkčiuose ir 6 dalies 5, 6, 7 punktuose nustatytoms sąlygoms, jeigu jų metu laimėjusiu dalyviu nustatomas fizinis asmuo, ir esant šio įstatymo 71 straipsnio 1 dalies 2 punkto a papunktyje nustatytai sąlygai, taip pat laimėjusio pasiūlymo, pirkimo sutarties ar preliminariosios sutarties dalims, kai nėra techninių galimybių tokiu būdu paskelbti informacijos. Tokiu atveju perkančioji organizacija turi sudaryti galimybę susipažinti su nepaskelbtomis laimėjusio pasiūlymo, pirkimo sutarties ar preliminariosios sutarties dalimis. Informacija apie žodžiu sudarytas pirkimų sutartis skelbiama Viešųjų pirkimų tarnybos nustatyta tvarka. Šioje dalyje nurodytas perkančiosios organizacijos pareigas atlieka centrinė perkančioji organizacija, jeigu dėl šių pareigų atlikimo yra sudarytas perkančiosios organizacijos ir centrinės perkančiosios organizacijos susitarimas."
+    ]
+   ]
+  }
+ }
+}

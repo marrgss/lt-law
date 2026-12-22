@@ -452,8 +452,8 @@ def main() -> None:
         log["steps"]["layout_check"] = (r.stdout.strip().splitlines() or ["?"])[-1]
         if r.returncode:
             fails = "; ".join([l[5:] for l in r.stdout.splitlines() if l.startswith("FAIL ")][:5])
-            # a warning until it has passed on a full nightly build (its pages were checked on test builds only)
-            warnings.append("page layout check failed: " + (fails[:400] or (r.stderr.strip() or r.stdout.strip())[-300:]))
+            # stops the build since 2026-12-22, after its first clean full build on GitHub (164,202 pages, 0 failures)
+            problems.append("page layout check failed: " + (fails[:400] or (r.stderr.strip() or r.stdout.strip())[-300:]))
         # the agents' API files must answer through the MCP Worker's own code (D-028): run its checks on this build
         if shutil.which("node"):
             r = subprocess.run(["node", "bin/check_mcp.mjs", str(a.out)], capture_output=True, text=True, timeout=300)

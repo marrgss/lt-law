@@ -49,6 +49,28 @@
     },
     "note": "every claim checked; the errors found were corrected before publication"
    }
+  },
+  "q-2026-12-22c": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Opus",
+   "audit": {
+    "claims": 22,
+    "errors": 0,
+    "wrong": 0,
+    "misleading": 0,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 276,
+     "errors": 1,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its finding was corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
   }
  },
  "articles": {
@@ -369,6 +391,181 @@
     [
      "d4",
      "4. Nuomotojas, gavęs nuomininko pranešimą apie sutarties nutraukimą, turi teisę patikrinti gyvenamosios patalpos būklę, iš anksto pranešęs nuomininkui apie tikrinimo datą ir laiką. Tokiu atveju nuomotojas taip pat turi teisę parodyti gyvenamąją patalpą būsimam nuomininkui, apie aprodymo datą ir laiką iš anksto pranešdamas nuomininkui. Išskyrus neatidėliotinus atvejus, nuomotojas neturi teisės tikrinti gyvenamosios patalpos ar jos rodyti būsimam nuomininkui nuo dvidešimt pirmos valandos iki devintos valandos."
+    ]
+   ]
+  },
+  "6.228-10": {
+   "summary": "Vartotojas gali per keturiolika dienų atsisakyti nuotolinės arba ne prekybos patalpose sudarytos sutarties, nenurodydamas priežasties ir nepatirdamas kitų išlaidų, negu nustatyta 6.228¹¹ straipsnyje, išskyrus atvejus, nustatytus 2 dalyje (1 d.). Ten išvardyta 13 išimčių, be kita ko, dėl pagal specialius vartotojo nurodymus gaminamų prekių, greitai gendančių ar trumpo galiojimo prekių, supakuotų prekių, kurios išpakuotos po pristatymo ir netinkamos grąžinti dėl sveikatos apsaugos ar higienos priežasčių, o nustatytomis sąlygomis – ir dėl visiškai suteiktų paslaugų, apgyvendinimo, prekių vežimo, automobilių nuomos, viešojo maitinimo ar laisvalaikio paslaugų ir pradėto teikti skaitmeninio turinio (2 d.). Keturiolikos dienų terminas skaičiuojamas nuo paslaugų ar energijos pirkimo–pardavimo sutarties sudarymo dienos, o perkant prekę – nuo dienos, kurią ją gauna vartotojas ar jo nurodytas asmuo, išskyrus vežėją; kai vieno užsakymo prekės pristatomos atskirai arba prekė – partijomis ar dalimis, svarbus paskutinės gavimas, o kai prekės reguliariai pristatomos per nustatytą laikotarpį, – pirmosios (3 d.). Jeigu verslininkas nepateikė informacijos apie teisę atsisakyti sutarties, jos galima atsisakyti per 12 mėnesių nuo 3 dalyje nustatyto termino pabaigos, o jeigu per tuos 12 mėnesių informaciją pateikia, terminas pasibaigia po keturiolikos dienų nuo dienos, kurią vartotojas ją gauna (4–5 d.). Apie atsisakymą vartotojas praneša tinkamai užpildyta pavyzdine forma arba aiškiu pareiškimu, ir jam tenka pareiga įrodyti, kad laikėsi šio straipsnio reikalavimų dėl sutarties atsisakymo (6, 8 d.). Nuotolinės sutarties, sudarytos naudojantis elektronine sąsaja, vartotojas gali atsisakyti ir naudodamasis joje pateikta sutarties atsisakymo funkcija, jeigu Europos Sąjungos teisės aktai ar kiti juos įgyvendinantys įstatymai nenustato kitaip (11, 16 d.).",
+   "fingerprint": "dcaf19cf765f",
+   "batch": "q-2026-12-22c",
+   "text": [
+    [
+     "d1",
+     "1. Vartotojas turi teisę, nenurodydamas priežasties ir nepatirdamas kitų, negu nustatyta šio kodekso 6.22811 straipsnyje, išlaidų, per keturiolika dienų atsisakyti nuotolinės sutarties ar ne prekybos patalpose sudarytos sutarties, išskyrus šio straipsnio 2 dalyje numatytas išimtis."
+    ],
+    [
+     "d2",
+     "2. Vartotojo teisė atsisakyti nuotolinės sutarties ir ne prekybos patalpose sudarytos sutarties netaikoma šioms sutartims:"
+    ],
+    [
+     "d2-p1",
+     "1) paslaugų sutartims, pagal kurias paslaugos vartotojui visiškai suteiktos ir kurios numato vartotojo pareigą sumokėti kainą, jeigu prieš pradedant teikti paslaugas buvo gautas vartotojo aiškus sutikimas ir pripažinimas, kad jis neteks teisės atsisakyti sutarties, kai verslininkas visiškai įvykdys sutartį;"
+    ],
+    [
+     "d2-p2",
+     "2) sutartims, pagal kurias parduodamų prekių ar teikiamų paslaugų kaina priklauso nuo finansų rinkos svyravimų šio straipsnio 1 dalyje nustatytu sutarties atsisakymo laikotarpiu;"
+    ],
+    [
+     "d2-p3",
+     "3) sutartims dėl pagal specialius vartotojo nurodymus gaminamų prekių, t. y. prekių, kurios nėra iš anksto pagamintos ir kurios gaminamos atsižvelgiant į vartotojo asmeninį pasirinkimą ar nurodymą, neatsižvelgiant į tai, ar prekės pradėtos gaminti, ar ne, arba dėl prekių, kurios yra aiškiai pritaikytos vartotojo asmeninėms reikmėms;"
+    ],
+    [
+     "d2-p4",
+     "4) sutartims dėl greitai gendančių prekių ar prekių, kurių galiojimo laikas yra trumpas;"
+    ],
+    [
+     "d2-p5",
+     "5) sutartims dėl supakuotų prekių, kurios buvo išpakuotos po pristatymo ir kurios yra netinkamos grąžinti dėl sveikatos apsaugos ar higienos priežasčių;"
+    ],
+    [
+     "d2-p6",
+     "6) sutartims dėl prekių, kurios po pristatymo dėl savo pobūdžio neatskiriamai susimaišo su kitais daiktais;"
+    ],
+    [
+     "d2-p7",
+     "7) sutartims dėl alkoholinių gėrimų, kurių kaina nustatyta sudarant pirkimo–pardavimo sutartį ir kurie pristatomi po trisdešimt dienų nuo sutarties sudarymo, o tikroji gėrimų vertė priklauso nuo rinkos svyravimų;"
+    ],
+    [
+     "d2-p8",
+     "8) sutartims, sudarytoms vartotojui pateikus verslininkui konkretų prašymą dėl šio atvykimo tam, kad būtų atlikti skubaus remonto ar priežiūros darbai. Jeigu šiuo atveju verslininkas suteikia daugiau papildomų paslaugų, negu vartotojas konkrečiai nurodė, arba parduoda daugiau papildomų prekių, negu būtina remonto ar priežiūros darbams atlikti, toms papildomoms paslaugoms ar prekėms taikoma teisė atsisakyti sutarties;"
+    ],
+    [
+     "d2-p9",
+     "9) sutartims dėl supakuotų vaizdo ar garso įrašų arba supakuotos programinės įrangos, kurie buvo išpakuoti po pristatymo;"
+    ],
+    [
+     "d2-p10",
+     "10) sutartims dėl laikraščių, periodinių leidinių ar žurnalų pristatymo, išskyrus sutartis dėl šių leidinių prenumeratos;"
+    ],
+    [
+     "d2-p11",
+     "11) sutartims, sudarytoms viešajame aukcione;"
+    ],
+    [
+     "d2-p12",
+     "12) sutartims dėl apgyvendinimo, prekių vežimo, automobilių nuomos, viešojo maitinimo ar laisvalaikio paslaugų, jeigu sutartyje nustatyta konkreti paslaugų teikimo data ar laikotarpis;"
+    ],
+    [
+     "d2-p13",
+     "13) sutartims dėl skaitmeninio turinio teikimo, kurios yra pradėtos vykdyti ir kuriose numatyta vartotojo pareiga sumokėti kainą, jeigu yra visos šios sąlygos:"
+    ],
+    [
+     "",
+     "a) vartotojas aiškiai iš anksto sutiko, kad sutartis būtų pradėta vykdyti, nors nėra suėjęs teisės atsisakyti sutarties įgyvendinimo terminas;"
+    ],
+    [
+     "",
+     "b) vartotojas pripažino, kad jis netenka teisės atsisakyti sutarties;"
+    ],
+    [
+     "",
+     "c) verslininkas pateikė patvirtinimą pagal šio kodekso 6.2288 straipsnio 6 dalį arba 6.2289 straipsnio 5 dalį."
+    ],
+    [
+     "d3",
+     "3. Šio straipsnio 1 dalyje nurodytas nuotolinės sutarties ir ne prekybos patalpose sudarytos sutarties atsisakymo terminas pasibaigia po keturiolikos dienų:"
+    ],
+    [
+     "d3-p1",
+     "1) kai sudaroma sutartis dėl paslaugų arba energijos pirkimo–pardavimo sutartis, – nuo sutarties sudarymo dienos;"
+    ],
+    [
+     "d3-p2",
+     "2) kai sudaroma pirkimo–pardavimo sutartis, – nuo tos dienos, kurią vartotojas ar vartotojo nurodytas asmuo, išskyrus vežėją, gauna užsakytą prekę arba:"
+    ],
+    [
+     "",
+     "a) jeigu vartotojas vienu užsakymu užsakė daugiau negu vieną prekę ir prekės pristatomos atskirai, – nuo tos dienos, kurią vartotojas ar vartotojo nurodytas asmuo, išskyrus vežėją, gauna paskutinę prekę;"
+    ],
+    [
+     "",
+     "b) jeigu prekė pristatoma skirtingomis partijomis arba dalimis, – nuo tos dienos, kurią vartotojas ar vartotojo nurodytas asmuo, išskyrus vežėją, gauna paskutinę partiją ar dalį;"
+    ],
+    [
+     "",
+     "c) jeigu sudaroma sutartis dėl reguliaraus prekių pristatymo per nustatytą laikotarpį, – nuo tos dienos, kurią vartotojas ar vartotojo nurodytas asmuo, išskyrus vežėją, gauna pirmąją prekę."
+    ],
+    [
+     "d4",
+     "4. Jeigu verslininkas nepateikė vartotojui informacijos apie teisę atsisakyti sutarties pagal šio kodekso 6.2287 straipsnio 1 dalies 7 punktą, vartotojas turi teisę atsisakyti sutarties per 12 mėnesių nuo šio straipsnio 3 dalyje nustatytos termino pabaigos."
+    ],
+    [
+     "d5",
+     "5. Jeigu verslininkas pateikia vartotojui šio kodekso 6.2287 straipsnio 1 dalies 7 punkte nurodytą informaciją per 12 mėnesių nuo šio straipsnio 3 dalyje nustatytos termino pabaigos, sutarties atsisakymo terminas pasibaigia po keturiolikos dienų nuo tos dienos, kurią vartotojas gauna tą informaciją."
+    ],
+    [
+     "d6",
+     "6. Vartotojas praneša verslininkui apie nuotolinės sutarties ar ne prekybos patalpose sudarytos sutarties atsisakymą:"
+    ],
+    [
+     "d6-p1",
+     "1) pateikdamas tinkamai užpildytą pavyzdinę sutarties atsisakymo formą. Šią formą tvirtina Lietuvos Respublikos Vyriausybė ar jos įgaliota institucija; arba"
+    ],
+    [
+     "d6-p2",
+     "2) pateikdamas aiškų pareiškimą, kuriame išdėstytas jo sprendimas atsisakyti sutarties."
+    ],
+    [
+     "d7",
+     "7. Verslininkas gali sudaryti sąlygas vartotojui interneto svetainėje elektroniniu būdu pateikti šio straipsnio 6 dalyje nurodytus dokumentus dėl nuotolinės sutarties ar ne prekybos patalpose sudarytos sutarties atsisakymo. Šiuo atveju verslininkas privalo nedelsdamas patvirtinti patvariojoje laikmenoje vartotojui, kad gavo jo sutarties atsisakymą."
+    ],
+    [
+     "d8",
+     "8. Pareiga įrodyti, kad laikėsi šio straipsnio reikalavimų dėl sutarties atsisakymo, tenka vartotojui."
+    ],
+    [
+     "d9",
+     "9. Jeigu sudaręs nuotolinę sutartį vartotojas nori, kad paslaugos būtų pradėtos teikti arba energija pradėta tiekti nepasibaigus šiame straipsnyje nustatytam nuotolinės sutarties atsisakymo terminui, ir vartotojui pagal sutartį atsiranda pareiga sumokėti kainą, verslininkas gali teikti paslaugas ar tiekti energiją tik gavęs aiškų vartotojo prašymą patvariojoje laikmenoje ir vartotojo pripažinimą, kad, verslininkui visiškai įvykdžius sutartį, vartotojas praranda teisę atsisakyti sutarties."
+    ],
+    [
+     "d10",
+     "10. Jeigu sudaręs sutartį ne prekybos patalpose vartotojas nori, kad paslaugos būtų pradėtos teikti arba energija pradėta tiekti nepasibaigus šiame straipsnyje nustatytam ne prekybos patalpose sudarytos sutarties atsisakymo terminui ir vartotojui pagal sutartį atsiranda pareiga sumokėti kainą, verslininkas gali teikti paslaugas ar tiekti energiją tik gavęs aiškų vartotojo prašymą patvariojoje laikmenoje ir vartotojo pripažinimą, kad, verslininkui visiškai įvykdžius sutartį, vartotojas praranda teisę atsisakyti sutarties."
+    ],
+    [
+     "d11",
+     "11. Kai nuotolinė sutartis sudaryta naudojantis elektronine sąsaja, vartotojas turi teisę atsisakyti šios sutarties, naudodamasis sutarties atsisakymo funkcija. Elektroninėje sąsajoje sutarties atsisakymo funkcija turi būti pažymėta žodžiais „atsisakyti sutarties čia“ arba pateikta kita panaši nedviprasmiška, lengvai įskaitoma formuluotė. Sutarties atsisakymo funkcija turi būti nuolat prieinama tol, kol vartotojas turi teisę atsisakyti sutarties. Ši funkcija turi būti aiškiai matoma elektroninėje sąsajoje ir lengvai prieinama vartotojui."
+    ],
+    [
+     "d12",
+     "12. Sutarties atsisakymo funkcija vartotojui turi būti suteikiama galimybė išsiųsti verslininkui naudojantis internetu parengtą vartotojo pareiškimą atsisakyti sutarties. Tokiame naudojantis internetu parengtame pareiškime vartotojui turi būti suteikiama galimybė lengvai pateikti ar patvirtinti šią informaciją:"
+    ],
+    [
+     "d12-p1",
+     "1) savo vardą ir pavardę;"
+    ],
+    [
+     "d12-p2",
+     "2) sutarties, kurios atsisakoma, identifikavimo duomenis;"
+    ],
+    [
+     "d12-p3",
+     "3) išsamius duomenis apie elektronines priemones, kuriomis jam turi būti siunčiamas sutarties atsisakymo gavimo patvirtinimas."
+    ],
+    [
+     "d13",
+     "13. Vartotojui pagal šio straipsnio 12 dalį naudojantis internetu parengus pareiškimą dėl sutarties atsisakymo, verslininkas turi suteikti vartotojui galimybę patvirtinti šį pareiškimą naudojantis patvirtinimo funkcija. Ši funkcija turi būti pažymėta lengvai įskaitomais žodžiais „patvirtinti sutarties atsisakymą“ arba panašia nedviprasmiška formuluote."
+    ],
+    [
+     "d14",
+     "14. Kai vartotojas pasinaudoja patvirtinimo funkcija, verslininkas turi nedelsdamas išsiųsti vartotojui patvariąja laikmena sutarties atsisakymo gavimo patvirtinimą, kuriame pateikiamas sutarties atsisakymo turinys ir jo pateikimo data bei laikas."
+    ],
+    [
+     "d15",
+     "15. Vartotojas turi teisę įgyvendinti savo teisę atsisakyti sutarties, pateikdamas šio straipsnio 12 dalyje nurodytą naudojantis internetu parengtą pareiškimą iki sutarties atsisakymo termino pabaigos."
+    ],
+    [
+     "d16",
+     "16. Jeigu Europos Sąjungos teisės aktuose ar kituose Europos Sąjungos teisės aktų įgyvendinamuosiuose įstatymuose nustatytos kitokios, negu nustatyta šio straipsnio 11–15 dalyse, sutarties atsisakymo taisyklės, šis kodeksas taikomas tiek, kiek nurodyti kiti įstatymai ar Europos Sąjungos teisės aktai nenustato kitaip."
     ]
    ]
   }

@@ -1,0 +1,152 @@
+{
+ "method": {
+  "writer": "Claude Opus (general-purpose agent), given only the article's text and its defined terms",
+  "auditor": "Claude Opus, independent agent: atomic claims checked against the official text",
+  "rules": "every sentence ends with its basis; qualifiers kept; no advice; no outside knowledge"
+ },
+ "batches": {
+  "q-2026-12-22c": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Opus",
+   "audit": {
+    "claims": 8,
+    "errors": 0,
+    "wrong": 0,
+    "misleading": 0,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 276,
+     "errors": 1,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its finding was corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
+  }
+ },
+ "articles": {
+  "13": {
+   "summary": "Valstybės ar savivaldybės įstaigos interneto svetainės struktūra turi būti aiški, paprasta ir patogi, o meniu antraštės – tikslios ir ne ilgesnės kaip keturi reikšminiai žodžiai (punktas). Svetainėje turi būti šie skyriai: struktūra ir kontaktinė informacija, teisinė informacija, veiklos sritys, pranešėjų apsauga, korupcijos prevencija, administracinė informacija, paslaugos, atviri duomenys, asmens duomenų apsauga, nuorodos, dažniausiai užduodami klausimai ir konsultavimasis su visuomene (13.1–13.11 p.). Teisinės informacijos skyriuje turi būti teisės aktų, teisės aktų projektų, tyrimų ir analizių, teisės aktų pažeidimų ir galiojančio teisinio reguliavimo poveikio ex post vertinimo sritys (13.2.1–13.2.5 p.). Administracinės informacijos skyriuje turi būti nuostatų, planavimo dokumentų, darbo užmokesčio, paskatinimų ir apdovanojimų, viešųjų pirkimų, biudžeto vykdymo ataskaitų rinkinių, finansinių ataskaitų rinkinių, ūkio subjektų priežiūros, tarnybinių lengvųjų automobilių ir lėšų veiklai viešinti sritys (13.5.1–13.5.10 p.). Kokia konkreti informacija skelbiama kiekviename skyriuje ar srityje, vien iš šio punkto suprasti negalima (—).",
+   "fingerprint": "2f8f616585cf",
+   "batch": "q-2026-12-22c",
+   "text": [
+    [
+     "",
+     "13. Įstaigos interneto svetainės struktūra turi būti aiški, paprasta ir patogi, meniu antraštės tikslios ir ne ilgesnės kaip keturi reikšminiai žodžiai. Įstaigos interneto svetainėje turi būti šie skyriai ir jų sritys:"
+    ],
+    [
+     "p13.1",
+     "13.1. struktūra ir kontaktinė informacija;"
+    ],
+    [
+     "p13.2",
+     "13.2. teisinė informacija:"
+    ],
+    [
+     "p13.2.1",
+     "13.2.1. teisės aktai;"
+    ],
+    [
+     "p13.2.2",
+     "13.2.2. teisės aktų projektai;"
+    ],
+    [
+     "p13.2.3",
+     "13.2.3. tyrimai ir analizės;"
+    ],
+    [
+     "p13.2.4",
+     "13.2.4. teisės aktų pažeidimai;"
+    ],
+    [
+     "p13.2.5",
+     "13.2.5. galiojančio teisinio reguliavimo poveikio ex post vertinimas;"
+    ],
+    [
+     "p13.3",
+     "13.3. veiklos sritys;"
+    ],
+    [
+     "p13.3-1",
+     "13.3¹. pranešėjų apsauga;"
+    ],
+    [
+     "p13.4",
+     "13.4. korupcijos prevencija;"
+    ],
+    [
+     "p13.5",
+     "13.5. administracinė informacija:"
+    ],
+    [
+     "p13.5.1",
+     "13.5.1. nuostatai;"
+    ],
+    [
+     "p13.5.2",
+     "13.5.2. planavimo dokumentai;"
+    ],
+    [
+     "p13.5.3",
+     "13.5.3. darbo užmokestis;"
+    ],
+    [
+     "p13.5.4",
+     "13.5.4. paskatinimai ir apdovanojimai;"
+    ],
+    [
+     "p13.5.5",
+     "13.5.5. viešieji pirkimai;"
+    ],
+    [
+     "p13.5.6",
+     "13.5.6. biudžeto vykdymo ataskaitų rinkiniai;"
+    ],
+    [
+     "p13.5.7",
+     "13.5.7. finansinių ataskaitų rinkiniai;"
+    ],
+    [
+     "p13.5.8",
+     "13.5.8. ūkio subjektų priežiūra;"
+    ],
+    [
+     "p13.5.9",
+     "13.5.9. tarnybiniai lengvieji automobiliai;"
+    ],
+    [
+     "p13.5.10",
+     "13.5.10. lėšos veiklai viešinti;"
+    ],
+    [
+     "p13.6",
+     "13.6. paslaugos;"
+    ],
+    [
+     "p13.7",
+     "13.7. atviri duomenys;"
+    ],
+    [
+     "p13.8",
+     "13.8. asmens duomenų apsauga;"
+    ],
+    [
+     "p13.9",
+     "13.9. nuorodos."
+    ],
+    [
+     "p13.10",
+     "13.10. dažniausiai užduodami klausimai;"
+    ],
+    [
+     "p13.11",
+     "13.11. konsultavimasis su visuomene."
+    ]
+   ]
+  }
+ }
+}

@@ -26,6 +26,28 @@
     },
     "note": "every claim checked; the errors found were corrected before publication"
    }
+  },
+  "q-2026-12-22c": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Opus",
+   "audit": {
+    "claims": 32,
+    "errors": 0,
+    "wrong": 0,
+    "misleading": 0,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 276,
+     "errors": 1,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its finding was corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
   }
  },
  "articles": {
@@ -224,6 +246,176 @@
     [
      "d11",
      "11. Leidimą nuolat gyventi išduodant užsieniečiui šio straipsnio 1 dalies 8–82 punktuose nustatytais pagrindais, pragyventą laikotarpį nutraukia teismo paskirtos laisvės atėmimo bausmės atlikimo laikas."
+    ]
+   ]
+  },
+  "28": {
+   "summary": "Pirmą kartą išduodant užsieniečiui leidimą gyventi, paprastai išduodamas leidimas laikinai gyventi (gyventi Lietuvoje jame nurodytą laiką), išskyrus šiame įstatyme nustatytus atvejus (1 d.). Ne Lietuvoje esantis užsienietis prašymą išduoti leidimą laikinai gyventi Migracijos departamentui gali pateikti per išorės paslaugų teikėją, o užsienio valstybių, kuriose tai galima padaryti, sąrašą tvirtina vidaus reikalų ministras (2, 2² d.). Teisėtai Lietuvoje esantis užsienietis tokį prašymą gali pateikti Migracijos departamentui, išskyrus atvejus, kai jis neatitinka 2¹ dalyje nurodytų sąlygų (2 d.). Jeigu teisėtai Lietuvoje esantis užsienietis prašo leidimo šio įstatymo 44 straipsnio 1 dalies 2 punkto pagrindu arba 46 straipsnio 1 dalies 1 punkto pagrindu kaip priimtas studijuoti į mokslo ir studijų instituciją pagal studijų programą (programas), jis prašymą gali pateikti, jeigu turi galiojantį leidimą laikinai gyventi, Lietuvos išduotą nacionalinę vizą arba kitos Šengeno valstybės ar Europos Sąjungos valstybės narės išduotą leidimą gyventi, arba atitinka 11 straipsnio 2 dalyje nurodytas sąlygas (2¹ d.). Prašymo išduoti leidimą laikinai gyventi pateikimas Migracijos departamentui nesuteikia teisės būti Lietuvoje, iki prašymas bus išnagrinėtas ir priimtas sprendimas, išskyrus atvejus, kai teisė likti Lietuvoje įgyjama pagal šio įstatymo 22¹ straipsnio 1 dalies 5 punktą (2 d.). Prašymas pakeisti leidimą gyventi taip pat pateikiamas Migracijos departamentui, kuris priima sprendimus dėl leidimo laikinai gyventi išdavimo, keitimo ir panaikinimo (3–4 d.).",
+   "fingerprint": "542434d80bf5",
+   "batch": "q-2026-12-22c",
+   "text": [
+    [
+     "d1",
+     "1. Pirmą kartą išduodant užsieniečiui leidimą gyventi, paprastai išduodamas leidimas laikinai gyventi, išskyrus šiame Įstatyme nustatytus atvejus. Leidimas laikinai gyventi keičiamas šio Įstatymo nustatytais pagrindais."
+    ],
+    [
+     "d2",
+     "2. Užsienietis, esantis ne Lietuvos Respublikoje, prašymą išduoti leidimą laikinai gyventi Migracijos departamentui gali pateikti per išorės paslaugų teikėją. Užsienietis, esantis Lietuvos Respublikos teritorijoje teisėtai, prašymą išduoti leidimą laikinai gyventi gali pateikti Migracijos departamentui, išskyrus atvejus, kai jis neatitinka šio straipsnio 21 dalyje nurodytų sąlygų. Prašymo išduoti leidimą laikinai gyventi pateikimas Migracijos departamentui nesuteikia teisės užsieniečiui būti Lietuvos Respublikos teritorijoje, iki bus išnagrinėtas užsieniečio prašymas išduoti leidimą gyventi ir priimtas sprendimas, išskyrus atvejus, kai pagal šio Įstatymo 221 straipsnio 1 dalies 5 punktą įgyjama teisė likti Lietuvos Respublikos teritorijoje."
+    ],
+    [
+     "d2-1",
+     "2¹. Užsienietis, esantis Lietuvos Respublikos teritorijoje teisėtai, prašymą išduoti leidimą laikinai gyventi šio Įstatymo 44 straipsnio 1 dalies 2 punkte nurodytu pagrindu arba šio Įstatymo 46 straipsnio 1 dalies 1 punkte nurodytu pagrindu kaip priimtas studijuoti į mokslo ir studijų instituciją pagal studijų programą (programas) gali pateikti Migracijos departamentui, jeigu toks užsienietis turi galiojantį leidimą laikinai gyventi arba Lietuvos Respublikos išduotą nacionalinę vizą, arba kitos Šengeno valstybės ar Europos Sąjungos valstybės narės išduotą leidimą gyventi arba jeigu užsienietis atitinka šio Įstatymo 11 straipsnio 2 dalyje nurodytas sąlygas."
+    ],
+    [
+     "d2-2",
+     "2². Užsienio valstybių, kuriose užsienietis gali pateikti prašymą išduoti leidimą laikinai gyventi per išorės paslaugų teikėją, sąrašą tvirtina vidaus reikalų ministras, pasikonsultavęs su šio Įstatymo 4 straipsnio 4 dalyje nurodytomis institucijomis, Užsienio reikalų ministerija ir prireikus su kitais suinteresuotais subjektais. Šio sąrašo sudarymo ir keitimo tvarką bei kriterijus, kuriais vadovaujantis parenkamos užsienio valstybės, kuriose užsienietis gali pateikti prašymą išduoti leidimą laikinai gyventi per išorės paslaugų teikėją, nustato vidaus reikalų ministras. Išorės paslaugų teikėją, kuris veikia šiame sąraše nurodytose užsienio valstybėse, parenka Migracijos departamentas Viešųjų pirkimų įstatymo nustatyta tvarka."
+    ],
+    [
+     "d3",
+     "3. Užsienietis prašymą pakeisti leidimą gyventi pateikia Migracijos departamentui."
+    ],
+    [
+     "d4",
+     "4. Sprendimą dėl leidimo laikinai gyventi užsieniečiui išdavimo, keitimo ir panaikinimo priima ir leidimą laikinai gyventi užsieniečiui išduoda ir keičia Migracijos departamentas."
+    ],
+    [
+     "d5",
+     "5. Vidaus reikalų ministras nustato tvarką, reglamentuojančią prašymų išduoti ar pakeisti leidimą laikinai gyventi pateikimą ir leidimų laikinai gyventi užsieniečiams išdavimą, keitimą, panaikinimą, vertinimą, ar darbdavys atitinka šiame Įstatyme nustatytas sąlygas, vertinimą, ar užsienietis atitinka leidimo laikinai gyventi išdavimo ar keitimo sąlygas, vertinimą, ar nėra atsisakymo išduoti ar pakeisti leidimą laikinai gyventi ir leidimo laikinai gyventi panaikinimo pagrindų, taip pat vertinimą, ar santuoka, registruota partnerystė, įvaikinimas ar įmonė yra fiktyvūs."
+    ]
+   ]
+  },
+  "40": {
+   "summary": "Leidimas laikinai gyventi gali būti išduodamas ar keičiamas 1 dalyje išvardytais pagrindais, be kita ko, jeigu užsienietis yra lietuvių kilmės, yra šeimos susijungimo atvejis arba užsienietis pagal atitinkamų šio įstatymo straipsnių nuostatas ketina Lietuvoje dirbti, steigti startuolį ir vykdyti jo veiklą ar mokytis (1 d. 2–4¹, 5¹–6 p.). Tarp kitų pagrindų – šio įstatymo nustatyta tvarka Lietuvoje suteikta papildoma ar laikinoji apsauga, taip pat Australijos, Japonijos, Jungtinės Karalystės, JAV, Kanados, Naujosios Zelandijos ar Pietų Korėjos piliečio ketinimas dirbti ar užsiimti kita teisėta veikla Lietuvoje (1 d. 9–10, 16 p.). Užsienietis turi atitikti ir šio įstatymo 26 straipsnyje nustatytas sąlygas, o pasikeitus aplinkybėms, lemiančioms turimo leidimo išdavimo pagrindą, privalo gauti naują leidimą (3, 5 d.). Pateikto galiojančio kelionės dokumento galiojimas turi 3 mėnesiais viršyti laikotarpį, kuriam išduodamas ar keičiamas leidimas; kitu atveju leidimas įforminamas 3 mėnesiais trumpesniam negu kelionės dokumento galiojimas laikotarpiui ir, pateikus naują galiojantį kelionės dokumentą, gali būti naujai įformintas likusiam leidimo galiojimo laikotarpiui (4 d.). Užsieniečio prašymu leidimas naujai įforminamas, be kita ko, kai pasikeičia asmens duomenys, leidimas tapo netinkamas naudoti, yra prarastas ar jame yra netikslių įrašų; kiti atvejai nurodyti 2 dalies 3 ir 6 punktuose (2 d.). Šeimos narys, atvykstantis gyventi į Lietuvą kartu su užsieniečiu, atitinkančiu šio įstatymo 43 straipsnio 6 ir 6¹ dalyse nustatytas sąlygas, dėl leidimo gali kreiptis kartu su juo: kartu pateikti prašymai nagrinėjami kartu, sprendimai priimami tuo pačiu metu, o leidimas šeimos nariui išduodamas tokiam pačiam laikotarpiui kaip tam užsieniečiui (6 d.).",
+   "fingerprint": "e3d57d517049",
+   "batch": "q-2026-12-22c",
+   "text": [
+    [
+     "d1",
+     "1. Leidimas laikinai gyventi gali būti išduodamas ar keičiamas užsieniečiui, jeigu:"
+    ],
+    [
+     "d1-p1",
+     "1) jis turi teisę atkurti Lietuvos Respublikos pilietybę Lietuvos Respublikos pilietybės įstatymo nustatyta tvarka;"
+    ],
+    [
+     "d1-p2",
+     "2) jis yra lietuvių kilmės asmuo;"
+    ],
+    [
+     "d1-p3",
+     "3) yra šeimos susijungimo atvejis;"
+    ],
+    [
+     "d1-p4",
+     "4) jis ketina dirbti Lietuvos Respublikoje pagal šio Įstatymo 44 straipsnio nuostatas;"
+    ],
+    [
+     "d1-p4-1",
+     "4¹) jis ketina dirbti Lietuvos Respublikoje aukštos profesinės kvalifikacijos reikalaujantį darbą pagal šio Įstatymo 441 straipsnio nuostatas;"
+    ],
+    [
+     "d1-p4-2",
+     "4²) jis perkeliamas įmonės viduje pagal šio Įstatymo 442 straipsnio nuostatas;"
+    ],
+    [
+     "d1-p5",
+     "5) jis užsiima ir ketina toliau užsiimti teisėta veikla Lietuvos Respublikoje pagal šio Įstatymo 45 straipsnio nuostatas;"
+    ],
+    [
+     "d1-p5-1",
+     "5¹) jis ketina Lietuvos Respublikoje steigti startuolį ir vykdyti jo veiklą pagal šio Įstatymo 451 straipsnio nuostatas;"
+    ],
+    [
+     "d1-p6",
+     "6) jis ketina mokytis Lietuvos Respublikoje pagal šio Įstatymo 46 straipsnio nuostatas;"
+    ],
+    [
+     "d1-p7",
+     "7) jam yra nustatyta globa (rūpyba) arba jis yra paskirtas globėju (rūpintoju);"
+    ],
+    [
+     "d1-p8",
+     "8) nelydimas nepilnametis užsienietis negrąžinamas į užsienio valstybę, užsienietis negali išvykti iš Lietuvos Respublikos arba negali grįžti į kilmės valstybę dėl šio Įstatymo 1301 straipsnyje nurodytų aplinkybių, arba užsieniečio negalima grąžinti į užsienio valstybę arba išsiųsti iš Lietuvos Respublikos šio Įstatymo 130 straipsnio 1 ar 2 dalyse nurodytais atvejais, arba užsieniečio išsiuntimo iš Lietuvos Respublikos vykdymas sustabdytas dėl šio Įstatymo 132 straipsnio 1 dalyje nurodytų aplinkybių;"
+    ],
+    [
+     "d1-p9",
+     "9) jam šio Įstatymo nustatyta tvarka suteikta papildoma apsauga Lietuvos Respublikoje;"
+    ],
+    [
+     "d1-p10",
+     "10) jam šio Įstatymo nustatyta tvarka suteikta laikinoji apsauga Lietuvos Respublikoje;"
+    ],
+    [
+     "d1-p11",
+     "11) dėl pavojingos organizmo būklės jis negali išvykti ir jam reikalinga neatidėliotina būtinoji medicinos pagalba. Tokių būklių sąrašą nustato sveikatos apsaugos ministras;"
+    ],
+    [
+     "d1-p12",
+     "12) jam leidžiama pasilikti gyventi Lietuvos Respublikoje, kadangi jis yra ar buvo prekybos žmonėmis arba nelegalaus darbo auka ir bendradarbiauja su ikiteisminio tyrimo įstaiga, prokuratūra ir teismu kovojant su prekyba žmonėmis ar su nusikaltimais, susijusiais su prekyba žmonėmis arba su nelegaliu darbu, kai dirbta ypatingai išnaudojamo darbo sąlygomis arba kai dirbo nepilnametis;"
+    ],
+    [
+     "d1-p13",
+     "13) jis ketina pagal darbo sutartį, sudarytą su mokslo ir studijų institucija, dirbti kaip dėstytojas arba tyrėjas;"
+    ],
+    [
+     "d1-p14",
+     "14) jis kitoje Europos Sąjungos valstybėje narėje yra įgijęs ilgalaikio gyventojo statusą ir turi tos valstybės išduotą leidimą gyventi;"
+    ],
+    [
+     "d1-p15",
+     "15) jis yra studijas arba mokymąsi pagal formaliojo profesinio mokymo programą užbaigęs užsienietis, kuriam leidimas laikinai gyventi buvo išduotas šio Įstatymo 46 straipsnio 1 dalies 1, 2 ar 5 punkte nurodytais atvejais, arba mokslinius tyrimus ir eksperimentinės plėtros darbus užbaigęs užsienietis, kuriam leidimas laikinai gyventi buvo išduotas šio Įstatymo 492 straipsnio 1 dalyje nurodytu atveju;"
+    ],
+    [
+     "d1-p16",
+     "16) jis yra Australijos, Japonijos, Jungtinės Didžiosios Britanijos ir Šiaurės Airijos Karalystės, Jungtinių Amerikos Valstijų, Kanados, Naujosios Zelandijos, Pietų Korėjos pilietis, kuris ketina dirbti ar užsiimti kita teisėta veikla Lietuvos Respublikoje."
+    ],
+    [
+     "d2",
+     "2. Leidimas laikinai gyventi užsieniečio prašymu naujai įforminamas, jeigu:"
+    ],
+    [
+     "d2-p1",
+     "1) užsienietis pakeičia asmens duomenis;"
+    ],
+    [
+     "d2-p2",
+     "2) leidimas laikinai gyventi tapo netinkamas naudoti;"
+    ],
+    [
+     "d2-p3",
+     "3) šio straipsnio 4 dalyje nurodytu atveju pasibaigia laikotarpis, kuriam įformintas leidimas laikinai gyventi;"
+    ],
+    [
+     "d2-p4",
+     "4) leidime laikinai gyventi yra netikslių įrašų;"
+    ],
+    [
+     "d2-p5",
+     "5) leidimas laikinai gyventi yra prarastas;"
+    ],
+    [
+     "d2-p6",
+     "6) leidimas laikinai gyventi buvo panaikintas ir paskelbtas negaliojančiu, tačiau, apskundus sprendimą panaikinti leidimą laikinai gyventi, teismas pritaikė reikalavimo užtikrinimo priemones dėl apskųsto sprendimo vykdymo sustabdymo."
+    ],
+    [
+     "d2-1",
+     "2¹. Leidimas laikinai gyventi užsieniečiui šio straipsnio 2 dalies 1, 2, 4 ir 5 punktuose nurodytais atvejais naujai įforminamas užsieniečio turimo, o šio straipsnio 2 dalies 6 punkte nurodytu atveju – turėto leidimo laikinai gyventi galiojimo laikotarpiui."
+    ],
+    [
+     "d3",
+     "3. Užsienietis, kuriam šio straipsnio 1 dalyje nustatytais pagrindais išduodamas arba keičiamas leidimas laikinai gyventi, turi atitikti šio Įstatymo 26 straipsnyje nustatytas sąlygas."
+    ],
+    [
+     "d4",
+     "4. Leidimas laikinai gyventi įforminamas užsieniečiui pateikus galiojantį kelionės dokumentą, kurio galiojimas 3 mėnesiais turi viršyti laikotarpį, kuriam išduodamas ar keičiamas leidimas laikinai gyventi. Jeigu užsieniečio pateikto kelionės dokumento galiojimas neviršija jam išduodamo ar keičiamo leidimo laikinai gyventi galiojimo laikotarpio arba jį viršija mažiau negu 3 mėnesiais, leidimas laikinai gyventi įforminamas 3 mėnesiais trumpesniam negu kelionės dokumento galiojimas laikotarpiui ir, užsieniečiui pateikus naują galiojantį kelionės dokumentą, gali būti naujai įformintas likusiam leidimo laikinai gyventi galiojimo laikotarpiui."
+    ],
+    [
+     "d5",
+     "5. Užsienietis, turintis leidimą laikinai gyventi, pasikeitus aplinkybėms, lemiančioms šio leidimo išdavimo pagrindą, privalo gauti naują leidimą laikinai gyventi."
+    ],
+    [
+     "d6",
+     "6. Šeimos narys, atvykstantis gyventi į Lietuvos Respubliką kartu su užsieniečiu, kuris atitinka šio Įstatymo 43 straipsnio 6 ir 61 dalyse nustatytas sąlygas, dėl leidimo laikinai gyventi išdavimo gali kreiptis kartu su šiuo užsieniečiu ir prašymas nagrinėjamas kartu su šio užsieniečio prašymu bei sprendimai dėl leidimo išdavimo priimami tuo pačiu metu, jeigu prašymai dėl leidimo laikinai gyventi išdavimo buvo pateikti kartu. Leidimas laikinai gyventi jam išduodamas tokiam pačiam laikotarpiui kaip ir užsieniečiui, su kuriuo į Lietuvos Respubliką atvyksta šeimos narys."
     ]
    ]
   }

@@ -48,6 +48,28 @@
     },
     "note": "every claim checked; the errors found were corrected before publication"
    }
+  },
+  "q-2026-12-22c": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Opus",
+   "audit": {
+    "claims": 33,
+    "errors": 0,
+    "wrong": 0,
+    "misleading": 1,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 276,
+     "errors": 1,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its finding was corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
   }
  },
  "articles": {
@@ -338,6 +360,91 @@
     [
      "",
      "65. Projektuotojas, po viešo susirinkimo per 5 darbo dienas išnagrinėjęs visus (iki viešo susirinkimo ir viešame susirinkime) gautus visuomenės atstovų pasiūlymus, juos priima arba motyvuotai atmeta; patikslina (jei reikia) projektinius pasiūlymus; parengia projektinių pasiūlymų viešinimo ataskaitą (toliau šiame skyriuje – ataskaita), kurioje aprašo projektinių pasiūlymų viešo svarstymo eigą, pateikia motyvuotus paaiškinimus, kaip atsižvelgta į visuomenės atstovų pasiūlymus; prideda priedus (stendo nuotrauką (kai jis buvo įrengtas), registruotų laiškų kopijas, visuomenės atstovų pateiktų pasiūlymų kopijas, viešo susirinkimo protokolą (protokolus) su jo (jų) priedais, kitą su visuomenės informavimu ir dalyvavimu susijusią medžiagą). Pasiūlymus pateikusiems visuomenės atstovams projektuotojas ne vėliau kaip per 5 darbo dienas po viešo susirinkimo atsako raštu. Atmesdamas pasiūlymą, projektuotojas nurodo pasiūlymo atmetimo motyvus."
+    ]
+   ]
+  },
+  "40": {
+   "summary": "Statinio projektas komplektuojamas ir įforminamas dokumento, reglamente pažymėto nuoroda [5.34], nustatyta tvarka, o antraštiniame lape pateikiama tame dokumente išvardyta informacija apie projektą (jo dalį) ir nurodoma statinio kategorija (punktas). Jeigu keičiama statinio (jo dalies) naudojimo paskirtis, antraštiniame lape užrašomi esamos ir būsimos (projektuojamos) paskirties pavadinimai, o jeigu keičiama statinio kategorija, nurodoma esama ir būsima kategorija (punktas). Kai formuojami nekilnojamojo turto kadastro objektai, nurodomas esamas ir planuojamas jų kiekis (punktas). Projekto dalių antraštinių lapų, tekstinių ir grafinių dokumentų pagrindinių įrašų lentelių formose statytojas fizinis asmuo nurodomas vardo ir pavardės pirmosiomis raidėmis, o juridinis asmuo – pavadinimu (punktas). Kokie dokumentai pažymėti nuorodomis [5.23] ir [5.34] ir ko tiksliai juose reikalaujama, vien iš šio punkto suprasti negalima (—).",
+   "fingerprint": "5edf9e7d9436",
+   "batch": "q-2026-12-22c",
+   "text": [
+    [
+     "",
+     "40. Projektas komplektuojamas ir įforminamas [5.34] nustatyta tvarka. Antraštiniame lape pateikiama [5.34] išvardinta informacija apie statinio projektą (jo dalį) ir nurodoma statinio kategorija."
+    ],
+    [
+     "",
+     "Keičiant statinio (jo dalies) naudojimo paskirtį [5.23], antraštiniame lape užrašomos esamos ir būsimos (projektuojamos) statinio (jo dalies) naudojimo paskirties pavadinimas. Keičiant statinio kategoriją, nurodoma esama ir būsima statinio kategorija. Formuojant nekilnojamojo turto kadastro objektus, nurodomas esamas ir planuojamas jų kiekis."
+    ],
+    [
+     "",
+     "Projekto dalių antraštinių lapų, tekstinių ir grafinių dokumentų pagrindinių įrašų lentelių [5.34] formose nurodoma: statytojo (fizinio asmens) vardo ir pavardės pirmosios raidės; juridinio asmens – pavadinimas."
+    ]
+   ]
+  },
+  "43-2": {
+   "summary": "Kai statybos metu keičiami projektiniai sprendiniai, esminiu statinio išvaizdos keitimu laikomas projektiniuose pasiūlymuose nenumatytas fasadų dangos įrengimas, taip pat juose nenumatytas fasadų ar šlaitinio stogo dangos keitimas (keičiant spalvą ir (ar) dangos tipą) ar dažymas (keičiant spalvą) (43².1 p.). Kitas sąrašas taikomas ypatingojo ar neypatingojo statinio remontui konservacinės apsaugos prioriteto ar kompleksinėje saugomoje teritorijoje, kultūros paveldo objekto teritorijoje ar kultūros paveldo vietovėje (43².2 p.). Tokio remonto metu esminiu keitimu laikomas balkonų ir lodžijų įstiklinimas, fasado elementų ar šlaitinio stogo stoglangių įrengimas arba keitimas (keičiant spalvą, matmenis, suskaidymą), 0,2 m² ir didesnio ploto esamų angų fasade užtaisymas, fasadų dangos įrengimas, fasadų ar šlaitinio stogo dangos keitimas (keičiant spalvą ir (ar) dangos tipą) ar dažymas (keičiant spalvą) (43².2.1–43².2.5 p.). Tai ir didesnės kaip 0,01 m³ tūrio įrangos, inžinerinių sistemų ar konstrukcijų tvirtinimas ant fasado ar šlaitinio stogo, o ant plokščiojo stogo – iškylančių daugiau kaip 1 m virš jo parapeto (43².2.6 p.). Tokio remonto atveju esminis yra ir Kultūros vertybių registre nurodytų kultūros paveldo statinio vertingųjų savybių keitimas (43².2.7 p.). Kokios pasekmės kyla, kai keitimas laikomas esminiu, vien iš šio punkto suprasti negalima (—).",
+   "fingerprint": "c0d0fb6cd88a",
+   "batch": "q-2026-12-22c",
+   "text": [
+    [
+     "",
+     "43². Esminiu statinio išvaizdos keitimu laikoma:"
+    ],
+    [
+     "p432.1",
+     "432.1. Statybos metu keičiant projektinius sprendinius esminiu statinio išvaizdos keitimu laikoma:"
+    ],
+    [
+     "p432.1.1",
+     "432.1.1. projektiniuose pasiūlymuose nenumatyti fasadų dangos įrengimas, keitimas (keičiant spalvą (spalvas) ir (ar) dangos tipą (tipus) , dažymas (keičiant spalvą (spalvas);"
+    ],
+    [
+     "p432.1.2",
+     "432.1.2. projektiniuose pasiūlymuose nenumatyti šlaitinio stogo dangos keitimas (keičiant spalvą (spalvas) ir (ar) dangos tipą (tipus), dažymas (keičiant spalvą."
+    ],
+    [
+     "p432.2",
+     "432.2. Atliekant ypatingojo ar neypatingojo statinio remontą konservacinės apsaugos prioriteto ar kompleksinėje saugomoje teritorijoje, kultūros paveldo objekto teritorijoje ar kultūros paveldo vietovėje, esminiu statinio išvaizdos keitimu laikoma:"
+    ],
+    [
+     "p432.2.1",
+     "432.2.1. balkonų, lodžijų įstiklinimas;"
+    ],
+    [
+     "p432.2.2",
+     "432.2.2. fasado elementų keitimas (keičiant spalvą, matmenis, suskaidymą), naujų įrengimas;"
+    ],
+    [
+     "p432.2.3",
+     "432.2.3. esamų angų nuo 0,2 m2 ir didesnio ploto pastato fasade užtaisymas;"
+    ],
+    [
+     "p432.2.4",
+     "432.2.4. šlaitinio stogo dangos keitimas (keičiant spalvą ir (ar) dangos tipą), dažymas (keičiant spalvą), stoglangių įrengimas ant šlaitinio stogo, keitimas (keičiant spalvą, matmenis, suskaidymą);"
+    ],
+    [
+     "p432.2.5",
+     "432.2.5. fasadų dangos įrengimas, keitimas (keičiant spalvą ir (ar) dangos tipą), dažymas (keičiant spalvą);"
+    ],
+    [
+     "p432.2.6",
+     "432.2.6. didesnės kaip 0,01 m3 tūrio įvairios įrangos, inžinerinių sistemų ar konstrukcijų tvirtinimas ant pastato fasado ar šlaitinio stogo; įvairios įrangos, inžinerinių sistemų ar konstrukcijų, iškylančių daugiau kaip 1 m virš pastato plokščiojo stogo parapeto, tvirtinimas ant pastato plokščiojo stogo;"
+    ],
+    [
+     "p432.2.7",
+     "432.2.7. Kultūros vertybių registre nurodytų kultūros paveldo statinio vertingųjų savybių keitimas.“"
+    ]
+   ]
+  },
+  "66": {
+   "summary": "Statytojas (užsakovas), pateikdamas prašymą išduoti statybą leidžiantį dokumentą, kartu pateikia ir ataskaitą (punktas). Kokia tai ataskaita ir kas joje turi būti, vien iš šio punkto suprasti negalima (—). Savivaldybės administracijai priėmus prašymą, tinkamai nuasmeninta ataskaita automatiškai paskelbiama informacinėje sistemoje „Infostatyba“ (punktas). Šios sistemos viešinimo skiltyje paskelbtoje ataskaitoje be priedų neskelbiami fizinio asmens duomenys: vardas, pavardė, asmens kodas, telefono numeris, elektroninis paštas, gimimo data ir gimimo vieta, o juridinio asmens pavadinimas viešinimo skiltyje nurodomas (punktas). Už tai, kad duomenys būtų pateikti be draudžiamų skelbti asmens duomenų, atsako asmenys, teikiantys skelbti duomenis (dokumentus) „Infostatyboje“ (punktas). Nurodyti duomenys (dokumentai) baigiami skelbti po 1 metų nuo statinio statybos užbaigimo (punktas).",
+   "fingerprint": "a492c8e4f501",
+   "batch": "q-2026-12-22c",
+   "text": [
+    [
+     "",
+     "66. Statytojas (užsakovas) pateikdamas prašymą išduoti statybą leidžiantį dokumentą pateikia ir ataskaitą. Savivaldybės administracijai priėmus prašymą išduoti statybą leidžiantį dokumentą, tinkamai nuasmeninta ataskaita automatiškai paskelbiama IS „Infostatyba“. IS „Infostatyba“ viešinimo skiltyje paskelbtoje ataskaitoje be priedų fizinio asmens duomenys (vardas, pavardė, asmens kodas, telefono numeris, elektroninis paštas, gimimo data, gimimo vieta), vadovaujantis Bendruoju duomenų apsaugos reglamentu [5.163], neskelbiami. IS „Infostatyba“ viešinimo skiltyje nurodoma juridinio asmens pavadinimas. Už duomenų pateikimą be draudžiamų skelbti asmens duomenų atsako asmenys, teikiantys skelbti duomenis (dokumentus) IS „Infostatyba“. Nurodyti duomenys (dokumentai) baigiami skelbti IS „Infostatyba“ po 1 metų nuo statinio statybos užbaigimo."
     ]
    ]
   }

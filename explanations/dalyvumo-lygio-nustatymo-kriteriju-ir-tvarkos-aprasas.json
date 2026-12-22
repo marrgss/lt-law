@@ -1,0 +1,88 @@
+{
+ "method": {
+  "writer": "Claude Opus (general-purpose agent), given only the article's text and its defined terms",
+  "auditor": "Claude Opus, independent agent: atomic claims checked against the official text",
+  "rules": "every sentence ends with its basis; qualifiers kept; no advice; no outside knowledge"
+ },
+ "batches": {
+  "q-2026-12-22c": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Opus",
+   "audit": {
+    "claims": 11,
+    "errors": 1,
+    "wrong": 0,
+    "misleading": 0,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 276,
+     "errors": 1,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its finding was corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
+  }
+ },
+ "articles": {
+  "24": {
+   "summary": "Šis punktas nustato, kaip Agentūra balais apskaičiuoja asmens bazinį dalyvumą pagal pagrindinę diagnozę (sunkiausią organizmo funkcinį sutrikimą) ir gretutines diagnozes (24.1 p.). Pagrindinės diagnozės kriterijui priskirtas balas dauginamas iš koeficiento 39 (24.1.1, 24.2 p.). Jeigu organizmo funkcijos sutrikusios dėl dviejų ar daugiau ligų ar traumų, vertinamos ne daugiau kaip penkios reikšmingiausios gretutinės diagnozės (24.1.2 p.). Gretutinės diagnozės balas dauginamas iš koeficiento, taikomo atsižvelgiant į sunkiausio organizmo funkcinio sutrikimo kriterijui priskirtą balą; jeigu dėl organizmo funkcinio sutrikimo nustatytas bazinio dalyvumo kriterijaus balas yra 4, jis dauginamas iš 4, 3 – iš 3, 2 – iš 2, 1 – iš 1 (24.1.3, 24.3 p.). Bazinis dalyvumas yra pagrindinės diagnozės ir gretutinės ar gretutinių diagnozių balų rezultatų suma, suapvalinta iki sveikojo skaitmens (24.4 p.). Kaip kriterijams priskiriami patys balai ir ką gautas skaičius reiškia nustatant dalyvumo lygį, vien iš šio punkto suprasti negalima (—).",
+   "fingerprint": "30d1106150ba",
+   "batch": "q-2026-12-22c",
+   "text": [
+    [
+     "",
+     "24. Agentūra asmens bazinį dalyvumą įvertina šia tvarka:"
+    ],
+    [
+     "p24.1",
+     "24.1. vertindama bazinį dalyvumą, taiko pagrindinės diagnozės (sunkiausio organizmo funkcinio sutrikimo) ir gretutinių diagnozių (organizmo funkcinių sutrikimų) koeficientus:"
+    ],
+    [
+     "p24.1.1",
+     "24.1.1. vienos pagrindinės diagnozės (sunkiausio organizmo funkcinio sutrikimo) koeficiento reikšmė – 39;"
+    ],
+    [
+     "p24.1.2",
+     "24.1.2. jei asmens organizmo funkcijos sutrikusios dėl dviejų ar daugiau ligų ar traumų, vertina ne daugiau kaip penkias reikšmingiausias gretutines diagnozes (organizmo funkcinius sutrikimus);"
+    ],
+    [
+     "p24.1.3",
+     "24.1.3. gretutinių diagnozių (organizmo funkcinių sutrikimų) koeficientus taiko atsižvelgdama į sunkiausio organizmo funkcinio sutrikimo kriterijui priskirtą balą. Jei dėl organizmo funkcinio sutrikimo nustatytas bazinio dalyvumo kriterijaus balas yra:"
+    ],
+    [
+     "p24.1.3.1",
+     "24.1.3.1. 4, šį balą daugina iš koeficiento, kurio reikšmė 4;"
+    ],
+    [
+     "p24.1.3.2",
+     "24.1.3.2. 3, šį balą daugina iš koeficiento, kurio reikšmė 3;"
+    ],
+    [
+     "p24.1.3.3",
+     "24.1.3.3. 2, šį balą daugina iš koeficiento, kurio reikšmė 2;"
+    ],
+    [
+     "p24.1.3.4",
+     "24.1.3.4. 1, šį balą daugina iš koeficiento, kurio reikšmė 1."
+    ],
+    [
+     "p24.2",
+     "24.2. Pagrindinės diagnozės balų rezultatą gauna pagrindinės diagnozės kriterijui priskirtą balą daugindama iš pagrindinės diagnozės (organizmo funkcinio sutrikimo) koeficiento."
+    ],
+    [
+     "p24.3",
+     "24.3. Gretutinės (-ių) diagnozės (-ių) (organizmo funkcinio sutrikimo (-ų)) balų rezultatą gauna gretutinės diagnozės (organizmo funkcinio sutrikimo) balą daugindama iš gretutinės diagnozės (organizmo funkcinio sutrikimo) koeficiento."
+    ],
+    [
+     "p24.4",
+     "24.4. Bazinį dalyvumą balais skaičiuoja sudėdama pagrindinės diagnozės (organizmo funkcinio sutrikimo) balų rezultatą ir gretutinės (-ių) diagnozės (-ių) (organizmo funkcinio (-ių) sutrikimo (-ų)) balų rezultatus. Gauto bazinio dalyvumo balų skaičiaus reikšmę apvalina iki sveikojo skaitmens."
+    ]
+   ]
+  }
+ }
+}

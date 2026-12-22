@@ -1,0 +1,44 @@
+{
+ "method": {
+  "writer": "Claude Opus (general-purpose agent), given only the article's text and its defined terms",
+  "auditor": "Claude Opus, independent agent: atomic claims checked against the official text",
+  "rules": "every sentence ends with its basis; qualifiers kept; no advice; no outside knowledge"
+ },
+ "batches": {
+  "q-2026-12-22c": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Opus",
+   "audit": {
+    "claims": 14,
+    "errors": 0,
+    "wrong": 0,
+    "misleading": 0,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 276,
+     "errors": 1,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its finding was corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
+  }
+ },
+ "articles": {
+  "38": {
+   "summary": "Punktas taikomas kviestiniams asmenims, kurie neatvyko į žemės sklypo ribų paženklinimą–parodymą ir (arba) atvyko, tačiau nepateikė pastabų raštu ir (arba) atsisakė pasirašyti paženklinimo–parodymo aktą (punktas). Per 60 darbo dienų nuo ribų paženklinimo–parodymo dienos matininkas jiems išsiunčia šio akto kopiją ir žemės sklypo plano fragmentą (ištrauką): registruotu laišku, o kai kvietimai siųsti el. paštu, – el. paštu (punktas). Fragmente nurodomi paženklinimo–parodymo metu nustatyti sklypo, kurio ribos parodytos ir (ar) paženklintos riboženkliais, ir besiribojančio sklypo ribų posūkio taškai, jų koordinatės valstybinėje koordinačių sistemoje, linijų tarp šių taškų ilgiai ir abiejų sklypų kadastro numeriai (punktas). Jei sklypui kadastro numeris nesuteiktas, įrašomas jo numeris iš teritorijų planavimo dokumento ar žemės valdos projekto (punktas). Kviestiniams asmenims pranešama, kad pastabas dėl kadastrinių matavimų ir jų metu surašyto akto jie gali pateikti raštu matininko nurodytu adresu per 30 dienų (punktas). Šis terminas skaičiuojamas nuo akto kopijos ir plano fragmento gavimo, jei jie siųsti registruotu laišku, arba nuo jų išsiuntimo, jei jie siųsti el. paštu (punktas).",
+   "fingerprint": "40d04a8c3530",
+   "batch": "q-2026-12-22c",
+   "text": [
+    [
+     "",
+     "38. Kviestiniams asmenims, kurie neatvyko ir (arba) kurie atvyko, tačiau nepateikė pastabų raštu ir (arba) atsisakė pasirašyti paženklinimo–parodymo aktą, matininkas per 60 darbo dienų nuo žemės sklypo ribų paženklinimo–parodymo dienos registruotu laišku, o kai kvietimai siųsti el. paštu, – el. paštu išsiunčia žemės sklypo ribų paženklinimo–parodymo akto kopiją ir žemės sklypo plano fragmentą (ištrauką), kuriame nurodomi žemės sklypo ribų paženklinimo–parodymo metu nustatyti žemės sklypo, kurio ribos parodytos ir (ar) paženklintos riboženkliais, ir besiribojančio žemės sklypo ribų posūkio taškai, jų koordinatės valstybinėje koordinačių sistemoje, linijų tarp ribų posūkio taškų ilgiai ir šių žemės sklypų kadastro numeriai (jei žemės sklypui kadastro numeris nesuteiktas, įrašomas žemės sklypo numeris iš teritorijų planavimo dokumento ar žemės valdos projekto). Kviestiniams asmenims pranešama, kad pastabas dėl kadastrinių matavimų ir jų metu surašyto žemės sklypo ribų paženklinimo–parodymo akto jie gali pateikti matininko nurodytu adresu raštu per 30 dienų nuo žemės sklypo ribų paženklinimo–parodymo akto kopijos ir žemės sklypo plano fragmento (ištraukos) gavimo, jei minėti dokumentai siųsti registruotu laišku, arba per 30 dienų nuo žemės sklypo ribų paženklinimo–parodymo akto kopijos ir žemės sklypo plano fragmento (ištraukos) išsiuntimo, jei minėti dokumentai siųsti el. paštu."
+    ]
+   ]
+  }
+ }
+}

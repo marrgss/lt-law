@@ -49,6 +49,28 @@
     },
     "note": "every claim checked; the errors found were corrected before publication"
    }
+  },
+  "q-2026-12-22c": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Opus",
+   "audit": {
+    "claims": 52,
+    "errors": 1,
+    "wrong": 0,
+    "misleading": 1,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 276,
+     "errors": 1,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its finding was corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
   }
  },
  "articles": {
@@ -451,6 +473,143 @@
     [
      "d9",
      "9. Šiame straipsnyje numatytų skundų nepadavimas neatima teisės kreiptis į teismą dėl antstolio neteisėtais veiksmais padarytos žalos atlyginimo."
+    ]
+   ]
+  },
+  "111": {
+   "summary": "Procesiniai dokumentai pateikiami raštu teismui, kuriam teisminga byla; jeigu teismas sudarytas iš teismo rūmų, procesą inicijuojantys dokumentai pateikiami bet kuriuose jo rūmuose, o kiti – rūmams, į kuriuos paskirti teisėjas ar teisėjai nagrinėja bylą (1 d.). Dalyvaujančio byloje asmens dokumente, be kita ko, turi būti teismo pavadinimas, dalyvaujančių byloje asmenų duomenys, dokumentų įteikimo būdas, dokumento pobūdis ir dalykas, jį patvirtinančios aplinkybės ir įrodymai, nuomonė dėl bylos nagrinėjimo naudojant informacines ir elektroninių ryšių technologijas, priedai, parašas ir surašymo data (2 d.). Atsisakant ieškinio, atskirojo, apeliacinio ar kasacinio skundo arba prašant patvirtinti šalių taikos sutartį, pažymima, kad atitinkamai atsisakymo procesinės arba sutarties patvirtinimo pasekmės žinomos (3 d.). Kas dokumentą grindžia tarptautinio ar užsienio teismo teisės aiškinimo taisykle, turi pateikti to teismo procesinio sprendimo, kuriame ji suformuluota, kopiją ir įstatymų nustatyta tvarka patvirtintą vertimą į valstybinę kalbą (4 d.). Atstovo teikiamame dokumente nurodomi ir 2 dalies 2 ir 3 punktuose numatyti duomenys apie atstovą, o jo teises ir pareigas įrodantis dokumentas pridedamas, jeigu jo byloje dar nėra arba byloje esančio įgaliojimo terminas pasibaigęs (5 d.). Už dalyvaujantį byloje asmenį, kuris negali pasirašyti, pasirašo jo įgaliotas asmuo, nurodydamas priežastį, dėl kurios šis negalėjo pasirašyti pats (6 d.).",
+   "fingerprint": "1d055a91efae",
+   "batch": "q-2026-12-22c",
+   "text": [
+    [
+     "d1",
+     "1. Procesiniai dokumentai pateikiami raštu teismui, kuriam teisminga byla. Kai teismas sudarytas iš teismo rūmų, procesiniai dokumentai pateikiami teismo rūmams, į kuriuos paskirti teisėjas ar teisėjai nagrinėja bylą, išskyrus procesinius dokumentus, kuriais inicijuojamas procesas. Iš teismo rūmų sudarytam teismui procesiniai dokumentai, kuriais inicijuojamas procesas, pateikiami bet kuriuose to teismo rūmuose."
+    ],
+    [
+     "d2",
+     "2. Kiekviename dalyvaujančio byloje asmens procesiniame dokumente turi būti:"
+    ],
+    [
+     "d2-p1",
+     "1) teismo, kuriam paduodamas procesinis dokumentas, pavadinimas;"
+    ],
+    [
+     "d2-p2",
+     "2) dalyvaujančių byloje asmenų procesinės padėtys, vardai, pavardės, asmens kodai (jeigu jie žinomi), gyvenamosios vietos, pareiškėjui žinomi kitų dalyvaujančių byloje asmenų procesinių dokumentų įteikimo kiti adresai, o tais atvejais, kai dalyvaujantys byloje asmenys arba vienas iš jų yra juridinis asmuo, – jo visas pavadinimas, buveinė, pareiškėjui žinomi kitų dalyvaujančių byloje asmenų procesinių dokumentų įteikimo kiti adresai, kodai, atsiskaitomųjų sąskaitų numeriai (jeigu jie žinomi) ir kredito įstaigų rekvizitai (jeigu jie žinomi);"
+    ],
+    [
+     "d2-p3",
+     "3) procesinių dokumentų įteikimo dalyvaujančiam byloje asmeniui būdas, adresas pašto korespondencijos siuntoms, kai jis nesutampa su gyvenamosios vietos arba buveinės adresu;"
+    ],
+    [
+     "d2-p4",
+     "4) procesinio dokumento pobūdis ir dalykas;"
+    ],
+    [
+     "d2-p5",
+     "5) aplinkybės, patvirtinančios procesinio dokumento dalyką, ir įrodymai, patvirtinantys šias aplinkybes;"
+    ],
+    [
+     "d2-p6",
+     "6) dalyvaujančio byloje asmens nuomonė dėl bylos nagrinėjimo naudojant informacines ir elektroninių ryšių technologijas (per vaizdo konferencijas, telekonferencijas ir kitaip);"
+    ],
+    [
+     "d2-p7",
+     "7) priedai, pridedami prie pateikiamo procesinio dokumento;"
+    ],
+    [
+     "d2-p8",
+     "8) procesinį dokumentą paduodančio asmens parašas ir dokumento surašymo data."
+    ],
+    [
+     "d3",
+     "3. Procesiniame dokumente, kuriuo atsisakoma pareikšto ieškinio, atskirojo, apeliacinio ar kasacinio skundo, turi būti pažymėta, kad pareiškėjui žinomos atsisakymo procesinės pasekmės. Procesiniame dokumente, kuriuo teismo prašoma patvirtinti šalių sudarytą taikos sutartį, turi būti pažymėta, kad pareiškėjams žinomos taikos sutarties patvirtinimo pasekmės."
+    ],
+    [
+     "d4",
+     "4. Dalyvaujantis byloje asmuo, kuris procesinį dokumentą grindžia tarptautinio ar užsienio teismo priimta teisės aiškinimo taisykle, turi pateikti šio teismo procesinio sprendimo, kuriame suformuluota ši taisyklė, kopiją, taip pat įstatymų nustatyta tvarka patvirtintą jo vertimą į valstybinę kalbą."
+    ],
+    [
+     "d5",
+     "5. Procesiniame dokumente, kurį teismui pateikia atstovas, turi būti nurodyti šio straipsnio 2 dalies 2 ir 3 punktuose numatyti duomenys apie atstovą ir prie jo turi būti pridėtas dokumentas, įrodantis atstovo teises ir pareigas, jeigu tokio dokumento byloje dar nėra arba jeigu byloje esančio įgaliojimo terminas yra pasibaigęs."
+    ],
+    [
+     "d6",
+     "6. Už dalyvaujantį byloje asmenį, kuris negali pasirašyti, procesinį dokumentą pasirašo jo įgaliotas asmuo, nurodydamas priežastį, dėl kurios pats dalyvaujantis byloje asmuo negalėjo pasirašyti pateikiamo dokumento."
+    ]
+   ]
+  },
+  "142": {
+   "summary": "Atsakovas ir tretieji asmenys atsiliepimus į ieškinį pateikia per teismo pranešime nustatytą terminą – ne trumpesnį kaip keturiolikos ir ne ilgesnį kaip trisdešimties dienų nuo to pranešimo įteikimo dienos (1 d.). Išimtiniais atvejais teismas, atsižvelgdamas į atsakovo ar trečiojo asmens prašymą ir bylos sudėtingumą, gali šį terminą pratęsti iki šešiasdešimties dienų, taip pat skaičiuojamų nuo pranešimo įteikimo dienos (1 d.). Be procesiniams dokumentams keliamų turinio reikalavimų, atsiliepime, be kita ko, nurodoma, ar sutinkama su ieškiniu, nesutikimo motyvai ir įrodymai, ar byla bus vedama per advokatą, atsakovo nuomonė dėl sprendimo už akių, jeigu ieškovas nepateiks paruošiamųjų procesinių dokumentų, ir dėl teisminės mediacijos, o atsakovui pageidaujant – ir pagrįstas prašymas taikyti ankstyvo atmetimo procedūrą akivaizdžiai nepagrįstam ieškiniui, kuris, jo manymu, nesąžiningai pareikštas dėl visuomenės dalyvavimo veiklos (2 d.). Teismas gali atsisakyti priimti įrodymus ir motyvus, kurie galėjo būti pateikti atsiliepime, jeigu mano, kad vėlesnis jų pateikimas užvilkins sprendimo priėmimą byloje (3 d.). Jeigu atsakovas be pateisinamos priežasties per nustatytą terminą nepateikia atsiliepimo, teismas turi teisę priimti sprendimą už akių, jei yra ieškovo prašymas (4 d.). Dėl teismo nutarties, kuria atsisakyta priimti atsiliepimą į ieškinį, gali būti duodamas atskirasis skundas (5 d.).",
+   "fingerprint": "b2e1d7faef46",
+   "batch": "q-2026-12-22c",
+   "text": [
+    [
+     "d1",
+     "1. Kartu su ieškinio kopija teismas atsakovui ir tretiesiems asmenims nusiunčia pranešimą dėl atsiliepimų į pareikštą ieškinį pateikimo teismui. Pranešime teismas nustato ne trumpesnį kaip keturiolikos ir ne ilgesnį kaip trisdešimties dienų terminą atsiliepimams pareikšti, nurodo atsiliepimų nepateikimo pasekmes ir atsakovo pareigą pateikti atsiliepimą į ieškinį. Išimtiniais atvejais teismas, atsižvelgdamas į atsakovo ar trečiojo asmens prašymą ir bylos sudėtingumą, gali šį terminą pratęsti iki šešiasdešimties dienų. Šioje dalyje nurodyti terminai skaičiuojami nuo atitinkamo pranešimo įteikimo dienos."
+    ],
+    [
+     "d2",
+     "2. Atsiliepimai į pareikštą ieškinį turi atitikti procesiniams dokumentams keliamus turinio reikalavimus. Atsiliepimuose į pareikštą ieškinį papildomai nurodoma:"
+    ],
+    [
+     "d2-p1",
+     "1) sutinkama ar ne su pareikštu ieškiniu;"
+    ],
+    [
+     "d2-p2",
+     "2) nesutikimo motyvai;"
+    ],
+    [
+     "d2-p3",
+     "3) įrodymai, kuriais yra grindžiami nesutikimo motyvai;"
+    ],
+    [
+     "d2-p4",
+     "4) atsakovo nuomonė dėl sprendimo už akių priėmimo, jeigu ieškovas nepateiks paruošiamųjų procesinių dokumentų;"
+    ],
+    [
+     "d2-p5",
+     "5) informacija, ar byla bus vedama per advokatą. Jeigu byla bus vedama per advokatą, taip pat nurodomas advokato vardas, pavardė, darbo vietos adresas;"
+    ],
+    [
+     "d2-p6",
+     "6) atsakovo nuomonė dėl taikos sutarties sudarymo galimybių, kai atsakovas pageidauja ją pateikti, ir dėl ketinimo bei galimybių ginčą spręsti teisminės mediacijos būdu."
+    ],
+    [
+     "d2-p7",
+     "7) atsakovo prašymas taikyti šio Kodekso 951 straipsnio 2 dalyje nurodytą procedūrą siekiant akivaizdžiai nepagrįsto ieškinio ankstyvo atmetimo, kai atsakovas pageidauja, kad ji būtų taikoma, ir aplinkybės, pagrindžiančios, kodėl atsakovas mano, kad ieškovas nesąžiningai pareiškė akivaizdžiai nepagrįstą ieškinį atsakovui dėl to, kad jis užsiima visuomenės dalyvavimo veikla, šias aplinkybes pagrindžiantys įrodymai."
+    ],
+    [
+     "d3",
+     "3. Teismas turi teisę atsisakyti priimti įrodymus ir motyvus, kurie galėjo būti pateikti atsiliepime į ieškinį, jeigu mano, kad vėlesnis jų pateikimas užvilkins sprendimo priėmimą byloje."
+    ],
+    [
+     "d4",
+     "4. Jeigu atsakovas be pateisinamos priežasties per nustatytą terminą nepateikia atsiliepimo į ieškinį, teismas turi teisę, jei yra ieškovo prašymas, priimti sprendimą už akių."
+    ],
+    [
+     "d5",
+     "5. Dėl teismo nutarčių, kuriomis atsisakyta priimti atsiliepimą į ieškinį, gali būti duodamas atskirasis skundas."
+    ]
+   ]
+  },
+  "95": {
+   "summary": "Dalyvaujantį byloje asmenį, kuris nesąžiningai pareiškė nepagrįstą ieškinį (apeliacinį ar kasacinį skundą, prašymą atnaujinti procesą, pateikė kitą procesinį dokumentą) arba sąmoningai veikė prieš teisingą ir greitą bylos išnagrinėjimą ir išsprendimą, teismas gali įpareigoti atlyginti kitam dalyvaujančiam byloje asmeniui šio patirtus nuostolius (1 d.). Motyvuotas prašymas dėl nuostolių atlyginimo gali būti paduotas toje pačioje byloje iki jos išnagrinėjimo iš esmės pabaigos (žyminio mokesčio nėra) arba gali būti pareikštas ieškinys naujoje byloje (žyminis mokestis mokamas pagal šio kodekso 80 straipsnį) (1 d.). Nustatęs tokį piktnaudžiavimą, teismas gali paskirti dalyvaujančiam byloje asmeniui iki 5 000 eurų baudą, o iki 50 procentų šios baudos gali skirti kitam dalyvaujančiam byloje asmeniui (2 d.). Jeigu pareikštas 1 dalyje numatytas reikalavimas atlyginti nuostolius, dalyvaujančio byloje asmens naudai paskirta baudos dalis įskaitoma į priteistiną nuostolių sumą (2 d.). Kai yra pagrindas manyti, kad ieškinį (pradinį ar priešieškinį), apeliacinį, atskirąjį ar kasacinį skundą, prašymą atnaujinti procesą, pareiškimą ar prašymą ypatingosios teisenos tvarka pateikęs asmuo gali piktnaudžiauti procesinėmis teisėmis ir neatlyginti bylinėjimosi išlaidų, teismas turi teisę įpareigoti jį sumokėti užstatą galimų bylinėjimosi išlaidų atlyginimui užtikrinti (3 d.). Dalyvaujančio byloje asmens prašymas taikyti užstatą turi būti išnagrinėtas ne vėliau kaip per 7 darbo dienas nuo prašymo gavimo dienos, o užstato nesumokėjus per teismo nustatytą terminą, procesinis dokumentas paliekamas nenagrinėtas (3 d.).",
+   "fingerprint": "7de375c61793",
+   "batch": "q-2026-12-22c",
+   "text": [
+    [
+     "d1",
+     "1. Dalyvaujantis byloje asmuo, kuris nesąžiningai pareiškė nepagrįstą ieškinį (apeliacinį ar kasacinį skundą, prašymą atnaujinti procesą, pateikė kitą procesinį dokumentą) arba sąmoningai veikė prieš teisingą ir greitą bylos išnagrinėjimą ir išsprendimą, gali būti teismo įpareigotas atlyginti kitam dalyvaujančiam byloje asmeniui šio patirtus nuostolius. Motyvuotas prašymas dėl nuostolių atlyginimo gali būti paduotas iki bylos išnagrinėjimo iš esmės pabaigos arba gali būti pareikštas ieškinys dėl nuostolių atlyginimo naujoje byloje. Toje pačioje byloje paduoti prašymai dėl nuostolių, padarytų piktnaudžiaujant procesinėmis teisėmis, atlyginimo žyminiu mokesčiu neapmokestinami. Naujoje byloje pareikšti ieškinio reikalavimai dėl nuostolių, padarytų piktnaudžiaujant procesinėmis teisėmis, atlyginimo apmokestinami žyminiu mokesčiu pagal šio Kodekso 80 straipsnį."
+    ],
+    [
+     "d2",
+     "2. Teismas, nustatęs šio straipsnio 1 dalyje numatytus piktnaudžiavimo atvejus, gali paskirti dalyvaujančiam byloje asmeniui iki penkių tūkstančių eurų baudą, iki 50 procentų iš šios baudos gali būti skiriama kitam dalyvaujančiam byloje asmeniui. Kai pareiškiamas šio straipsnio 1 dalyje numatytas reikalavimas dėl nuostolių atlyginimo, dalyvaujančio byloje asmens naudai paskirta baudos dalis įskaitoma į priteistiną nuostolių sumą."
+    ],
+    [
+     "d3",
+     "3. Kai yra pagrindas manyti, kad ieškinį (pradinį ar priešieškinį), apeliacinį, atskirąjį ar kasacinį skundą, prašymą atnaujinti procesą, pareiškimą ar prašymą ypatingosios teisenos tvarka pateikęs asmuo gali piktnaudžiauti procesinėmis teisėmis ir neatlyginti bylinėjimosi išlaidų, teismas turi teisę įpareigoti šį asmenį sumokėti užstatą galimų bylinėjimosi išlaidų atlyginimui užtikrinti. Kai užstatą prašo taikyti dalyvaujantis byloje asmuo, šis prašymas turi būti išnagrinėtas ne vėliau kaip per septynias darbo dienas nuo prašymo gavimo dienos. Užstato per teismo nustatytą terminą nesumokėjus, teismas procesinį dokumentą palieka nenagrinėtą. Užstato dydis nustatomas, užstatas grąžinamas, bylinėjimosi išlaidos iš užstato atlyginamos mutatis mutandis taikant šio Kodekso 795, 796, 797 ir 798 straipsnius."
     ]
    ]
   }

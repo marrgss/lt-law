@@ -26,6 +26,28 @@
     },
     "note": "every claim checked; the errors found were corrected before publication"
    }
+  },
+  "q-2026-12-22c": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Opus",
+   "audit": {
+    "claims": 19,
+    "errors": 0,
+    "wrong": 0,
+    "misleading": 0,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 276,
+     "errors": 1,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its finding was corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
   }
  },
  "articles": {
@@ -37,6 +59,52 @@
     [
      "",
      "18. Ketinantis atestuotis mokytojas ar pagalbos mokiniui specialistas pateikia institucijos mokytojų ir pagalbos mokiniui specialistų atestacijos komisijai (toliau – atestacijos komisija) prašymą įrašyti jį į mokytojų ir pagalbos mokiniui specialistų atestacijos programą (toliau – atestacijos programa)"
+    ]
+   ]
+  },
+  "41": {
+   "summary": "Šis punktas taikomas mokytojui ar pagalbos mokiniui specialistui, kuris atestuojasi pirmą kartą, ir nustato, kokio laikotarpio jo praktinė veikla turi būti įvertinta (punktas). Pretenduojančiojo įgyti mokytojo ar pagalbos mokiniui specialisto kvalifikacinę kategoriją turi būti įvertinta ne trumpesnė kaip vienerių paskutinių metų praktinė veikla; ši taisyklė taikoma 7 punkte nurodytiems asmenims (41.1 p.). Pretenduojančiojo įgyti vyresniojo mokytojo ar vyresniojo pagalbos mokiniui specialisto, mokytojo metodininko ar pagalbos mokiniui specialisto metodininko, mokytojo eksperto ar pagalbos mokiniui specialisto eksperto kvalifikacinę kategoriją turi būti įvertinta ne mažiau kaip trejų paskutinių metų praktinė veikla (41.2 p.). Kokie asmenys nurodyti 7 punkte, vien iš šio punkto suprasti negalima (—).",
+   "fingerprint": "12531fb4d5e8",
+   "batch": "q-2026-12-22c",
+   "text": [
+    [
+     "",
+     "41. Mokytojui ar pagalbos mokiniui specialistui atestuojantis pirmą kartą turi būti įvertinta:"
+    ],
+    [
+     "p41.1",
+     "41.1. ne trumpesnė kaip vienerių paskutinių metų praktinė veikla – pretenduojančio įgyti mokytojo ar pagalbos mokiniui specialisto kvalifikacinę kategoriją (šis punktas taikomas 7 punkte nurodytiems asmenims);"
+    ],
+    [
+     "p41.2",
+     "41.2. ne mažiau kaip trejų paskutinių metų praktinė veikla – pretenduojančio įgyti vyresniojo mokytojo ar vyresniojo pagalbos mokiniui specialisto, mokytojo metodininko ar pagalbos mokiniui specialisto metodininko, mokytojo eksperto ar pagalbos mokiniui specialisto eksperto kvalifikacines kategorijas."
+    ]
+   ]
+  },
+  "15": {
+   "summary": "Mokytojas ar pagalbos mokiniui specialistas, pirmą kartą rengdamasis atestacijai, privalo išklausyti šiame punkte nurodytus kursus (punktas). Valstybinės kalbos kultūros kursai išklausomi pagal švietimo ir mokslo ministro patvirtintą programą; lietuvių kalbos mokytojams šis reikalavimas netaikomas, o studijų metu išklausytas ne mažesnės apimties (22 valandų) kursas įskaitomas pateikus tai įrodantį dokumentą (15.1 p.). Kompiuterinio raštingumo kursai (programos) turi atitikti ministro patvirtintus reikalavimus mokytojų kompiuterinio raštingumo programoms; informacinių technologijų mokytojams šis reikalavimas netaikomas, o anksčiau arba studijų metu išklausyti ne mažesnės apimties (40 valandų technologinės ir 40 valandų edukologinės dalies) kursai įskaitomi pateikus tai įrodantį dokumentą (15.2 p.). Mokytojai, neturintys specialiojo pedagogo kvalifikacijos, išklauso specialiosios pedagogikos ir specialiosios psichologijos kursus pagal ministro patvirtintą programą; koncertmeisteriams ir akompaniatoriams šis reikalavimas netaikomas, o anksčiau arba studijų metu išklausyti ne mažesnės apimties (60 valandų) kursai įskaitomi pateikus tai įrodantį dokumentą (15.3 p.). Socialiniai pedagogai (Nuostatų 7 ir 8 punktuose nurodyti asmenys), neturintys socialinio pedagogo ar socialinio darbuotojo ir pedagogo kvalifikacijų, turi išklausyti ministro patvirtintus kompleksinius socialinės pedagogikos teorijos ir metodikos žinių kursus (15.4 p.).",
+   "fingerprint": "5a5f2fe3a696",
+   "batch": "q-2026-12-22c",
+   "text": [
+    [
+     "",
+     "15. Mokytojas ar pagalbos mokiniui specialistas pirmą kartą rengdamasis atestacijai privalo išklausyti:"
+    ],
+    [
+     "p15.1",
+     "15.1. valstybinės kalbos kultūros kursus pagal Lietuvos Respublikos švietimo ir mokslo ministro patvirtintą programą (šis reikalavimas netaikomas lietuvių kalbos mokytojams). Jeigu asmuo yra išklausęs ne mažesnės apimties (22 valandų) kursą studijų metu, jis įskaitomas, asmeniui pateikus tai įrodantį dokumentą;"
+    ],
+    [
+     "p15.2",
+     "15.2. kompiuterinio raštingumo kursus (programas), atitinkančius Lietuvos Respublikos švietimo ir mokslo ministro patvirtintus reikalavimus mokytojų kompiuterinio raštingumo programoms. Jeigu asmuo yra išklausęs ne mažesnės apimties (40 valandų technologinės ir 40 valandų edukologinės dalies) kursus anksčiau arba studijų metu, jie įskaitomi asmeniui pateikus tai įrodantį dokumentą (šis reikalavimas netaikomas informacinių technologijų mokytojams);"
+    ],
+    [
+     "p15.3",
+     "15.3. specialiosios pedagogikos ir specialiosios psichologijos kursus mokytojams, neturintiems specialiojo pedagogo kvalifikacijos, pagal Lietuvos Respublikos švietimo ir mokslo ministro patvirtintą programą. Jeigu asmuo yra išklausęs ne mažesnės apimties (60 valandų) kursus anksčiau arba studijų metu, jie įskaitomi asmeniui pateikus tai įrodantį dokumentą (šis reikalavimas netaikomas koncertmeisteriams ir akompaniatoriams);"
+    ],
+    [
+     "p15.4",
+     "15.4. kompleksinius socialinės pedagogikos teorijos ir metodikos žinių kursus, patvirtintus Lietuvos Respublikos švietimo ir mokslo ministro, turi išklausyti socialiniai pedagogai (asmenys, nurodyti Nuostatų 7 ir 8 punktuose), neturintys socialinio pedagogo ar socialinio darbuotojo ir pedagogo kvalifikacijų."
     ]
    ]
   }
