@@ -1251,11 +1251,12 @@ class Site:
                 {"@type": "ListItem", "position": 1, "name": "Atviri teisės aktai", "item": self.base + "/"},
                 {"@type": "ListItem", "position": 2, "name": info.name, "item": self.base + base_path},
                 {"@type": "ListItem", "position": 3, "name": f"{a.num.pretty()} {u['nom']}"}]}
+            fx = _facts(shown, meta) if shown_state != "repealed" else None  # per article: never carried over
             self.page("article.html", url[a.label], page_title=title, source_note=note, jsonld2=ld_json(crumbs_ld),
                       description=_description(shown, f"{info.cite} {a.num.pretty()} {u['short']} · {label}"),
                       cite=cite,
                       nav=side_nav(i), eu_count=len(eu_list), eu_link=eu_link,
-                      facts=(fx := _facts(shown, meta)) if shown_state != "repealed" else None,
+                      facts=fx,
                       practice=caselaw.block(cited.get(a.label, []), [fx["last"]["adopted"]] if fx else []),
                       etar_doc=ETAR_DOC,
                       explanation=explain.for_article(explained, a.label, fingerprint(shown), shown_state),
