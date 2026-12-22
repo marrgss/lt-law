@@ -1550,3 +1550,11 @@ or revert the merge.
 - **Unchanged:** two independent audits before publication, every finding corrected and counted.
 - **Fixed:** an explanation is matched to the text as the site prints it (42¹, where the data have 421); two of the
   new ones would never have shown.
+
+## D-088 (2026-12-22): The checks by act get their own page, and "no known errors" says what it covers
+- **Found:** the about page carried one table row an act (2,682): 292 KB, 155,000 px on a phone, with the method of the
+  explanations, support and contacts below it.
+- **Decided:** /apie/patikrinimai/ holds the table (acts by name, with links, those with a finding first); /apie/ keeps the sums.
+- **Corrected:** the column "Klaidingos žymos" counts two things: a provision in force that had no page here (6 of the 8
+  on 12-13..15: the open data didn't have it yet) and a difference in presentation (2). It is now "Neatitikimai", and
+  the quality bar no longer says that no missing text is known: a new provision shows only when the open data has it.

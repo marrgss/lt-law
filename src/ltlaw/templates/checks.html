@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block main %}
+<nav class="crumbs" aria-label="Kelias"><a href="{{ root }}/">Pradžia</a> › <a href="{{ root }}/apie/">Kaip tai veikia</a> › Patikrinimai</nav>
+<h1>Patikrinimai pagal teisės aktą</h1>
+<p>Patikrinta {{ validation.days }}: {{ validation.acts_checked }} iš {{ validation.acts_total }} svetainės Lietuvos teisės aktų (kiti dar netikrinti). Tekstas lygintas su e-tar.lt tos pačios redakcijos tekstu; žymos – su e-tar.lt tą dieną galiojančiu tekstu. Pirmiausia rodomi aktai, kuriuose rasta neatitikimų ar teksto skirtumų.</p>
+<p>„Neatitikimai“ – galiojantis straipsnis ar punktas, kurio patikrinimo dieną svetainėje nebuvo (dažniausiai dėl to, kad jo dar nebuvo atviruose duomenyse), arba pažymėtas „Galioja šiandien“, nors jo tekstas ar pateikimas e-tar.lt skyrėsi. „Pažymėti kitaip“ – straipsniai ir punktai, kuriuos patys pažymėjome kaip pasenusius, neaiškius ar negaliojančius.</p>
+<div class="tbl"><table>
+  <thead><tr><th>Aktas</th><th>Straipsniai</th><th>Teksto skirtumai</th><th>Galioja šiandien (patvirtinta)</th><th>Pažymėti kitaip</th><th>Neatitikimai</th><th>Patikrinta</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr><td>{% if r.url %}<a href="{{ r.url }}">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}</td><td>{{ r.articles }}</td><td>{{ r.text_diff }}</td><td>{{ r.current_ok }}</td><td>{{ r.flagged }}</td><td>{{ r.silent }}</td><td>{{ r.day }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

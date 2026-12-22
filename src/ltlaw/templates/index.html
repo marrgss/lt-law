@@ -37,8 +37,8 @@
 {% if validation %}
 <p>Patikrinta {{ validation.days }} ({{ validation.acts_checked }} iš {{ validation.acts_total }} svetainės Lietuvos teisės aktų; kiti dar netikrinti):</p>
 <ul>
-  <li><strong>{{ validation.compared }}</strong> straipsnių palyginta su e-tar.lt tos pačios redakcijos tekstu – <strong>{{ validation.text_diffs }}</strong> skirtumų.</li>
-  <li>Žymos „Galioja šiandien“ palygintos su e-tar.lt šiandien galiojančiu tekstu – <strong>{{ validation.silent }}</strong> klaidingų žymų.</li>
+  <li><strong>{{ validation.compared }}</strong> straipsnių palyginta su e-tar.lt tos pačios redakcijos tekstu; skirtumų: <strong>{{ validation.text_diffs }}</strong>.</li>
+  <li>Žymos „Galioja šiandien“ palygintos su e-tar.lt šiandien galiojančiu tekstu; neatitikimų: <strong>{{ validation.silent }}</strong> (<a href="{{ root }}/apie/patikrinimai/">kokie ir kur</a>).</li>
 </ul>
 {% else %}
 <p>Patikrinimo rezultatų šiame leidime nėra.</p>

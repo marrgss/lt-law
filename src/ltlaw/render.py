@@ -1916,9 +1916,18 @@ class Site:
         except Exception as e:  # noqa: BLE001
             self.soft_warnings.append(f"regulator decision pages not built: {e!r}")
         names = {api_key(a["alias"]): a.get("tag") or a["name"] for a in acts}
+        num = lambda x: x if isinstance(x, int) else 0  # noqa: E731  "–": the text wasn't compared
+        sums = {k: f"{sum(num(r[k]) for r in v['rows']):,}".replace(",", "\u00a0")
+                for k in ("articles", "text_diff", "current_ok", "flagged", "silent")} if v else {}
+        if v:  # one row an act (2,682 on 2026-12-22: 93% of the about page until then), those with a finding first
+            by = {a["abbr"]: {"name": f"{a['tag']} – {a['name']}" if a.get("tag") else a["name"], "url": a["alias"]} for a in acts}
+            self.page("checks.html", "/apie/patikrinimai/", page_title="Patikrinimai pagal teisės aktą", jsonld=None, nav=self.nav("about"),
+                      description="Kiekvieno patikrinto teisės akto rezultatai: teksto skirtumai ir žymos, palyginti su e-tar.lt.", validation=v,
+                      fetched=checked, rows=sorted(({**r, **by.get(r["abbr"], {"name": r["abbr"], "url": None})} for r in v["rows"]),
+                                                   key=lambda r: (-num(r["silent"]), -num(r["text_diff"]), r["name"])))
         self.page("about.html", "/apie/", page_title="Kaip veikia ši svetainė – šaltiniai, tikrinimas, ribojimai", jsonld=None,
                   description="Iš kur paimtas tekstas, kaip nustatoma, ar jis galioja šiandien, ir kaip tikrinama.",
-                  validation=v, fetched=checked, ledger=self.ledger_totals, nav=self.nav("about"),
+                  validation=v, sums=sums, fetched=checked, ledger=self.ledger_totals, nav=self.nav("about"),
                   explained=[{**e, "act": names.get(e["act"], e["act"])} for e in explain.summary()], ex_records={w: r | {"passed": explain.passes(r)} for w, r in explain.records().items()})
         index = {"name": "Atviri teisės aktai", "unofficial": True, "contact": CONTACT,
                  "notice": "Unofficial text. Official publication only in the Register of Legal Acts (e-tar.lt).",
