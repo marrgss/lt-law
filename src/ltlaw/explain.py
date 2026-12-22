@@ -7,8 +7,8 @@ Source: explanations/<act key>.json (tracked; written and audited offline, never
 An explanation is shown only while the article's text is the one it explains (same fingerprint): a changed article
 loses its block until it is rewritten and audited again (never silently replaced). Never for an article that is
 repealed, not yet in force or flagged (shown_state other than current). The audit status comes from the batch:
-"patikrinta" only when its claims met D-080's bound (149 claims with no error, or 313 with at most 2), alone or,
-for a batch checked in full and corrected, pooled with the act's other fully checked batches (D-083); otherwise
+"patikrinta" only when it was checked in full and corrected and the writer's whole record, over every act, meets
+D-080's bound (149 claims with no error, or 313 with at most 2; D-083); otherwise
 "neįvertinta". Each article also keeps "text": [[anchor, text], …] as explained, for the diff when it changes.
 """
 from __future__ import annotations
@@ -40,18 +40,22 @@ def passes(audit: dict | None) -> bool:
     return lower_bound(audit.get("claims", 0), audit.get("errors", 10**9)) >= 0.98
 
 
-def pooled(doc: dict) -> tuple[int, int]:
-    """Claims and errors of all the act's batches whose every claim was checked (D-083): small batches of changed
-    articles cannot meet the bound alone, the method's record can."""
-    au = [b["audit"] for b in doc.get("batches", {}).values() if (b.get("audit") or {}).get("full")]
+def pooled(docs: list[dict]) -> tuple[int, int]:
+    """Claims and errors of every batch, of every act, whose every claim was checked (D-083)."""
+    au = [b["audit"] for d in docs for b in d.get("batches", {}).values() if (b.get("audit") or {}).get("full")]
     return sum(x.get("claims", 0) for x in au), sum(x.get("errors", 0) for x in au)
 
 
-def shown_audited(doc: dict, audit: dict | None) -> bool:
-    """Its own batch meets the bound, or it was checked in full, its findings fixed, and the pooled record meets it."""
-    if passes(audit):
-        return True
-    return bool(audit and audit.get("full") and audit.get("fixed")) and passes(dict(zip(("claims", "errors"), pooled(doc))))
+def record() -> dict:
+    """The writer's whole record. The bound is a statement about the writer, and the writer and its rules are the same
+    for every act: counted act by act, the best act would carry a mark the method as a whole hasn't earned."""
+    c, e = pooled([json.loads(p.read_text()) for p in sorted(DIR.glob("*.json"))] if DIR.exists() else [])
+    return {"claims": c, "errors": e}
+
+
+def shown_audited(audit: dict | None, rec: dict) -> bool:
+    """Checked in full, its findings fixed, and the writer's whole record meets D-080's bound."""
+    return bool(audit and audit.get("full") and audit.get("fixed")) and passes(rec)
 
 
 def load(act_key: str) -> dict | None:
@@ -59,7 +63,7 @@ def load(act_key: str) -> dict | None:
     return json.loads(p.read_text()) if p.exists() else None
 
 
-def for_article(doc: dict | None, label: str, fingerprint: str, shown_state: str) -> dict | None:
+def for_article(doc: dict | None, label: str, fingerprint: str, shown_state: str, rec: dict | None = None) -> dict | None:
     if not doc or shown_state != "current":
         return None
     a = doc.get("articles", {}).get(label)
@@ -69,7 +73,7 @@ def for_article(doc: dict | None, label: str, fingerprint: str, shown_state: str
     audit = b.get("audit")
     return {"summary": a["summary"], "html": linked(a["summary"]), "sentences": [linked(x) for x in sentences(a["summary"])],
             "written_on": b.get("written_on"), "writer": b.get("writer"),
-            "audited": shown_audited(doc, audit), "audit": audit}
+            "audited": shown_audited(audit, rec if rec is not None else record()), "audit": audit}
 
 
 def linked(summary: str) -> "Markup":
@@ -96,10 +100,7 @@ def summary() -> list[dict]:
     out = []
     for p in sorted(DIR.glob("*.json")) if DIR.exists() else []:
         d = json.loads(p.read_text())
-        c, e = pooled(d)
-        out.append({"act": p.stem, "articles": len(d.get("articles", {})), "method": d.get("method", {}),
-                    "pooled": {"claims": c, "errors": e, "bound": round(lower_bound(c, e), 4)},
-                    "batches": [{"id": k, **v, "passed": shown_audited(d, v.get("audit"))} for k, v in d.get("batches", {}).items()]})
+        out.append({"act": p.stem, "articles": len(d.get("articles", {})), "batches": [{"id": k, **v} for k, v in d.get("batches", {}).items()]})
     return out
 
 

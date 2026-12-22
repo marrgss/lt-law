@@ -1498,3 +1498,11 @@ or revert the merge.
     `bin/explain_apply.py` refuses a draft whose article changed after its packet was made.
 - **Cost:** none. A hosted model would only speed up the backlog; that stays a separate decision with its own cost
   approval (amends D-080's cost line).
+- **Correction (2026-12-22, the same day):** the read count above was wrong: the query was cut at its row limit and
+  saw 648 of the week's 12,499 page fetches by ChatGPT for its users. Counted in full, reading is concentrated: 1,000
+  pages take 45% of it and 5,000 pages 88%; 54% are points of rules, 34% articles, and the codes together 15%. So:
+  - the queue looks in the acts read most, not in the codes, and ranks by complete read counts (it stops when a
+    count is cut);
+  - the "checked" mark rests on the writer's whole record over all acts, not on each act's own: the bound is a
+    statement about the writer. On 2026-12-22 that record is 589 claims with 8 errors, a bound of 97.6%, so no
+    explanation carries the mark yet. All 589 claims were checked and the errors found were corrected.

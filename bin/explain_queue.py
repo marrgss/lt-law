@@ -2,16 +2,16 @@
 """The plain-language explanations' work queue (D-080, D-083): what to rewrite because the law changed, and what to
 explain next. Reads the live site's own published data, so it sees exactly what the last build showed.
 
-Usage: uv run bin/explain_queue.py [--acts dk,ck] [--backlog 40] [--reads private/usage/reads.json]
+Usage: uv run bin/explain_queue.py [--fetch-reads 14] [--acts dk,ck] [--backlog 40]
                                    [--packets DIR] [--site https://atviri-teises-aktai.lt]
 
   1. Stale: every stored explanation (explanations/<act>.json) whose article text changed since it was written (the
      text fingerprint differs), or whose article is no longer in force. The site already hides those (explain.py);
      here each gets the old and new text and a diff, so the rewrite only has to follow the change.
-  2. Backlog: articles in force without an explanation, best first: read most (--reads: path -> [assistant, browser], from
-     Cloudflare; bin/explain_queue.py --fetch-reads writes it), then amended most, codes first. Articles that need
-     none are left out and counted: short ones (the text is its own explanation), entry-into-force and purpose
-     articles, and definition lists (the terms block covers them).
+  2. Backlog: articles and points in force without an explanation, in the acts assistants read most, most read first
+     (--reads: path -> reads by assistants fetching for a person; --fetch-reads DAYS refreshes it from Cloudflare).
+     Those that need none are left out and counted: short ones (the text is its own explanation), entry-into-force
+     and purpose articles, and definition lists (the terms block covers them).
   3. --packets DIR writes one JSON work packet per queued article (text by part, the old text and explanation when
      stale), for the writer; bin/explain_apply.py takes the audited results back.
 
@@ -28,6 +28,8 @@ import re
 import sys
 import types
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import unquote
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -39,7 +41,6 @@ OUT = ROOT / "private" / "explain"
 MIN_CHARS = 280  # shorter than this, the article says it plainly enough itself
 NONE_TITLE = re.compile(r"įsigalio|^(įstatymo|kodekso|aprašo|taisyklių) (paskirtis|tikslas|taikymas)|^paskirtis$|"
                         r"sąvokos$|sąvokų apibrėžimai|^baigiamosios nuostatos$", re.I)
-CODES = {"dk", "ck", "bk", "ank", "cpk", "bpk", "apk", "konstitucija", "mk", "pvmi"}
 
 
 def get(url: str) -> dict:
@@ -49,7 +50,7 @@ def get(url: str) -> dict:
 
 
 def fp(a: dict) -> str:
-    o = types.SimpleNamespace(title=a["title"], blocks=[types.SimpleNamespace(text=b["text"], kind=b.get("kind")) for b in a["blocks"]])
+    o = types.SimpleNamespace(title=a["title"] or "", blocks=[types.SimpleNamespace(text=b["text"], kind=b.get("kind")) for b in a["blocks"]])
     return fingerprint(o)
 
 
@@ -78,46 +79,75 @@ def diff(old: list[list[str]], new: list[list[str]]) -> list[str]:
 
 
 def fetch_reads(days: int) -> dict:
-    """Article page reads by people's browsers and assistants fetching for a person, per path, from Cloudflare."""
+    """Page reads by assistants fetching for a person (user agents "…-User"), per path, from Cloudflare. Asked in
+    six-hour windows and refused when one is cut at the row limit: whole days asked without the agent filter were cut
+    at 5,000–10,000 rows and showed 648 of a week's 12,499 ChatGPT reads (2026-12-22)."""
     import collections
+    from concurrent.futures import ThreadPoolExecutor
     sys.path.insert(0, str(ROOT / "bin"))
     import traffic as t
     cf = t.cf_client()
     zone = cf("zones?name=atviri-teises-aktai.lt")["result"][0]["id"]
-    tot: dict[str, list[int]] = collections.defaultdict(lambda: [0, 0])  # [assistants for a person, browser-like]
-    for k in range(1, days + 1):
-        day = (dt.date.today() - dt.timedelta(days=k)).isoformat()
-        q = ('{ viewer { zones(filter:{zoneTag:"%s"}) { a: httpRequestsAdaptiveGroups(limit:10000, filter:{date:"%s", '
-             'edgeResponseStatus:200, clientRequestPath_like:"/ta/%%"}) { count dimensions { clientRequestPath userAgent } } } } }') % (zone, day)
-        for x in cf(q=q)["data"]["viewer"]["zones"][0]["a"]:
-            f = t.family(x["dimensions"]["userAgent"])
-            if f[0] == "assistants" or f == ("browserlike", "browser"):
-                tot[x["dimensions"]["clientRequestPath"]][0 if f[0] == "assistants" else 1] += x["count"]
+    limit, end = 10000, dt.datetime.combine(dt.date.today(), dt.time())
+    starts = [end - dt.timedelta(hours=6 * k) for k in range(1, 4 * days + 1)]
+
+    def window(s: dt.datetime) -> list:
+        q = ('{ viewer { zones(filter:{zoneTag:"%s"}) { a: httpRequestsAdaptiveGroups(limit:%d, filter:{datetime_geq:"%s", '
+             'datetime_lt:"%s", edgeResponseStatus:200, clientRequestPath_like:"/ta/%%", userAgent_like:"%%-User%%"}) '
+             '{ count dimensions { clientRequestPath } } } } }') % (zone, limit, s.strftime("%FT%TZ"), (s + dt.timedelta(hours=6)).strftime("%FT%TZ"))
+        r = cf(q=q)
+        if r.get("errors"):
+            raise SystemExit(f"Cloudflare: {r['errors']}")
+        rows = r["data"]["viewer"]["zones"][0]["a"]
+        if len(rows) >= limit:
+            raise SystemExit(f"window {s} cut at {limit} rows: use shorter windows")
+        return rows
+    tot = collections.Counter()
+    with ThreadPoolExecutor(6) as ex:
+        for rows in ex.map(window, starts):
+            for x in rows:
+                tot[unquote(x["dimensions"]["clientRequestPath"])] += x["count"]
     return dict(tot)
+
+
+def acts_by_reads(reads: dict, index: dict, n: int) -> list[str]:
+    """The national acts whose pages assistants read most, best first."""
+    import collections
+    seg = {unquote(x["url"]).split("/ta/")[1].split("/")[0]: k for k, x in index.items() if "/ta/" in x["url"]}
+    c = collections.Counter()
+    for path, v in reads.items():
+        if k := seg.get(path.split("/ta/")[1].split("/")[0]):
+            c[k] += v
+    return [k for k, _ in c.most_common(n)]
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--site", default=SITE)
-    ap.add_argument("--acts", default="", help="act keys for the backlog, comma separated (default: the codes)")
+    ap.add_argument("--acts", default="", help="act keys for the backlog, comma separated (default: the most-read acts)")
+    ap.add_argument("--top-acts", type=int, default=60, help="how many of the most-read acts to look in")
     ap.add_argument("--backlog", type=int, default=40, help="how many backlog articles to queue")
     ap.add_argument("--reads", type=pathlib.Path, default=ROOT / "private/usage/reads.json")
     ap.add_argument("--fetch-reads", type=int, metavar="DAYS", help="refresh --reads from Cloudflare first")
+    ap.add_argument("--max-chars", type=int, default=9000, help="longer texts need another format (a summary by part): listed apart")
     ap.add_argument("--packets", type=pathlib.Path, help="write one work packet per queued article here")
     a = ap.parse_args()
 
     if a.fetch_reads:
         a.reads.parent.mkdir(parents=True, exist_ok=True)
         a.reads.write_text(json.dumps({"days": a.fetch_reads, "as_of": dt.date.today().isoformat(),
-                                       "paths": fetch_reads(a.fetch_reads)}, ensure_ascii=False))
-    reads = json.loads(a.reads.read_text())["paths"] if a.reads.exists() else {}
+                                       "agents": "-User", "paths": fetch_reads(a.fetch_reads)}, ensure_ascii=False))
+    if not a.reads.exists() or json.loads(a.reads.read_text()).get("agents") != "-User":
+        raise SystemExit("no usable read counts: run with --fetch-reads 14 first")
+    reads = json.loads(a.reads.read_text())["paths"]
     index = {x["key"]: x for x in get(f"{a.site}/api/v1/acts.json")["acts"]}
     stored = {p.stem: json.loads(p.read_text()) for p in sorted(EXPL.glob("*.json"))}
-    backlog_acts = [k for k in (a.acts.split(",") if a.acts else sorted(CODES)) if k in index]
+    backlog_acts = [k for k in (a.acts.split(",") if a.acts else acts_by_reads(reads, index, a.top_acts)) if k in index]
     data: dict[str, dict] = {}
-    for k in sorted(set(stored) | set(backlog_acts)):
-        if k in index:
-            data[k] = {x["label"]: x for x in get(index[k]["url"] + "data.json")["articles"]}
+    need = [k for k in sorted(set(stored) | set(backlog_acts)) if k in index]
+    with ThreadPoolExecutor(8) as ex:
+        for k, d in zip(need, ex.map(lambda k: get(index[k]["url"] + "data.json"), need)):
+            data[k] = {x["label"]: x for x in d["articles"]}
 
     stale, none, backlog = [], {}, []
     for k, doc in stored.items():
@@ -138,23 +168,24 @@ def main() -> None:
             if why := needs_none(art):
                 none[why] = none.get(why, 0) + 1
                 continue
-            path = art["url"].split(a.site, 1)[-1]
-            ai, br = reads.get(path, [0, 0])
-            # an assistant's fetch is a person asking; "browser" is mostly crawlers in disguise, so it counts little
-            backlog.append({"act": k, "label": label, "title": art["title"], "url": art["url"], "assistant_reads": ai,
-                            "browser_reads": br, "amended": amended(art),
-                            "score": round(5 * ai + br / 5 + amended(art) + (5 if k in CODES else 0), 1)})
-    backlog.sort(key=lambda x: (-x["score"], x["act"], x["label"]))
+            r = reads.get(unquote(art["url"]).split(a.site, 1)[-1], 0)
+            backlog.append({"act": k, "label": label, "title": art["title"] or "", "url": art["url"], "assistant_reads": r,
+                            "amended": amended(art), "chars": sum(len(t) for _, t in law_blocks(art))})
+    backlog.sort(key=lambda x: (-x["assistant_reads"], -x["amended"], x["act"], x["label"]))
+    too_long = [b for b in backlog if b["chars"] > a.max_chars]
+    backlog = [b for b in backlog if b["chars"] <= a.max_chars]
     queued = backlog[:a.backlog]
     day = dt.date.today().isoformat()
     OUT.mkdir(parents=True, exist_ok=True)
     out = {"as_of": day, "site": a.site, "stale": stale, "backlog": queued, "backlog_total": len(backlog),
-           "needs_none": none, "reads_from": str(a.reads) if reads else None}
+           "needs_none": none, "too_long": too_long[:40], "too_long_total": len(too_long), "reads_from": str(a.reads) if reads else None}
     (OUT / f"queue-{day}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
     md = [f"# Paaiškinimų eilė {day}", "", f"Pasenę: {len(stale)}. Laukia: {len(backlog)} (eilėje {len(queued)}). "
           f"Nereikia: {sum(none.values())} {none}.", "", "## Pasenę"]
     md += [f"- {s['act']} {s['label']}: {s['why']}" + (f" ({len(s['diff'])} eil. skirtumų)" if s["diff"] else "") for s in stale] or ["- nėra"]
-    md += ["", "## Toliau"] + [f"- {b['act']} {b['label']} {b['title']} — DI asistentai {b['assistant_reads']}, naršyklės {b['browser_reads']}, keista {b['amended']}" for b in queued]
+    md += ["", "## Toliau"] + [f"- {b['act']} {b['label']} {b['title']} — DI asistentai {b['assistant_reads']}, keista {b['amended']}, {b['chars']} ženkl." for b in queued]
+    md += ["", f"## Per ilgi šešiems sakiniams ({len(too_long)}; skaitomiausi)"]
+    md += [f"- {b['act']} {b['label']} {b['title']} — DI asistentai {b['assistant_reads']}, {b['chars']} ženkl." for b in too_long[:15]]
     (OUT / f"queue-{day}.md").write_text("\n".join(md) + "\n")
 
     if a.packets:
@@ -165,7 +196,7 @@ def main() -> None:
                 packet(a.packets, s["act"], art, mode="update", old=stored[s["act"]]["articles"][s["label"]], diff_=s["diff"])
         for b in queued:
             packet(a.packets, b["act"], data[b["act"]][b["label"]], mode="new")
-    print(f"stale {len(stale)}, backlog {len(backlog)} (queued {len(queued)}), needs none {sum(none.values())}: "
+    print(f"stale {len(stale)}, backlog {len(backlog)} (queued {len(queued)}), too long {len(too_long)}, needs none {sum(none.values())}: "
           f"{OUT / f'queue-{day}.md'}")
 
 

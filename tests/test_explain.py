@@ -2,7 +2,7 @@
 from ltlaw.explain import for_article, linked, passes
 from ltlaw import explain
 
-DOC = {"batches": {"b1": {"written_on": "2026-12-21", "writer": "m", "audit": {"claims": 160, "errors": 0}},
+DOC = {"batches": {"b1": {"written_on": "2026-12-21", "writer": "m", "audit": {"claims": 160, "errors": 0, "full": True, "fixed": True}},
                    "b2": {"written_on": "2026-12-21", "writer": "m", "audit": {"claims": 160, "errors": 1}}},
        "articles": {"52": {"summary": "Taip (1 d.). Ir taip (2 d. 3 p.).", "fingerprint": "abc", "batch": "b1"},
                     "53": {"summary": "X (1 d.).", "fingerprint": "def", "batch": "b2"}}}
@@ -15,10 +15,11 @@ def test_the_audit_bound():
 
 
 def test_only_for_the_text_it_explains_and_only_in_force():
-    assert for_article(DOC, "52", "abc", "current")["audited"] is True
+    ok = {"claims": 160, "errors": 0}
+    assert for_article(DOC, "52", "abc", "current", ok)["audited"] is True
     assert for_article(DOC, "52", "changed", "current") is None  # the article changed: no block until rewritten
     assert for_article(DOC, "52", "abc", "pending") is None and for_article(DOC, "52", "abc", "repealed") is None
-    assert for_article(DOC, "53", "def", "current")["audited"] is False  # batch audit not passed: "neįvertinta"
+    assert for_article(DOC, "53", "def", "current", ok)["audited"] is False  # its batch was not checked in full
     assert for_article(None, "52", "abc", "current") is None
 
 
@@ -28,17 +29,14 @@ def test_basis_links_to_the_parts():
     assert "&lt;b&gt;" in h
 
 
-def test_small_full_batch_counts_with_the_acts_record():
-    doc = {"batches": {"a": {"audit": {"claims": 399, "errors": 3, "full": True, "fixed": True}},
-                       "b": {"audit": {"claims": 40, "errors": 0, "full": True, "fixed": True}},
-                       "c": {"audit": {"claims": 40, "errors": 0}}}}
-    assert explain.pooled(doc) == (439, 3)
-    assert explain.shown_audited(doc, doc["batches"]["b"]["audit"])        # pooled 439/3 meets the bound
-    doc["batches"]["b"]["audit"]["errors"] = 1                              # 439/4: 97.93 %, below it — honest, not hidden
-    assert not explain.shown_audited(doc, doc["batches"]["b"]["audit"])
-    assert not explain.shown_audited(doc, doc["batches"]["c"]["audit"])    # not checked in full: alone, 40 is too few
-    bad = {"batches": {"a": {"audit": {"claims": 60, "errors": 2, "full": True, "fixed": True}}}}
-    assert not explain.shown_audited(bad, bad["batches"]["a"]["audit"])
+def test_the_mark_rests_on_the_writers_whole_record():
+    full = {"claims": 40, "errors": 0, "full": True, "fixed": True}
+    dk = {"batches": {"a": {"audit": {"claims": 399, "errors": 3, "full": True, "fixed": True}}, "c": {"audit": {"claims": 90, "errors": 0}}}}
+    ck = {"batches": {"b": {"audit": {**full, "errors": 1}}}}
+    assert explain.pooled([dk]) == (399, 3) and explain.pooled([dk, ck]) == (439, 4)  # a batch not checked in full: not counted
+    assert explain.shown_audited(full, {"claims": 439, "errors": 3})
+    assert not explain.shown_audited(full, {"claims": 439, "errors": 4})  # another act's errors lower the mark here too
+    assert not explain.shown_audited({"claims": 400, "errors": 0}, {"claims": 439, "errors": 3})  # itself not checked in full
 
 
 def test_queue_rules():
@@ -52,6 +50,14 @@ def test_queue_rules():
     assert q.needs_none({"title": "X", "blocks": [{"kind": "editorial", "text": "y " * 300}, {"text": "trumpai"}]}) == "trumpas"
     d = q.diff([["d1", "Terminas – 5 dienos."], ["d2", "Kita."]], [["d1", "Terminas – 10 dienų."], ["d2", "Kita."]])
     assert d == ["-[d1] Terminas – 5 dienos.", "+[d1] Terminas – 10 dienų."]
+
+
+def test_queue_looks_in_the_most_read_acts():
+    import importlib.util, pathlib
+    spec = importlib.util.spec_from_file_location("q", pathlib.Path(__file__).resolve().parents[1] / "bin/explain_queue.py")
+    q = importlib.util.module_from_spec(spec); spec.loader.exec_module(q)
+    index = {"a": {"url": "https://x/ta/1%C4%AE/"}, "b": {"url": "https://x/ta/2/"}, "eu": {"url": "https://x/es/3/"}}
+    assert q.acts_by_reads({"/ta/1Į/p/4/": 5, "/ta/2/str/1/": 3, "/ta/2/str/2/": 4, "/ta/9/": 99}, index, 5) == ["b", "a"]
 
 
 def test_basis_forms_link_to_their_part_or_point():

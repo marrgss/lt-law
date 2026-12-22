@@ -62,9 +62,12 @@ def main() -> None:
             doc["articles"][e["label"]] = {"summary": e["summary"].strip(), "fingerprint": pk["fingerprint"],
                                            "batch": batch_id, "text": pk["blocks"]}
         print(f"{k}: {n} explanations, batch {batch_id}, audit {share['claims']} claims / {share['errors']} errors; "
-              f"pooled bound {explain.lower_bound(*explain.pooled(doc)):.4f}")
+              f"{len(doc['articles'])} in all")
         if not a.dry_run:
             p.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
+    r = explain.record()
+    print(f"the writer's record: {r['claims']} claims, {r['errors']} errors, bound {explain.lower_bound(r['claims'], r['errors']):.4f}"
+          f" ({'meets' if explain.passes(r) else 'below'} 98 %)" + (" before this batch" if a.dry_run else ""))
     for r in refused:
         print("REFUSED", r)
 

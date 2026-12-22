@@ -1110,7 +1110,7 @@ class Site:
         ref_aliases = self.references.aliases(b.text for a in arts for b in a.blocks[:3])
         self.terms_total = getattr(self, "terms_total", 0) + len(finder.terms)
         used: dict[str, list[str]] = {}  # a defined term's URL -> the articles that use it (the concept graph, S11)
-        explained = explain.load(act_key)  # plain-language explanations, labelled and audited (D-080)
+        explained, ex_record = explain.load(act_key), explain.record()  # plain-language explanations, labelled and audited (D-080)
         third = self.third.get(scope_act["dokumento_id"], [])  # others' findings about this act (D-081)
         third_labels = {x.label for x in arts}
         third_gone = {x.label for x in arts if _article_repealed(x)[0]} if third else set()
@@ -1237,7 +1237,7 @@ class Site:
                 "third_party_findings": found_here,
                 "explanation": ({"ai_generated": True, "summary": ex["summary"], "written_on": ex["written_on"],
                                  "audited": ex["audited"], "audit": ex["audit"]} if (ex := explain.for_article(
-                                     explained, a.label, fingerprint(shown), shown_state)) else None)})
+                                     explained, a.label, fingerprint(shown), shown_state, ex_record)) else None)})
             cite = f"{info.cite} {unit_name(u, a.num.pretty(), shown.title)} ({info.full_title}, {ver})."
             art_json[-1]["cite"] = cite
             self.search_items.append([self.act_index, a.label, list_title(shown), self.base + url[a.label], a.num.pretty(), label])
@@ -1259,7 +1259,7 @@ class Site:
                       facts=fx,
                       practice=caselaw.block(cited.get(a.label, []), [fx["last"]["adopted"]] if fx else []),
                       etar_doc=ETAR_DOC,
-                      explanation=explain.for_article(explained, a.label, fingerprint(shown), shown_state),
+                      explanation=explain.for_article(explained, a.label, fingerprint(shown), shown_state, ex_record),
                       eu_mentioned=eu_here, defined_terms=terms_here, refs_here=refs_here,
                       findings=[f for f in found_here if f["tier"] == "patikrinta"], third_source=self.third_source, jsonld=ld_json(ld), expires=st.expires,
                       art={"pretty": a.num.pretty(), "title": shown.title, "label": a.label}, status=s, status_label=label,
@@ -1892,7 +1892,7 @@ class Site:
         self.page("about.html", "/apie/", page_title="Kaip veikia ši svetainė – šaltiniai, tikrinimas, ribojimai", jsonld=None,
                   description="Iš kur paimtas tekstas, kaip nustatoma, ar jis galioja šiandien, ir kaip tikrinama.",
                   validation=v, fetched=checked, ledger=self.ledger_totals, nav=self.nav("about"),
-                  explained=explain.summary())
+                  explained=explain.summary(), ex_record=explain.record() | {"passed": explain.passes(explain.record())})
         index = {"name": "Atviri teisės aktai", "unofficial": True, "contact": CONTACT,
                  "notice": "Unofficial text. Official publication only in the Register of Legal Acts (e-tar.lt).",
                  "source": {"dataset": "https://data.gov.lt/datasets/2613/", "license": "CC BY 4.0",
