@@ -2,7 +2,7 @@
 {% set main_class = "art" %}
 {% block main %}
 <div class="art-head">
-<nav class="crumbs"><a href="{{ root }}/">Teisės aktai</a>{% if part_title %} › <a href="{{ act_url }}">{{ act.name }}</a>{% endif %}</nav>
+<nav class="crumbs" aria-label="Kelias"><a href="{{ root }}/">Teisės aktai</a>{% if part_title %} › <a href="{{ act_url }}">{{ act.name }}</a>{% endif %}</nav>
 <h1>{{ act.full_title }}</h1>
 <p class="aka">{% if act.tag %}{{ act.tag }} · {% endif %}{% if not act.eu %}Nr. {% endif %}{{ act.number }}{% if part_title %} · {{ part_title }}{% endif %}</p>
 </div>

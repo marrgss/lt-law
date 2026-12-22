@@ -447,6 +447,13 @@ def main() -> None:
             problems.append(f"{len(mismatch)} pages whose end date differs between HTML and JSON-LD, e.g. {mismatch[:2]}")
         if contradict:
             problems.append(f"{len(contradict)} pages labelled current that also warn the text may be outdated, e.g. {contradict[:2]}")
+        # the page markup contracts other code reads by string search (UX redesign 2026-12, bin/check_layout.py)
+        r = subprocess.run([sys.executable, "bin/check_layout.py", str(a.out), "--quiet"], capture_output=True, text=True, timeout=600)
+        log["steps"]["layout_check"] = (r.stdout.strip().splitlines() or ["?"])[-1]
+        if r.returncode:
+            fails = "; ".join([l[5:] for l in r.stdout.splitlines() if l.startswith("FAIL ")][:5])
+            # a warning until it has passed on a full nightly build (its pages were checked on test builds only)
+            warnings.append("page layout check failed: " + (fails[:400] or (r.stderr.strip() or r.stdout.strip())[-300:]))
         # the agents' API files must answer through the MCP Worker's own code (D-028): run its checks on this build
         if shutil.which("node"):
             r = subprocess.run(["node", "bin/check_mcp.mjs", str(a.out)], capture_output=True, text=True, timeout=300)

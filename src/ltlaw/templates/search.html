@@ -2,7 +2,7 @@
 {% set main_class = "art lst" %}
 {% block main %}
 <div class="art-head">
-<nav class="crumbs"><a href="{{ root }}/">Pradžia</a> › Paieška</nav>
+<nav class="crumbs" aria-label="Kelias"><a href="{{ root }}/">Pradžia</a> › Paieška</nav>
 <h1>Paieška</h1>
 <form action="{{ root }}/paieska/" method="get" class="search search-big" role="search"><input type="search" name="q" placeholder="pvz. DK 52 arba nuotolinis darbas" aria-label="Paieška"> <button type="submit">Ieškoti</button></form>
 </div>

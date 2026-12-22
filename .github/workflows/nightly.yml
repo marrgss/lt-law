@@ -16,6 +16,7 @@ on:
     # 22:10 UTC = 00:10 winter / 01:10 summer time in Lithuania (GitHub often starts it hours later)
     - cron: "10 22 * * *"
     - cron: "30 1 * * *"   # backup at 03:30 (winter) / 04:30 (summer): builds only if the first run didn't get today's site out
+    - cron: "20 4 * * *"   # second backup, 06:20 / 07:20: on 12-21 the 22:10 run was never started and the backup came 2 h late
   workflow_dispatch:
     inputs:
       accept:

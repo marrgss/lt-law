@@ -3,7 +3,7 @@
 {% set main_class = "art lst" %}
 {% block main %}
 <div class="art-head">
-<nav class="crumbs"><a href="{{ root }}/">Teisės aktai</a> › {{ group.name }}</nav>
+<nav class="crumbs" aria-label="Kelias"><a href="{{ root }}/">Teisės aktai</a> › {{ group.name }}</nav>
 <h1>{{ group.name }}</h1>
 <p>{{ acts_count }}, {{ n_arts | lt_count('straipsnis ar punktas', 'straipsniai ir punktai', 'straipsnių ir punktų') }}. Kiekvienas straipsnis – atskirame puslapyje, su žyma, ar jo tekstas galioja šiandien, ir nuoroda į oficialų tekstą {{ "e-tar.lt ar EUR-Lex" if n_eu else "e-tar.lt" }}.</p>
 </div>

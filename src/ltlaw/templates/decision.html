@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block main %}
-<nav class="crumbs"><a href="{{ root }}/">Teisės aktai</a> › <a href="{{ root }}/sritis/energetika/">Energetika</a> › <a href="{{ root }}/vert/">VERT sprendimai</a> › <a href="{{ root }}/vert/{{ d.sector }}/">{{ {"elektra": "Elektra", "dujos": "Dujos", "siluma": "Šiluma"}[d.sector] }}</a> › Nr. {{ d.atv_dok_nr }}</nav>
+<nav class="crumbs" aria-label="Kelias"><a href="{{ root }}/">Teisės aktai</a> › <a href="{{ root }}/sritis/energetika/">Energetika</a> › <a href="{{ root }}/vert/">VERT sprendimai</a> › <a href="{{ root }}/vert/{{ d.sector }}/">{{ {"elektra": "Elektra", "dujos": "Dujos", "siluma": "Šiluma"}[d.sector] }}</a> › Nr. {{ d.atv_dok_nr }}</nav>
 <h1>{{ d.pavadinimas }}</h1>
 <div class="strip"><span class="badge {{ {'current': 'b-current', 'pending': 'b-pending', 'earlier': 'b-outdated', 'replaced': 'b-outdated', 'repealed': 'b-repealed'}.get(d.label.state, 'b-unknown') }}">{{ d.label.text }}</span>
 Valstybinės energetikos reguliavimo tarybos nutarimas Nr. {{ d.atv_dok_nr }}, priimtas {{ d.priimtas }}{% if d.isigalioja %}, įsigalioja {{ d.isigalioja }}{% endif %} · <a href="{{ d.etar }}">oficialus tekstas ir priedai e-tar.lt ↗</a></div>

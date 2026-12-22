@@ -80,7 +80,7 @@ export async function datedPage(env, url, site) {
     `<h1>Nerasta</h1><p>Nurodykite straipsnio puslapį, pvz. <a href="/kaip-buvo/?u=%2Fta%2F2016-23709%2Fstr%2F52%2F">DK 52 straipsnio redakcijos</a>.</p>`));
   const [path0, label] = parsed, path = u.replace(/^https?:\/\/[^/]+/, "");  // the article page (validated above)
   const unit = UNIT[a.unit] || UNIT.straipsnis, num = pretty(label);
-  const head = (title) => `<nav class="crumbs"><a href="${esc(path0)}">${esc(a.name)}${a.abbreviation ? ` (${esc(a.abbreviation)})` : ""}</a> › <a href="${esc(path)}">${esc(num)} ${unit[0]}</a></nav>
+  const head = (title) => `<nav class="crumbs" aria-label="Kelias"><a href="${esc(path0)}">${esc(a.name)}${a.abbreviation ? ` (${esc(a.abbreviation)})` : ""}</a> › <a href="${esc(path)}">${esc(num)} ${unit[0]}</a></nav>
 <h1>${esc(num)} ${unit[0]}${title ? ". " + esc(title) : ""}</h1>`;
   const o = env.HISTORY && await env.HISTORY.get(`v1/${a.key}/h/${label}.json`);
   const tl = o ? await o.json() : null;

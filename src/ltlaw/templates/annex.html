@@ -2,7 +2,7 @@
 {% set main_class = "art" %}
 {% block main %}
 <div class="art-head">
-<nav class="crumbs"><a href="{{ act_url }}">{{ act.name }}{{ act.paren }}</a> › Priedai{% if chapter %} › <a href="{{ chapter.whole }}">{{ heading or annex.header }}</a>{% endif %}</nav>
+<nav class="crumbs" aria-label="Kelias"><a href="{{ act_url }}">{{ act.name }}{{ act.paren }}</a> › Priedai{% if chapter %} › <a href="{{ chapter.whole }}">{{ heading or annex.header }}</a>{% endif %}</nav>
 <h1>{{ heading or annex.header }}{% if chapter %}, {{ chapter.num }} skyrius{% endif %}</h1>
 {% if annex.title %}<p class="aka">{{ annex.title }}</p>{% endif %}
 </div>

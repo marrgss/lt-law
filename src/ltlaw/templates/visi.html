@@ -3,7 +3,7 @@
 {% set main_class = "art lst" %}
 {% block main %}
 <div class="art-head">
-<nav class="crumbs"><a href="{{ root }}/">Pradžia</a> › Visi teisės aktai</nav>
+<nav class="crumbs" aria-label="Kelias"><a href="{{ root }}/">Pradžia</a> › Visi teisės aktai</nav>
 <h1>Visi teisės aktai</h1>
 <p>{{ acts | length | lt_count('teisės aktas', 'teisės aktai', 'teisės aktų') }} pagal sritis; kiekvienas straipsnis – atskirame puslapyje, su žyma, ar jo tekstas galioja šiandien. Prie akto rodoma, kiek jo straipsnių nebegalioja ar kurių galiojimo nepavyko patvirtinti.</p>
 </div>

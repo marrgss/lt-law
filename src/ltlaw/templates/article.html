@@ -2,7 +2,7 @@
 {% set main_class = "art" %}
 {% block main %}
 <div class="art-head">
-<nav class="crumbs"><a href="{{ act_url }}">{{ act.name }}{{ act.paren }}</a>{% for h in crumbs %} › {{ h }}{% endfor %}</nav>
+<nav class="crumbs" aria-label="Kelias"><a href="{{ act_url }}">{{ act.name }}{{ act.paren }}</a>{% for h in crumbs %} › {{ h }}{% endfor %}</nav>
 <h1>{{ art.pretty }} {{ act.u.nom }}{% if art.title %}. {{ art.title }}{% endif %}</h1>
 <div class="meta">
 <p class="status"><span class="badge b-{{ shown_state }}" data-law-status="{{ shown_state }}">{{ status_label }}</span>
