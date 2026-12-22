@@ -9,7 +9,7 @@
 <div class="art-warn">
 {% if expires %}<div class="box {{ 'box-repealed' if expires <= day else 'box-unknown' }}"><strong>Visas šis teisės aktas {{ 'neteko' if expires <= day else 'netenka' }} galios {{ expires }}.</strong></div>{% endif %}
 {% if header_notes %}<div class="box box-unknown"><strong>Pastabos apie visą aktą (iš oficialaus teksto):</strong><br>{% for l in header_notes %}{{ l }}{% if not loop.last %}<br>{% endif %}{% endfor %}</div>{% endif %}
-{% if notices %}<div class="box box-unknown">{% for f in notices %}{{ f }}{% if not loop.last %}<br>{% endif %}{% endfor %}</div>{% endif %}
+{% if notices %}<div class="box box-unknown">{% for f in notices %}{{ f | lawlinks }}{% if not loop.last %}<br>{% endif %}{% endfor %}</div>{% endif %}
 {% if today_only %}<div class="box box-unknown"><strong>{% if future_from > day %}Šiandien galiojančioje redakcijoje yra {{ act.u.gen_pl }}, kurių naujoje redakcijoje (nuo {{ future_from }}) nebėra{% else %}Šiandien galiojančioje redakcijoje yra {{ act.u.gen_pl }}, kurių šiame tekste dar nėra{% endif %} ({{ today_only | length }}):</strong>
 {% for x in today_only %}<a href="{{ x.url }}">{{ x.pretty }} {{ act.u.short }}</a> {{ x.title }}{% if not loop.last %}; {% endif %}{% endfor %}.</div>{% endif %}
 {% if act_flags %}<div class="box box-unknown">{% for f in act_flags %}{{ f }}{% if not loop.last %}<br>{% endif %}{% endfor %}</div>{% endif %}

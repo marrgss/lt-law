@@ -1,4 +1,4 @@
-"""The prediction ledger (T3, D-024): past labels checked against a later official consolidation."""
+"""The prediction ledger (D-024): past labels checked against a later official consolidation."""
 from ltlaw.ledger import Ledger, fingerprint
 from ltlaw.parse import parse
 

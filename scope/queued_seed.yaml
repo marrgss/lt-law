@@ -1,6 +1,6 @@
 # Acts queued for scope/v1_seed.yaml: chosen and approved, waiting for data.gov.lt to serve their texts (Dokumentas
 # reads time out since 2026-10-28). Move an entry into v1_seed.yaml once its text is fetched and checked
-# (OPERATIONS: adding acts); until then nothing reads this file.
+# (docs/OPERATIONS.md, Adding acts); until then nothing reads this file.
 acts:
   # left out 2026-10-31: e-tar gives its versions since 2022 only as DOCX/PDF/ODT files (no HTML), so its labels can't
   # be checked; the open data's text is the 2022-04-01 version (29 points flagged). Add when e-tar has the HTML.
@@ -111,7 +111,7 @@ acts:
   - {abbr: LGDTT, no_abbr: true, title: "laikinųjų gamtinių dujų tiekimo taisyklės", genitive: "laikinųjų gamtinių dujų tiekimo taisyklių", resolution: TAR.285981B7E451}  # cited 0, ministras 164
   # 2026-11-14: PLNN2MLN is a document of paragraphs (the TSOs' request) with a short numbered list deep inside, not points: needs a paragraphs unit
   - {abbr: PLNN2MLN, no_abbr: true, title: "prašymo leisti nukrypti nuo 2017 m. lapkričio 23 d. Komisijos reglamento (ES) 2017/2195, kuriuo nustatomos elektros energijos balansavimo gairės, 53 straipsnio 1 dalies nuostatai", genitive: "prašymo leisti nukrypti nuo 2017 m. lapkričio 23 d. Komisijos reglamento (ES) 2017/2195, kuriuo nustatomos elektros energijos balansavimo gairės, 53 straipsnio 1 dalies nuostatų", resolution: 48fa7de0413511eb8d9fe110e148c770}  # cited 0, VERT O3E-1407
-  # 2026-11-10: held back: tables (VERT's technical requirements), 0 points; until a table can be a unit (ROADMAP 12)
+  # 2026-11-10: held back: tables (VERT's technical requirements), 0 points; until a table can be a unit
   - {abbr: BTRN2MRR, no_abbr: true, title: "bendrieji techniniai reikalavimai, nustatyti pagal 2016 m. rugpjūčio 17 d. Europos komisijos reglamentą (ES) 2016/1388 dėl tinklo kodekso, kuriame nustatomi apkrovos prijungimo reikalavimai,", genitive: "bendrųjų techninių reikalavimų, nustatytų pagal 2016 m. rugpjūčio 17 d. Europos komisijos reglamentą (ES) 2016/1388 dėl tinklo kodekso, kuriame nustatomi apkrovos prijungimo reikalavimai,", resolution: 94084cf03ea511eb8d9fe110e148c770}  # VERT O3E-89
   - {abbr: BTRN2MR2R, no_abbr: true, title: "bendrieji techniniai reikalavimai, nustatyti pagal 2016 m. rugpjūčio 26 d. Europos Komisijos reglamentą (ES) 2016/1447 dėl tinklo kodekso, kuriame nustatomi aukštosios įtampos nuolatinės srovės sistemų ir nuolatinės srovės linija jungiamų elektros jėgainių parko modulių prijungimo prie tinklo reikalavimai,", genitive: "bendrųjų techninių reikalavimų, nustatytų pagal 2016 m. rugpjūčio 26 d. Europos Komisijos reglamentą (ES) 2016/1447 dėl tinklo kodekso, kuriame nustatomi aukštosios įtampos nuolatinės srovės sistemų ir nuolatinės srovės linija jungiamų elektros jėgainių parko modulių prijungimo prie tinklo reikalavimai,", resolution: b435c2003ea511eb8d9fe110e148c770}  # VERT O3E-138
   # 2026-11-10: held back by bin/add_acts.py: validate_currency: 89 articles labelled current with another wording than e-tar's today
@@ -134,7 +134,7 @@ acts:
   - {abbr: VSSEAT, no_abbr: true, title: "visuomenės sveikatos saugos ekspertizės atlikimo taisyklės", genitive: "visuomenės sveikatos saugos ekspertizės atlikimo taisyklių", resolution: TAR.9F82D5ECC46F}
   # 2026-11-14: VVNPKPVA: the source text's line breaks fall inside the points (only 17–19 begin a line)
   - {abbr: VVNPKPVA, no_abbr: true, title: "vaikų, vartojančių narkotines, psichotropines, kitas psichiką veikiančias medžiagas, nustatymo organizavimo tvarkos aprašas", genitive: "vaikų, vartojančių narkotines, psichotropines, kitas psichiką veikiančias medžiagas, nustatymo organizavimo tvarkos aprašo", resolution: TAR.F5B4F52E15DF}
-  # 2026-11-14: JSMPPRN: a table (food groups, grams), no points: until a table can be a unit (ROADMAP 12)
+  # 2026-11-14: JSMPPRN: a table (food groups, grams), no points: until a table can be a unit
   - {abbr: JSMPPRN, no_abbr: true, title: "jūrininkams skiriamų maisto produktų paros raciono ir normos", genitive: "jūrininkams skiriamų maisto produktų paros raciono ir normų", resolution: a0ef8d70ece411e4927fda1d051299fb}  # cited 2, ministras V-516
   # 2026-11-24: held back by bin/add_acts.py: validate_currency: 3 articles labelled current with another wording than e-tar's today
   - {abbr: KPPPF3Į, no_abbr: true, title: "kelių priežiūros ir plėtros programos finansavimo įstatymas", number: VIII-2032}  # cited 8

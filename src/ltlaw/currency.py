@@ -828,6 +828,7 @@ class Status:
     part_pending: str | None = None  # current: a part of it (TAR pastaba) applies only from this date
     note: str | None = None          # current: what a TAR note tells the reader (e.g. which wording applies)
     future_change: tuple | None = None  # current: (date, law) of an adopted change not yet in this text
+    new: str | None = None           # pending: no such article before changes_on ("added" | "number", today.mark_new)
 
 
 @dataclass
@@ -841,6 +842,7 @@ class ActStatus:
     unexplained: list[str] = field(default_factory=list)  # version boundaries no detected law explains (health metric)
     notices: list[str] = field(default_factory=list)      # act-level facts shown to readers (e.g. articles not in the text yet)
     added: list[dict] = field(default_factory=list)       # articles added by laws in force, missing from the text
+    coming: list[dict] = field(default_factory=list)      # articles adopted laws add on a later day, missing from the text
 
 
 def _recent_redating(law: AmendingLaw, laws: Laws, since: str) -> list[str]:
@@ -930,8 +932,9 @@ def prefetch_amending(scope: list[dict], days: int = 90, budget_s: int = 300) ->
     return {"missing": len(want), "fetched": len(got), "failed": failed[:10]}
 
 
-def _candidate_laws(act: Act, scope_act: dict, laws: Laws, day: str, seen: str | None = None) -> list:
-    """Laws naming this act (by title) that can matter for `day`:
+def _candidate_laws(act: Act, scope_act: dict, laws: Laws, day: str, seen: str | None = None, later: list | None = None) -> list:
+    """Laws naming this act (by title) that can matter for `day`; the older ones left out that change it only later
+    go to `later` (VV4Į: XV-431, published 2025-10-01, from 2027-01-01):
     - published in the year before min(S, day) or later (the consolidation may lag behind them), or
     - with any change date (from their text, part-level) between S and day."""
     gen, num = scope_act["genitive"], scope_act.get("number") or ""
@@ -965,6 +968,8 @@ def _candidate_laws(act: Act, scope_act: dict, laws: Laws, day: str, seen: str |
         if pub >= lag_from or any(lo < x <= hi for x in law.all_dates) or law.conditional or \
                 _recent_redating(law, laws, lag_from):
             out.append((law, d))
+        elif later is not None and any(x > hi for x in law.all_dates):
+            later.append((law, d))
     return out
 
 
@@ -1326,6 +1331,29 @@ def _unit_word(act: Act) -> str:
     return "punktas" if getattr(act, "unit", "") == "punktas" else "straipsnis"
 
 
+def _pretty(label: str) -> str:
+    base, _, sup = label.partition("-")
+    return base + sup.translate(str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹"))
+
+
+def _coming_additions(cands: list, laws: Laws, labels: list[str], have: set[str], day: str, since: str) -> list[dict]:
+    """Whole articles or points that adopted laws add after `day` and the text lacks (RadSĮ 5¹, VV4Į 2¹: the text held is
+    today's, the version from 2027-01-01 a separate one). Only with a readable number and a certain date (D-010)."""
+    out: dict[str, dict] = {}
+    for law, _ in cands:
+        if law.redates or law.preamble_only or law.other_doc or law.final_of or law.unresolved or _recent_redating(law, laws, since):
+            continue
+        points = {o for o in law.new_points  # not a row of a table or a point of an annex ("Papildyti 4 lentelę 501 punktu", KSRA)
+                  if not re.search(r"lentel|\bpried(?:ą|o|us|ų)\b", " ".join(law.item_lead.get(o, [])))}
+        toks = [t for o in sorted(law.additions | points) for t in law.targets.get(o, [])
+                if (o in law.additions or t in law.new_points[o] or "-" in t) and not any(_matches(t, l) for l in labels)]
+        for x in _new_labels(list(dict.fromkeys(toks)), labels).values():
+            on = min(law.dates_for(x), default="") if x else ""
+            if on > day and x not in have and not law.conditional_for(x) and (x not in out or on < out[x]["from"]):
+                out[x] = {"label": x, "law": law.nr, "from": on}
+    return sorted(out.values(), key=lambda n: n["from"])
+
+
 def assess(act: Act, scope_act: dict, laws: Laws, day: str, seen: str | None = None) -> ActStatus:
     S, T = act.version_from or "0000-00-00", act.version_to
     state = "future" if S > day else ("past" if T and T < day else "current")
@@ -1337,11 +1365,12 @@ def assess(act: Act, scope_act: dict, laws: Laws, day: str, seen: str | None = N
         return st
     anchor = min(S, seen) if seen else min(S, day)  # stable over time (see _candidate_laws)
     since = (dt.date.fromisoformat(anchor) - dt.timedelta(days=365)).isoformat() if act.version_from else "0000-00-00"
-    cands = _candidate_laws(act, scope_act, laws, day, seen)
+    later: list = []
+    cands = _candidate_laws(act, scope_act, laws, day, seen, later)
     consolidated = {ref_key(x["nr"], x.get("adopted") or "") for x in act.amendments if x.get("nr")}
     if scope_act.get("document") and len(act.documents) > 1:  # one of several documents of a resolution (D-027)
-        cands = [(for_document(law, act.documents, scope_act["document"]), d) for law, d in cands]
-    cands = [(read_added_points(law, act.main.articles), d) for law, d in cands]
+        cands, later = ([(for_document(law, act.documents, scope_act["document"]), d) for law, d in x] for x in (cands, later))
+    cands, later = ([(read_added_points(law, act.main.articles), d) for law, d in x] for x in (cands, later))
     labels = [a.label for a in act.main.articles]
     rulings = _rulings(act, scope_act, laws, day, seen)
     selfs = _self_amendments(act)
@@ -1393,6 +1422,12 @@ def assess(act: Act, scope_act: dict, laws: Laws, day: str, seen: str | None = N
                         st.notices.append(f"{law.nr} (galioja nuo {min(ds)}) papildė {sx} "
                                           f"{'punktu' if _unit_word(act) == 'punktas' else 'straipsniu'}, kurio šiame (būsimame) tekste nėra")
                         have.add(x)
+    st.coming = _coming_additions(cands + later, laws, labels, {n["label"] for n in st.added}, day, since)
+    for on, nr in dict.fromkeys((n["from"], n["law"]) for n in st.coming):
+        new = [_pretty(n["label"]) for n in st.coming if (n["from"], n["law"]) == (on, nr)]
+        unit = ("punktu", "punktais") if _unit_word(act) == "punktas" else ("straipsniu", "straipsniais")
+        st.notices.append(f"Nuo {on} šis teisės aktas papildomas {', '.join(new[:-1]) + ' ir ' if new[1:] else ''}{new[-1]} {unit[len(new) > 1]} "
+                          f"({_kind(nr, laws.meta.get(nr, {}).get('rusis'))}); {'jų' if new[1:] else 'jo'} teksto šioje svetainėje dar nėra")
     st.unexplained = _unexplained_boundaries(act, cands, laws, day)
     expired = _expired_articles(act, day)
     # a law setting out the whole act anew, not yet in this text (its header would list it): every article
@@ -1597,11 +1632,13 @@ def assess(act: Act, scope_act: dict, laws: Laws, day: str, seen: str | None = N
                 s.changes_on = min(x for x in (s.changes_on, exp) if x)
                 s.note = s.note or f"šis straipsnis netenka galios {exp}"
             refs_all = [r for v in [a, *a.variants, *a.duplicates] for r in v.all_refs()]  # incl. dated wordings
-            fc = _future_change(a.label, refs_all, cands, day, labels, S)  # a law already adopted changes it later
-            for w, nr in rewrites:  # or sets out the whole act anew
+            # a law already adopted changes it later. The older ones (`later`: ahead of both `day` and the stored text's
+            # start) count only here and in st.coming: a notice, never a label
+            fc = _future_change(a.label, refs_all, cands + later, day, labels, S)
+            for w, nr in rewrites + [(w, law.nr) for law, _ in later if (w := law.rewrite_date())]:  # or sets out the whole act anew
                 if w > day and (fc is None or w < fc[0]):
                     fc = (w, nr, True)
-            for law, _ in cands:  # or a staged wording of this article in such a rewrite
+            for law, _ in cands + later:  # or a staged wording of this article in such a rewrite
                 for w in law.staged.get(a.label, ()):
                     if w > day and (fc is None or w < fc[0]):
                         fc = (w, law.nr, True)

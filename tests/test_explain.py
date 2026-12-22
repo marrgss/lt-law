@@ -130,7 +130,7 @@ def test_a_sentence_starting_with_a_number_gets_its_own_line():
 
 
 def test_a_phone_reader_is_told_about_the_explanation_above_a_long_text():
-    """"Šiame puslapyje" is hidden on narrow screens; Statybos įst. 27's guide began 57 screens down with no link to it."""
+    """"Šiame puslapyje" is one line on narrow screens, the explanation's; Statybos įst. 27's guide began 57 screens down with no link to it."""
     from ltlaw.render import env
     art, css = (env.loader.get_source(env, n)[0] for n in ("article.html", "site.css"))
-    assert art.index('class="jump"') < art.index('id="tekstas"') and ".onpage{display:block}.jump{display:none}" in css
+    assert art.index('class="jump"') < art.index('id="tekstas"') and ".onpage.jumps{display:block" in css.split("@media (max-width:959px)")[1]

@@ -7,7 +7,7 @@
 # No `main`: requests answered from static assets are free and unlimited, and none of these addresses needs code
 # (the MCP Worker reads only api/v1/, which stays with it). Same token as the main Worker (Workers Scripts Edit,
 # Workers Routes Edit). Way back: delete this route (dashboard: Workers Routes) and deploy the main Worker with the
-# whole site while it fits 100,000 files (docs/OPERATIONS.md, "Second Worker").
+# whole site while it fits 100,000 files (docs/OPERATIONS.md, "More than one Worker").
 name = "lt-law-site-2"
 compatibility_date = "2026-10-01"
 workers_dev = false

@@ -1,4 +1,4 @@
-"""Defined terms (ROADMAP Features 5): the act's "Pagrindinės … sąvokos" article(s) or a rule's definitions point
+"""Defined terms: the act's "Pagrindinės … sąvokos" article(s) or a rule's definitions point
 ("3. Apraše vartojamos sąvokos: 3.1. …"), and on every other article page the defined terms found in its text, with
 their definition and a link to it ("Apmokestinamasis asmuo" → /str/2/#d2). Rules' points joined 2026-12-20: 7,281
 definitions were in the index but on no page that uses them.

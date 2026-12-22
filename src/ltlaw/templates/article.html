@@ -11,7 +11,7 @@
   {% if not today_src and status.state == "current" and status.part_pending %}<span class="badge b-pending">{{ "Dalis taikoma nuo" if act.eu else "Dalis įsigalios" }} {{ status.part_pending }}</span>{% endif %}
   {% if changes_on and not (future or future_change or status.state == "pending" or repeal_on) %}<span class="aka">Žyma teisinga iki {{ changes_on }} (tą dieną keičiasi).</span>{% endif %}
 </p>
-<p class="aka">{% if act.tag %}{{ act.tag }} {{ art.pretty }} {{ act.u.short }} · {% endif %}{{ act.genitive_cap }} {{ art.pretty }} {{ act.u.nom }}</p>
+{# without an abbreviation this would only repeat the act's (often long) name from the line above the heading #}{% if act.tag %}<p class="aka">{{ act.tag }} {{ art.pretty }} {{ act.u.short }} · {{ act.genitive_cap }} {{ art.pretty }} {{ act.u.nom }}</p>{% endif %}
 </div>
 </div>
 <div class="art-warn">
@@ -24,7 +24,7 @@
 {% elif today_src and shown_state == "current" %}
 {# today's text found in another official consolidation: no warning box needed #}
 {% elif status.state == "current" and future_change and not (status.part_pending or status.note) %}
-<div class="box box-pending"><strong>Dėmesio:</strong> jau priimtas {{ act.u.amender }} {{ future_change[1] | lawlinks }} šį {{ act.u.acc }} {{ 'keičia' if future_change[2] else 'gali keisti' }} nuo {{ future_change[0] }}. Žemiau – iki tol taikomas tekstas; naujas tekstas atviruose duomenyse dar neparengtas – žr. <a href="{{ act.etar_url }}">{{ act.official_site }} ↗</a>.</div>
+<div class="box box-pending"><strong>Dėmesio:</strong> jau priimtas {{ act.u.amender }} {{ future_change[1] | lawlinks }} šį {{ act.u.acc }} {{ 'keičia' if future_change[2] else 'gali keisti' }} nuo {{ future_change[0] }}. Žemiau – iki tol taikomas tekstas; naujos redakcijos čia dar nėra – žr. <a href="{{ act.etar_url }}">{{ act.official_site }} ↗</a>.</div>
 {% elif status.state == "current" and (status.part_pending or status.note) %}
 <div class="box box-unknown"><strong>Pastaba:</strong> {{ status.note }}.{% if not act.eu %} Žr. pastabą tekste ir <a href="{{ act.etar_url }}">{{ act.official_site }} ↗</a>.{% endif %}</div>
 {% elif repeal_on %}
@@ -35,6 +35,9 @@
 <div class="box box-pending"><strong>Dėmesio:</strong> {{ status.reasons[0] }} (žr. pastabą tekste). Kitos šio {{ act.u.gen }} nuostatos taikomos jau dabar. Tikrinkite <a href="{{ act.etar_url }}">{{ act.official_site }} ↗</a>.</div>
 {% elif status.state == "pending" and status.reasons and status.reasons[0].startswith("visas teisės aktas įsigalioja") %}
 <div class="box box-pending"><strong>Šis teisės aktas įsigalioja {{ status.changes_on }}.</strong> Iki tol jis netaikomas; žemiau – tekstas, kuris bus taikomas nuo {{ status.applies_from }}. Tikrinkite <a href="{{ act.etar_url }}">{{ act.official_site }} ↗</a>.</div>
+{% elif status.state == "pending" and status.new %}
+<div class="box box-pending"><strong>{% if status.new == "added" %}Tai naujas {{ act.u.nom }}: iki {{ status.changes_on }} jo nėra.</strong>{% else %}Iki {{ status.changes_on }} šiame teisės akte {{ art.pretty }} {{ act.u.gen }} nėra.</strong> Tą dieną įsigalioja nauja viso akto redakcija.{% endif %}
+Žemiau – tekstas, kuris bus taikomas nuo {{ status.applies_from }}{% if status.changes_on != status.applies_from %} (nuo {{ status.changes_on }} iki tol jis gali būti kitoks){% endif %}. Tikrinkite <a href="{{ act.etar_url }}">{{ act.official_site }} ↗</a>.</div>
 {% elif status.state == "pending" %}
 <div class="box box-pending"><strong>Dėmesio:</strong> žemiau pateiktas šio {{ act.u.gen }} tekstas bus taikomas <strong>nuo {{ status.applies_from }}</strong>{% if status.changes_on != status.applies_from %} (pirmieji pakeitimai įsigalioja {{ status.changes_on }}){% endif %}.
 Šiandien ({{ day }}) galiojančio teksto atviruose duomenyse nėra – jį rasite <a href="{{ act.etar_url }}">{{ act.official_site }} ↗</a>.</div>
@@ -55,16 +58,16 @@ Tikrinkite <a href="{{ act.etar_url }}">{{ act.official_site }} ↗</a>.</div>
 </div>
 <div class="copyrow" id="kopijuoti"></div>
 {% if facts %}<p class="facts">Keistas {{ facts.amended | lt_count('kartą', 'kartus', 'kartų') }}{% if facts.amended > 1 %} nuo {{ facts.first_year }} m.{% endif %}; paskutinis pakeitimas priimtas {{ facts.last.adopted }} (<a href="{{ facts.last.url }}">{{ facts.last.nr }}</a>).</p>{% endif %}
-{# narrow screens hide "Šiame puslapyje": without this nothing there says that the explanation exists, below a long text #}
-{% if explanation and blocks | map(attribute="text") | join | length > 1500 %}<p class="jump"><a href="#paaiskinimas">Paaiškinimas paprastai (DI) ↓</a></p>{% endif %}
 <!--ctx:patikrinti-->
 {% set parts = blocks | selectattr("kind", "equalto", "part") | selectattr("anchor") | list %}
-{% if parts | length >= 4 or future or defined_terms or explanation or practice or findings or eu_mentioned or eu_count %}
-<nav class="onpage" aria-label="Šiame puslapyje"><h2 class="ctx-h">Šiame puslapyje</h2>
+{# only above a long text: on a short page what the list names follows at once. Narrow screens show one line of it, the
+   explanation's: otherwise nothing there says that it exists, below the text #}
+{% if blocks | map(attribute="text") | join | length > 1500 and (parts | length >= 4 or future or defined_terms or explanation or practice or findings or eu_mentioned or eu_count) %}
+<nav class="onpage{% if explanation %} jumps{% endif %}" aria-label="Šiame puslapyje"><h2 class="ctx-h">Šiame puslapyje</h2>
 <ul><li><a href="#tekstas">Tekstas</a>{% if parts | length >= 4 %}<span class="parts"> {% for b in parts %}{% set n = b.text.split(".", 1)[0] %}<a href="#{{ b.anchor }}" title="{{ n if n | length <= 6 else b.anchor[1:] }} d.">{{ n if n | length <= 6 else b.anchor[1:] }}</a>{% endfor %}</span>{% endif %}</li>
 {% if future %}<li><a href="#nuo">Nuo {{ future.applies_from }}</a></li>{% endif %}
 {% if defined_terms %}<li><a href="#savokos">Sąvokos ({{ defined_terms | length }})</a></li>{% endif %}
-{% if explanation %}<li><a href="#paaiskinimas">Paaiškinimas paprastai (DI)</a></li>{% endif %}
+{% if explanation %}<li class="jump"><a href="#paaiskinimas">Paaiškinimas paprastai (DI) ↓</a></li>{% endif %}
 {% if practice %}<li><a href="#teismu-praktika">Teismų praktika ({{ practice.n }})</a></li>{% endif %}
 {% if findings %}<li><a href="#kiti-saltiniai">Kitų projektų radiniai ({{ findings | length }})</a></li>{% endif %}
 {% if eu_mentioned or eu_count %}<li><a href="#es-aktai">ES teisės aktai</a></li>{% endif %}
@@ -145,9 +148,17 @@ Tikrinkite <a href="{{ act.etar_url }}">{{ act.official_site }} ↗</a>.</div>
 {% endif %}
 
 <nav class="pn" aria-label="Gretimi {{ act.u.plural }}">
-  {% if prev %}<a class="prev" href="{{ prev.url }}" rel="prev"><span class="dir">← {{ prev.pretty }} {{ act.u.short }}</span>{% if prev.title %}<span class="tt">{{ prev.title }}</span>{% endif %}</a>{% else %}<span class="prev"></span>{% endif %}
+  {% if prev %}<a class="prev" href="{{ prev.url }}" rel="prev"><span class="dir">← {{ prev.pretty }} {{ act.u.short }}</span> {% if prev.title %}<span class="tt">{{ prev.title }}</span>{% endif %}</a>{% else %}<span class="prev"></span>{% endif %}
   <a class="up" href="{{ act_url }}">Turinys</a>
-  {% if next %}<a class="next" href="{{ next.url }}" rel="next"><span class="dir">{{ next.pretty }} {{ act.u.short }} →</span>{% if next.title %}<span class="tt">{{ next.title }}</span>{% endif %}</a>{% else %}<span class="next"></span>{% endif %}
+  {% if next %}<a class="next" href="{{ next.url }}" rel="next"><span class="dir">{{ next.pretty }} {{ act.u.short }} →</span> {% if next.title %}<span class="tt">{{ next.title }}</span>{% endif %}</a>{% else %}<span class="next"></span>{% endif %}
 </nav>
 </div>
 {% endblock %}
+{% block side %}{# read with every page, so short: the act's name is above the heading, its chapter's whole list and the areas are one link away #}
+{% if nav.arts %}<div class="sec">Gretimi {{ act.u.plural }}</div>
+  <ul>{% for it in nav.arts %}<li>{% if it.current %}<strong aria-current="page">{{ it.pretty }} {{ act.u.short }}</strong>{% else %}<a href="{{ it.url }}">{{ it.pretty }} {{ act.u.short }}</a> <span class="path">{{ it.title }}</span>{% if it.state != "current" %}<span class="dot dot-{{ it.state }}" title="{{ it.state_label }}"></span><span class="sr"> {{ it.state_label }}</span>{% endif %}{% endif %}</li>{% endfor %}</ul>
+  {% endif %}<ul><li><a href="{{ nav.contents }}">Visi šio akto {{ act.u.plural }} →</a></li>
+      <li><a href="{{ root }}/visi/">Visi teisės aktai pagal sritis →</a></li>
+      <li class="site-links"><a href="{{ root }}/pakeitimai/">Kas pasikeitė</a></li></ul>
+{% endblock %}
+{% block notice %}<p><strong>Neoficialus tekstas, ne teisinė konsultacija.</strong> Prieš juo remdamiesi, patikrinkite oficialų tekstą (nuoroda prie šaltinio); už sprendimus atsakote jūs.</p>{% endblock %}

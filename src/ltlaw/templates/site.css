@@ -103,6 +103,7 @@ main form.search input{width:auto;min-width:60%}
 button{font:inherit;font-size:14px;padding:4px 10px;border:1px solid var(--ctl);border-radius:6px;background:var(--code);color:var(--fg);cursor:pointer}
 .copyrow{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 8px}
 .copyrow button{min-height:2.5rem;background:transparent}
+.rel+.copyrow{margin-top:.75rem}/* narrow screens: app.js moves the buttons below the text */
 .diff del{background:var(--badbg);color:var(--bad);text-decoration:line-through}
 .diff ins{background:var(--okbg);color:var(--ok);text-decoration:none}
 .law.future{border-left:3px solid var(--warn);padding-left:12px}
@@ -137,7 +138,7 @@ footer p{margin:0 0 .75rem}
 .side li{margin:.15em 0}
 .side a{color:var(--fg);text-decoration:none}
 .side a:hover{text-decoration:underline}
-.side a[aria-current]{font-weight:700;color:var(--link)}
+.side [aria-current]{font-weight:700;color:var(--link)}
 .side .sec{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin:1em 0 .2em}
 .side .path{color:var(--muted);font-size:13px}
 .side .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:4px;vertical-align:middle}
@@ -215,7 +216,6 @@ ul.hits .act-n{display:block;color:var(--muted);font-size:var(--fs-meta)}
 .chk ul{padding-left:1.1rem;margin:.25rem 0}.chk li{margin:.2rem 0}.chk p{margin:.375rem 0 0}
 .ctx-h{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 .25rem;font-weight:600}
 .onpage{display:none;margin:0 0 .75rem}
-.jump{margin:0 0 .5rem}.jump a{display:inline-block;padding:.4rem 0}
 .onpage ul{list-style:none;padding:0;margin:0}.onpage li{margin:.15rem 0}
 .onpage .parts{display:block;margin-top:.25rem}
 .onpage .parts a{display:inline-block;min-width:1.9rem;text-align:center;padding:0 .3rem;border:1px solid var(--line);border-radius:4px;margin:0 .25rem .3rem 0;text-decoration:none;font-variant-numeric:tabular-nums}
@@ -231,9 +231,9 @@ ul.hits .act-n{display:block;color:var(--muted);font-size:var(--fs-meta)}
   .art-head{grid-area:head}.art-warn{grid-area:warn}.art-body{grid-area:body;min-width:0}
   .ctx{grid-area:ctx;position:sticky;top:1rem;max-height:calc(100vh - 2rem);max-height:calc(100dvh - 2rem);overflow-y:auto;overscroll-behavior:contain;padding:0 .25rem 1rem 0;margin-top:1.25rem}
   .ctx .btn-official{width:100%}
-  .onpage{display:block}.jump{display:none}
   html.js .ctx .copyrow:empty{min-height:2.5rem}
   .ctx .copyrow button{flex:1}
+  .onpage{display:block}
 }
 @media (min-width:960px) and (max-height:700px){.ctx{position:static;max-height:none}}
 @media (min-width:1600px){main.art{grid-template-columns:minmax(0,42rem) minmax(16rem,22rem)}.layout>main.art,.m-art .layout>footer{max-width:68rem}}
@@ -241,6 +241,7 @@ ul.hits .act-n{display:block;color:var(--muted);font-size:var(--fs-meta)}
 @media (max-width:959px){
   .ctx .strip,.chk{background:none;border:0;border-radius:0;padding:.5rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .chk{border-top:0}
+  .onpage.jumps{display:block;margin:0 0 .5rem}.onpage .ctx-h,.onpage li:not(.jump){display:none}.jump a{display:inline-block;padding:.4rem 0}
   .ctx .strip{margin:0 0 .5rem}.ctx .facts{margin:0 0 .5rem}
 }
 @media (max-width:600px){
@@ -254,6 +255,7 @@ ul.hits .act-n{display:block;color:var(--muted);font-size:var(--fs-meta)}
   button,.btn-official,.copyrow button,.chip,form.search input{min-height:2.75rem}
   .chip{display:inline-flex;align-items:center;padding:.25rem .875rem}
   .side a,.side .path a{display:inline-block;min-height:2.75rem;padding:.6rem 0}
+  .side li>strong{display:inline-block;padding:.6rem 0}
   .side li{margin:0}
   .linkcards a,ul.tiles a{min-height:3rem}
   .src-links{gap:.25rem .75rem;flex-wrap:nowrap}
@@ -267,7 +269,7 @@ ul.hits .act-n{display:block;color:var(--muted);font-size:var(--fs-meta)}
 .skip:focus{left:8px;top:8px;outline:3px solid var(--focus)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media print{
-  header,.side,nav.pn,.nav-t,.skip,.search,form,.onpage,.jump,.copyrow{display:none!important}
+  header,.side,nav.pn,.nav-t,.skip,.search,form,.onpage,.copyrow{display:none!important}
   main.art{display:block}.strip{background:#fff;border:0;padding:0}
   .layout{display:block}
   body{background:#fff;color:#000;font-size:11pt}

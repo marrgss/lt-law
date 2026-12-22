@@ -1,4 +1,4 @@
-"""Cross-reference links inside one act (ROADMAP Features 1): "šio kodekso 52 straipsnio 2 dalyje" → /…/str/52/#d2.
+"""Cross-reference links inside one act: "šio kodekso 52 straipsnio 2 dalyje" → /…/str/52/#d2.
 
 Only links whose target exists: the article (or point) is in the act, the part anchor is on its page. A flattened
 superscript in the text ("211 straipsnio": 21¹ or 211?) is linked only when exactly one reading is an article of

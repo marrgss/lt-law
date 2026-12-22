@@ -2,7 +2,7 @@
 # CLOUDFLARE_MCP_TOKEN (Cloudflare "lt-law GitHub: deploy MCP (Workers)": Workers Scripts Edit + Account Settings Read
 # on the account, Workers Routes Edit on the zone atviri-teises-aktai.lt; R2 edit later, for dated answers),
 # CLOUDFLARE_ACCOUNT_ID, and while the site is private MCP_ACCESS_CLIENT_ID / MCP_ACCESS_CLIENT_SECRET (an Access
-# service token the Worker uses to read the gated site). Workers Free plan: nothing can be billed (OPERATIONS).
+# service token the Worker uses to read the gated site). Workers Free plan: nothing can be billed.
 name: mcp
 
 on:

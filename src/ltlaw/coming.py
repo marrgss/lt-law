@@ -6,8 +6,9 @@ DAYS = 60  # the page's horizon, from the labels' day
 MONTHS = ["sausio", "vasario", "kovo", "balandžio", "gegužės", "birželio", "liepos", "rugpjūčio", "rugsėjo", "spalio",
           "lapkričio", "gruodžio"]
 # a record's `change` -> its words on the page. The keys are the API's too (/api/v1/upcoming.json, MCP upcoming_changes)
-WORDS = {"new_text": "keičiasi tekstas (naujas jau paskelbtas)", "amended": "keičiasi, bet naujo teksto atviruose duomenyse dar nėra",
+WORDS = {"new_text": "keičiasi tekstas (naujas jau paskelbtas)", "amended": "keičiasi, bet naujos redakcijos čia dar nėra",
          "may_change": "gali keistis", "part_takes_effect": "įsigalioja dalis nuostatų", "takes_effect": "įsigalioja",
+         "added": "naujas, jo teksto šioje svetainėje dar nėra",
          "same_text": "nauja redakcija, tekstas toks pat", "repealed": "netenka galios", "act_ends": "netenka galios visas aktas"}
 
 

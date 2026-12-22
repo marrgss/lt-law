@@ -1,4 +1,4 @@
-# The agents' MCP server and REST API (D-028). Deployed by hand: .github/workflows/mcp.yml (OPERATIONS).
+# The agents' MCP server and REST API (D-028). Deployed by hand: .github/workflows/mcp.yml (docs/OPERATIONS.md).
 # Workers Free plan: 100,000 requests a day, 10 ms CPU per request; over the limit requests fail, nothing is billed.
 name = "lt-law-mcp"
 main = "index.js"
@@ -20,7 +20,7 @@ routes = [
 
 # Workers Paid (2026-10-24): requests beyond the included ones are billed, so every request is capped in CPU (a normal
 # answer takes 1–10 ms; a runaway one stops at 50 ms instead of billing up to 30 s). Floods are the rate-limiting
-# rule's job (OPERATIONS "Costs").
+# rule's job (docs/ARCHITECTURE.md, section 7).
 [limits]
 cpu_ms = 50
 

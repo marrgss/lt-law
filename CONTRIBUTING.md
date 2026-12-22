@@ -20,5 +20,7 @@ These rules are what makes the site trustworthy. Changes that break them can't b
   1. add a test in `tests/`;
   2. rebuild (`uv run bin/nightly.py --no-fetch`);
   3. if the change affects labels, re-run the validators and commit their updated results in `validation/`.
-- Design decisions go into `docs/DECISIONS.md` as a new entry; earlier entries are not rewritten.
-- New acts: see "Corpus" in `docs/ROADMAP.md`.
+- A change to a rule updates its entry in [docs/DECISIONS.md](docs/DECISIONS.md): the rule as in force, and why. A replaced rule keeps its number and names what replaced it.
+- New acts: [docs/OPERATIONS.md](docs/OPERATIONS.md), "Adding acts".
+- Known gaps to work on: the rows marked "open" or "partly" in [docs/ACCURACY.md](docs/ACCURACY.md), and the acts held back in `scope/queued_seed.yaml`, each with its reason.
+- This repository receives the code as snapshots (D-055): an accepted change is made in the working repository and arrives here with the next snapshot.

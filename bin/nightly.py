@@ -96,7 +96,7 @@ def check_act(b: dict, prev: dict | None, accept: set[str]) -> str | None:
 
 
 def backtest_changed(scope: list[dict], changed: list[str], led: Ledger, day: str, warnings: list[str]) -> dict:
-    """T3: compare what we said about each act whose text changed tonight with that text. A report, never a reason to
+    """The ledger (D-024): compare what we said about each act whose text changed tonight with that text. A report, never a reason to
     stop: an act whose text can't be read tonight is the build's to judge, with its fallback to the last good text
     (2026-11-07: Suvestine down, an act with no cached consolidation stopped two runs here, before anything was built)."""
     out = {}
@@ -311,7 +311,7 @@ def main() -> None:
         problems.append(f"only {n_laws} laws in data/state/laws.jsonl: restore the state archive, or run "
                         "bin/fetch_meta.py (Dokumentas) and bin/compact_state.py first")
 
-    # T3: today's new consolidations are the answer for past days: compare what we said then (ledger.py)
+    # the ledger (D-024): today's new consolidations are the answer for past days: compare what we said then (ledger.py)
     led = Ledger()
     backtests = backtest_changed(scope, log["steps"].get("texts_changed") or [], led, day, warnings)
     if not a.day:
@@ -578,7 +578,7 @@ def main() -> None:
     bad = [str(f.relative_to(a.out)) for f in a.out.rglob("*") if any(c in f.name for c in '":<>|*?\r\n\\')]
     over += [f"file names the artifact upload refuses: {bad[:5]}"] if bad else []
     if over or big:
-        print(f"GATES FAILED:\n  the host would refuse this: {over}; files over 25 MiB: {big} (OPERATIONS: another Worker, D-051)")
+        print(f"GATES FAILED:\n  the host would refuse this: {over}; files over 25 MiB: {big} (another Worker: docs/OPERATIONS.md, D-051)")
         sys.exit(1)
     if near:
         log["warnings"].append(f"near the host's limits: {near} (a new Worker: bin/split_site.py, D-051)")

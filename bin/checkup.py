@@ -7,7 +7,7 @@ Writes one line per check and a summary to private/checkups/<day>.log (gitignore
 private/checkups/state.json. Exit code 2 if a CRITICAL finding: the site is altered (a foreign script or frame, the
 unofficial-text notice gone), a probe's script comes back unescaped in our HTML, a secret is visible in a public file,
 or the labels collapse (far fewer "current" than at the last checkup). Downtime or slowness is WARN: taking the site
-down would not help. What to do on CRITICAL: OPERATIONS.md "Taking the site down" (the login gate back on).
+down would not help. What to do on CRITICAL: the login gate back on (bin/cf_staging.py access).
 """
 from __future__ import annotations
 
@@ -110,7 +110,7 @@ def usage() -> list[tuple[str, str, str]]:
         return [("INFO", "usage", f"not read: {type(e).__name__}")]
 
 
-# who reads the site, by user agent (ROADMAP go/no-go: assistants fetching pages for people, and the search engines'
+# who reads the site, by user agent (assistants fetching pages for people, and the search engines'
 # crawlers that feed them: ChatGPT reads Bing's and OAI-SearchBot's index, Gemini Google's, Claude its own)
 READERS = ["ChatGPT-User", "Claude-User", "Perplexity-User", "OAI-SearchBot", "Claude-SearchBot", "PerplexityBot",
            "bingbot", "Googlebot", "GPTBot", "ClaudeBot"]
@@ -242,7 +242,7 @@ def main() -> None:
     st, body, _, s = get(B + "/mcp", data=mcp, ctype="application/json")
     ntools = len(json.loads(body)["result"]["tools"]) if st == 200 else 0
     add("OK" if st == 200 and ntools == 11 else "WARN", "MCP tools/list", f"{st} {ntools} tools {s:.2f}s")
-    st, _, _, _ = get(B + "/llms.txt", ua="Python-urllib/3.12")  # Cloudflare Pages' own rule refuses it (OPERATIONS)
+    st, _, _, _ = get(B + "/llms.txt", ua="Python-urllib/3.12")  # Cloudflare Pages' own rule refuses it
     add("OK" if st == 200 else "INFO", "Python-urllib on a static file", f"{st} (known: Pages refuses this User-Agent)")
     st, _, _, _ = get(B + "/mcp", ua="Python-urllib/3.12", data=mcp, ctype="application/json")
     add("OK" if st == 200 else "WARN", "Python-urllib on /mcp", str(st))

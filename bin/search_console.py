@@ -9,10 +9,10 @@ Usage: uv run bin/search_console.py [--days 28] [--end YYYY-MM-DD] [--site sc-do
 
 Prints totals against the previous period, the three kinds of queries (an article by citation such as "ck 3.88", an
 act by name, a topic), the acts that get impressions, queries just below the first page (position 8-20: titles and
-descriptions can lift them), and topic queries the site has no act for (candidates for the scope, ROADMAP).
+descriptions can lift them), and topic queries the site has no act for (candidates for the scope).
 Saves the rows to private/search_console/<end>_<days>d.json (gitignored). --brief prints one line (for checkup.py).
 
-Access (OPERATIONS "Search Console, read only"): a Google Cloud service account whose JSON key is
+Access: a Google Cloud service account whose JSON key is
 ~/.config/lt-law/search-console.json (chmod 600, never printed), added in Search Console as a *Restricted* user. The
 token asks only for the webmasters.readonly scope, so the key can read the numbers and nothing else.
 Exit code 1 without a key or access. Includes Google's fresh data (dataState "all"): --end defaults to yesterday,
@@ -57,7 +57,7 @@ def token() -> str:
     from cryptography.hazmat.primitives.asymmetric import padding
 
     if not KEY.exists():
-        sys.exit(f"no key at {KEY} (OPERATIONS: Search Console, read only)")
+        sys.exit(f"no key at {KEY} (a read-only service account's JSON key: see --help)")
     if KEY.stat().st_mode & (stat.S_IRWXG | stat.S_IRWXO):
         sys.exit(f"{KEY} is readable by others: chmod 600 it")
     k = json.loads(KEY.read_text())

@@ -31,8 +31,8 @@ import difflib
 import html as htmlmod
 
 from . import coming, eu
-from .currency import ActStatus, Laws, _article_repealed, apply_register_state, assess
-from .today import _suvestine_valid_on, _with_header, find_today, find_today_only
+from .currency import ActStatus, Laws, _article_repealed, _pretty, apply_register_state, assess
+from .today import _suvestine_valid_on, _with_header, find_today, find_today_only, mark_new
 from .validate import dropped_lines
 from .xref import Linker, Others
 from . import eurlex
@@ -147,7 +147,7 @@ INDEXNOW_KEY = "f180eb8eacb25a690b2eef66a5f653fe"
 # The official MCP registry checks this public key to accept "lt.atviri-teises-aktai/*" entries from us (bin/mcp_registry.py;
 # the private key stays on the maintainer's PC, ~/.config/lt-law/mcp-registry-ed25519.pem)
 MCP_REGISTRY_PUBKEY = "ahGaP+7P6sD21TpRevLjXEgnqgTdyUG9uAY3ZBgM8+o="
-CONTACT = "kontaktai@atviri-teises-aktai.lt"  # Cloudflare Email Routing → the maintainer (docs/OPERATIONS.md)
+CONTACT = "kontaktai@atviri-teises-aktai.lt"  # Cloudflare Email Routing → the maintainer
 
 
 def ld_json(obj: dict) -> str:
@@ -203,6 +203,52 @@ def page_title_for(info, scope_act: dict, u: dict, pretty: str, a: "Article") ->
 def unit_name(u: dict, pretty: str, title: str) -> str:
     """'52 straipsnis. Nuotolinis darbas'; a point has no title: '52 punktas'."""
     return f"{pretty} {u['nom']}" + (f". {title}" if title else "")
+
+
+NEIGHBOURS = 2  # articles listed beside an article, each way
+MAX_TOC = 300
+
+
+def contents_pages(articles: list, depth: int = 0) -> list[tuple[list, list]]:
+    """An act's contents pages, (headings, articles): one for small acts; otherwise split by book, then by part, so
+    that no contents page lists more than MAX_TOC articles (page size < 100 KB)."""
+    if len(articles) <= MAX_TOC:
+        return [([], articles)]
+    keys: list = []
+    for a in articles:
+        h = a.path[depth] if len(a.path) > depth and a.path[depth].kind in ("knyga", "dalis", "antraštinė dalis", "skyrius") else None
+        if not keys or keys[-1][0] is not h:
+            keys.append((h, []))
+        keys[-1][1].append(a)
+    if len(keys) == 1 or any(h is None for h, _ in keys):
+        return [([], articles)]  # no usable split level
+    return [([h, *sub_path], sub) for h, arts_h in keys for sub_path, sub in contents_pages(arts_h, depth + 1)]
+
+
+def toc_path(base_path: str, headings: list) -> str:
+    return base_path + "".join(f"{slug(h.kind).replace(' ', '-')}/{h.num}/" for h in headings)
+
+
+def contents_order(articles: list):
+    """Each article with the headings that begin just before it on its contents page: (article, [(depth, heading, id)])."""
+    n, prev = 0, []
+    for a in articles:
+        new = []
+        for depth, h in enumerate(a.path):
+            if depth >= len(prev) or prev[depth] is not h:
+                n += 1
+                new.append((depth, h, f"h{n}"))
+        prev = a.path
+        n += 1
+        yield a, new
+
+
+def heading_ids(articles: list):
+    """(article, the id its lowest heading has on its contents page, None without a heading)."""
+    hid = None
+    for a, new in contents_order(articles):
+        hid = new[-1][2] if new else hid
+        yield a, hid if a.path else None
 
 
 # a resolution's or order's key: '875/2025-12-03', 'D1-188/2026-10-19', '1-348/D1-1014/3-742/2024-11-29' (a joint
@@ -395,7 +441,7 @@ def redirect_lines(rules: list[str], static_limit: int = STATIC_REDIRECTS) -> li
 
 def cite_of(scope_act: dict) -> str:
     """What precedes an article number: the established abbreviation ("DK 52 str."), or for an act with none in use
-    the genitive of its name ("Vyriausybės įstatymo 5 str."): abbreviations are never coined (ROADMAP)."""
+    the genitive of its name ("Vyriausybės įstatymo 5 str."): abbreviations are never coined (D-026)."""
     if not scope_act.get("no_abbr"):
         return scope_act["abbr"]
     g = scope_act["genitive"]
@@ -910,8 +956,7 @@ class Site:
     def nav(self, here: str, abbr: str | None = None, **extra) -> dict:
         me = self.nav_acts.get(abbr) if abbr else None
         tag = me["tag"] if me else abbr
-        return {"here": here, "act": me, "areas": self.nav_areas, "act_abbr": abbr, "act_tag": tag, "arts": None, "path": [], "contents": None,
-                "more_before": False, "more_after": False, **extra}
+        return {"here": here, "act": me, "areas": self.nav_areas, "act_abbr": abbr, "act_tag": tag, "arts": None, "contents": None, **extra}
 
     def write(self, path: str, html: str) -> None:
         p = self.out / path.strip("/") / "index.html" if not path.endswith((".json", ".xml", ".txt", ".js", ".css", ".html", ".ico", ".svg", ".png", ".md")) and \
@@ -1074,6 +1119,8 @@ class Site:
         today_only = [] if is_eu else find_today_only(act, scope_act["dokumento_id"], scope_act, self.laws, self.day)
         if register_bad or not_yet:
             today_map, today_only = {}, []
+        elif not is_eu:
+            mark_new(act, st, today_map, scope_act["dokumento_id"], scope_act, self.laws, self.day)
         title_now = {k: list_title(v.article) for k, v in today_map.items() if st.articles[k].state != "repealed"}
         eu_impl = eu.implemented(act)
         eu_list = [{"celex": x.ref.celex if x.ref else None, "short": x.ref.short if x.ref else None,
@@ -1087,33 +1134,25 @@ class Site:
                 if not any(y["url"] == self.base + base_path for y in mine):
                     mine.append({"cite": info.cite, "name": info.name, "url": self.base + base_path})
 
-        # sidebar: the articles of the same lowest heading (chapter/section), windowed if long
-        group_of: dict[str, list[int]] = {}
-        start = 0
-        for j in range(1, len(arts) + 1):
-            if j == len(arts) or (arts[j].path[-1] if arts[j].path else None) is not (arts[start].path[-1] if arts[start].path else None):
-                for k in range(start, j):
-                    group_of[arts[k].label] = list(range(start, j))
-                start = j
-        WINDOW = 30
+        # beside the text: the nearest articles of the same lowest heading (chapter/section), two each way, and the link
+        # to that heading in the act's contents; the whole list there, not on every page (pages are read whole, and paid for)
+        page_list = contents_pages(arts)
+        contents_at = {a.label: self.base + toc_path(base_path, hp) + (f"#{hid}" if hid else "")
+                       for hp, sub in page_list for a, hid in heading_ids(sub)}
 
         def side_nav(i: int) -> dict:
-            g = group_of[arts[i].label]
-            pos = g.index(i)
-            lo, hi = max(0, pos - WINDOW), min(len(g), pos + WINDOW + 1)
+            last = lambda a: a.path[-1] if a.path else None  # noqa: E731
             items = []
-            for k in g[lo:hi]:
+            for k in range(max(0, i - NEIGHBOURS), min(len(arts), i + NEIGHBOURS + 1)):
                 x = arts[k]
+                if last(x) is not last(arts[i]):
+                    continue
                 sx = st.articles[x.label]
                 items.append({"pretty": x.num.pretty(), "title": title_now.get(x.label, list_title(x)), "url": self.base + url[x.label],
                               "current": k == i,
                               "state": "current" if x.label in today_map and sx.state != "repealed" else sx.state,
                               "state_label": self.label(sx.state, sx.applies_from)})
-            path = [f"{h.num} {h.kind}" + (f" – {sc(h.title)}" if h.title else "") for h in arts[i].path]
-            if sum(len(b.text) for b in arts[i].blocks) > 60000:  # a very long article: keep the page small
-                items = [x for x in items if x["current"]]
-            return self.nav("article", info.abbr, arts=items, path=path, contents=self.base + base_path,
-                            more_before=lo > 0, more_after=hi < len(g))
+            return self.nav("article", info.abbr, arts=items if len(items) > 1 else None, contents=contents_at[arts[i].label])
 
         art_json: list[dict] = []
         from .ledger import fingerprint
@@ -1370,15 +1409,16 @@ class Site:
                              "blocks": [], "notes": [], "future": None, "other_versions": [], "eu_mentioned": []})
             art_json[-1]["status"]["not_in_stored_text"] = True
 
+        for n in st.coming:  # no page of its own yet: the act's page names it and the law that adds it
+            self.upcoming.append({"url": self.base + base_path, "act": info.abbr, "article": _pretty(n["label"]), "title": None, "on": n["from"],
+                                  "state_now": "pending", "change": "added"})
+
         # table of contents, paginated by book when the act has books (CK)
         def toc_items(articles: list[Article]) -> list[dict]:
-            items, prev_path = [], []
-            for a in articles:
-                for depth, h in enumerate(a.path):
-                    if depth >= len(prev_path) or prev_path[depth] is not h:
-                        items.append({"kind": "heading", "depth": depth, "title": sc(h.title),
-                                      "label": f"{h.num} {h.kind}", "id": f"h{len(items) + 1}"})  # the side nav's outline
-                prev_path = a.path
+            items = []
+            for a, new in contents_order(articles):
+                items += [{"kind": "heading", "depth": depth, "title": sc(h.title), "label": f"{h.num} {h.kind}", "id": hid}
+                          for depth, h, hid in new]  # the ids: the side nav's outline, the article pages' links
                 s = st.articles[a.label]
                 items.append({"kind": "art", "depth": len(a.path), "url": self.base + url[a.label],
                               "pretty": a.num.pretty(), "title": title_now.get(a.label, list_title(a)), "state": eff[a.label],
@@ -1408,31 +1448,6 @@ class Site:
                     "heading": annex_heading(x), "title": x.title} for x in annex_list]
         flags = st.act_level_flags
 
-        # contents pages: one page for small acts; otherwise split by book, then by part, so
-        # that no contents page lists more than MAX_TOC articles (page size < 100 KB)
-        MAX_TOC = 300
-
-        def groups(articles: list[Article], depth: int) -> list[tuple[list, list[Article]]]:
-            if len(articles) <= MAX_TOC:
-                return [([], articles)]
-            keys: list = []
-            for a in articles:
-                h = a.path[depth] if len(a.path) > depth and a.path[depth].kind in ("knyga", "dalis", "antraštinė dalis", "skyrius") else None
-                if not keys or keys[-1][0] is not h:
-                    keys.append((h, []))
-                keys[-1][1].append(a)
-            if len(keys) == 1 or any(h is None for h, _ in keys):
-                return [([], articles)]  # no usable split level
-            out = []
-            for h, arts_h in keys:
-                for sub_path, sub in groups(arts_h, depth + 1):
-                    out.append(([h, *sub_path], sub))
-            return out
-
-        def toc_page(path: list, articles: list[Article]) -> str:
-            seg = "".join(f"{slug(h.kind).replace(' ', '-')}/{h.num}/" for h in path)
-            return f"{base_path}{seg}"
-
         # the act's legal basis ("Vadovaudamasi … įstatymo 17 straipsnio 1 dalies 5 punktu"): the article it was adopted
         # under lists it as a rule adopted under it (2026-12-14: GPMĮ 17 1 d. 5 p. did not list the business-trip rules;
         # 30/30 such links right in a blind sample of the ontology's basedOn edges, same resolver)
@@ -1442,7 +1457,6 @@ class Site:
             for line in pre:
                 if re.search(r"vadovaudam|įgyvendindam|atsižvelgdam", line, re.I):
                     self.refs += [(root + "#pagrindas", url) for *_, url in self.others.find(line) if not url.startswith(root)]
-        page_list = groups(arts, 0)
         if len(page_list) == 1:
             self.page("act.html", base_path, page_title=f"{info.name}{info.paren} – aktuali redakcija {u['ins_pl']}", jsonld=None,
                       description=act_description(info, u),
@@ -1455,7 +1469,7 @@ class Site:
         else:
             parts = []
             for hp, sub in page_list:
-                p = toc_page(hp, sub)
+                p = toc_path(base_path, hp)
                 label = ", ".join(f"{h.num} {h.kind}" for h in hp)
                 ttl = " / ".join(sc(h.title) for h in hp)
                 parts.append({"url": self.base + p, "label": label, "title": ttl, "n": len(sub)})
@@ -1772,7 +1786,7 @@ class Site:
             if impl:
                 li = "".join(f'<li><a href="{escape(x["url"])}">{escape(x["title"] if len(x["title"]) <= 160 else x["title"][:159].rsplit(" ", 1)[0] + " …")}</a></li>'
                              for x in impl[:5])
-                more = f'<p class="aka">Rodoma 5 iš {len(impl)}; visi – žemiau.</p>' if len(impl) > 5 else ""
+                more = f'<p class="aka">Rodoma 5 iš {len(impl)}; kiti – žemiau.</p>' if len(impl) > 5 else ""
                 checks.append(f'<h3 class="chk-h3">Priimti vadovaujantis šiuo straipsniu</h3><ul>{li}</ul>{more}')
             for role in self.PAGE_ROLES:
                 head, mine, theirs = self.ROLE_TEXT[role]
@@ -1803,6 +1817,8 @@ class Site:
                     m = self.REL_STUB.search(page)
                 chk = ""
             body, cut = [], False
+            over = lambda x: str(x.get("status") or "").startswith(("Neteko", "Įsigalios", "Dar "))  # noqa: E731  not in force: said below
+            above = {x["url"] for x in impl[:5] if not x.get("quote") and not over(x)}  # already in "Ką dar patikrinti": not named twice
             for (title, cap), items in zip(self.REL_CAP, groups):
                 if not items:
                     continue
@@ -1813,16 +1829,18 @@ class Site:
                     return t if len(t) <= 160 else t[:159].rsplit(" ", 1)[0] + " …"
                 items = sorted(items, key=lambda x: not x.get("limits"))  # a sentence that limits or forbids comes first
                 li = "".join(f'<li><a href="{escape(x["url"])}{"#" + escape(x["part"]) if x.get("quote") and x.get("part") else ""}">{escape(text(x))}</a>'
-                             + (f' ({escape(x["status"][:1].lower() + x["status"][1:])})' if str(x.get("status") or "").startswith(("Neteko", "Įsigalios", "Dar ")) else "")
-                             + (f'<span class="rq">„{escape(x["quote"])}“</span>' if x.get("quote") else "") + "</li>" for x in items[:cap])
+                             + (f' ({escape(x["status"][:1].lower() + x["status"][1:])})' if over(x) else "")
+                             + (f'<span class="rq">„{escape(x["quote"])}“</span>' if x.get("quote") else "") + "</li>"
+                             for x in items[:cap] if not (basis(x) and x["url"] in above))
+                said = ' – <a href="#patikrinti">' + ("pirmieji " if li else "") + "išvardyti viršuje</a>" if above and basis(items[0]) else ""
                 more = f'<p class="aka">Rodoma {cap} iš {len(items)}.</p>' if len(items) > cap else ""
-                body.append(f"<p><strong>{title} ({len(items)})</strong></p><ul>{li}</ul>{more}")
+                body.append(f"<p><strong>{title} ({len(items)})</strong>{said}</p>" + (f"<ul>{li}</ul>" if li else "") + more)
             if not body:
                 if checks:  # the block went in under the strip; the list below has nothing
                     p.write_text(page)
                 continue
-            body.append('<p class="aka">Pagal teisės aktų tekstuose esančias nuorodas į šiame puslapyje esančius aktus; '
-                        "kitaip suformuluotų nuorodų sąraše nėra. Kabutėse – to akto sakinys, kuriame minimas šis tekstas; „…“ žymi praleistą dalį.</p>")
+            body.append('<p class="aka">Pagal nuorodas teisės aktų tekstuose; kitaip suformuluotų čia nėra. '
+                        "Kabutėse – to akto sakinys, kuriame minimas šis tekstas; „…“ žymi praleistą dalį.</p>")
             n = sum(len(items) for items in groups)
             new = (f'<details class="rel" id="kur-minimas" {m.group(1)}{"" if cut else " data-done=\"1\""}><summary>{m.group(2)} ({n})</summary>'
                    f'<div>{"".join(body)}</div></details>')

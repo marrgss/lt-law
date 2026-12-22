@@ -1,4 +1,4 @@
-"""Prediction ledger and back-test (TARGET T3, D-024): accuracy measured every night, without e-tar.
+"""Prediction ledger and back-test (D-024): accuracy measured every night, without e-tar.
 
 Every night we record, per article, the label we showed and a fingerprint of the text we showed, as date
 ranges (an entry grows while nothing changes). When the Chancellery publishes a new consolidation of an
@@ -10,7 +10,7 @@ said on each of them with what was in force.
 - a flag ("Gali būti pasenęs", "Neaišku, ar galioja", "Įsigalios") while the text we showed was in fact the
   official one: a false alarm.
 
-Limits (docs/TARGET.md T3): only acts whose texts move forward are checked, the open data skip some
+Limits: only acts whose texts move forward are checked, the open data skip some
 intermediate versions, and articles are matched by number.
 """
 from __future__ import annotations

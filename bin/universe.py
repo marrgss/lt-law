@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The universe: every national normative act in force, ranked (ROADMAP Phase 1, step 1). Local data only.
+"""The universe: every national normative act in force, ranked. Local data only.
 
 Usage: python bin/universe.py [--dump data/raw/dokumentas.jsonl] [--scope scope/v1.yaml] [--out out/universe]
 

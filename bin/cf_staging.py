@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Private staging on Cloudflare (docs/OPERATIONS.md "Private staging"): every step idempotent.
+"""Private staging on Cloudflare (a login gate in front of the site): every step idempotent.
 
 Usage:
   uv run bin/cf_staging.py status

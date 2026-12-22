@@ -341,7 +341,7 @@ jobs:
 
   heartbeat:
     # An outside check (healthchecks.io, secret HEALTHCHECK_URL): it emails the maintainer when no
-    # "ok" arrives in time, so a schedule that silently stops is noticed too (OPERATIONS, Heartbeat).
+    # "ok" arrives in time, so a schedule that silently stops is noticed too (docs/OPERATIONS.md, HEALTHCHECK_URL).
     needs: [plan, build, deploy]
     # only runs of the released code: a trial of 'main' must neither alarm nor vouch for the site;
     # a night without a build pings from the plan job

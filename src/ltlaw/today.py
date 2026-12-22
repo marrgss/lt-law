@@ -20,7 +20,7 @@ import urllib.error
 from dataclasses import dataclass
 
 from . import source
-from .currency import AHEAD, ActStatus, Laws, _candidate_laws, assess
+from .currency import AHEAD, RE_ADDED_WHOLE, ActStatus, Laws, _article_repealed, _candidate_laws, _pretty, _unit_word, assess
 from .parse import Act, Article, parse
 
 
@@ -404,6 +404,47 @@ def find_today(act: Act, st: ActStatus, doc: str, scope_act: dict, laws: Laws, d
             found[label] = TodayText(cand, origin, other.version_from, other.version_to, ref, None, *_issuer(scope_act))
             found[label].status = s  # its label in the candidate (carries a later adopted change, if any)
     return found
+
+
+RE_ADDED_PART = re.compile(r"^Papildyta (?:nauj(?:u|a) )?(?:skyriumi|(?:po)?skirsniu|dalimi|knyga)\b")  # a heading's own note
+
+
+def mark_new(act: Act, st: ActStatus, found: dict, doc: str, scope_act: dict, laws: Laws, day: str) -> None:
+    """Coming articles that do not exist before their first day: `Status.new`, so that no page sends a reader to look
+    for today's text of them. "added": the notes say that a law added the article, or its whole chapter, from that day,
+    and no note is older; "number": the act is set out anew from that day and today's consolidation has no article of
+    that number (its words may stand under another one). Unless sure, nothing is marked (D-010): an article that
+    today's consolidation holds, even as repealed or early (STR20701 32²), or a renumbered one is not new."""
+    if (act.version_from or "") <= day:
+        return  # the stored text is today's consolidation and holds them all
+    todo = [a for a in act.main.articles if (s := st.articles[a.label]).state == "pending" and a.label not in found and s.changes_on
+            and not (s.reasons and s.reasons[0].startswith(("pagal TAR pastabą", "visas teisės aktas")))]
+    if not todo:
+        return
+    now = [(other, ost) for _, _, other, ost, prepared in candidates_for(doc, scope_act, laws, day)
+           if other.version_from and other.version_from <= day and (not other.version_to or day <= other.version_to)
+           and not _stale_for_today(act, other, prepared, laws, day)]
+    for a in todo:
+        s, art = st.articles[a.label], a.variant_on(day)
+        if _article_repealed(art)[0] or any(a.label == x.label for other, _ in now for x in other.main.articles):
+            continue
+        notes = art.notes + [n for b in art.blocks for n in b.notes]
+        by = {r.nr for n in art.notes if RE_ADDED_WHOLE.match(n.label or "") for r in n.refs}
+        if not by and now:  # its chapter was added whole: the note stands on the chapter (DK VII¹)
+            for i, h in enumerate(art.path):
+                if nrs := {r.nr for n in h.notes if RE_ADDED_PART.match(n.label or "") for r in n.refs}:
+                    by, notes = nrs, notes + [n for x in art.path[i:] for n in x.notes]
+        first = {nr: min(law.dates_for(a.label), default="") if (law := laws.get(nr)) else "" for nr in {r.nr for n in notes for r in n.refs}}
+        if any("numeracij" in (n.label or "") for n in notes) or any(x < s.changes_on for x in first.values()):
+            continue
+        unit = _unit_word(act)
+        if s.changes_on in {first[nr] for nr in by}:
+            s.new, s.reasons = "added", [f"naujas {unit}: iki {s.changes_on} jo nėra"]
+        elif s.changes_on in {w for w, _ in act.rewrites} and now and not any(
+                ost.act_level_flags or a.label in {n["label"] for n in ost.added} for _, ost in now):
+            s.new = "number"
+            s.reasons = [f"iki {s.changes_on} šiame teisės akte {_pretty(a.label)} {'punkto' if unit == 'punktas' else 'straipsnio'} nėra: "
+                         f"tą dieną įsigalioja nauja viso akto redakcija"]
 
 
 def _rewrites_held(act: Act, other: Act, prepared: str | None, laws: Laws) -> set[str]:

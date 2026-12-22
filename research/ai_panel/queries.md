@@ -1,6 +1,6 @@
 # AI answer panel: "before" baseline (built 2026-10-18)
 
-The goal is to measure whether today's assistants give **correct and current** Lithuanian law, and which source they cite. We re-run the same panel after launch (PLAN P4).
+The goal is to measure whether today's assistants give **correct and current** Lithuanian law, and which source they cite. The same panel can be run again after launch.
 
 **Answer key source:** e-tar.lt current consolidations, fetched 2026-10-18 with `bin/etar_fetch.py` and extracted with `bin/etar_article.py`. The minimum-wage answers come from the resolutions themselves in `Dokumentas`. The "stale" answers come from the open-data dump (`Suvestine`, May 2025).
 

@@ -44,22 +44,13 @@
 <nav class="side" id="narsymas" aria-label="Naršymas">
   <a class="to-top" href="#turinys">↑ Į puslapio pradžią</a>
   <form action="{{ root }}/paieska/" method="get" class="search" role="search"><input type="search" name="q" placeholder="Paieška: DK 52…" aria-label="Paieška"></form>
-  <div class="sec site-links">Pradžia</div>
+  {% block side %}<div class="sec site-links">Pradžia</div>
   <ul class="site-links"><li><a href="{{ root }}/"{% if nav.here == "home" %} aria-current="page"{% endif %}>Pradžia</a></li>
       <li><a href="{{ root }}/visi/"{% if nav.here == "all" %} aria-current="page"{% endif %}>Visi teisės aktai</a></li>
       <li><a href="{{ root }}/pakeitimai/"{% if nav.here == "changes" %} aria-current="page"{% endif %}>Kas pasikeitė</a></li>
       <li><a href="{{ root }}/apie/"{% if nav.here == "about" %} aria-current="page"{% endif %}>Kaip tai veikia</a></li></ul>
   {% if nav.act %}<div class="sec">Teisės aktas</div>
   <ul><li><a href="{{ nav.act.url }}"{% if nav.here == "act" %} aria-current="page"{% endif %}><strong>{{ nav.act.tag or nav.act.name }}</strong></a>{% if nav.act.tag %} <span class="path">{{ nav.act.name }}</span>{% endif %}</li></ul>{% endif %}
-  {% if nav.arts %}
-  <div class="sec">{% if nav.act_tag %}{{ nav.act_tag }} {{ act.u.plural if act is defined and act.u else "straipsniai" }}{% else %}{{ (act.u.plural if act is defined and act.u else "straipsniai") | ucfirst }}{% endif %}</div>
-  {% for p in nav.path %}<div class="path">{{ p }}</div>{% endfor %}
-  <ul>
-    {% if nav.more_before %}<li><a href="{{ nav.contents }}">… ankstesni</a></li>{% endif %}
-    {% for it in nav.arts %}<li><a href="{{ it.url }}"{% if it.current %} aria-current="page"{% endif %}>{{ it.pretty }} {{ act.u.short if act is defined and act.u else "str." }}</a> <span class="path">{{ it.title }}</span>{% if it.state != "current" %}<span class="dot dot-{{ it.state }}" title="{{ it.state_label }}"></span><span class="sr">{{ it.state_label }}</span>{% endif %}</li>{% endfor %}
-    {% if nav.more_after %}<li><a href="{{ nav.contents }}">… tolesni</a></li>{% endif %}
-  </ul>
-  {% endif %}
   {% if nav.here == "act" and toc is defined and toc %}<div class="sec">Turinys</div>
   <ul class="outline">{% for it in toc if it.kind == "heading" and it.depth <= 1 and it.id %}<li class="lvl-{{ it.depth }}"><a href="#{{ it.id }}">{{ it.label }}{% if it.title %} – {{ it.title }}{% endif %}</a></li>{% endfor %}</ul>
   {% elif nav.here == "act" and parts is defined and parts %}<div class="sec">Turinys</div>
@@ -67,11 +58,12 @@
   {% if nav.contents %}<ul><li><a href="{{ nav.contents }}">Visas {% if nav.act_tag %}{{ nav.act_tag }} {% endif %}turinys →</a></li></ul>{% endif %}
   <div class="sec">Sritys</div>
   <ul>{% for g in nav.areas %}<li><a href="{{ g.url }}"{% if nav.area == g.slug %} aria-current="page"{% endif %}>{{ g.name }}</a></li>{% endfor %}</ul>
+  {% endblock %}
 </nav>
 <footer>
 {% if eu %}<p><strong>Neoficialus tekstas, ne teisinė konsultacija.</strong> Autentiškas tik Europos Sąjungos oficialiajame leidinyje paskelbtas tekstas (<a href="https://eur-lex.europa.eu">EUR-Lex</a>); konsoliduotas tekstas skirtas tik informacijai. Už sprendimus, priimtus remiantis šiuo tekstu, atsakote jūs.</p>
 <p>Šaltinis: EUR-Lex, © Europos Sąjunga, <a href="https://eur-lex.europa.eu">https://eur-lex.europa.eu</a> (Europos Sąjungos leidinių biuro atviri duomenys; pakartotinis naudojimas – Komisijos sprendimas 2011/833/ES), suskirstyta į straipsnius; tekstas nekeistas, išskyrus antraščių raidžių dydį.</p>
-{% else %}<p><strong>Neoficialus tekstas, ne teisinė konsultacija.</strong> Oficialiai skelbiama tik Teisės aktų registre (<a href="https://www.e-tar.lt">e-tar.lt</a>); prieš remdamiesi tekstu, patikrinkite jį ten. Už sprendimus, priimtus remiantis šiuo tekstu, atsakote jūs.</p>
+{% else %}{% block notice %}<p><strong>Neoficialus tekstas, ne teisinė konsultacija.</strong> Oficialiai skelbiama tik Teisės aktų registre (<a href="https://www.e-tar.lt">e-tar.lt</a>); prieš remdamiesi tekstu, patikrinkite jį ten. Už sprendimus, priimtus remiantis šiuo tekstu, atsakote jūs.</p>{% endblock %}
 <p>Šaltinis: Lietuvos Respublikos Seimo kanceliarijos Teisės aktų registro atviri duomenys (<a href="https://data.gov.lt/datasets/2613/">data.gov.lt</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.lt">CC BY 4.0</a>), suskirstyti į straipsnius; tekstas nekeistas, išskyrus antraščių raidžių dydį.</p>{% endif %}
 <p>Žymos nustatytos {{ day }}{% if fetched %} · duomenys tikrinti {{ fetched }}{% endif %}{% if watermark %} · naujausi atviruose duomenyse teisės aktai paskelbti {{ watermark }}{% endif %}<br><a href="{{ root }}/apie/">kaip tai veikia</a><br>pastebėjote klaidą? <a href="mailto:{{ contact }}">{{ contact }}</a>{% if support_url %}<br><a href="{{ root }}/apie/#parama">paremti svetainę</a>{% endif %}</p>
 </footer>

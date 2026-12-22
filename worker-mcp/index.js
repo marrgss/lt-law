@@ -1535,7 +1535,7 @@ const TOOLS = [
       part: { type: "string", description: "Optional: only this part (\"2\" or \"d2\"; a rule's sub-point \"8.12\")" } },
       required: ["act", "article", "date"] } },
   { name: "upcoming_changes", run: upcomingChanges,
-    description: "Articles whose text or status changes in the next days (adopted amendments with a date). `change` says what happens: new_text (the new wording is on the article's page and in get_article's future), amended (an adopted act changes it, its new text isn't in the open data yet), may_change, part_takes_effect, takes_effect, same_text (a new consolidation, this provision's words stay the same), repealed, act_ends (the whole act ends).",
+    description: "Articles whose text or status changes in the next days (adopted amendments with a date). `change` says what happens: new_text (the new wording is on the article's page and in get_article's future), amended (an adopted act changes it, its new text isn't in the open data yet), may_change, part_takes_effect, takes_effect, added (an adopted act adds this article; its text is not on the site yet, the url is the act's page), same_text (a new consolidation, this provision's words stay the same), repealed, act_ends (the whole act ends).",
     inputSchema: { type: "object", properties: {
       days: { type: "integer", default: 30, maximum: 30, description: "How many days ahead from the labels' day, at most 30 (default 30)" },
       act: { type: "string", description: "Optional: only this act (key, abbreviation, TAR code or name)" } } } },

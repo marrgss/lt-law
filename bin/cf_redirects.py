@@ -11,7 +11,7 @@ Usage:
   uv run bin/cf_redirects.py --apply        # write the list and the account redirect rule
   uv run bin/cf_redirects.py --check        # from outside: does /dk/52/ land on the article?
 
-Run it whenever an act is added or an alias changes (docs/ROADMAP.md, "The procedure for every new act").
+Run it whenever an act is added or an alias changes (docs/OPERATIONS.md, "Adding acts").
 Token: as bin/cf_staging.py, plus Account Filter Lists Edit and Account Rulesets Edit (Mass URL Redirects).
 """
 import argparse

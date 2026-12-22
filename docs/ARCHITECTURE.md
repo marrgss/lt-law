@@ -1,13 +1,13 @@
 # Architecture
 
-How the site is built today (2026-11-11). The reasons behind each choice are in [DECISIONS.md](DECISIONS.md) (D-xxx); what is not built yet is in [ROADMAP.md](ROADMAP.md).
+How the site is built today (2026-12-22). The rule behind each choice is in [DECISIONS.md](DECISIONS.md) (D-xxx).
 
 ## Goals, in priority order
 1. **Correct and honest.** Every page says the text is unofficial, links to the official text on e-tar.lt, gives the version dates and when the data were last checked. An article is called "in force today" only when that can be established (D-010).
 2. **Readable by any machine.** Static HTML, one URL per article, the full text in the HTML, JavaScript optional (D-001, D-017).
-3. **Small enough to be right.** 2,813 acts (2026-12-09), each validated against e-tar before it goes in (D-003, `bin/add_acts.py`).
+3. **Small enough to be right.** 3,249 acts (2026-12-16), each checked before it goes in (`bin/add_acts.py`; against e-tar until 2026-12-22, D-092).
 4. **Survives neglect.** No server of our own; a scheduled job; pages say when their data are old.
-5. **No sign-up, no keys, free to read** (D-005). Hosting costs the Workers Paid plan ($5/month, D-032).
+5. **No sign-up, no keys, free to read** (D-005).
 
 ## Overview
 
@@ -20,7 +20,7 @@ How the site is built today (2026-11-11). The reasons behind each choice are in 
  │ frozen since 2025-06         │   D-019)      │  3 parse, assess currency, render ~100k files        │
  └──────────────────────────────┘               │  4 per-act checks; fallback to previous snapshot     │
                                                 │  5 status.json, manifest; state → release asset      │
- e-tar.lt: validation only, run by hand (D-004) │ deploy job: wrangler (pinned) → Workers lt-law-mcp + │
+ e-tar.lt: not requested by programs (D-092)    │ deploy job: wrangler (pinned) → Workers lt-law-mcp + │
                                                 │   lt-law-site-2, lt-law-site-3 (split by route,      │
                                                 │   D-051, D-064)                                      │
                                                 │ keepalive job: keeps the schedule enabled            │
@@ -37,11 +37,11 @@ How the site is built today (2026-11-11). The reasons behind each choice are in 
 - **The energy regulator's decisions** (D-034): metadata in `data/state/decisions.jsonl` (the regulator's newest 300 merged nightly), each decision's text fetched once into `data/decisions/` (its price annexes are not in the open data).
 - **EU acts** (D-037): EUR-Lex's XHTML of the newest consolidation (`eurlex.py`, converted to the same plain text the
   parser reads; `CONVERTER` versions the conversion), fetched when an act is added and when EUR-Lex lists a newer version.
-- **e-tar.lt** is used only by the validators, run locally and rarely (D-004). Their dated results are in [`validation/`](../validation/).
+- **e-tar.lt** is not requested by any program of ours (D-092). The validators read only the pages fetched before 2026-12-22; their dated results are in [`validation/`](../validation/).
 - **Seimas votes** (D-054, in the MCP tools since 2026-11-15): the Chancellery's
   `datasets/gov/lrsk/balsavimai` (`Balsavimas`, `IndividualusBalsavimai`) on the same open-data portal; section 8.
 
-The pipeline runs in GitHub Actions only (D-006). data.gov.lt refuses requests from outside Europe, so the build job fetches through a small Cloudflare Worker pinned to Stockholm (`worker/`, D-018/D-019). It forwards only read requests for the TAR dataset, and only with a shared key.
+The pipeline runs in GitHub Actions only (D-006). data.gov.lt refuses requests from outside Europe, so the build job fetches through a small Cloudflare Worker pinned to Stockholm (`worker/`, D-018/D-019). It forwards only read requests for the Chancellery's two datasets (acts and votes), and only with a shared key.
 
 ## 2. Parsing (`src/ltlaw/parse.py`, `numbers.py`)
 Plain text from the open data becomes a tree: segments (approval law, annexed code), headings (knyga, dalis, skyrius, skirsnis), articles with parts and points, amendment notes with references to amending laws, dated variants ("N straipsnio redakcija nuo …"), annexes and signatures. Flattened superscripts ("211" = 21¹, "6.2281" = 6.228¹) are decoded by a monotonic-sequence rule. The header gives the version period, whole-act rewrites ("Nauja redakcija nuo …") and a whole-act repeal ("Įstatymas netenka galios …").
@@ -104,14 +104,14 @@ Checks:
 - An act whose new text fails the checks keeps its previous text, and `status.json` says so.
 
 ## 6. The nightly job (`bin/nightly.py`, `.github/workflows/nightly.yml`)
-Scheduled at 22:10 UTC (00:10 winter, 01:10 summer time in Vilnius) with a backup at 01:30 UTC, or run by hand (with `accept` for an expected big change).
+Scheduled at 22:10 UTC (00:10 winter, 01:10 summer time in Vilnius) with backups at 01:30 and 04:20 UTC, or run by hand (with `accept` for an expected big change).
 
 **Deploy (D-032, D-051):** the site is static files on three Workers: `lt-law-site-2` (files only) has the route `/ta/1*`, `lt-law-site-3` (files only, D-064) `/ta/0*` and `/ta/2013*`–`/ta/2020*`, the main Worker `lt-law-mcp` everything else and the MCP/REST code; `bin/split_site.py` splits the build by the routes.
 
-**Plan job (D-050):** a scheduled run builds only when the live site is `EVERY` days old (3 since D-062) (or its day can't be read), or when `api/v1/upcoming.json` has a label change after the live day and by today; otherwise it pings the heartbeat and stops (~10 s). So a build at least every third day: app.js's box for labels more than 3 days old stays off unless a build failed.
+**Plan job (D-050, D-079):** a scheduled run builds when the live site is `EVERY` days old (1 in this repository: every night; 3 if not set) or its day can't be read, or when `api/v1/upcoming.json` has a label change after the live day and by today; otherwise it stops in seconds. By day, every 2 hours, it builds only if the live build had no answer from data.gov.lt and the source answers now (D-084).
 
 **Build job:**
-1. Restore the state (the `state` release asset, about 165 MB).
+1. Restore the state (the `state` release asset).
 2. Check the relay.
 3. Run the tests.
 4. Fetch, build, check.
@@ -127,23 +127,35 @@ Scheduled at 22:10 UTC (00:10 winter, 01:10 summer time in Vilnius) with a backu
 
 **Regulator decisions** (D-034): new ones merged, texts fetched once within 5 minutes a night.
 
-**Fetch budgets:** data.gov.lt is often slow: the Suvestine table gets one try of 60 s (then skipped for the run), act texts 20 minutes (first the acts whose revision at the source is unchanged, which need no request; then the ones to fetch: acts whose amendment took effect in the last 60 days and whose stored text predates it, Lithuanian before EU, longest unchecked first; last, for 5 minutes, unchanged texts fetched in full all the same, the longest unfetched first: D-039, D-056), today's-text versions 10 minutes. A new act that can't be built, or has no text yet, waits for the next night; an existing one keeps its previous text. A run takes 10–40 minutes. Amending resolutions/orders of the rule sets (a slow title search per act: 45 minutes on 2026-10-28) are searched for never-searched acts first, then each act about weekly, within 10 minutes; regulator decision texts one try each, 5 minutes.
+**Time limits for fetching (D-065):** data.gov.lt is often slow, so every fetching step has its own limit (in `bin/nightly.py`), and what it leaves undone waits for the next night. Act texts come first: the acts whose revision at the source is unchanged need no request; then the ones to fetch, acts whose amendment took effect lately and whose stored text predates it, Lithuanian before EU, longest unchecked first; last, some unchanged texts fetched in full all the same (D-056). A new act that can't be built, or has no text yet, waits for the next night; an existing one keeps its previous text. The orders amending a rule set are searched for never-searched acts first, then each act about weekly.
 
-**Deploy job:** wrangler from `deploy/package-lock.json`, read-only repository access. With `SITE_ON_WORKER` it deploys the two Workers with the site as static assets (`worker-mcp/wrangler.site.toml` and `wrangler.site2.toml`, 100,000 files each; 2026-11-11: 55,062 and 45,005). Pages, the old way back, takes 20,000 files and keeps the newest site that fit (2026-10-26).
+**Deploy job:** wrangler from `deploy/package-lock.json`, read-only repository access. With `SITE_ON_WORKER` it deploys the Workers with the site as static assets (`worker-mcp/wrangler.site.toml` and one `wrangler.site<N>.toml` for each further Worker).
 
-**Adding acts and the state** (OPERATIONS: Releases): `bin/add_acts.py` runs the whole procedure locally against a copy of the state; `bin/state_asset.py pack` and `upload` replace the asset. The nightly saves the state at its end, so the local data must first take in the asset's (a build ahead); a parser fix that drops a live act's articles needs `--accept` at the gate and the act's new labels in the uploaded manifest, or the nightly's gate stops the build.
+**Adding acts and the state** ([OPERATIONS.md](OPERATIONS.md), Adding acts): `bin/add_acts.py` runs the whole procedure locally against a copy of the state; `bin/state_asset.py pack` and `upload` replace the asset. The nightly saves the state at its end, so the local data must first take in the asset's (a build ahead); a parser fix that drops a live act's articles needs `--accept` at the gate and the act's new labels in the uploaded manifest, or the nightly's gate stops the build.
 
 **Keepalive job:** re-enables the schedule, which GitHub would otherwise switch off after 60 days without commits.
 
 Actions are pinned by commit SHA, and no job keeps credentials on disk.
 
-Operating it: [OPERATIONS.md](OPERATIONS.md). Accounts, data locations and limits: [INFRASTRUCTURE.md](INFRASTRUCTURE.md).
+Running it yourself: [OPERATIONS.md](OPERATIONS.md).
 
-## 7. Limits and cost
-- Worker static assets (Workers Paid): 100,000 files per version per Worker (the site has ~117k over two Workers, D-051), 25 MiB per file; requests for static files are free. A third Worker is a route and a config away (`bin/split_site.py`).
-- The Worker's own requests (MCP, REST, dated pages, unmatched paths): 10 million a month included; a CPU cap of 50 ms a request; a rate limit (50 requests per 10 s per address) and a firewall rule keeping crawlers off `/kaip-buvo/`.
-- GitHub Actions: the public repository builds every night with free minutes (D-079).
-- Cost: the domain (about €10 a year) and Workers Paid ($5/month); usage alerts on Workers requests, CPU and R2 reads.
+## 7. Where the data live, and the limits that shape the design
+| Data | Where |
+|---|---|
+| Act texts, a snapshot only when changed | `data/dokumentas/<id>/<date>.json` |
+| Law, resolution and order metadata | `data/state/laws.jsonl` |
+| Amending acts' texts | `data/amending/` |
+| Older official versions (Suvestine) | `data/suvestine/`, `data/dokumentas/<id>/suvestine.json` |
+| The regulator's decisions | `data/state/decisions.jsonl`, `data/decisions/` |
+| The ledger of labels | `data/state/ledger.json` |
+| Past versions since 2020 (dated pages and answers) | an R2 bucket in the EU, written by `bin/export_history.py` and `upload_history.py` |
+| Validation results | `validation/`, in git |
+
+All of `data/` is kept between builds in the `state` release asset, with weekly copies; it is not in git.
+
+- A Worker version holds 100,000 static files, 25 MiB each, and 2,000 redirect rules: hence several Workers (D-051). The build fails before the host would refuse it.
+- Static files are served without running any code. The Worker's own requests (MCP, REST, dated pages, unmatched addresses) are capped at 50 ms of CPU, and an address may make 50 of them in 10 seconds.
+- Crawlers are kept off `/kaip-buvo/` (D-030), and requests from Russia and Belarus are blocked.
 
 ## 8. Seimas votes (D-054; MCP tools, released 2026-11-15)
 A second part next to the acts: how the Seimas voted, from the Chancellery's open data on data.gov.lt.
@@ -178,7 +190,7 @@ src/ltlaw/      source, parse, points, numbers, currency, today, decisions, eu, 
                 fulltext, ledger, feeds, render, api (the static API), scopecheck (a new act's name and document),
                 validate, etar (validation only)
 src/ltlaw/templates/   Jinja2 pages and app.js
-bin/            nightly.py, build_site.py, split_site.py (the two Workers), add_acts.py (the procedure for new acts),
+bin/            nightly.py, build_site.py, split_site.py (several Workers), add_acts.py (the procedure for new acts),
                 rank_candidates.py, fetch_new_acts.py, snapshot_scope.py, fetch_meta.py, resolve_scope.py,
                 validate_scope.py, validate_currency.py, validate_today_text.py, diagnose_silent.py,
                 state_asset.py (the nightly's data), cf_redirects.py, check_mcp.mjs, check_search_ranking.mjs,
