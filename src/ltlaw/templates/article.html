@@ -6,7 +6,7 @@
 <h1>{{ art.pretty }} {{ act.u.nom }}{% if art.title %}. {{ art.title }}{% endif %}</h1>
 <div class="meta">
 <p class="status"><span class="badge b-{{ shown_state }}" data-law-status="{{ shown_state }}">{{ status_label }}</span>
-  {% if future %}<a class="badge b-pending" href="#nuo">Keičiasi nuo {{ future.applies_from }}</a>{% endif %}
+  {% if future and future.same_text %}<a class="aka" href="#nuo">Redakcija nuo {{ future.applies_from }} – tekstas toks pat</a>{% elif future %}<a class="badge b-pending" href="#nuo">Keičiasi nuo {{ future.applies_from }}</a>{% endif %}
   {% if future_change and not future %}<span class="badge b-pending">{{ 'Keisis' if future_change[2] else 'Gali keistis' }} nuo {{ future_change[0] }}</span>{% endif %}
   {% if not today_src and status.state == "current" and status.part_pending %}<span class="badge b-pending">{{ "Dalis taikoma nuo" if act.eu else "Dalis įsigalios" }} {{ status.part_pending }}</span>{% endif %}
   {% if changes_on and not (future or future_change or status.state == "pending" or repeal_on) %}<span class="aka">Žyma teisinga iki {{ changes_on }} (tą dieną keičiasi).</span>{% endif %}
@@ -88,11 +88,13 @@ Tikrinkite <a href="{{ act.etar_url }}">{{ act.official_site }} ↗</a>.</div>
 <p class="aka">Taip nustatyta jau priimtoje, bet dar neįsigaliojusioje akto redakcijoje.</p>
 {% elif future.other_article %}<h2 id="nuo">Nuo {{ future.applies_from }} šiuo numeriu – kitas {{ act.u.nom }}{% if future.title %}: „{{ future.title }}“{% endif %}</h2>
 <p class="aka">Naujoje akto redakcijoje šiuo numeriu bus kito turinio {{ act.u.nom }} (aktas išdėstomas nauja redakcija arba {{ act.u.plural }} pernumeruojami), todėl pakeitimai nelyginami.</p>
+{% elif future.same_text %}<h2 id="nuo">Nuo {{ future.applies_from }} tekstas toks pat</h2>
 {% else %}<h2 id="nuo">Nuo {{ future.applies_from }} bus taip</h2>{% endif %}
-<p class="aka">Jau priimtas, bet dar neįsigaliojęs tekstas ({{ act.consolidation }} {{ version }}){% if future.changes_on != future.applies_from %}; pirmieji pakeitimai įsigalioja {{ future.changes_on }}{% endif %}.</p>
-{% if future.repealed %}{% elif future.blocks %}<div class="law future">{% for b in future.blocks %}<p class="{{ b.kind }}">{{ b.text }}</p>{% endfor %}</div>
+{% if future.same_text %}<p class="aka">Akto redakcijoje, taikomoje nuo {{ future.applies_from }} ({{ act.consolidation }} {{ version }}), šio {{ act.u.gen }} žodžiai tokie patys kaip dabar.</p>
+{% else %}<p class="aka">Jau priimtas, bet dar neįsigaliojęs tekstas ({{ act.consolidation }} {{ version }}){% if future.changes_on != future.applies_from %}; pirmieji pakeitimai įsigalioja {{ future.changes_on }}{% endif %}.</p>{% endif %}
+{% if future.repealed or future.same_text %}{% elif future.blocks %}<div class="law future">{% for b in future.blocks %}<p class="{{ b.kind }}">{{ b.text }}</p>{% endfor %}</div>
 {% else %}<p class="aka">{{ act.u.nom | capitalize }} ilgas – rodomos tik besikeičiančios dalys (žr. „Kas keičiasi“). Visą tekstą rasite <a href="{{ act.etar_url }}">{{ act.official_site }} ↗</a>.</p>{% endif %}
-{% if not future.other_article and not future.repealed %}<details{% if not future.blocks %} open{% endif %}><summary>Kas keičiasi ({{ future.changes | length }})</summary>
+{% if not (future.other_article or future.repealed or future.same_text) %}<details{% if not future.blocks %} open{% endif %}><summary>Kas keičiasi ({{ future.changes | length }})</summary>
 <div class="law diff">{% for c in future.changes %}<p><span class="aka">{{ c.kind }}:</span> {{ c.html | safe }}</p>{% endfor %}</div>
 </details>{% endif %}
 {% endif %}

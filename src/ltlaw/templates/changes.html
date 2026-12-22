@@ -4,6 +4,7 @@
 <h1>Kas pasikeitė{% if group %}: {{ group.name }}{% endif %}</h1>
 <p>Ką per pastarąsias {{ days }} d. aptikome šios svetainės teisės aktuose: naujas tekstas (paskelbta nauja suvestinė redakcija) arba pasikeitusi žyma, pvz., straipsnis įsigaliojo. Data – kada tai aptikome, o ne kada pakeitimas priimtas ar įsigaliojo: oficialūs duomenys kartais vėluoja.</p>
 <p class="aka">{% if group %}<a href="{{ root }}/pakeitimai/">Visos sritys</a>{% else %}<strong>Visos sritys</strong>{% endif %}{% for a in areas %} · {% if group and a.slug == group.slug %}<strong>{{ a.name }}</strong>{% else %}<a href="{{ root }}/sritis/{{ a.slug }}/pakeitimai/">{{ a.name }}</a>{% endif %}{% endfor %} · <a href="{{ atom }}">Atom srautas</a></p>
+<p><a href="{{ root }}/pakeitimai/numatomi/"><strong>Kas keisis: jau priimti pakeitimai su data →</strong></a></p>
 {% for d in digest %}
 <h2>{{ d.day }}</h2>
 {% for a in d.acts %}

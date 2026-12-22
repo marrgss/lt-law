@@ -1519,3 +1519,15 @@ or revert the merge.
   it can't hide a night that failed. A build that failed is not repeated by day.
 - **With it:** our own bulk download of court rulings waits until the law data is fresh. Its first, faster run on
   2026-12-20 came just before the outage; whether it played a part isn't known.
+
+## D-085 (2026-12-22): What changes next, as a page
+- **Why:** 2,380 provisions of 174 acts change status on 2027-01-01. The build knew every date, but only the JSON and
+  the MCP tool said so; people had a page for the past two weeks and none for the next.
+- **Decided:** `/pakeitimai/numatomi/`, from the same records as the labels: the date with the most changes first,
+  then the others within 60 days; acts that begin, acts that end, and the provisions that change, by area. Each record
+  says what happens (`change`, also in the API and `upcoming_changes`): a new text, an amendment whose text isn't in
+  the open data yet, a possible change, a part taking effect, a provision taking effect, a repeal, the act's end.
+- **Found on the way:** 131 of 947 announced text changes had the same words before and after (the act has a new
+  consolidation, the article doesn't change). Those article pages said "Keičiasi nuo …" and "bus taip" over an
+  identical text. They now say that the text stays the same (`same_text`), and the page only counts them.
+- **Limit:** the page says when the register's data was last checked; what was published later isn't in it.

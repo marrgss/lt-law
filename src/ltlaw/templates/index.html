@@ -12,7 +12,7 @@
 <ul class="tiles">
 {% for g in groups if g.slug %}<li><a href="{{ root }}/sritis/{{ g.slug }}/"><strong>{{ g.name }}</strong><span>{{ g.acts | length | lt_count('teisės aktas', 'teisės aktai', 'teisės aktų') }}</span></a></li>
 {% endfor %}</ul>
-<p class="linkcards"><a href="{{ root }}/visi/"><strong>Visi {{ acts | length }} teisės aktai sąraše →</strong></a> <a href="{{ root }}/pakeitimai/">Kas pasikeitė per pastarąsias dvi savaites →</a></p>
+<p class="linkcards"><a href="{{ root }}/visi/"><strong>Visi {{ acts | length }} teisės aktai sąraše →</strong></a> <a href="{{ root }}/pakeitimai/">Kas pasikeitė per pastarąsias dvi savaites →</a> <a href="{{ root }}/pakeitimai/numatomi/"><strong>Kas keičiasi {% if coming_top %}nuo {{ coming_top.date }}{% else %}artimiausiu metu{% endif %} →</strong></a></p>
 <p class="aka">Žymos nustatytos {{ day }}, duomenys tikrinti {{ fetched }}.</p>
 
 <div class="cols">

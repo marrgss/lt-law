@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block main %}
+<nav class="crumbs" aria-label="Kelias"><a href="{{ root }}/">Pradžia</a> › <a href="{{ root }}/pakeitimai/">Kas pasikeitė</a> › Kas keisis</nav>
+<h1>{% if main %}Kas keičiasi nuo {{ main.date }}{% else %}Kas keisis artimiausiu metu{% endif %}</h1>
+<p>Jau priimti šios svetainės teisės aktų pakeitimai, kurie įsigalioja per artimiausias {{ days }} d. Prie kiekvieno – nuoroda į straipsnį ar punktą, kur matyti dabartinis tekstas ir, jei jau paskelbtas, naujasis.</p>
+<p class="aka">Sąrašas sudarytas iš registro duomenų, tikrintų {{ fetched }}: vėliau paskelbtų pakeitimų čia dar nėra. Svetainėje yra ne visi Lietuvos teisės aktai.</p>
+{% if dates | length > 1 %}<p>Datos: {% for d in dates | sort(attribute="on") %}<a href="#nuo-{{ d.on }}">{{ d.on }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+{% for d in dates %}
+<h2 id="nuo-{{ d.on }}">Nuo {{ d.date }}</h2>
+{% if d.begins %}<h3>Įsigalioja visas aktas</h3>
+<ul>{% for a in d.begins %}<li><a href="{{ a.url }}">{{ a.name }}</a></li>{% endfor %}</ul>{% endif %}
+{% if d.ends %}<h3>Netenka galios visas aktas</h3>
+<ul>{% for a in d.ends %}<li><a href="{{ a.url }}">{{ a.name }}</a></li>{% endfor %}</ul>{% endif %}
+{% for g in d.groups %}<h3>{{ g.name }}</h3>
+{% for a in g.acts %}<details{% if a.n <= 3 %} open{% endif %}><summary><a href="{{ a.url }}">{{ a.name }}</a> – {{ a.n }} {{ a.short }}</summary>
+<ul>{% for i in a.entries %}<li><a href="{{ i.url }}{% if i.change == 'new_text' %}#nuo{% endif %}">{{ i.article }} {{ a.short }}{% if i.title %} {{ i.title }}{% endif %}</a> – {{ words[i.change] }}</li>{% endfor %}</ul></details>
+{% endfor %}{% endfor %}
+{% if d.same %}<p class="aka">Dar {{ d.same | lt_count('straipsnis ar punktas', 'straipsniai ar punktai', 'straipsnių ar punktų') }} šią dieną gauna naują redakciją, bet jų tekstas toks pat, todėl čia nerodomi.</p>{% endif %}
+{% else %}<p>Per šį laikotarpį numatytų pakeitimų nežinome.</p>
+{% endfor %}
+{% endblock %}

@@ -30,7 +30,7 @@ from markupsafe import escape
 import difflib
 import html as htmlmod
 
-from . import eu
+from . import coming, eu
 from .currency import ActStatus, Laws, _article_repealed, apply_register_state, assess
 from .today import _suvestine_valid_on, _with_header, find_today, find_today_only
 from .validate import dropped_lines
@@ -488,7 +488,7 @@ DATA_EXPLAIN = {
                                  "change are labelled 'Gali būti pasenęs', unless today's text was found in another official "
                                  "consolidation (then the article shows that text, labelled current).",
     "future": "An adopted later wording of an article, from `applies_from`; `changed_parts` lists the parts whose wording "
-              "changes (anchors). Empty future with a `future_change` in the status: the change is known from the amending "
+              "changes (anchors); `same_text`: a new consolidation whose words for this article are the same as today's. Empty future with a `future_change` in the status: the change is known from the amending "
               "act, its consolidated text not yet.",
     "annexes": "Shown as published, without a status label.",
 }
@@ -1132,7 +1132,9 @@ class Site:
                     and (tt.article.title or "").lower() != (stored_shown.title or "").lower()
                 future = {"applies_from": s.applies_from, "changes_on": s.changes_on, "changes": [] if other_article else ch,
                           "blocks": _blocks(stored_shown.blocks, meta) if size < 25000 or other_article else None,
-                          "title": stored_shown.title, "other_article": other_article, "repealed": future_repeal}
+                          "title": stored_shown.title, "other_article": other_article, "repealed": future_repeal,
+                          # the coming consolidation has the same words (131 of 947 on 2026-12-22): not announced as a change
+                          "same_text": not (ch or other_article or future_repeal)}
             if tt:
                 today_src = _today_source(tt)
             # the stored text's other wordings; not when today's text is a new wording (B47): the stored one is then
@@ -1184,7 +1186,9 @@ class Site:
                 ld["temporalCoverage"] = f"../{_day_before(changes_on)}"
             if changes_on:
                 self.upcoming.append({"url": self.base + url[a.label], "act": info.abbr, "article": a.num.pretty(),
-                                      "on": changes_on, "state_now": shown_state})
+                                      "title": list_title(shown), "on": changes_on, "state_now": shown_state,
+                                      "change": coming.kind(changes_on, shown_state, expires=st.expires, repeal_on=repeal_on,
+                                                            future=future, future_change=fchange)})
             eu_here = [{"short": r.short, "url": self.eu_on_site.get(r.celex, r.url), "celex": r.celex} for r in eu.mentioned(shown)]
             found_here = thirdparty.for_article(third, a.label, third_labels, third_gone, self.third_source) if third else []
             terms_here = [{"term": t.term, "url": self.base + url[t.label] + "#" + t.anchor, "definition": t.definition,
@@ -1229,7 +1233,8 @@ class Site:
                            "different_article": future["other_article"], "repealed": future["repealed"],
                            "title": future["title"], "blocks": [{"kind": b.kind, "anchor": b.anchor, "text": display_text(b)}
                                                                 for b in stored_shown.blocks],  # 64¹, as today's (P8)
-                           "changed_parts": _changed_parts(shown.blocks, stored_shown.blocks)} if future else None,
+                           "changed_parts": _changed_parts(shown.blocks, stored_shown.blocks),
+                           "same_text": future["same_text"]} if future else None,
                 "other_versions": [{"valid_from": v.valid_from, "valid_to": v.valid_to, "blocks": [b.text for b in v.blocks]}
                                    for v in others],
                 "eu_mentioned": eu_here,
@@ -1301,8 +1306,9 @@ class Site:
                     ld["temporalCoverage"] = f"../{_day_before(x_changes)}"
             self.search_items.append([self.act_index, x.article.label, list_title(x.article), self.base + path_u, pretty, lbl])
             self.search_stems.append(fulltext.stems(" ".join([x.article.title or ""] + [b.text for b in x.article.blocks])))
-            self.upcoming.append({"url": self.base + path_u, "act": info.abbr, "article": pretty, "on": x_changes,
-                                  "state_now": x_state}) if x_changes and x_state == "current" else None
+            self.upcoming.append({"url": self.base + path_u, "act": info.abbr, "article": pretty, "title": list_title(x.article), "on": x_changes, "state_now": x_state,
+                                  "change": "act_ends" if st.expires == x_changes else coming.kind(x_changes, x_state, future_change=st_x.future_change)
+                                  if st_x.changes_on == x_changes else "repealed"}) if x_changes and x_state == "current" else None
             self.page("article.html", path_u, page_title=f"{info.cite} {unit_name(u, pretty, x.article.title)} | {info.name}",
                       description=_description(x.article), source_note="", cite=f"{info.cite} {unit_name(u, pretty, x.article.title)} "
                       f"({info.full_title}, redakcija, galiojanti {self.day}).", nav=self.nav("article", info.abbr, contents=self.base + base_path),
@@ -1828,6 +1834,8 @@ class Site:
         # say "not updated since" when one act lagged (CK, 2026-10-27: B62); a lagging act's own pages still say so
         days = sorted(a["fetched"] for a in acts)
         checked = days[len(days) // 10]
+        dates = coming.by_day(self.upcoming, acts, groups, self.day)
+        top = coming.main_date(dates)
         self.page("index.html", "/", page_title="Atviri teisės aktai – Lietuvos teisės aktai straipsnis po straipsnio",
                   jsonld=json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": "Atviri teisės aktai",
                                      "inLanguage": "lt", "url": self.base + "/",
@@ -1835,7 +1843,13 @@ class Site:
                                     ensure_ascii=False),
                   description="Lietuvos teisės aktai po vieną straipsnį, su žyma, ar tekstas galioja šiandien, ir nuoroda į oficialų tekstą e-tar.lt.",
                   acts=acts, groups=groups, validation=v, example=acts[0]["example"], fetched=checked, nav=self.nav("home"),
-                  key_acts=[x for k in KEY_ACTS for x in acts if x.get("tag") == k][:12])
+                  key_acts=[x for k in KEY_ACTS for x in acts if x.get("tag") == k][:12], coming_top=top)
+        self.page("coming.html", "/pakeitimai/numatomi/", jsonld=None, nav=self.nav("coming"),
+                  page_title=f"Kas keičiasi nuo {top['date']} – Lietuvos teisės aktai" if top else "Kas keisis Lietuvos teisės aktuose – Atviri teisės aktai",
+                  description=(f"Nuo {top['date']} keičiasi, įsigalioja ar gali keistis {lt_count(top['n'], 'straipsnis ar punktas', 'straipsniai ir punktai', 'straipsnių ir punktų')} "
+                               f"šios svetainės teisės aktuose. Sąrašas pagal sritis, su dabartiniu ir nauju tekstu." if top else
+                               "Jau priimti, bet dar neįsigalioję Lietuvos teisės aktų pakeitimai pagal datas ir sritis."),
+                  dates=[top] + [d for d in dates if d is not top] if top else [], main=top, days=coming.DAYS, words=coming.WORDS, fetched=checked)
         # every act, by area: the list the home page held until 2026-12-21 (one hop for people, crawlers and agents)
         self.page("visi.html", "/visi/", page_title="Visi teisės aktai – Atviri teisės aktai", jsonld=None,
                   description=f"Visi {len(acts)} svetainės teisės aktai pagal sritis, su straipsnių galiojimo žymomis.",

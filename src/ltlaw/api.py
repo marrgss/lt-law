@@ -70,7 +70,8 @@ def _article(x: dict) -> dict:
             "adoption_votes": {r["nr"]: {k: r["vote"][k] for k in ("at", "for", "against", "abstain", "record")}
                                for r in refs if r.get("vote")} or None,
             "future": {"applies_from": x["future"]["applies_from"], "text": [b["text"] for b in x["future"]["blocks"]],
-                       "changed_parts": x["future"].get("changed_parts") or []}
+                       "changed_parts": x["future"].get("changed_parts") or [],
+                       **({"same_text": True} if x["future"].get("same_text") else {})}
             if x.get("future") else None,
             "defined_terms": x.get("defined_terms") or [],
             # others' open findings about this article, with the project's tier and our check (D-081)

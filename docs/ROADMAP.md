@@ -2,25 +2,29 @@
 
 What isn't built yet, in order. How the current system works is in [ARCHITECTURE.md](ARCHITECTURE.md); why, in [DECISIONS.md](DECISIONS.md).
 
-## Where we are (2026-11-25)
-- **Public since 2026-10-23** (D-031); repository private. Served by Workers as static assets (D-032, D-051, D-064: the main
-  Worker `lt-law-mcp` with the MCP/REST code, `lt-law-site-2` for `/ta/1*`, `lt-law-site-3` for `/ta/0*` and `/ta/2013*`–`/ta/2020*`), Workers Paid. A build every third day, or
-  sooner when a label changes (D-050, D-062), to stay within the $5 Actions cap.
-- **2,813 acts** (2,543 live from the 2026-12-06 build, 270 more with the next release): the Constitution, every code and the
-  laws and statutes (531 in all); 1,778 sets of rules approved by Government resolutions, ministers' orders and the energy regulator (D-025, D-033,
-  D-034, D-052); 171 EU acts from EUR-Lex (D-037). Energy in depth first: `/sritis/energetika/` (every cited rule set the
-  energy minister and VERT have in force is in) and `/vert/` (the regulator's decisions). Since 2026-11-24 every sector
-  (D-060): every rule set our texts cite is in, and the rest are added by how often they are amended (6+ times, then 3–5 times: health, education,
-  farming and food, transport, social security, environment, the state). Held back by the checks:
-  `scope/queued_seed.yaml`, each with its reason.
-- **Checked against e-tar** before an act goes in (`bin/add_acts.py`: text, labels, recovered texts); the whole scope
-  last on 2026-10-27 (0 wrong "current" labels on 22,244 articles and points). Parser changes are checked by re-parsing
-  every stored text and comparing changed acts with e-tar (2026-11-11: D-053 and the annex-header fix).
-- For agents: MCP and REST at `/mcp` and `/api/*` (D-028), in the official MCP registry; past versions since 2020
-  (`date=`, `/kaip-buvo/`, D-029/D-030). Search answers in ~1 s for a new query, 0.1 s repeated.
-- Built and in daily use: change feeds (Atom), cross-reference links, full-text search, defined terms, the ledger (D-024),
-  Constitutional Court rulings (B3), print stylesheet, topic pages, Seimas votes (MCP since 2026-11-15; each amending
-  law's adoption vote on article pages and in the API from 2026-11-26, D-059).
+## Where we are (2026-12-22)
+- **Public since 2026-10-23** (D-031). The site is built every night by the public repository (D-079) and served by
+  Workers as static assets (D-032, D-051, D-064). When data.gov.lt doesn't answer a night, the build runs again by day
+  as soon as it does (D-084).
+- **3,249 acts**: the Constitution, every code, most laws, and the rules of the Government, ministries and agencies most
+  often amended or cited (D-060, D-071, D-072); EU acts from EUR-Lex (D-037). About a third of the national rules in force.
+  Held back by the checks: `scope/queued_seed.yaml`, each with its reason.
+- **On an article page:** today's text with its label, the coming text, defined terms, references both ways, the vote
+  that adopted each change, past versions since 2020, others' findings (D-081) and, for the first articles, a labelled
+  plain-language explanation (D-080, D-083). `/pakeitimai/` shows what changed, `/pakeitimai/numatomi/` what will (D-085).
+- **For agents:** MCP and REST (D-028), in the official MCP registry; what changed between two dates and whether a
+  provision still holds (D-078).
+
+## Order now (2026-12-22)
+1. Current law before 1 January 2027: a full refresh as soon as the source answers, then the 1 January changes checked
+   against e-tar.
+2. Explanations where people read most: points of building, cadastre and health rules, not only the codes. The accuracy
+   mark returns when the writer's whole record meets the 98% bar.
+3. Case law per article: how often and by which court an article was applied (citations only, no names or texts).
+4. Seimas proposals per article: what is being considered, next to what is adopted.
+5. The rest of the national rules in force, in large checked waves.
+
+The items below are the older list, kept for their details; the order above comes first.
 
 ## Next
 1. **Energy, the rest** (D-033, D-034):
