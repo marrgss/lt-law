@@ -70,6 +70,28 @@
     },
     "note": "every claim checked; the errors found were corrected before publication"
    }
+  },
+  "q-2026-12-22d": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Opus",
+   "audit": {
+    "claims": 31,
+    "errors": 0,
+    "wrong": 0,
+    "misleading": 1,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 332,
+     "errors": 3,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its findings were corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
   }
  },
  "articles": {
@@ -445,6 +467,71 @@
     [
      "",
      "66. Statytojas (užsakovas) pateikdamas prašymą išduoti statybą leidžiantį dokumentą pateikia ir ataskaitą. Savivaldybės administracijai priėmus prašymą išduoti statybą leidžiantį dokumentą, tinkamai nuasmeninta ataskaita automatiškai paskelbiama IS „Infostatyba“. IS „Infostatyba“ viešinimo skiltyje paskelbtoje ataskaitoje be priedų fizinio asmens duomenys (vardas, pavardė, asmens kodas, telefono numeris, elektroninis paštas, gimimo data, gimimo vieta), vadovaujantis Bendruoju duomenų apsaugos reglamentu [5.163], neskelbiami. IS „Infostatyba“ viešinimo skiltyje nurodoma juridinio asmens pavadinimas. Už duomenų pateikimą be draudžiamų skelbti asmens duomenų atsako asmenys, teikiantys skelbti duomenis (dokumentus) IS „Infostatyba“. Nurodyti duomenys (dokumentai) baigiami skelbti IS „Infostatyba“ po 1 metų nuo statinio statybos užbaigimo."
+    ]
+   ]
+  },
+  "27": {
+   "summary": "Turi būti parengtos visos projekto dalys, būtinos konkrečiam statiniui pastatyti ir naudoti (punktas). Kokios dalys būtinos, sprendžiama atsižvelgiant į statinio paskirtį ir statybos rūšį (punktas). Šių dalių sprendiniai turi įgyvendinti esminius statinių, statinio architektūros, aplinkos, visuomenės sveikatos saugos, kraštovaizdžio, nekilnojamųjų kultūros paveldo vertybių, energinio naudingumo ir kitos apsaugos (saugos), trečiųjų asmenų interesų apsaugos, asmenų su negalia dalyvumo ir paskirties reikalavimus (punktas). Konkretaus projekto dalių sąrašo šiame punkte nėra, todėl vien iš jo negalima suprasti, kurių dalių reikės konkrečiam statiniui (—).",
+   "fingerprint": "f935d141873f",
+   "batch": "q-2026-12-22d",
+   "text": [
+    [
+     "",
+     "27. Atsižvelgiant į statinio paskirtį, statybos rūšį [5.25], turi būti parengtos visos tam statiniui pastatyti ir naudoti būtinos projekto dalys, kurių sprendiniai įgyvendintų esminius statinių [5.1], statinio architektūros [5.1], aplinkos, visuomenės sveikatos saugos, kraštovaizdžio, nekilnojamųjų kultūros paveldo vertybių, energinio naudingumo ir kitos apsaugos (saugos), trečiųjų asmenų interesų apsaugos [5.1], asmenų su negalia dalyvumas [5.13] ir paskirties reikalavimus."
+    ]
+   ]
+  },
+  "42-2": {
+   "summary": "Punktas nurodo, kada pakeitus inžinerinio statinio sprendinius neprivaloma rengti naujos projekto ar projekto sprendinių dokumento laidos (punktas). Pirmuoju atveju turi būti nepažeisti norminiai atstumai nuo statinių iki žemės sklypo ribų ar gauti besiribojančių sklypų savininkų ar valdytojų rašytiniai sutikimai arba nepažeisti norminiai atstumai iki kitų statinių ar gauti tų statinių savininkų ar valdytojų rašytiniai sutikimai (42².1 p.). Kartu ribojamas pats pakeitimas: inžinerinių tinklų ir susisiekimo komunikacijų ilgis gali keistis iki 5 procentų, o inžinerinio statinio vieta žemės sklype (teritorijoje) – iki 0,2 m (42².1.1, 42².1.4 p.). Hidrotechnikos statinių ar jų dalių, skirtų vandens lygiui reguliuoti ir (ar) pertekliniam vandens debitui praleisti arba apsaugai nuo potvynių, aukštis gali keistis iki 0,02 m, o kiti išorės matmenys – iki 0,2 m (42².1.2 p.). Kitų, 42².1.1 ir 42².1.2 papunkčiuose nenurodytų, inžinerinių statinių ar jų dalių išorės matmenys gali keistis iki 0,2 m (42².1.3 p.). Antrasis atvejis – koreguojami kiti nukrypimai, nepažeidžiantys trečiųjų asmenų teisių ir pagrįstų interesų, kai darbams, būtiniems šiems nukrypimams ištaisyti tame pačiame užbaigtame inžineriniame statinyje, nereikia nei statybą leidžiančio dokumento, nei projekto (42².2 p.).",
+   "fingerprint": "de12471cd667",
+   "batch": "q-2026-12-22d",
+   "text": [
+    [
+     "",
+     "42². Naujos (-ų) laidos (-ų) projektų ar projekto sprendinių dokumento inžineriniams statiniams rengti neprivaloma, jei:"
+    ],
+    [
+     "p422.1",
+     "422.1. nepažeidžiami nustatyti norminiai atstumai nuo statinių iki žemės sklypo ribų ar yra besiribojančių žemės sklypų savininkų ar valdytojų rašytiniai sutikimai arba nepažeidžiami nustatyti norminiai atstumai iki kitų statinių ar yra tokių statinių savininkų ar valdytojų rašytiniai sutikimai ir:"
+    ],
+    [
+     "p422.1.1",
+     "422.1.1. keičiamas inžinerinių tinklų ir susisiekimo komunikacijų ilgis iki 5 procentų;"
+    ],
+    [
+     "p422.1.2",
+     "422.1.2. keičiamas hidrotechnikos statinių ar jų dalių, skirtų vandens lygiui reguliuoti ir (ar) pertekliniam vandens debitui praleisti arba apsaugai nuo potvynių, aukštis iki 0,02 m, o kiti išorės matmenys – iki 0,2 m;"
+    ],
+    [
+     "p422.1.3",
+     "422.1.3. keičiami kitų 422.1.1 ir 422.1.2 papunkčiuose nenurodytų inžinerinių statinių ar jų dalių išorės matmenys iki 0,2 m;"
+    ],
+    [
+     "p422.1.4",
+     "422.1.4. keičiama inžinerinių statinių vieta žemės sklype (teritorijoje) iki 0,2 m;"
+    ],
+    [
+     "p422.2",
+     "422.2. koreguojami kiti trečiųjų asmenų teisių ir pagrįstų interesų nepažeidžiantys nukrypimai, kai, norint tame pačiame užbaigtame inžineriniame statinyje atlikti statybos darbus, būtinus šiems nukrypimams ištaisyti, nereikia nei gauti statybą leidžiančio dokumento, nei parengti projekto."
+    ]
+   ]
+  },
+  "60": {
+   "summary": "Naujo statinio statybos ar rekonstravimo atvejais statytojas ar jo raštu įgaliotas asmuo teikia prašymą informuoti visuomenę savivaldybės merui ar jo įgaliotam savivaldybės administracijos valstybės tarnautojui, kai pagal Statybos įstatymo 27 straipsnio 1 dalį privalomas statybą leidžiantis dokumentas (punktas). Reikalavimas netaikomas, kai projektuojami nesudėtingieji statiniai, vienbučių ar dvibučių paskirties pastatai ir jų priklausiniai, taip pat statiniai Lietuvos teritoriniuose vandenyse, išskirtinėje ekonominėje zonoje ir kontinentiniame šelfe, kurie nepriskirti savivaldybių administracinėms teritorijoms (punktas). Prašymas, projektiniai pasiūlymai ir kiti dokumentai teikiami per IS „Infostatyba“, o kompiuterinėje laikmenoje punkte nurodytais formatais įrašytus projektinius pasiūlymus juos parengę asmenys turi pasirašyti elektroniniais parašais (punktas). Informuoti visuomenę apie projektavimą ir apie jos dalyvavimą svarstant projektinius pasiūlymus neprivaloma, kai projekto dokumentai įslaptinti Valstybės ir tarnybos paslapčių įstatyme nustatyta tvarka arba kai statiniai ar jų dalys projektuojami krašto apsaugos tikslams skirtose teritorijose (punktas). Punkte nustatyta ir atskira infrastruktūros valdytojų pareiga skelbti informaciją apie tam tikrus jame apibrėžtus elektroninių ryšių ir jiems tinkamos fizinės infrastruktūros įrengimo darbus, visiškai ar iš dalies finansuojamus valstybės, savivaldybės, Europos Sąjungos struktūrinių fondų lėšomis (punktas). Elektroninių ryšių įstatymo 44 straipsnio 1 dalyje nustatyta tvarka Topografijos ir inžinerinės infrastruktūros informacinėje sistemoje skelbiama numatoma darbų pradžia ir galimybės infrastruktūros naudotojams tų darbų metu įsirengti elektroninių ryšių infrastruktūrą (punktas).",
+   "fingerprint": "91fed7c649e5",
+   "batch": "q-2026-12-22d",
+   "text": [
+    [
+     "",
+     "60. Statytojas (statytojo raštu įgaliotas asmuo) (toliau šiame skyriuje – statytojas) savivaldybės merui ar jo įgaliotam savivaldybės administracijos valstybės tarnautojui prašymą informuoti visuomenę teikia naujo statinio statybos ar rekonstravimo atvejais (išskyrus atvejus, kai statiniai projektuojami Lietuvos Respublikos teritoriniuose vandenyse, išskirtinėje ekonominėje zonoje ir kontinentiniame šelfe, kurie nepriskirti savivaldybių administracinėms teritorijoms; projektuojami nesudėtingieji statiniai; projektuojami vienbučių ar dvibučių paskirties pastatai ir jų priklausiniai). Šis reikalavimas taikomas, kai pagal Statybos įstatymo 27 straipsnio 1 dalį privalomas statybą leidžiantis dokumentas."
+    ],
+    [
+     "",
+     "Statytojo prašymas informuoti visuomenę savivaldybės merui ar jo įgaliotam savivaldybės administracijos valstybės tarnautojui, projektiniai pasiūlymai ir kiti dokumentai teikiami per IS „Infostatyba“ www.planuojustatau.lt, užpildomi atitinkami laukai, nurodytose vietose įkeliami privalomi dokumentai, suformuojami pagal [5.39] nurodytus reikalavimus. Infrastruktūros valdytojai, kurie ketina vykdyti elektroninių ryšių infrastruktūros ir (arba) elektroninių ryšių infrastruktūrai įrengti ir (arba) bendrai naudoti tinkamos fizinės infrastruktūros, skirtos gamybos, tiekimo, paskirstymo ir (arba) transporto paslaugoms teikti, įrengimo darbus, kurie visiškai ar iš dalies finansuojami valstybės, savivaldybės, Europos Sąjungos struktūrinių fondų lėšomis (toliau – įrengimo darbai), privalo Lietuvos Respublikos elektroninių ryšių įstatymo 44 straipsnio 1 dalyje nustatyta tvarka Topografijos ir inžinerinės infrastruktūros informacinėje sistemoje paskelbti informaciją apie numatomą įrengimo darbų pradžią ir galimybes infrastruktūros naudotojams įsirengti elektroninių ryšių infrastruktūrą jos valdytojams vykdant įrengimo darbus. Kompiuterinėje laikmenoje DOCX, ODT, XLSX, ODS, PDF, TIF, JPG, PNG formatais įrašyti projektiniai pasiūlymai turi būti pasirašyti juos parengusių asmenų elektroniniais parašais."
+    ],
+    [
+     "",
+     "Kai statinio projekto dokumentai įslaptinti Valstybės ir tarnybos paslapčių įstatyme nustatyta tvarka arba projektuojami statiniai ar statinių dalys krašto apsaugos tikslams skirtose teritorijose, informuoti visuomenę apie numatomą šių statinių ir statinių dalių projektavimą, taip pat apie visuomenės dalyvavimą svarstant tokių statinių ir statinių dalių projektinius pasiūlymus neprivaloma."
     ]
    ]
   }

@@ -55,6 +55,8 @@ Tikrinkite <a href="{{ act.etar_url }}">{{ act.official_site }} ↗</a>.</div>
 </div>
 <div class="copyrow" id="kopijuoti"></div>
 {% if facts %}<p class="facts">Keistas {{ facts.amended | lt_count('kartą', 'kartus', 'kartų') }}{% if facts.amended > 1 %} nuo {{ facts.first_year }} m.{% endif %}; paskutinis pakeitimas priimtas {{ facts.last.adopted }} (<a href="{{ facts.last.url }}">{{ facts.last.nr }}</a>).</p>{% endif %}
+{# narrow screens hide "Šiame puslapyje": without this nothing there says that the explanation exists, below a long text #}
+{% if explanation and blocks | map(attribute="text") | join | length > 1500 %}<p class="jump"><a href="#paaiskinimas">Paaiškinimas paprastai (DI) ↓</a></p>{% endif %}
 <!--ctx:patikrinti-->
 {% set parts = blocks | selectattr("kind", "equalto", "part") | selectattr("anchor") | list %}
 {% if parts | length >= 4 or future or defined_terms or explanation or practice or findings or eu_mentioned or eu_count %}
@@ -111,7 +113,7 @@ Tikrinkite <a href="{{ act.etar_url }}">{{ act.official_site }} ↗</a>.</div>
 {% if explanation %}
 <section class="card explain" id="paaiskinimas" data-ai-generated="true"><h2>Paaiškinimas paprastai <span class="badge b-ai">DI / AI – sugeneruota</span></h2>
 <ul class="explain-s">{% for x in explanation.sentences %}<li>{{ x }}</li>{% endfor %}</ul>
-<p class="aka">Parašė dirbtinio intelekto modelis {{ explanation.written_on }}, tik pagal aukščiau rodomą šio {{ act.u.gen }} tekstą{% if explanation.audit and explanation.audit.full %}; patikrinti visi šios partijos teiginiai ({{ explanation.audit.claims }}; rasta klaidų: {{ explanation.audit.errors }}{% if explanation.audit.errors and explanation.audit.fixed %}, jos ištaisytos{% endif %}{% if explanation.audit.second %}; ištaisytas tekstas patikrintas dar kartą{% endif %}){% if not explanation.audited %}; kol kas nepakanka duomenų teigti, kad tikslūs bent 98 % teiginių{% endif %}{% elif explanation.audited %}; patikrinti visi jo partijos teiginiai ({{ explanation.audit.claims }}, klaidų: {{ explanation.audit.errors }}{% if explanation.audit.errors and explanation.audit.fixed %}, jos ištaisytos{% endif %}){% else %}; tikslumas dar neįvertintas{% endif %}. Tai ne oficialus tekstas ir ne teisinė konsultacija – galioja tik oficialus tekstas. <a href="{{ root }}/apie/#di">Kaip tai padaryta</a></p>
+<p class="aka">Parašė dirbtinio intelekto modelis {{ explanation.written_on }}, tik pagal aukščiau rodomą šio {{ act.u.gen }} tekstą{% if explanation.audit and explanation.audit.full %}; visi šios partijos teiginiai patikrinti{% if explanation.audit.second %} du kartus{% endif %}, {% if explanation.audit.errors %}rasta klaidų: {{ explanation.audit.errors }}{% if explanation.audit.fixed %}, jos ištaisytos{% endif %}{% else %}klaidų nerasta{% endif %}{% if explanation.audited %}; pagal antrąjį patikrinimą teisingi bent 98 % šio modelio paaiškinimų teiginių{% else %}; kol kas nepakanka duomenų teigti, kad teisingi bent 98 % teiginių{% endif %}{% else %}; tikslumas dar neįvertintas{% endif %}. Tai ne oficialus tekstas ir ne teisinė konsultacija – galioja tik oficialus tekstas. <a href="{{ root }}/apie/#di">Kaip tai padaryta</a></p>
 </section>
 {% endif %}
 {% if practice %}

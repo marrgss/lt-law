@@ -1558,3 +1558,26 @@ or revert the merge.
 - **Corrected:** the column "Klaidingos žymos" counts two things: a provision in force that had no page here (6 of the 8
   on 12-13..15: the open data didn't have it yet) and a difference in presentation (2). It is now "Neatitikimai", and
   the quality bar no longer says that no missing text is known: a new provision shows only when the open data has it.
+
+## D-089 (2026-12-22): Long provisions get a guide by part
+- **Found:** the most-read provision without an explanation was a long one (Statybos įst. 27, 41,000 characters; 69
+  assistant reads in two weeks, four times the best short one). Six sentences can't carry 40 parts.
+- **Decided:** over 9,000 characters: one or two sentences on the whole, then the parts in order, one sentence each or one
+  for neighbouring parts on the same matter, at most 30. A sentence gives a rule with all its conditions or only names
+  what the part is about. Same writer, audits, record and label as the short ones.
+- **Pilot:** Statybos įst. 24, 27, 27², UTPĮ 44: 266 claims, 4 errors in two audits, all corrected (the short batch of the
+  same day: 290 and 8). 73 long texts remain.
+- **Also:** an explanation is hidden from the day a wording dated in its text starts to apply (B102).
+
+## D-090 (2026-12-22): The 98% bar is judged by the second, blind audit of the corrected text
+- **Found:** D-080 judged the writer's errors before their correction. At 2.1% (1,002 claims, 21 errors) no amount of
+  checked claims would ever meet the bar, though readers never see those errors. What they see is the corrected text, and
+  the second audit (an auditor who has only that text and the law) measures exactly that.
+- **Decided:** an explanation counts as checked when its batch was audited in
+  full, corrected and audited again, and the second audits of its writer's texts together put a one-sided 95% bound at 98%
+  or above. Still writer by writer, so one model's good texts can't carry another's.
+- **2026-12-22:** Claude Opus 1,033 claims, 7 errors, bound 98.7%: met. Claude Sonnet 770 and 10, bound 97.8%: not met, and
+  its 66 texts keep saying so. The first texts (DK, one audit until today) had the most: 8 in 451.
+- **It relaxes a rule after seeing the numbers**, so /apie/ says what changed and when, and still prints the drafts' errors.
+- **Limit, stated on /apie/:** the writer and the auditors are models of one maker, for part of the texts the same model;
+  they can miss the same thing. No lawyer has read them.

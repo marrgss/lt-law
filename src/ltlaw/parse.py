@@ -431,6 +431,8 @@ def _heading(l: str) -> tuple[str, str] | None:
         return "poskirsnis", m.group(1)
     if m := re.fullmatch(r"([IVXLC]+[A-Z]?|\d+[A-Z]?) ANTRAŠTINĖ DALIS", l):  # an EU act's title ("II ANTRAŠTINĖ DALIS", "IVA …",
         return "antraštinė dalis", m.group(1)  # Cybersecurity Act): above its chapters, below a part ("I DALIS", SOGL)
+    if m := re.fullmatch(r"([IVXLC]+)\.\s*(SKYRIUS|SKIRSNIS)", l, re.I):  # a stray full stop, the whole line: "IX. skyrius"
+        l = f"{m.group(1)} {m.group(2)}"  # (STR 2.01.02), "VI.SKYRIUS" (NTR)
     m = RE_HEAD.match(l)
     if not m:
         return None

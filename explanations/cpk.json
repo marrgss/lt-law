@@ -71,6 +71,28 @@
     },
     "note": "every claim checked; the errors found were corrected before publication"
    }
+  },
+  "q-2026-12-22d": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Opus",
+   "audit": {
+    "claims": 35,
+    "errors": 0,
+    "wrong": 0,
+    "misleading": 1,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 332,
+     "errors": 3,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its findings were corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
   }
  },
  "articles": {
@@ -610,6 +632,163 @@
     [
      "d3",
      "3. Kai yra pagrindas manyti, kad ieškinį (pradinį ar priešieškinį), apeliacinį, atskirąjį ar kasacinį skundą, prašymą atnaujinti procesą, pareiškimą ar prašymą ypatingosios teisenos tvarka pateikęs asmuo gali piktnaudžiauti procesinėmis teisėmis ir neatlyginti bylinėjimosi išlaidų, teismas turi teisę įpareigoti šį asmenį sumokėti užstatą galimų bylinėjimosi išlaidų atlyginimui užtikrinti. Kai užstatą prašo taikyti dalyvaujantis byloje asmuo, šis prašymas turi būti išnagrinėtas ne vėliau kaip per septynias darbo dienas nuo prašymo gavimo dienos. Užstato per teismo nustatytą terminą nesumokėjus, teismas procesinį dokumentą palieka nenagrinėtą. Užstato dydis nustatomas, užstatas grąžinamas, bylinėjimosi išlaidos iš užstato atlyginamos mutatis mutandis taikant šio Kodekso 795, 796, 797 ir 798 straipsnius."
+    ]
+   ]
+  },
+  "73": {
+   "summary": "Procesiniai veiksmai atliekami įstatymų nustatytais terminais, o kai įstatymai termino nenustato, jį nustato teismas (1 d.). Terminas apibrėžiamas tikslia kalendorine data, nurodant įvykį, kuris būtinai turi įvykti, arba nurodant laiko tarpą (2 d.). Jei nurodytas laiko tarpas, veiksmą galima atlikti per visą tą laiką (2 d.). Metais, mėnesiais, savaitėmis ar dienomis skaičiuojamas terminas prasideda ne tą pačią, o kitą dieną nuo 0 val. 00 min. po kalendorinės datos arba įvykio, kuriais apibrėžta termino pradžia, jeigu įstatymuose nenumatyta ko kita (3 d.). Kada terminas baigiasi, šiame straipsnyje nenurodyta (—).",
+   "fingerprint": "5745fd1270a5",
+   "batch": "q-2026-12-22d",
+   "text": [
+    [
+     "d1",
+     "1. Procesiniai veiksmai atliekami įstatymų nustatytais terminais. Tais atvejais, kai procesinių terminų nėra nustatę įstatymai, juos nustato teismas."
+    ],
+    [
+     "d2",
+     "2. Terminai procesiniams veiksmams atlikti apibrėžiami tikslia kalendorine data arba nurodomas įvykis, kuris būtinai turi įvykti, arba laiko tarpas. Pastaruoju atveju veiksmas gali būti atliekamas per visą laiko tarpą."
+    ],
+    [
+     "d3",
+     "3. Metais, mėnesiais, savaitėmis ar dienomis skaičiuojama procesinio termino eiga prasideda rytojaus dieną nuo nulis valandų nulis minučių po tos kalendorinės datos arba to įvykio, kuriais apibrėžta termino pradžia, jeigu įstatymų nenumatyta ko kita."
+    ]
+   ]
+  },
+  "147": {
+   "summary": "Teismas klausimą dėl laikinųjų apsaugos priemonių taikymo išsprendžia nedelsdamas, bet ne vėliau kaip per 3 darbo dienas nuo prašymo gavimo dienos, o išimtiniais atvejais, kai būtina surinkti papildomus sprendimui reikalingus duomenis, – per 7 darbo dienas nuo gavimo dienos; jei prašymas nurodytas ieškinyje, pirmiau išsprendžiamas ieškinio priėmimas (1 d.). Priemonės gali būti taikomos ir iki ieškinio pareiškimo pagal pagrįstą rašytinį suinteresuoto asmens prašymą: pareiškėjas turi, be kita ko, nurodyti, kodėl ieškinys nepareikštas kartu, pateikti grėsmės savo interesams įrodymus, sumokėti žyminį mokestį ir užstatą (3 d.). Užstatas lygus pusei Kodekso 80 straipsnio 1 dalyje numatyto žyminio mokesčio, o dėl arbitraže ar užsienio teisme nagrinėtinų bylų – 300 eurų; motyvuotu ir įrodymais pagrįstu prašymu dėl sunkios pareiškėjo turtinės padėties teismas jį gali sumažinti (3 d.). Tada teismas nustato terminą ieškiniui pareikšti – ne ilgesnį kaip 14 dienų, o jei ieškinys reiškiamas užsienio teismui ar arbitražui, – ne ilgesnį kaip 30 dienų; kai prieš ieškinį teismui įstatymų nustatytais atvejais privaloma mediacija, terminas skaičiuojamas nuo jos pabaigos dienos (3 d.). Per šį terminą nepareiškus ieškinio, priemonės panaikinamos, o jei taip nutiko dėl suinteresuoto asmens kaltės, užstatas negrąžinamas (3 d.). Jei nutartyje nenurodyti išsamūs turto duomenys, nes areštuojamas turto registre neregistruojamas kilnojamasis daiktas arba teismas nutarties priėmimo dieną nežino, kiek ir kokio turto turi atsakovas, priemonės nustoja galioti, kai nutartis per 14 dienų nepateikiama antstoliui (šio termino pradžia nenurodyta) arba antstolis per 14 dienų nuo jos priėmimo vykdyti neatlieka pirminio turto duomenų patikslinimo (6 d.).",
+   "fingerprint": "6d717502b274",
+   "batch": "q-2026-12-22d",
+   "text": [
+    [
+     "d1",
+     "1. Prašymus, susijusius su laikinosiomis apsaugos priemonėmis, nagrinėja pirmosios instancijos teismas, o Komercinio arbitražo įstatyme numatytais atvejais – Vilniaus apygardos teismas. Kai prašymas dėl laikinųjų apsaugos priemonių taikymo nurodytas pareikštame ieškinyje, laikinųjų apsaugos priemonių taikymo klausimas sprendžiamas tik išsprendus ieškinio, kuriame jas prašoma taikyti, priėmimo klausimą. Teismas klausimą dėl laikinųjų apsaugos priemonių taikymo rašytinio proceso tvarka išsprendžia nedelsdamas, bet ne vėliau kaip per tris darbo dienas nuo prašymo gavimo dienos. Išimtiniais atvejais, kai būtina surinkti papildomus sprendimui dėl laikinųjų apsaugos priemonių taikymo priimti reikalingus duomenis, teismas klausimą dėl laikinųjų apsaugos priemonių taikymo išsprendžia per septynias darbo dienas nuo jo gavimo dienos. Kai teismas mano, kad tai būtina, apie prašymo dėl laikinųjų apsaugos priemonių taikymo nagrinėjimą yra pranešama atsakovui."
+    ],
+    [
+     "d2",
+     "2. Dalyvaujantys byloje asmenys prašymus, susijusius su laikinųjų apsaugos priemonių taikymu, turi teisę paduoti spręsti apeliacinės instancijos ir kasaciniam teismui, kai šių teismų žinioje yra byla dėl ginčo esmės."
+    ],
+    [
+     "d3",
+     "3. Teismas gali taikyti laikinąsias apsaugos priemones, remdamasis pagrįstu rašytiniu suinteresuoto asmens prašymu dėl laikinųjų apsaugos priemonių taikymo, iki ieškinio teismui pareiškimo dienos. Paduodamas šį prašymą, pareiškėjas turi nurodyti priežastis, dėl kurių ieškinys nebuvo pareikštas kartu su šiuo prašymu, pateikti įrodymus, patvirtinančius grėsmę pareiškėjo interesams, ir sumokėti šio Kodekso 80 straipsnio 5 dalyje nustatytą žyminį mokestį ir pusės šio Kodekso 80 straipsnio 1 dalyje numatyto žyminio mokesčio dydžio užstatą. Prašant taikyti laikinąsias apsaugos priemones, kurios susijusios su nacionaliniuose ar užsienio arbitražuose arba užsienio teismuose nagrinėtinomis bylomis, mokamas trijų šimtų eurų užstatas. Motyvuotu ir įrodymais pagrįstu pareiškėjo prašymu dėl sunkios jo turtinės padėties teismas nutartimi užstato dydį gali sumažinti. Teismas, pritaikęs laikinąsias apsaugos priemones, nustato terminą, per kurį turi būti pareikštas ieškinys. Šis terminas negali būti ilgesnis kaip keturiolika dienų. Jeigu ieškinys turi būti reiškiamas užsienio teismui ar arbitražui, terminas negali būti ilgesnis kaip trisdešimt dienų. Jeigu prieš pareiškiant ieškinį teismui įstatymų nustatytais atvejais privaloma pasinaudoti privalomąja mediacija, terminas, per kurį turi būti pareikštas ieškinys, pradedamas skaičiuoti nuo privalomosios mediacijos pabaigos dienos. Šiuo atveju pareiškėjas kartu su prašymu dėl laikinųjų apsaugos priemonių taikymo privalo pateikti duomenis apie kreipimąsi dėl privalomosios mediacijos, o pasibaigus privalomajai mediacijai – nedelsdamas pranešti teismui apie privalomosios mediacijos pabaigą. Nepareiškus per teismo nustatytą terminą ieškinio, laikinosios apsaugos priemonės panaikinamos. Kai ieškinys nepareiškiamas dėl suinteresuoto asmens kaltės, užstatas negrąžinamas. Šioje dalyje nurodytas prašymas dėl laikinųjų apsaugos priemonių taikymo turi būti paduodamas teismui, kuris pagal teismingumo taisykles turi nagrinėti patį ieškinį. Prašymas dėl laikinųjų apsaugos priemonių, susijusių su užsienio teisme arba užsienio ar nacionaliniame arbitraže nagrinėtina byla, taikymo paduodamas Vilniaus apygardos teismui."
+    ],
+    [
+     "d4",
+     "4. Kai ieškinys, kuriame prašoma taikyti laikinąsias apsaugos priemones, neatitinka procesinio dokumento turiniui ir formai keliamų reikalavimų, tačiau ieškovas sumokėjo ne mažiau kaip pusę šio Kodekso 80 straipsnyje numatyto žyminio mokesčio, teismas nustato terminą ieškinio trūkumams pašalinti ir nedelsdamas apie tai praneša ieškovui. Jeigu ieškovas, gavęs teismo nutartį dėl ieškinio trūkumų šalinimo, prašo taikyti laikinąsias apsaugos priemones net ir esant ieškinio trūkumams, teismas klausimą dėl laikinųjų apsaugos priemonių taikymo išsprendžia mutatis mutandis taikydamas šio straipsnio 3 dalies nuostatas."
+    ],
+    [
+     "d5",
+     "5. Nutartyje dėl laikinųjų apsaugos priemonių taikymo nurodoma:"
+    ],
+    [
+     "d5-p1",
+     "1) nutarties priėmimo laikas ir vieta;"
+    ],
+    [
+     "d5-p2",
+     "2) teismo, priėmusio nutartį, pavadinimas ir sudėtis;"
+    ],
+    [
+     "d5-p3",
+     "3) nutarties priėmimo motyvai ir laikinųjų apsaugos priemonių taikymo pagrindas;"
+    ],
+    [
+     "d5-p4",
+     "4) asmuo, kuriam taikomos laikinosios apsaugos priemonės (fizinio asmens vardas, pavardė, asmens kodas (jeigu žinomas), gyvenamoji vieta; juridinio asmens pavadinimas, buveinės adresas, kodas);"
+    ],
+    [
+     "d5-p5",
+     "5) asmuo, kurio reikalavimų įvykdymui užtikrinti taikomos laikinosios apsaugos priemonės (fizinio asmens vardas, pavardė, asmens kodas, gyvenamoji vieta; juridinio asmens pavadinimas, buveinės adresas, kodas);"
+    ],
+    [
+     "d5-p6",
+     "6) taikomų laikinųjų apsaugos priemonių apibūdinimas (kai laikinosios apsaugos priemonės susijusios su turtu, nurodomas turto pavadinimas, kodas (jeigu turtas registruotas turto registre), trumpas turto aprašymas, buvimo vieta ir kiti turtą identifikuojantys duomenys);"
+    ],
+    [
+     "d5-p7",
+     "7) kai laikinosios apsaugos priemonės susijusios su turtu, – turto savininkas (bendraturčiai) (fizinio asmens vardas, pavardė, asmens kodas, gyvenamoji vieta; juridinio asmens pavadinimas, buveinės adresas, kodas);"
+    ],
+    [
+     "d5-p8",
+     "8) laikinųjų apsaugos priemonių taikymo mastas, vykdymo būdai, reikalavimų patenkinimo eilė, taip pat kalendorine data apibrėžtas laikinųjų apsaugos priemonių taikymo terminas (jeigu jis nustatomas);"
+    ],
+    [
+     "d5-p9",
+     "9) kiti su taikomomis laikinosiomis apsaugos priemonėmis susiję teisių apribojimai (jeigu jie taikomi);"
+    ],
+    [
+     "d5-p10",
+     "10) kai laikinosios apsaugos priemonės susijusios su turtu, – turto saugotojas ar administratorius (fizinio asmens vardas, pavardė, asmens kodas, gyvenamoji vieta; juridinio asmens pavadinimas, buveinės adresas, kodas), jeigu jį skiria teismas;"
+    ],
+    [
+     "d5-p11",
+     "11) nutarties vykdymo tvarka;"
+    ],
+    [
+     "d5-p12",
+     "12) nutarties apskundimo tvarka."
+    ],
+    [
+     "d6",
+     "6. Kai taikomos laikinosios apsaugos priemonės susijusios su turtu, išsamūs turto duomenys nutartyje gali būti nenurodomi, jeigu areštuojamas turto registre neregistruojamas kilnojamasis daiktas arba nutarties priėmimo dieną teismui nėra žinoma, kiek ir kokio turto turi atsakovas. Šiais atvejais asmuo, kurio prašymu taikomos laikinosios apsaugos priemonės, dėl atsakovo turto suradimo ir aprašymo turi per keturiolika dienų kreiptis į antstolį. Antstolis pirminį areštuoto turto duomenų patikslinimą atlieka per keturiolika dienų nuo nutarties priėmimo vykdyti. Po pirminio patikslinimo areštuoto turto duomenys keičiami ar papildomi Sprendimų vykdymo instrukcijoje nustatyta tvarka. Per keturiolika dienų nepateikus nutarties antstoliui vykdyti arba antstoliui per keturiolika dienų neatlikus pirminio areštuoto turto duomenų patikslinimo, laikinosios apsaugos priemonės nustoja galioti."
+    ],
+    [
+     "d7",
+     "7. Kitose proceso stadijose pateikti prašymai dėl laikinųjų apsaugos priemonių taikymo ir kiti su laikinosiomis apsaugos priemonėmis susiję prašymai nagrinėjami laikantis šiame skirsnyje nustatytų terminų ir tvarkos."
+    ]
+   ]
+  },
+  "431": {
+   "summary": "Teismo įsakymo tvarka nagrinėjami kreditoriaus pareiškimai dėl piniginių reikalavimų, pavyzdžiui, atsirandančių iš sutarties, delikto, darbo santykių ar išlaikymo priteisimo (1 d.). Pareiškimas šia tvarka nenagrinėjamas, jeigu skolininkas gyvena ar jo buveinė yra užsienyje, jeigu jo gyvenamoji ir darbo vietos nežinomos arba jeigu pareiškimo momentu kreditorius nėra įvykdęs savo prievolės (ar jos dalies), už kurią reikalauja sumokėti, o skolininkas reikalauja ją įvykdyti (2 d. 1, 3–4 p.). Jis nenagrinėjamas ir tada, kai reikalaujama įvykdyti dalį prievolės, kurios dalimis įvykdyti neįmanoma, kai reikalavimas kilęs iš vartojimo kredito sutarties, o bendros kredito kainos metinė norma neatitinka Vartojimo kredito įstatymo reikalavimų, arba kai prašomi delspinigiai viršija Mokėjimų, atliekamų pagal komercines sutartis, vėlavimo prevencijos įstatyme nurodytą normą (2 d. 2, 5–6 p.). Jeigu priėmus teismo įsakymą paaiškėja, kad skolininko gyvenamoji ir darbo vietos nežinomos, teismas įsakymą panaikina ir pareiškimą palieka nenagrinėtą, bet tik prieš tai nustatęs kreditoriui terminą patikslinti skolininko gyvenamąją vietą arba atlikti veiksmus, kad dokumentus būtų galima įteikti kitu būdu; ši nutartis atskiruoju skundu neskundžiama (3 d.). Kreditoriaus pasirinkimu tokie reikalavimai gali būti nagrinėjami ir pagal ginčo teisenos taisykles arba dokumentinio proceso tvarka (4 d.). Bylas dėl teismo įsakymo išdavimo nagrinėja apylinkės teismai (6 d.).",
+   "fingerprint": "10e77912b2cb",
+   "batch": "q-2026-12-22d",
+   "text": [
+    [
+     "d1",
+     "1. Šiame skyriuje nustatyta tvarka nagrinėjamos bylos pagal kreditoriaus pareiškimą dėl piniginių reikalavimų (atsirandančių iš sutarties, delikto, darbo santykių, išlaikymo priteisimo ir kitų)."
+    ],
+    [
+     "d2",
+     "2. Šiame skyriuje nustatyta tvarka pareiškimas nenagrinėjamas, jeigu:"
+    ],
+    [
+     "d2-p1",
+     "1) pareiškimo dėl teismo įsakymo išdavimo momentu kreditorius nėra įvykdęs jam priklausančios prievolės (ar jos dalies), už kurią reikalaujama sumokėti, o skolininkas reikalauja ją įvykdyti;"
+    ],
+    [
+     "d2-p2",
+     "2) yra neįmanoma prievolę įvykdyti dalimis, o kreditorius reikalauja įvykdyti dalį prievolės;"
+    ],
+    [
+     "d2-p3",
+     "3) skolininkas gyvena užsienyje arba užsienyje yra skolininko buveinė;"
+    ],
+    [
+     "d2-p4",
+     "4) skolininko gyvenamoji ir darbo vietos yra nežinomos;"
+    ],
+    [
+     "d2-p5",
+     "5) kreditoriaus reikalavimas yra kilęs iš vartojimo kredito sutarties ir bendros vartojimo kredito kainos metinė norma neatitinka Lietuvos Respublikos vartojimo kredito įstatyme nustatytų bendrai vartojimo kredito kainai taikomų reikalavimų;"
+    ],
+    [
+     "d2-p6",
+     "6) prašomi priteisti delspinigiai (pavėluoto mokėjimo palūkanos) viršija Lietuvos Respublikos mokėjimų, atliekamų pagal komercines sutartis, vėlavimo prevencijos įstatyme nurodytą pavėluoto mokėjimo palūkanų normą."
+    ],
+    [
+     "d3",
+     "3. Tuo atveju, kai pagal kreditoriaus reikalavimą iškėlus teisme bylą ir priėmus teismo įsakymą paaiškėja, kad skolininko gyvenamoji ir darbo vietos yra nežinomos, teismas panaikina teismo įsakymą ir kreditoriaus pareiškimą palieka nenagrinėtą. Ši teismo nutartis atskiruoju skundu neskundžiama. Šioje dalyje numatytu atveju teismas gali panaikinti teismo įsakymą ir kreditoriaus pareiškimą palikti nenagrinėtą tik prieš tai nustatęs kreditoriui terminą patikslinti skolininko gyvenamąją vietą arba atlikti veiksmus, kad teismas galėtų įteikti procesinius dokumentus kitu būdu."
+    ],
+    [
+     "d4",
+     "4. Šiame skyriuje nustatyta tvarka nagrinėtini reikalavimai kreditoriaus pasirinkimu taip pat gali būti nagrinėjami pagal ginčo teisenos taisykles arba dokumentinio proceso tvarka."
+    ],
+    [
+     "d5",
+     "5. Šiame skyriuje nustatyta tvarka bylos nagrinėjamos naudojant vienodos formos procesinius dokumentus. Bylose dėl teismo įsakymo išdavimo gali būti naudojamos informacinės ir elektroninių ryšių technologijos (procesiniams dokumentams apdoroti ir kt.)."
+    ],
+    [
+     "d6",
+     "6. Bylas pagal pareiškimus dėl teismo įsakymo išdavimo nagrinėja apylinkės teismai."
     ]
    ]
   }

@@ -48,6 +48,28 @@
     },
     "note": "every claim checked; the errors found were corrected before publication"
    }
+  },
+  "q-2026-12-22d": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Opus",
+   "audit": {
+    "claims": 5,
+    "errors": 0,
+    "wrong": 0,
+    "misleading": 0,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 332,
+     "errors": 3,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its findings were corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
   }
  },
  "articles": {
@@ -2335,6 +2357,17 @@
     [
      "",
      "Pastabos: 1) paslaugų, transporto ir specialiosios paskirties pagal Reglamento 2 priedo 2.4 lentelę pastatų šildomoms patalpoms, kuriose įrengti vartai tarp šių patalpų ir išorės arba bet kurio tipo nešildomų patalpų (šiltnamio, įstiklintų galerijų, nešildomo pastato, nešildomų apšiltintų patalpų), sandarumo reikalavimai nekeliami; 2) paslaugų, transporto ir specialiosios paskirties pagal Reglamento 2 priedo 2.4 lentelę pastatams šis reikalavimas taikomas tai pastato daliai, kurioje nėra vartų tarp šildomų patalpų ir išorės arba bet kurio tipo nešildomų patalpų (šiltnamio, įstiklintų galerijų, nešildomo pastato, nešildomų apšiltintų patalpų)."
+    ]
+   ]
+  },
+  "33": {
+   "summary": "Naujai projektuojamų pastatų atitvaras ar jų dalis leidžiama projektuoti su blogesnėmis šiluminėmis savybėmis, negu tos, kurios Reglamento 3–6 lentelėse nustatytos atitinkamos energinio naudingumo klasės pastatų (jų dalių) norminiams savitiesiems šilumos nuostoliams skaičiuoti (punktas). Tai darant turi būti užtikrinta atitvarų drėgminė būklė pagal Reglamento XII skyriaus reikalavimus (punktas). Kad pastato (jo dalies) atitvarų projektiniai savitieji šilumos nuostoliai atitiktų siekiamos energinio naudingumo klasės norminius nuostolius, kitų to pastato (jo dalies) atitvarų šiluminės savybės turi būti pagerintos tiek, kad kompensuotų dėl blogesnių atitvarų padidėjusius savituosius šilumos nuostolius (punktas).",
+   "fingerprint": "852a62d1a5a1",
+   "batch": "q-2026-12-22d",
+   "text": [
+    [
+     "",
+     "33. Naujai projektuojamų pastatų atitvaras ar jos dalis leidžiama projektuoti su blogesnėmis šiluminėmis savybėmis, negu šios savybės reglamentuotos atitinkamos energinio naudingumo klasės pastatų (jų dalių) norminiams savitiesiems šilumos nuostoliams skaičiuoti (žr. 3 ̶ 6 lenteles), užtikrinant atitvarų drėgminę būklę pagal Reglamento XII skyriaus reikalavimus. Siekiant atitinkamos energinio naudingumo klasės pastato (jo dalies) atitvarų projektinių savitųjų šilumos nuostolių atitikties norminiams nuostoliams, kitų pastato (jo dalies) atitvarų šiluminės savybės turi būti pagerintos tiek, kad kompensuotų blogesnių šiluminių savybių atitvarų savitųjų šilumos nuostolių padidėjimą."
     ]
    ]
   }

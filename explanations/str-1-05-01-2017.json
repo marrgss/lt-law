@@ -1,0 +1,124 @@
+{
+ "method": {
+  "writer": "Claude Opus (general-purpose agent), given only the article's text and its defined terms",
+  "auditor": "Claude Opus, independent agent: atomic claims checked against the official text",
+  "rules": "every sentence ends with its basis; qualifiers kept; no advice; no outside knowledge"
+ },
+ "batches": {
+  "q-2026-12-22d": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Opus",
+   "audit": {
+    "claims": 20,
+    "errors": 2,
+    "wrong": 0,
+    "misleading": 0,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 332,
+     "errors": 3,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its findings were corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
+  }
+ },
+ "articles": {
+  "93": {
+   "summary": "Punkte išvardyta, kokie dokumentai ir duomenys pateikiami teikiant tvirtinti deklaraciją per IS „Infostatyba“; toliau paminėti ne visi (punktas). Be kita ko, reikia statinio projekto, pagal kurį išduotas statybą leidžiantis dokumentas ir (ar) atlikti darbai, o jei projektas keistas, – visų jo ar jo dokumentų laidų, nebent projektas pateiktas per šią sistemą kartu su prašymu gauti statybą leidžiantį dokumentą ir (ar) pranešimu apie statybos pradžią (93.1 p.). Statinio kadastro duomenų byla gaunama per Nekilnojamojo turto registro sąsają, tačiau jei informacijos apie jos suderinimą nėra, deklaracija automatiškai atmetama; taip pat reikia atnaujintos ir suderintos žemės sklypo, kuriame pastatytas ar rekonstruotas statinys, kadastro duomenų bylos, o šių reikalavimų išimtys nurodytos 93.4 papunktyje (93.4 p.). Kai pagal Statybos įstatymą privaloma užtikrinti rangovo garantinio laikotarpio prievolių įvykdymą, pateikiama laidavimo draudimo rašto (su jo apmokėjimo įrodymu), mokėjimo atidėjimo dokumento arba kredito įstaigos garantijos kopija; laikotarpis turi būti ne trumpesnis kaip 3 metai, o suma – ne mažesnė kaip 5 procentai statybos kainos su PVM (93.11 p.). Tarp kitų dokumentų yra požeminių inžinerinių tinklų kontrolinės geodezinės nuotraukos; notarinės formos įgaliojimas, Civilinio kodekso 2.140 straipsnyje nustatytas juridinio asmens įgaliojimas arba atstovavimą pagal įstatymą patvirtinantis dokumentas, kai deklaraciją pateikia atstovas; pastatų garso klasifikavimo protokolai ir energinio naudingumo sertifikatai, kai jie privalomi; privalomųjų draudimų dokumentų bei jų apmokėjimo įrodymų kopijos, jei draustis buvo privaloma pagal Statybos įstatymą, arba kaip alternatyva šioms kopijoms – 61.22 papunktyje nurodyti dokumentai (93.5, 93.7, 93.9–93.10, 93.12 p.). Užbaigiant naujų statinių statybą, reikia statinio techninio paso ar pastato techninio-energetinio paso (93.15 p.). Kai statyba pradėta po 2023 m. lapkričio 1 d., išskyrus paprastojo remonto atvejį, reikia ir dokumento apie atliekų perdavimą jas tvarkančiai įmonei arba sutvarkymą kitu teisės aktuose nustatytu būdu (93.16 p.).",
+   "fingerprint": "b772fd4e5b58",
+   "batch": "q-2026-12-22d",
+   "text": [
+    [
+     "",
+     "93. Pateikiant tvirtinti deklaraciją IS „Infostatyba“, pateikiami šie dokumentai ir duomenys:"
+    ],
+    [
+     "p93.1",
+     "93.1. statinio projektas, kultūros paveldo tvarkybos darbų projektas (su leidimu atlikti tvarkybos darbus) (kai jis yra sudėtinė statinio projekto dalis), pagal kurį išduotas statybą leidžiantis dokumentas ir (ar) atlikti statybos darbai. Jei statinio projektas buvo keičiamas, pateikiamos visos statinio projekto ar jo dokumentų laidos. Šių dokumentų pateikti nereikia, jei statinio projektas pateiktas per IS „Infostatyba“ kartu su prašymu gauti statybą leidžiantį dokumentą ir (ar) kartu su pranešimu apie statybos pradžią;"
+    ],
+    [
+     "p93.2",
+     "93.2. Neteko galios nuo 2024-11-01"
+    ],
+    [
+     "p93.3",
+     "93.3. statybą leidžiantis dokumentas (tik tuo atveju, jei jis buvo privalomas ir išduotas nesinaudojant IS „Infostatyba“);"
+    ],
+    [
+     "p93.4",
+     "93.4. Nekilnojamojo turto kadastro nuostatų [8.19] ir Nekilnojamojo turto objektų kadastrinių matavimų ir kadastro duomenų surinkimo bei tikslinimo taisyklių [8.57] nustatyta tvarka parengta ir suderinta statinio (-ių) kadastro duomenų byla (-os), kuri (-ios) IS „Infostatyba“ gaunama (-os) per Nekilnojamojo turto registro sąsają (atskirai tokios (-ių) bylos (-ų) pateikti nereikia), taip pat atnaujinta ir pagal Nekilnojamojo turto kadastro nuostatus [8.19] ir Nekilnojamojo turto objektų kadastrinių matavimų ir kadastro duomenų surinkimo bei tikslinimo taisykles [8.57] suderinta žemės sklypo, kuriame pastatytas ar rekonstruotas statinys, kadastro duomenų byla, išskyrus Nekilnojamojo turto kadastro įstatymo [8.53] 9 straipsnio 21 dalyje ir Nekilnojamojo turto kadastro nuostatų [8.19] 15.5 papunktyje nurodytus atvejus. Jeigu informacijos apie statinio (-ių) kadastro duomenų bylos (-ų) suderinimą nėra, deklaracija IS „Infostatyba“ automatiškai atmetama. Statinio (-ių) kadastro duomenų bylos (-ų) (per minėtą sąsają) ir žemės sklypo kadastro duomenų bylos pateikti neprivaloma pastačius laikinuosius statinius ir kai statybos užbaigimas susijęs su įslaptinta informacija;"
+    ],
+    [
+     "p93.5",
+     "93.5. požeminių inžinerinių tinklų kontrolinės geodezinės nuotraukos;"
+    ],
+    [
+     "p93.6",
+     "93.6. žemės sklypo su statiniais topografiniai erdviniai duomenys (topografinis planas, žemės sklypo planas) su nurodytais atstumais nuo statinių iki sklypo ribos ir statinių aukščiais, jeigu šių duomenų nėra nekilnojamojo daikto kadastro duomenų byloje;"
+    ],
+    [
+     "p93.7",
+     "93.7. turinčio statytojo teisę asmens atstovavimą patvirtinantis notarinės formos įgaliojimas, Civilinio kodekso 2.140 straipsnyje nustatytas juridinio asmens įgaliojimas arba atstovavimą pagal įstatymą patvirtinantis dokumentas – tuo atveju, jei deklaraciją pateikia atstovas;"
+    ],
+    [
+     "p93.8",
+     "93.8. statinio paveldėjimo teisės liudijimas (kai deklaraciją pateikia paveldėtojas);"
+    ],
+    [
+     "p93.9",
+     "93.9. pastatų garso klasifikavimo protokolai (kai privalomi);"
+    ],
+    [
+     "p93.10",
+     "93.10. pastatų energinio naudingumo sertifikatai (kai privalomi);"
+    ],
+    [
+     "p93.11",
+     "93.11. rangovo (-ų) garantinio laikotarpio prievolių įvykdymo dokumento (-ų), t. y. draudimo bendrovės išduoto laidavimo draudimo rašto (kartu su jo apmokėjimą įrodančia dokumento kopija), mokėjimo atidėjimą patvirtinančio dokumento arba kredito įstaigos garantijos kopija, užtikrinanti rangovo garantinio laikotarpio prievolių įvykdymą (jei toks užtikrinimas privalomas pagal Statybos įstatymą [8.3]). Reikalavimai draudimo bendrovės laidavimo draudimo raštui, mokėjimo atidėjimą patvirtinančiam dokumentui arba kredito įstaigos garantijai:"
+    ],
+    [
+     "p93.11.1",
+     "93.11.1. draudimo bendrovės laidavimo draudimo raštas, mokėjimo atidėjimą patvirtinantis dokumentas arba kredito įstaigos garantija turi būti išduoti ne trumpesniam kaip 3 metų laikotarpiui;"
+    ],
+    [
+     "p93.11.2",
+     "93.11.2. laidavimo draudimo suma, mokėjimo atidėjimo suma arba garantijos suma turi būti ne mažesnė kaip 5 procentai statybos kainos (su PVM);"
+    ],
+    [
+     "p93.12",
+     "93.12. statybos proceso dalyvių privalomuosius draudimus patvirtinančių dokumentų kopijos, statinio statybos techninio prižiūrėtojo civilinės atsakomybės, statinio statybos, rekonstravimo, remonto, atnaujinimo (modernizavimo), griovimo ir kultūros paveldo statinio tvarkomųjų statybos darbų ir civilinės atsakomybės privalomųjų draudimo liudijimų (polisų), atitinkančių Lietuvos Respublikos teisės aktus, kopijos (jei buvo privalu draustis pagal Statybos įstatymą [8.3]). Kartu su šių privalomųjų draudimų kopijomis privalomai turi būti pateikiamos jų apmokėjimą įrodančių dokumentų kopijos. Kaip alternatyva šiame papunktyje nurodytiems dokumentams gali būti pateikti 61.22 papunktyje nurodyti dokumentai;"
+    ],
+    [
+     "p93.13",
+     "93.13. nustatyta tvarka užregistruoto, geriamuoju vandeniu apsirūpinti skirto požeminio vandens gręžinio paso kopija arba geriamojo vandens kokybės tyrimų, atliktų akredituotose laboratorijose arba laboratorijose, turinčiose teisę atlikti vandens (geriamojo arba požeminio) tyrimus, dokumentai (neprivalomi, kai prisijungiama prie komunalinių inžinerinių tinklų) ir Nacionalinio visuomenės sveikatos centro prie Sveikatos apsaugos ministerijos išvada dėl šių tyrimų rezultatų atitikties visuomenės sveikatos saugą reglamentuojančių teisės aktų nustatytiems reikalavimams;"
+    ],
+    [
+     "p93.14",
+     "93.14. cheminių medžiagų (teršalų), jonizuojančiosios ir nejonizuojančiosios spinduliuotės, triukšmo, infragarso ir žemo dažnio garsų, žmogaus kūną veikiančių vibracijos lygių, mikroklimato, apšvietos ir kitų veiksnių matavimų, atliktų atestuotų ar akredituotų atitinkamiems tyrimams subjektų, dokumentai, jei šie matavimai numatyti statinio projekte, laboratorinių matavimų programa (ar koreguota laboratorinių matavimų programa, jei programa buvo koreguota keičiant statinio projektą) ir Radiacinės saugos centro išvada (dėl jonizuojančiosios spinduliuotės) ir (ar) Nacionalinio visuomenės sveikatos centro prie Sveikatos apsaugos ministerijos išvada (dėl kitų šiame papunktyje minimų veiksnių) dėl šių tyrimų apimties atitikties laboratorinių matavimų programai ir šių tyrimų rezultatų atitikties visuomenės sveikatos saugą reglamentuojančių teisės aktų nustatytiems reikalavimams;"
+    ],
+    [
+     "p93.15",
+     "93.15. kai užbaigiama naujų statinių statyba – statinio techninis pasas (techninės apskaitos kortelė) ar pastato techninis-energetinis pasas. Jei buvo pildomas elektroninis statinio techninis pasas (techninės apskaitos kortelė) arba elektroninis pastato techninis-energetinis pasas, jis turi būti pateikiamas kaip vientisas oficialusis elektroninis dokumentas, pasirašytas kvalifikuotu elektroniniu parašu [8.44];"
+    ],
+    [
+     "p93.16",
+     "93.16. dokumentas patvirtinantis atliekų perdavimą jas tvarkančiai įmonei arba jų sutvarkymą kitu teisės aktuose nustatytu būdu (išskyrus paprastojo remonto atveju), kai statyba pradėta po 2023 m. lapkričio 1 d.;"
+    ],
+    [
+     "p93.17",
+     "93.17. jei siekiant gauti statybą leidžiantį dokumentą, vadovaujantis Savivaldybių infrastruktūros plėtros įstatymo [8.52] 8 straipsnio nuostatomis, pasirašyta savivaldybės infrastruktūros plėtros sutartis, – dokumentas, įrodantis kad šioje sutartyje įrašyta inžinerinė savivaldybės infrastruktūra pastatyta (įrengta) ir neatlygintinai perduota sutartyje nurodytam savivaldybės infrastruktūros valdytojui (pvz., savivaldybės patvirtinimas apie savivaldybės infrastruktūros plėtros iniciatoriaus sutartinių įsipareigojimų tinkamą įvykdymą);"
+    ],
+    [
+     "p93.18",
+     "93.18. jei savivaldybės infrastruktūros plėtros sutartyje nustatyta, kad savivaldybės infrastruktūros plėtros įmoka mokama dalimis iki statinių statybos užbaigimo dienos (jei atliekamos atskirų statinių statybos užbaigimo procedūros, – iki pirmojo statinio statybos užbaigimo), – dokumentas (-ai), įrodantis (-ys) šios įmokos apskaičiavimą ir sumokėjimą."
+    ]
+   ]
+  }
+ }
+}

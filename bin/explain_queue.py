@@ -29,10 +29,11 @@ import sys
 import types
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from ltlaw.explain import overtaken  # noqa: E402
 from ltlaw.ledger import fingerprint  # noqa: E402
 
 SITE = "https://atviri-teises-aktai.lt"
@@ -146,7 +147,7 @@ def main() -> None:
     data: dict[str, dict] = {}
     need = [k for k in sorted(set(stored) | set(backlog_acts)) if k in index]
     with ThreadPoolExecutor(8) as ex:
-        for k, d in zip(need, ex.map(lambda k: get(index[k]["url"] + "data.json"), need)):
+        for k, d in zip(need, ex.map(lambda k: get(a.site.rstrip("/") + urlsplit(index[k]["url"]).path + "data.json"), need)):
             data[k] = {x["label"]: x for x in d["articles"]}
 
     stale, none, backlog = [], {}, []
@@ -155,9 +156,10 @@ def main() -> None:
             art = data.get(k, {}).get(label)
             now_fp = fp(art) if art else ""
             state = (art or {}).get("status", {}).get("state", "missing")
-            if now_fp == e.get("fingerprint") and state == "current":
+            late = overtaken(e, doc.get("batches", {}).get(e.get("batch"), {}).get("written_on"), dt.date.today().isoformat())
+            if now_fp == e.get("fingerprint") and state == "current" and not late:
                 continue
-            stale.append({"act": k, "label": label, "why": "tekstas pakeistas" if art and now_fp != e.get("fingerprint") else f"būsena: {state}",
+            stale.append({"act": k, "label": label, "why": "tekstas pakeistas" if art and now_fp != e.get("fingerprint") else "įsigaliojo tekste atskirai pateikta redakcija" if late else f"būsena: {state}",
                           "state": state, "old_fingerprint": e.get("fingerprint"), "fingerprint": now_fp,
                           "url": (art or {}).get("url"), "old_summary": e.get("summary"),
                           "diff": diff(e.get("text") or [], law_blocks(art)) if art and e.get("text") else None})
@@ -168,9 +170,11 @@ def main() -> None:
             if why := needs_none(art):
                 none[why] = none.get(why, 0) + 1
                 continue
-            r = reads.get(unquote(art["url"]).split(a.site, 1)[-1], 0)
+            r = reads.get(unquote(urlsplit(art["url"]).path), 0)  # the path: --site may be a local build (file://)
             backlog.append({"act": k, "label": label, "title": art["title"] or "", "url": art["url"], "assistant_reads": r,
                             "amended": amended(art), "chars": sum(len(t) for _, t in law_blocks(art))})
+    if backlog and not any(b["assistant_reads"] for b in backlog):
+        raise SystemExit("no provision matched the read counts: the ranking would be meaningless")
     backlog.sort(key=lambda x: (-x["assistant_reads"], -x["amended"], x["act"], x["label"]))
     too_long = [b for b in backlog if b["chars"] > a.max_chars]
     backlog = [b for b in backlog if b["chars"] <= a.max_chars]

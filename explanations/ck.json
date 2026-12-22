@@ -71,6 +71,28 @@
     },
     "note": "every claim checked; the errors found were corrected before publication"
    }
+  },
+  "q-2026-12-22d": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Opus",
+   "audit": {
+    "claims": 8,
+    "errors": 0,
+    "wrong": 0,
+    "misleading": 0,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 332,
+     "errors": 3,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its findings were corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
   }
  },
  "articles": {
@@ -566,6 +588,17 @@
     [
      "d16",
      "16. Jeigu Europos Sąjungos teisės aktuose ar kituose Europos Sąjungos teisės aktų įgyvendinamuosiuose įstatymuose nustatytos kitokios, negu nustatyta šio straipsnio 11–15 dalyse, sutarties atsisakymo taisyklės, šis kodeksas taikomas tiek, kiek nurodyti kiti įstatymai ar Europos Sąjungos teisės aktai nenustato kitaip."
+    ]
+   ]
+  },
+  "6.611": {
+   "summary": "Nuomos sutartis gali būti nutraukta ir asmenys iškeldinami iš nuomojamos patalpos nesuteikiant kitos gyvenamosios patalpos, kai nuomininkas nuolat nemoka buto nuompinigių ar mokesčio už komunalines paslaugas (str.). Nuolatinis nemokėjimas čia reiškia ne mažiau kaip tris mėnesius, jeigu sutartis nenumato ilgesnio termino (str.). Tos pačios pasekmės galimos, kai nuomininkas, jo šeimos nariai ar kiti kartu su juo gyvenantys asmenys ardo ar gadina gyvenamąją patalpą arba ją naudoja ne pagal paskirtį (str.). Nuomininkas, jo šeimos nariai arba kiti kartu su jais gyvenantys asmenys taip pat gali būti iškeldinti nesuteikiant kitos gyvenamosios patalpos, jeigu netinkamu elgesiu sudaro neįmanomas sąlygas kitiems kartu arba greta gyventi (str.). Tokio iškeldinimo gali reikalauti nuomotojas arba kiti asmenys, kuriems trukdoma normaliai gyventi (str.). Kokia tvarka sutartis nutraukiama ir asmenys iškeldinami, iš šio straipsnio nematyti (—).",
+   "fingerprint": "5831964d8274",
+   "batch": "q-2026-12-22d",
+   "text": [
+    [
+     "",
+     "Jei nuomininkas nuolat (ne mažiau kaip tris mėnesius, jeigu sutartis nenumato ilgesnio termino) nemoka buto nuompinigių ar mokesčio už komunalines paslaugas, jei nuomininkas, jo šeimos nariai ar kiti kartu su juo gyvenantys asmenys ardo ar gadina gyvenamąją patalpą arba ją naudoja ne pagal paskirtį, nuomos sutartis gali būti nutraukta ir asmenys iškeldinami iš nuomojamos patalpos nesuteikiant kitos gyvenamosios patalpos. Nuomininkas, jo šeimos nariai arba kiti kartu su jais gyvenantys asmenys, kurie netinkamu elgesiu sudaro neįmanomas sąlygas kitiems kartu arba greta gyventi, nuomotojo arba kitų asmenų, kuriems trukdoma normaliai gyventi, reikalavimu gali būti iškeldinti nesuteikiant kitos gyvenamosios patalpos."
     ]
    ]
   }

@@ -48,6 +48,50 @@
     },
     "note": "every claim checked; the errors found were corrected before publication"
    }
+  },
+  "q-2026-12-22d": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Opus",
+   "audit": {
+    "claims": 20,
+    "errors": 1,
+    "wrong": 0,
+    "misleading": 0,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 332,
+     "errors": 3,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its findings were corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
+  },
+  "l-2026-12-22": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Opus",
+   "audit": {
+    "claims": 60,
+    "errors": 1,
+    "wrong": 0,
+    "misleading": 1,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 312,
+     "errors": 2,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its findings were corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
   }
  },
  "articles": {
@@ -416,6 +460,216 @@
     [
      "d6",
      "6. Šeimos narys, atvykstantis gyventi į Lietuvos Respubliką kartu su užsieniečiu, kuris atitinka šio Įstatymo 43 straipsnio 6 ir 61 dalyse nustatytas sąlygas, dėl leidimo laikinai gyventi išdavimo gali kreiptis kartu su šiuo užsieniečiu ir prašymas nagrinėjamas kartu su šio užsieniečio prašymu bei sprendimai dėl leidimo išdavimo priimami tuo pačiu metu, jeigu prašymai dėl leidimo laikinai gyventi išdavimo buvo pateikti kartu. Leidimas laikinai gyventi jam išduodamas tokiam pačiam laikotarpiui kaip ir užsieniečiui, su kuriuo į Lietuvos Respubliką atvyksta šeimos narys."
+    ]
+   ]
+  },
+  "33": {
+   "summary": "Prašymas dėl leidimo laikinai gyventi išdavimo turi būti išnagrinėtas ir leidimas išduotas arba atsisakyta jį išduoti ne vėliau kaip per 3 mėnesius nuo prašymo pateikimo dienos, tačiau 1 dalies 2 punkte nurodytais atvejais (pavyzdžiui, 40 straipsnio 1 dalies 4 punkto pagrindu, kai užsienietis Lietuvoje pabaigė studijas ar mokymąsi pagal formaliojo profesinio mokymo programą) – per 2 mėnesius, o 3 punkte nurodytais atvejais (pavyzdžiui, kai užsienietis ketina dirbti aukštos profesinės kvalifikacijos reikalaujantį darbą) – per vieną mėnesį (1 d. 1–3 p.). Prašymas dėl leidimo laikinai gyventi keitimo turi būti išnagrinėtas ne vėliau kaip per 2 mėnesius nuo prašymo pateikimo dienos, išskyrus tuos pačius 3 punkto atvejus, kuriems taikomas vieno mėnesio terminas nuo tos pačios dienos, o prašymas dėl leidimo nuolat gyventi išdavimo – ne vėliau kaip per 3 mėnesius nuo prašymo pateikimo dienos (1 d. 3–5 p.). Nuo prašymo pateikimo Migracijos departamentui dienos leidimo nuolat gyventi pakeitimui skirtas vienas mėnuo, o leidimui laikinai gyventi naujai įforminti 40 straipsnio 2 dalyje nustatytais atvejais – 10 darbo dienų (2–3 d.). Jei prašymui išduoti ar pakeisti leidimą pagrįsti nepakanka duomenų ar dokumentų arba kyla abejonių dėl darbdavio pateiktos informacijos apie užsieniečio kvalifikaciją, jos atitiktį darbo vietai ar darbo patirtį, departamentas ne vėliau kaip per vieną mėnesį (dėl leidimo nuolat gyventi pakeitimo – per 10 darbo dienų) nuo prašymo gavimo dienos apie tai praneša raštu ir nustato terminą reikiamiems duomenims ar dokumentams pateikti, o nagrinėjimo terminas sustabdomas nuo rašto išsiuntimo dienos ir atnaujinamas nuo jų gavimo dienos (4 d.). Terminas sustabdomas ir tada, kai negauti sprendimui būtini šeimos narių ar kitų asmenų paaiškinimai arba institucijų atsakymai, taip pat 3¹ dalyje nurodytu kreipimosi į Valstybės saugumo departamentą atveju – iki informacijos gavimo dienos, bet ne ilgiau kaip 1 mėnesiui, o užsienietis apie tai raštu informuojamas ne vėliau kaip per 2 darbo dienas nuo sustabdymo dienos (3¹, 5 d.). Teismui įpareigojus prašymą išnagrinėti iš naujo, Migracijos departamentas sprendimą priima kuo greičiau, bet ne vėliau kaip per 1–3 dalyse nustatytą terminą nuo teismo sprendimo įsiteisėjimo dienos (6 d.).",
+   "fingerprint": "3ebc3a153cc8",
+   "batch": "q-2026-12-22d",
+   "text": [
+    [
+     "d1",
+     "1. Užsieniečio prašymas išduoti ar pakeisti leidimą gyventi turi būti išnagrinėtas ir leidimas gyventi turi būti išduotas, pakeistas arba atsisakyta jį išduoti ar pakeisti:"
+    ],
+    [
+     "d1-p1",
+     "1) dėl leidimo laikinai gyventi išdavimo, išskyrus šios dalies 2 ir 3 punktuose nurodytus atvejus, – ne vėliau kaip per 3 mėnesius nuo prašymo pateikimo dienos;"
+    ],
+    [
+     "d1-p2",
+     "2) dėl leidimo laikinai gyventi išdavimo ‒ ne vėliau kaip per 2 mėnesius nuo prašymo pateikimo dienos:"
+    ],
+    [
+     "",
+     "a) šio Įstatymo 40 straipsnio 1 dalies 42 punkte nustatytu pagrindu, kai užsienietis yra perkeliamas įmonės viduje, ir yra šio Įstatymo 442 straipsnio 1 dalies 3 punkte nurodytas atvejis, taip pat šio Įstatymo 40 straipsnio 1 dalies 16 punkte nustatytu pagrindu;"
+    ],
+    [
+     "",
+     "b) šio punkto a papunktyje nurodyto užsieniečio šeimos nariui;"
+    ],
+    [
+     "",
+     "c) šio Įstatymo 40 straipsnio 1 dalies 5 punkte nustatytu pagrindu, kai yra šio Įstatymo 45 straipsnio 1 dalies 8 punkte nurodytas atvejis, taip pat šio Įstatymo 40 straipsnio 1 dalies 6 punkte nustatytu pagrindu, kai yra šio Įstatymo 46 straipsnio 1 dalies 1, 3 ar 5 punkte nurodytas atvejis;"
+    ],
+    [
+     "",
+     "d) šio Įstatymo 40 straipsnio 1 dalies 4 punkte nustatytu pagrindu, kai užsienietis yra studijas ar mokymąsi pagal formaliojo profesinio mokymo programą pabaigęs Lietuvos Respublikoje;"
+    ],
+    [
+     "d1-p3",
+     "3) dėl leidimo laikinai gyventi išdavimo ar keitimo – ne vėliau kaip per vieną mėnesį nuo prašymo pateikimo dienos:"
+    ],
+    [
+     "",
+     "a) kai užsienietis ketina dirbti aukštos profesinės kvalifikacijos reikalaujantį darbą;"
+    ],
+    [
+     "",
+     "b) šio Įstatymo 40 straipsnio 1 dalies 42 punkte nustatytu pagrindu, kai užsienietis yra perkeliamas įmonės viduje, ir yra šio Įstatymo 442 straipsnio 1 dalies 1 ar 2 punkte nurodytas atvejis;"
+    ],
+    [
+     "",
+     "c) šio Įstatymo 40 straipsnio 1 dalies 51, 13 ir 15 punktuose nustatytais pagrindais;"
+    ],
+    [
+     "",
+     "d) šio Įstatymo 45 straipsnio 1 dalies 21 ir 22 punktuose nustatytais pagrindais;"
+    ],
+    [
+     "",
+     "e) šio punkto a, b, c ir d papunkčiuose nurodyto užsieniečio šeimos nariui;"
+    ],
+    [
+     "d1-p4",
+     "4) dėl leidimo nuolat gyventi išdavimo – ne vėliau kaip per 3 mėnesius nuo prašymo pateikimo dienos;"
+    ],
+    [
+     "d1-p5",
+     "5) dėl leidimo laikinai gyventi keitimo, išskyrus šios dalies 3 punkte nurodytus atvejus, – ne vėliau kaip per 2 mėnesius nuo prašymo pateikimo dienos."
+    ],
+    [
+     "d2",
+     "2. Užsieniečio prašymas dėl leidimo nuolat gyventi pakeitimo turi būti išnagrinėtas ir leidimas nuolat gyventi pakeistas arba atsisakyta jį pakeisti ne vėliau kaip per vieną mėnesį nuo prašymo pateikimo Migracijos departamentui dienos."
+    ],
+    [
+     "d3",
+     "3. Šio Įstatymo 40 straipsnio 2 dalyje nustatytais atvejais prašymas naujai įforminti leidimą laikinai gyventi turi būti išnagrinėtas ir leidimas laikinai gyventi naujai įformintas ne vėliau kaip per 10 darbo dienų nuo nurodyto prašymo pateikimo Migracijos departamentui dienos."
+    ],
+    [
+     "d3-1",
+     "3¹. Jeigu kyla pagrįstų įtarimų dėl užsieniečio keliamos grėsmės valstybės saugumui, Migracijos departamentas, nagrinėdamas prašymą pakeisti leidimą laikinai ar nuolat gyventi arba naujai įforminti leidimą laikinai gyventi, gali kreiptis į Valstybės saugumo departamentą dėl grėsmės valstybės saugumui įvertinimo. Tokiu atveju prašymo pakeisti leidimą laikinai ar nuolat gyventi arba naujai įforminti leidimą laikinai gyventi nagrinėjimo terminas sustabdomas šio straipsnio 5 dalyje nustatyta tvarka."
+    ],
+    [
+     "d4",
+     "4. Jeigu nepakanka prašymą išduoti ar pakeisti leidimą gyventi pagrindžiančių duomenų ir (ar) dokumentų, taip pat jeigu kyla abejonių dėl darbdavio pateiktos informacijos apie užsieniečio turimą kvalifikaciją ir jos atitiktį darbo vietai arba darbo patirtį, Migracijos departamentas ne vėliau kaip per vieną mėnesį nuo prašymo išduoti ar pakeisti leidimą gyventi gavimo dienos šio straipsnio 1 dalyje nurodytais atvejais ir ne vėliau kaip per 10 darbo dienų nuo prašymo dėl leidimo nuolat gyventi pakeitimo gavimo dienos – šio straipsnio 2 dalyje nurodytais atvejais raštu apie tai informuoja šį prašymą pateikusį asmenį ir nustato pagrįstą terminą reikiamiems duomenims ir (ar) dokumentams pateikti. Prašymo išduoti ar pakeisti leidimą gyventi nagrinėjimo terminas sustabdomas nuo minėto rašto išsiuntimo dienos ir atnaujinamas nuo sprendimui dėl leidimo gyventi išdavimo ar pakeitimo priimti reikiamų duomenų ir (ar) dokumentų gavimo toje institucijoje dienos."
+    ],
+    [
+     "d5",
+     "5. Jeigu nėra gauti prašymą pateikusio užsieniečio šeimos narių ar kitų asmenų paaiškinimai arba Lietuvos Respublikos valstybės ar savivaldybių institucijos ar įstaigos, užsienio valstybės institucijos atsakymas ir prašoma informacija (paaiškinimai), būtini sprendimui dėl leidimo gyventi ar naujai įforminti leidimą laikinai gyventi priimti, Migracijos departamentas sustabdo prašymo išduoti ar pakeisti leidimą gyventi nagrinėjimo terminą iki prašomos informacijos (paaiškinimų) gavimo dienos, bet ne ilgiau kaip 1 mėnesiui. Apie prašymo išduoti ar pakeisti leidimą gyventi nagrinėjimo termino sustabdymą užsienietis informuojamas raštu ne vėliau kaip per 2 darbo dienas nuo termino sustabdymo dienos."
+    ],
+    [
+     "d6",
+     "6. Teismui priėmus sprendimą įpareigoti Migracijos departamentą iš naujo išnagrinėti prašymą išduoti ar pakeisti leidimą gyventi ar prašymą naujai įforminti leidimą laikinai gyventi, Migracijos departamentas priima sprendimą kuo greičiau, bet ne vėliau kaip per šio straipsnio 1–3 dalyse nustatytą terminą nuo teismo sprendimo įsiteisėjimo dienos."
+    ]
+   ]
+  },
+  "44": {
+   "summary": "Straipsnis nustato, kokiomis sąlygomis užsieniečiui, kuris ketina dirbti Lietuvos Respublikoje, gali būti išduodamas ar keičiamas leidimas laikinai gyventi, kaip keičiamas darbdavys ir kokius reikalavimus turi atitikti darbdavys (str.). Leidimas gali būti išduodamas Europos Sąjungos ar Europos laisvosios prekybos asociacijos valstybėje narėje įsteigtos įmonės darbuotojui, kuris dirba pagal neterminuotą darbo sutartį, yra šios įmonės komandiruojamas laikinai dirbti į Lietuvą ir toje valstybėje narėje apdraustas socialiniu draudimu (1 d. 1 p.). Kitu pagrindu leidimas gali būti išduodamas, kai užsienietis ketina dirbti ne trumpesnį negu 6 mėnesių laikotarpį visą darbo laiko normą, o darbdavys įsipareigoja jį įdarbinti ir mokėti įstatymo 62 straipsnio 5 dalies reikalavimus atitinkantį darbo užmokestį; kartu turi būti tenkinama ir kita 2 punkto sąlyga (1 d. 2 p.). Ši kita sąlyga – su darbu susijusi kvalifikacija arba ne mažesnė negu 1 metų susijusi darbo patirtis per pastaruosius 3 metus (atitiktį patvirtina darbdavys), arba darbdavio įsipareigojimas mokėti ne mažesnį negu vidutinis užmokestis mėnesinį darbo užmokestį; ji netaikoma 3 dalyje nurodytu atveju (1 d. 2 p.). Vidutinis užmokestis čia – Valstybės duomenų agentūros paskutinis paskelbtas kalendorinių metų vidutinis mėnesinis bruto darbo užmokestis šalies ūkyje, įtraukiant ir individualių įmonių duomenis (1 d. 2 p.). Jeigu ketinama dirbti pagal laikinojo darbo sutartį, užsienietis turi turėti su darbu susijusią kvalifikaciją arba ne mažesnę negu 1 metų susijusią darbo patirtį per pastaruosius 3 metus, taip pat reikia laikinojo įdarbinimo įmonės įsipareigojimo (1 d. 3 p.). Įmonė, įrašyta į Valstybinės darbo inspekcijos skelbiamą laikinojo įdarbinimo įmonių sąrašą, turi įsipareigoti įdarbinti ne trumpiau negu 6 mėnesiams visą darbo laiko normą ir darbo Lietuvoje metu mokėti ne mažiau negu vidutinis užmokestis, o laikotarpiais tarp siuntimų – ne mažiau negu Vyriausybės patvirtinta minimalioji mėnesinė alga (1 d. 3 p.). Užsieniečių, kuriems leidimai išduodami pagal 1 dalies 2 ir 3 punktus, skaičius (kvota) nustatomas šio įstatymo nustatyta tvarka (2 d.). Kvalifikacijos, patirties ar vidutinio užmokesčio sąlygų, nurodytų 1 dalies 2 punkto b papunktyje, neturi atitikti užsieniečiai, kuriems suteikta laikinoji apsauga, taip pat, kai tenkinamos 3 dalyje nustatytos sąlygos, studijas ar formalųjį profesinį mokymą Lietuvoje baigę užsieniečiai ir tam tikrais kitais pagrindais leidimą gavę užsieniečiai (3 d.). Kvota netaikoma šiame straipsnyje nustatytu pagrindu leidimo prašančiam užsieniečiui, kuris Lietuvoje baigė studijas ar mokymąsi pagal bendrojo ugdymo arba formaliojo profesinio mokymo programą ir ketina dirbti nepraėjus 5 metams nuo baigimo (4 d.). Kvota taip pat netaikoma tokio leidimo prašančiam užsieniečiui, kuriam buvo suteikta laikinoji apsauga arba kuriam leidimas išduotas įstatymo 40 straipsnio 1 dalies 3 arba 8 punkto pagrindu (4 d.). Išnaudojus kvotą, leidimas pagal 1 dalies 2 ar 3 punktą gali būti išduotas tik tada, kai darbdavys įsipareigoja mokėti ne mažiau negu 1,2 vidutinio užmokesčio, kai tenkinama trūkstamos profesijos sąlyga arba kai nustatyta papildoma kvota (5 d.). Trūkstamos profesijos sąlyga reiškia, kad užsienietis ketina dirbti pagal profesiją, įtrauktą į 5 dalyje nurodytą Aukštą pridėtinę vertę kuriančių profesijų, kurių darbuotojų trūksta Lietuvoje, sąrašą, ir darbdavys įsipareigoja mokėti ne mažiau negu vieną vidutinį užmokestį (5 d.). Leidimas išduodamas arba keičiamas užsieniečio darbo Lietuvoje laikotarpiui, bet ne ilgiau kaip 2 metams, o leidimo išdavimo šiame straipsnyje nustatytu pagrindu prašantis užsienietis gali pradėti dirbti tik tada, kai leidimas išduodamas (6 d.). Jeigu užsienietis ketina toliau dirbti Lietuvoje ir atitinka 1 dalies 1, 2 ar 3 punkte nustatytas sąlygas, leidimas gali būti keičiamas (7 d.). Jeigu pagal 1 dalies 2 ar 3 punktą išduoto leidimo galiojimo laikotarpiu baigiasi darbo santykiai, užsienietis, pateikęs įstatymo 36 straipsnio 1 dalies 3 punkte nurodytą pranešimą, gali kreiptis į Migracijos departamentą dėl darbdavio pakeitimo (8 d.). Tai galima padaryti ne vėliau kaip per 3 mėnesius nuo darbo santykių pabaigos, jeigu tokį leidimą užsienietis turi trumpiau negu 2 metus, ir ne vėliau kaip per 6 mėnesius nuo jos, jeigu ilgiau negu 2 metus (8 d.). Pasibaigus darbo santykiams, užsienietis privalo išvykti iš Lietuvos, išskyrus 9 dalyje nustatytus atvejus, be kita ko, kai 8 dalyje nurodytu atveju jis šioje dalyje minimą pranešimą pateikia per 10 darbo dienų nuo darbo santykių nutraukimo arba kai jam išduodamas leidimas gyventi kitu šio įstatymo nustatytu pagrindu (9 d.). Užsienietis, kurio leidimas išduotas pagal 1 dalies 2 ar 3 punktą, gali pakeisti darbdavį arba darbo funkciją pas tą patį darbdavį, bet pradėti dirbti pas kitą darbdavį ar vykdyti kitą funkciją gali tik gavęs Migracijos departamento sprendimą dėl leidimo tai padaryti (10 d.). Prašymą leisti pakeisti darbdavį galima pateikti praėjus ne mažiau kaip 6 mėnesiams nuo leidimo laikinai gyventi išdavimo dienos, išskyrus atvejus, kai šis leidimas išduodamas trumpesniam negu 6 mėnesių laikotarpiui, ir 10 dalyje nurodytus įstatymo 50 straipsnio atvejus (10 d.). Migracijos departamentas, patikrinęs, ar darbdavys pateikė 1 dalies 2 ar 3 punkte nustatytus įsipareigojimus, sprendimą priima ne vėliau kaip per 1 mėnesį nuo prašymo pateikimo dienos, o sprendimas galioja 1 mėnesį nuo jo priėmimo dienos (10 d.). Jeigu ketinama sudaryti darbo keliems darbdaviams sutartį, 1 dalies 2 punkto a papunktyje numatytą įsipareigojimą pateikia pirmasis darbdavys, nurodydamas ir kitus, o sudarant sutartį gali dalyvauti ne daugiau kaip 4 darbdaviai (11 d.). Įsipareigojimą įdarbinti teikiantis darbdavys, o darbo keliems darbdaviams sutarties atveju – visi darbdaviai turi atitikti penkias 12 dalyje nustatytas sąlygas, be kita ko, veiklą, kuriai kviečiamas užsienietis, vykdyti ne trumpiau negu pastaruosius 6 mėnesius (12 d.). Jeigu darbdavys arba nors vienas iš kelių darbdavių neatitinka bent vienos 12 dalies sąlygos, įsipareigojimas įdarbinti užsienietį nepriimamas 6 mėnesius nuo šių aplinkybių nustatymo dienos (13 d.). 12 dalies nuostatos netaikomos darbdaviui, su kuriuo Investicijų įstatymo nustatyta tvarka sudaryta investicijų sutartis ar stambaus projekto investicijų sutartis (14 d.).",
+   "fingerprint": "81d970d9102a",
+   "batch": "l-2026-12-22",
+   "text": [
+    [
+     "d1",
+     "1. Leidimas laikinai gyventi gali būti išduodamas užsieniečiui, kuris ketina dirbti Lietuvos Respublikoje, kai:"
+    ],
+    [
+     "d1-p1",
+     "1) užsienietis yra Europos Sąjungos ar Europos laisvosios prekybos asociacijos valstybėje narėje įsteigtos įmonės darbuotojas, dirbantis pagal neterminuotą darbo sutartį, šios įmonės komandiruojamas laikinai dirbti į Lietuvos Respubliką ir yra apdraustas socialiniu draudimu toje valstybėje narėje;"
+    ],
+    [
+     "d1-p2",
+     "2) užsienietis atitinka šias sąlygas ir dėl jo pateikiami darbdavio įsipareigojimai:"
+    ],
+    [
+     "",
+     "a) užsienietis ketina dirbti ne trumpesnį negu 6 mėnesių laikotarpį visą darbo laiko normą ir pateikiamas tai patvirtinantis darbdavio įsipareigojimas įdarbinti užsienietį bei mokėti šio Įstatymo 62 straipsnio 5 dalyje nustatytus reikalavimus atitinkantį darbo užmokestį;"
+    ],
+    [
+     "",
+     "b) užsienietis turi arba kvalifikaciją, susijusią su atliktinu darbu, arba ne mažesnę negu 1 metų darbo patirtį per pastaruosius 3 metus, susijusią su atliktinu darbu, ir šią atitiktį kvalifikacijai arba darbo patirčiai patvirtina darbdavys; arba pateikiamas darbdavio įsipareigojimas užsieniečiui mokėti mėnesinį darbo užmokestį, ne mažesnį negu Valstybės duomenų agentūros paskutinis paskelbtas kalendorinių metų vidutinis mėnesinis bruto darbo užmokesčio šalies ūkyje (įtraukiant ir individualių įmonių darbo užmokesčio duomenis) (toliau – paskutinis paskelbtas kalendorinių metų vidutinis mėnesinis BDU) dydis, išskyrus šio straipsnio 3 dalyje nurodytą atvejį;"
+    ],
+    [
+     "d1-p3",
+     "3) užsienietis ketina dirbti pagal laikinojo darbo sutartį ir turi arba kvalifikaciją, susijusią su atliktinu darbu, arba ne mažesnę negu 1 metų darbo patirtį per pastaruosius 3 metus, susijusią su atliktinu darbu, ir pateikiamas laikinojo įdarbinimo įmonės, įrašytos į Valstybinės darbo inspekcijos sudaromą ir jos interneto svetainėje skelbiamą laikinojo įdarbinimo įmonių sąrašą, įsipareigojimas įdarbinti užsienietį pagal laikinojo darbo sutartį ne trumpesniam negu 6 mėnesių laikotarpiui visą darbo laiko normą bei darbo Lietuvos Respublikoje metu mokėti užsieniečiui mėnesinį darbo užmokestį, ne mažesnį negu paskutinis paskelbtas kalendorinių metų vidutinis mėnesinis BDU dydis, o laikotarpiais tarp siuntimų – ne mažesnį negu Lietuvos Respublikos Vyriausybės patvirtinta minimalioji mėnesinė alga."
+    ],
+    [
+     "d2",
+     "2. Užsieniečių, kuriems leidimai laikinai gyventi išduodami pagal šio straipsnio 1 dalies 2 ir 3 punktą, skaičius nustatomas šio Įstatymo 571 straipsnyje nustatyta tvarka (toliau – kvota)."
+    ],
+    [
+     "d3",
+     "3. Šio straipsnio 1 dalies 2 punkto b papunktyje nurodytų sąlygų neturi atitikti užsienietis, kuris, Lietuvos Respublikoje pabaigęs studijas ar mokymąsi pagal formaliojo profesinio mokymo programą, ketina dirbti ir kreipiasi dėl leidimo laikinai gyventi išdavimo arba keitimo šio Įstatymo 40 straipsnio 1 dalies 4 punkte nustatytu pagrindu nepraėjus 5 metams nuo studijų ar mokymosi pagal formaliojo profesinio mokymo programą baigimo, užsienietis, kuriam suteikta laikinoji apsauga, ir užsienietis, kuriam leidimas laikinai gyventi išduotas šio Įstatymo 40 straipsnio 1 dalies 3 arba 8 punkte nustatytu pagrindu dėl šio Įstatymo 1301 straipsnio 2 dalyje nurodytų aplinkybių."
+    ],
+    [
+     "d4",
+     "4. Kvota netaikoma užsieniečiui, kuris kreipiasi dėl leidimo laikinai gyventi išdavimo šiame straipsnyje nustatytu pagrindu ir kuris pabaigė studijas ar mokymąsi pagal bendrojo ugdymo arba formaliojo profesinio mokymo programą (programas) Lietuvos Respublikoje ir ketina dirbti nepraėjus 5 metams nuo studijų ar mokymosi pagal bendrojo ugdymo arba formaliojo profesinio mokymo programą (programas) baigimo arba kuriam buvo suteikta laikinoji apsauga, arba kuriam leidimas laikinai gyventi išduotas šio Įstatymo 40 straipsnio 1 dalies 3 arba 8 punkte nustatytu pagrindu."
+    ],
+    [
+     "d5",
+     "5. Išnaudojus kvotą pagal šio Įstatymo 571 straipsnio 3 dalį, leidimas laikinai gyventi šio straipsnio 1 dalies 2 ar 3 punkte nurodytu pagrindu gali būti išduotas tik užsieniečiui, kuriam darbdavys įsipareigoja mokėti mėnesinį darbo užmokestį, ne mažesnį negu 1,2 paskutinio paskelbto kalendorinių metų vidutinio mėnesinio BDU dydžio, arba užsieniečiui, kuris ketina dirbti pagal profesiją, kuri yra įtraukta į Aukštą pridėtinę vertę kuriančių profesijų, kurių darbuotojų trūksta Lietuvos Respublikoje, sąrašą, patvirtintą ekonomikos ir inovacijų ministro pagal Užimtumo įstatymo 481 straipsnio 7 dalį, ir kuriam darbdavys įsipareigoja mokėti mėnesinį darbo užmokestį, ne mažesnį negu vieno paskutinio paskelbto kalendorinių metų vidutinio mėnesinio BDU dydžio, arba jeigu buvo nustatyta papildoma kvota pagal šio Įstatymo 571 straipsnio 31 dalį."
+    ],
+    [
+     "d6",
+     "6. Leidimas laikinai gyventi išduodamas arba keičiamas užsieniečio darbo Lietuvos Respublikoje laikotarpiui, bet ne ilgiau kaip 2 metams. Kai užsienietis kreipiasi dėl leidimo laikinai gyventi išdavimo šiame straipsnyje nustatytu pagrindu, jis gali pradėti dirbti tik tada, kai jam išduodamas leidimas laikinai gyventi."
+    ],
+    [
+     "d7",
+     "7. Leidimas laikinai gyventi gali būti keičiamas, jeigu užsienietis ketina toliau dirbti Lietuvos Respublikoje ir atitinka šio straipsnio 1 dalies 1, 2 ar 3 punkte nustatytas sąlygas."
+    ],
+    [
+     "d8",
+     "8. Jeigu užsienietis trumpiau negu 2 metus turi leidimą laikinai gyventi, išduotą šio straipsnio 1 dalies 2 ar 3 punkte nurodytu pagrindu, leidimo laikinai gyventi galiojimo laikotarpiu pasibaigus darbo santykiams, pateikęs šio Įstatymo 36 straipsnio 1 dalies 3 punkte nurodytą pranešimą, ne vėliau kaip per 3 mėnesius nuo darbo santykių pabaigos gali kreiptis į Migracijos departamentą dėl darbdavio pakeitimo šio straipsnio 10 dalyje nustatyta tvarka. Jeigu užsienietis ilgiau negu 2 metus turi leidimą laikinai gyventi, išduotą šio straipsnio 1 dalies 2 ar 3 punkte nurodytu pagrindu, leidimo laikinai gyventi galiojimo laikotarpiu pasibaigus darbo santykiams, pateikęs šio Įstatymo 36 straipsnio 1 dalies 3 punkte nurodytą pranešimą, ne vėliau kaip per 6 mėnesius nuo darbo santykių pabaigos gali kreiptis į Migracijos departamentą dėl darbdavio pakeitimo šio straipsnio 10 dalyje nustatyta tvarka."
+    ],
+    [
+     "d9",
+     "9. Kai pasibaigia užsieniečio darbo santykiai, jis privalo išvykti iš Lietuvos Respublikos, išskyrus:"
+    ],
+    [
+     "d9-p1",
+     "1) šio Įstatymo 11 straipsnio 2–5 dalyse nurodytus atvejus;"
+    ],
+    [
+     "d9-p2",
+     "2) šio straipsnio 8 dalyje nurodytu atveju, kai jis pateikia šio Įstatymo 36 straipsnio 1 dalies 3 punkte nurodytą pranešimą per 10 darbo dienų nuo darbo santykių nutraukimo;"
+    ],
+    [
+     "d9-p3",
+     "3) šio Įstatymo 50 straipsnio 21 dalyje nurodytus atvejus;"
+    ],
+    [
+     "d9-p4",
+     "4) atvejus, kai jam išduodamas leidimas gyventi kitu šio Įstatymo nustatytu pagrindu."
+    ],
+    [
+     "d10",
+     "10. Užsienietis, kuriam leidimas laikinai gyventi išduotas pagal šio straipsnio 1 dalies 2 ar 3 punktą, gali pakeisti darbdavį arba darbo funkciją pas tą patį darbdavį. Pasibaigus užsieniečio darbo santykiams, leidimo laikinai gyventi galiojimo laikotarpiu užsienietis gali kreiptis dėl darbdavio pakeitimo, jeigu Migracijos departamentui jis pateikė šio Įstatymo 36 straipsnio 1 dalies 3 punkte nurodytą pranešimą. Patikrinęs, ar darbdavys pateikė šio straipsnio 1 dalies 2 ar 3 punkte nustatytus įsipareigojimus, Migracijos departamentas priima sprendimą dėl leidimo pakeisti darbdavį ar darbo funkciją ne vėliau kaip per 1 mėnesį nuo prašymo pateikimo dienos. Migracijos departamento sprendimas dėl leidimo pakeisti darbdavį ar darbo funkciją galioja 1 mėnesį nuo jo priėmimo dienos. Prašymą leisti pakeisti darbdavį užsienietis gali pateikti praėjus ne mažiau kaip 6 mėnesiams nuo leidimo laikinai gyventi išdavimo dienos, išskyrus atvejus, kai leidimas laikinai gyventi išduodamas trumpesniam negu 6 mėnesių laikotarpiui, ir šio Įstatymo 50 straipsnio 21 dalyje nurodytus atvejus. Užsienietis gali pradėti dirbti pas kitą darbdavį ar vykdyti kitą darbo funkciją pas tą patį darbdavį tik gavęs Migracijos departamento sprendimą dėl leidimo pakeisti darbdavį ar darbo funkciją."
+    ],
+    [
+     "d11",
+     "11. Jeigu su užsieniečiu ketinama sudaryti darbo keliems darbdaviams sutartį, šio straipsnio 1 dalies 2 punkto a papunktyje numatytą įsipareigojimą pateikia pirmasis darbdavys, nurodydamas ir kitus darbdavius. Sudarant su užsieniečiu darbo keliems darbdaviams sutartį, sutarties sudaryme gali dalyvauti ne daugiau kaip 4 darbdaviai."
+    ],
+    [
+     "d12",
+     "12. Darbdavys, teikiantis įsipareigojimą įdarbinti užsienietį, arba visi užsieniečio darbdaviai tuo atveju, kai su užsieniečiu ketinama sudaryti darbo keliems darbdaviams sutartį, turi atitikti šias sąlygas:"
+    ],
+    [
+     "d12-p1",
+     "1) turi licencijuojamą veiklą reglamentuojančių Lietuvos Respublikos teisės aktų nustatytas licencijas ir (ar) leidimus tokiai veiklai vykdyti bei atitinka licencijuojamos veiklos vykdymo sąlygas, jeigu užsienietį ketinama įdarbinti licencijuojamai veiklai;"
+    ],
+    [
+     "d12-p2",
+     "2) jam nebuvo skirta administracinė nuobauda pagal Administracinių nusižengimų kodeksą už nepranešimą apie pasikeitusius užsieniečio duomenis ar melagingų duomenų pateikimą kviečiant užsienietį atvykti į Lietuvos Respubliką arba pagalbą kitu neteisėtu būdu užsieniečiui gauti teisę būti ar gyventi Lietuvos Respublikoje patvirtinantį dokumentą arba nuo nutarimo administracinio nusižengimo byloje įsiteisėjimo dienos praėjo daugiau kaip 1 metai;"
+    ],
+    [
+     "d12-p3",
+     "3) nenustatoma šio Įstatymo 35 straipsnio 1 dalies 16 ar 19 punkte nurodytų atsisakymo išduoti ar pakeisti leidimą laikinai gyventi pagrindų;"
+    ],
+    [
+     "d12-p4",
+     "4) vykdo veiklą, kuriai kviečia užsienietį, ne trumpiau negu pastaruosius 6 mėnesius;"
+    ],
+    [
+     "d12-p5",
+     "5) nėra rimto pagrindo manyti, kad jo įmonė yra fiktyvi arba kad gali kilti jo kviečiamų užsieniečių nelegalios migracijos grėsmė."
+    ],
+    [
+     "d13",
+     "13. Jeigu darbdavys arba nors vienas iš visų darbdavių, ketinančių įdarbinti užsienietį pagal darbo keliems darbdaviams sutartį, neatitinka bent vienos iš šio straipsnio 12 dalyje nustatytų sąlygų, įsipareigojimas įdarbinti užsienietį nepriimamas 6 mėnesius nuo šių aplinkybių nustatymo dienos."
+    ],
+    [
+     "d14",
+     "14. Šio straipsnio 12 dalies nuostatos netaikomos darbdaviui, su kuriuo sudaryta investicijų sutartis Investicijų įstatymo 131 straipsnyje nustatyta tvarka ar stambaus projekto investicijų sutartis Investicijų įstatymo 157 straipsnyje nustatyta tvarka."
     ]
    ]
   }

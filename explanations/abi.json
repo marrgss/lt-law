@@ -26,6 +26,28 @@
     },
     "note": "every claim checked; the errors found were corrected before publication"
    }
+  },
+  "q-2026-12-22d": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Opus",
+   "audit": {
+    "claims": 39,
+    "errors": 0,
+    "wrong": 0,
+    "misleading": 1,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 332,
+     "errors": 3,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its findings were corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
   }
  },
  "articles": {
@@ -360,6 +382,223 @@
     [
      "d15",
      "15. Bendrovės vadovas turi užtikrinti, kad auditoriui, užtikrinimo specialistui būtų pateikti visi sutartyje su auditoriumi, audito įmone ar nepriklausomu užtikrinimo paslaugos teikėju nurodytam patikrinimui reikalingi bendrovės dokumentai."
+    ]
+   ]
+  },
+  "27": {
+   "summary": "Visuotinis akcininkų susirinkimas laikomas įvykusiu ir gali priimti sprendimus, kai jame dalyvauja akcininkai, kurių akcijos suteikia daugiau kaip 1/2 visų balsų (1 d.). Jei tokio kvorumo nėra, turi būti sušauktas pakartotinis susirinkimas, kuriam kvorumo reikalavimas netaikomas, bet sprendimus jis gali priimti tik pagal neįvykusio susirinkimo darbotvarkę (1 d.). Sprendimas laikomas priimtu, kai už jį gauta daugiau akcininkų balsų negu prieš, jeigu Akcinių bendrovių įstatymas ar bendrovės įstatai nenustato didesnės daugumos (8 d.). Darbotvarkėje nepaskelbtais klausimais sprendimų priimti negalima, išskyrus atvejus, kai dalyvauja visi akcininkai, kurių akcijos suteikia balsavimo teisę, ir nė vienas akcininkas nebalsavo raštu, užpildęs bendrąjį balsavimo biuletenį arba pateikęs balsavimo nurodymą (9 d.). Iš anksto raštu balsavę akcininkai laikomi dalyvaujančiais ir jų balsai įskaitomi į kvorumą bei balsavimo rezultatus, tačiau susirinkime jie nebegali balsuoti dėl sprendimo, dėl kurio savo valią jau pareiškė raštu (5 d.). Balsavimas yra atviras, o slaptas balsavimas privalomas visiems akcininkams tais klausimais, dėl kurių jo pageidauja nors vienas akcininkas ir tam pritaria akcininkai, kurių akcijos suteikia ne mažiau kaip 1/10 balsų šiame susirinkime (7 d.).",
+   "fingerprint": "0070bd1f9c5d",
+   "batch": "q-2026-12-22d",
+   "text": [
+    [
+     "d1",
+     "1. Visuotinis akcininkų susirinkimas gali priimti sprendimus ir laikomas įvykusiu, kai jame dalyvauja akcininkai, kuriems priklausančios akcijos suteikia daugiau kaip 1/2 visų balsų. Nustačius, kad kvorumas yra, laikoma, kad jis yra viso susirinkimo metu. Jei kvorumo nėra, visuotinis akcininkų susirinkimas laikomas neįvykusiu ir turi būti sušauktas pakartotinis visuotinis akcininkų susirinkimas, kuris turi teisę priimti sprendimus tik pagal neįvykusio susirinkimo darbotvarkę ir kuriam netaikomas kvorumo reikalavimas."
+    ],
+    [
+     "d2",
+     "2. Jeigu sprendimui priimti reikia kurios nors klasės akcijų savininkų sutikimo, dėl šio sutikimo sprendimą priima atitinkamos klasės akcijų savininkų susirinkimas. Toks susirinkimas gali priimti sprendimus ir laikomas įvykusiu, kai jame dalyvauja akcininkai, kuriems nuosavybės teise priklauso daugiau kaip 1/2 visų tos klasės akcijų. Šiam susirinkimui (taip pat pakartotiniam susirinkimui) taikomos šio Įstatymo visuotiniam akcininkų susirinkimui nustatytos nuostatos dėl susirinkimo sušaukimo, atstovavimo, kvorumo nustatymo, sprendimų priėmimo bei protokolo surašymo."
+    ],
+    [
+     "d3",
+     "3. Kiekvienas visuotinis akcininkų susirinkimas turi išrinkti susirinkimo pirmininką ir sekretorių. Sekretoriaus galima nerinkti, jei visuotiniame akcininkų susirinkime dalyvauja mažiau kaip 3 akcininkai. Pirmininkas ir sekretorius nerenkami, kai visi susirinkime dalyvaujantys akcininkai balsavo raštu."
+    ],
+    [
+     "d4",
+     "4. Visuotiniame akcininkų susirinkime nustatant bendrovės akcijų teikiamų balsų skaičių ir šio susirinkimo kvorumą, nesuteikiančiomis balsų akcijomis laikomos:"
+    ],
+    [
+     "d4-p1",
+     "1) bendrovės įgytos savos akcijos;"
+    ],
+    [
+     "d4-p2",
+     "2) bendrovės įstatuose nustatytos klasės privilegijuotosios akcijos, kurios nesuteikia balsavimo teisės;"
+    ],
+    [
+     "d4-p3",
+     "3) akcijos, kurių suteikiamos balsavimo teisės yra apribotos kitų įstatymų nustatytais atvejais, taip pat ginčijama nuosavybės teisė į akciją ir teismas taiko laikinąsias apsaugos priemones, kuriomis apribota akcininko teisė balsuoti visuotiniuose akcininkų susirinkimuose."
+    ],
+    [
+     "d5",
+     "5. Jeigu akcininkas pasinaudoja savo teise balsuoti raštu, jis, susipažinęs su visuotinio akcininkų susirinkimo darbotvarke bei sprendimų projektais, užpildo ir pateikia bendrovei bendrąjį balsavimo biuletenį – jame jis praneša visuotiniam akcininkų susirinkimui savo valią „už“ ar „prieš“ atskirai dėl kiekvieno sprendimo. Raštu iš anksto balsavę akcininkai laikomi dalyvaujančiais visuotiniame akcininkų susirinkime ir jų balsai įskaitomi į susirinkimo kvorumą bei balsavimo rezultatus. Pakartotiniame visuotiniame akcininkų susirinkime galioja neįvykusio susirinkimo bendrieji balsavimo biuleteniai. Akcininkas neturi teisės balsuoti visuotiniame akcininkų susirinkime svarstant sprendimą, dėl kurio jis iš anksto pareiškė savo valią raštu."
+    ],
+    [
+     "d5-1",
+     "5¹. Jeigu akcinė bendrovė sudaro galimybę akcininkams visuotiniame akcininkų susirinkime pateikti balsavimo nurodymą, tokiu būdu iš anksto balsavę akcininkai laikomi dalyvaujančiais visuotiniame akcininkų susirinkime ir jų balsai įskaitomi į šio susirinkimo kvorumą bei balsavimo rezultatus. Pakartotiniame visuotiniame akcininkų susirinkime galioja neįvykusio susirinkimo balsavimo nurodymai. Akcininkas neturi teisės balsuoti visuotiniame akcininkų susirinkime svarstant sprendimą, dėl kurio jis iš anksto yra pareiškęs savo valią pateikdamas balsavimo nurodymą."
+    ],
+    [
+     "d6",
+     "6. Jei šio Įstatymo nustatytais atvejais akcininkas negali balsuoti priimant sprendimus atskirais klausimais, balsavimo rezultatai šiais atskirais klausimais nustatomi pagal susirinkime dalyvaujančių ir turinčių balsavimo teisę sprendžiant šį klausimą akcininkų balsų skaičių."
+    ],
+    [
+     "d7",
+     "7. Balsavimas visuotiniame akcininkų susirinkime yra atviras. Slaptas balsavimas yra privalomas visiems akcininkams tais klausimais, dėl kurių nors vienas akcininkas pageidauja slapto balsavimo ir jeigu tam pritaria akcininkai, kuriems priklausančios akcijos suteikia ne mažiau kaip 1/10 balsų šiame visuotiniame akcininkų susirinkime."
+    ],
+    [
+     "d8",
+     "8. Visuotinio akcininkų susirinkimo sprendimas laikomas priimtu, kai už jį gauta daugiau akcininkų balsų negu prieš, jeigu šis Įstatymas ar bendrovės įstatai nenustato didesnės daugumos."
+    ],
+    [
+     "d9",
+     "9. Visuotinis akcininkų susirinkimas neturi teisės priimti sprendimų darbotvarkėje nepaskelbtais klausimais, išskyrus atvejus, kai jame dalyvauja visi akcininkai, kuriems priklausančios akcijos suteikia balsavimo teisę, ir nė vienas akcininkas nebalsavo raštu, užpildęs bendrąjį balsavimo biuletenį arba pateikęs balsavimo nurodymą."
+    ],
+    [
+     "d10",
+     "10. Jeigu akcinė bendrovė savo akcininkams sudaro galimybę visuotiniame akcininkų susirinkime dalyvauti ir balsuoti elektroninių ryšių priemonėmis, visuotiniame akcininkų susirinkime dalyvaujančio ir balsuojančio asmens tapatybė turi būti nustatoma prieš visuotinį akcininkų susirinkimą ir kiekvieną jame svarstomą klausimą. Reikalavimas nustatyti asmens tapatybę prieš kiekvieną klausimą netaikomas, jeigu visi visuotiniame akcininkų susirinkime dalyvaujantys akcininkai balsuoja elektroninių ryšių priemonėmis, kuriomis tiesiogiai perduodamas vaizdas viso susirinkimo metu, taip pat kai balsuojama raštu, užpildžius bendrąjį balsavimo biuletenį arba pateikus balsavimo nurodymą."
+    ]
+   ]
+  },
+  "28": {
+   "summary": "Straipsnyje išvardyti sprendimai, kuriuos visuotinis akcininkų susirinkimas priima ne mažesne kaip 2/3 balsų dauguma, skaičiuojant nuo visų susirinkime dalyvaujančių akcininkų akcijų suteikiamų balsų (1 d.). Tokios daugumos, be kita ko, reikia keičiant bendrovės įstatus, mažinant įstatinį kapitalą, likviduojant bendrovę ar atšaukiant likvidavimą, išskyrus Akcinių bendrovių įstatyme nustatytas išimtis (1 d. 1, 12, 18 p.). Jos taip pat reikia, be kita ko, sprendimams dėl pelno (nuostolių) paskirstymo, rezervų, dividendų už trumpesnį negu finansiniai metai laikotarpį skyrimo, įstatinio kapitalo padidinimo, finansinės pagalbos sandorio sudarymo, bendrovės reorganizavimo, atskyrimo, pertvarkymo ar restruktūrizavimo (1 d. 6–8, 10–11, 15–17 p.). Ne mažesnės kaip 3/4 daugumos reikia sprendimui atšaukti visiems akcininkams pirmumo teisę įsigyti bendrovės išleidžiamų konkrečios emisijos akcijų ar konvertuojamųjų obligacijų, taip pat sprendimui suteikti valdybai (jei ji nesudaroma – bendrovės vadovui) teisę priimti sprendimą padidinti įstatinį kapitalą (2 d.). Ši dauguma skaičiuojama nuo susirinkime dalyvaujančių ir sprendžiant šį klausimą balsavimo teisę turinčių akcininkų akcijų suteikiamų balsų (2 d.). Bendrovės įstatai abiem atvejais gali numatyti ir didesnę daugumą (3 d.).",
+   "fingerprint": "66bbf0fa92c6",
+   "batch": "q-2026-12-22d",
+   "text": [
+    [
+     "d1",
+     "1. Visuotinis akcininkų susirinkimas kvalifikuota balsų dauguma, kuri negali būti mažesnė kaip 2/3 visų susirinkime dalyvaujančių akcininkų akcijų suteikiamų balsų, priima sprendimus:"
+    ],
+    [
+     "d1-p1",
+     "1) keisti bendrovės įstatus, išskyrus šiame Įstatyme nustatytas išimtis;"
+    ],
+    [
+     "d1-p2",
+     "2) nustatyti bendrovės išleidžiamų akcijų klasę, skaičių, nominalią vertę ir minimalią emisijos kainą;"
+    ],
+    [
+     "d1-p3",
+     "3) konvertuoti bendrovės vienos klasės akcijas į kitos, tvirtinti akcijų konvertavimo tvarkos aprašą;"
+    ],
+    [
+     "d1-p4",
+     "4) keisti bendrovės išleistų tos pačios klasės akcijų skaičių ir akcijos nominalią vertę, nekeičiant įstatinio kapitalo dydžio;"
+    ],
+    [
+     "d1-p5",
+     "5) keisti uždarosios akcinės bendrovės akcijų sertifikatus į akcijas;"
+    ],
+    [
+     "d1-p6",
+     "6) dėl pelno (nuostolių) paskirstymo;"
+    ],
+    [
+     "d1-p7",
+     "7) dėl rezervų sudarymo, naudojimo, sumažinimo ir naikinimo;"
+    ],
+    [
+     "d1-p8",
+     "8) dėl dividendų už trumpesnį negu finansiniai metai laikotarpį skyrimo;"
+    ],
+    [
+     "d1-p9",
+     "9) išleisti konvertuojamąsias obligacijas;"
+    ],
+    [
+     "d1-p10",
+     "10) padidinti įstatinį kapitalą;"
+    ],
+    [
+     "d1-p11",
+     "11) sudaryti finansinės pagalbos sandorį;"
+    ],
+    [
+     "d1-p12",
+     "12) sumažinti įstatinį kapitalą, išskyrus šiame Įstatyme nustatytas išimtis;"
+    ],
+    [
+     "d1-p13",
+     "13) patvirtinti Akcijų suteikimo taisykles;"
+    ],
+    [
+     "d1-p14",
+     "14) patvirtinti akcinių bendrovių, kurių akcijomis leista prekiauti reguliuojamoje rinkoje, atlygio politiką;"
+    ],
+    [
+     "d1-p15",
+     "15) dėl bendrovės reorganizavimo ar atskyrimo ir reorganizavimo ar atskyrimo sąlygų patvirtinimo;"
+    ],
+    [
+     "d1-p16",
+     "16) dėl bendrovės pertvarkymo;"
+    ],
+    [
+     "d1-p17",
+     "17) dėl bendrovės restruktūrizavimo;"
+    ],
+    [
+     "d1-p18",
+     "18) dėl bendrovės likvidavimo ir likvidavimo atšaukimo, išskyrus šiame Įstatyme nustatytas išimtis."
+    ],
+    [
+     "d2",
+     "2. Kvalifikuota balsų dauguma, kuri negali būti mažesnė kaip 3/4 visų visuotiniame akcininkų susirinkime dalyvaujančių ir turinčių balsavimo teisę sprendžiant šį klausimą akcininkų akcijų suteikiamų balsų, priimamas sprendimas atšaukti visiems akcininkams pirmumo teisę įsigyti bendrovės išleidžiamų konkrečios emisijos akcijų ar bendrovės išleidžiamų konkrečios emisijos konvertuojamųjų obligacijų, taip pat sprendimas suteikti teisę valdybai (jei valdyba nesudaroma – bendrovės vadovui) priimti sprendimą padidinti įstatinį kapitalą."
+    ],
+    [
+     "d3",
+     "3. Bendrovės įstatai gali numatyti ir didesnę nei 2/3 kvalifikuotą balsų daugumą, reikalingą šio straipsnio 1 dalyje nurodytiems sprendimams priimti, bei didesnę nei 3/4 balsų daugumą, reikalingą šio straipsnio 2 dalyje nurodytam sprendimui priimti."
+    ]
+   ]
+  },
+  "29": {
+   "summary": "Visuotiniai akcininkų susirinkimai turi būti protokoluojami, tačiau protokolas gali būti nerašomas, kai priimtus sprendimus pasirašo visi bendrovės akcininkai arba kai bendrovėje yra vienas akcininkas (1 d.). Protokolą pasirašo susirinkimo pirmininkas ir sekretorius (jei sekretorius nerenkamas – pirmininkas), kartu gali pasirašyti ir susirinkimo įgalioti asmenys, o kai visi dalyvaujantys akcininkai balsavo raštu, protokolą pagal gautus balsus surašo ir pasirašo bendrovės vadovas (2 d.). Protokolas turi būti surašytas ir pasirašytas ne vėliau kaip per 7 dienas nuo susirinkimo dienos, o elektroniniu būdu pasirašomas – kvalifikuotu elektroniniu parašu, naudojant nustatytus reikalavimus atitinkantį kvalifikuotą sertifikatą (3 d.). Susirinkime dalyvavę asmenys turi teisę susipažinti su protokolu ir raštu pateikti pastabas ar nuomonę dėl jame išdėstytų faktų ir jo surašymo per 3 dienas nuo susipažinimo momento, bet ne vėliau kaip per 10 dienų nuo susirinkimo dienos (4 d.). Prie protokolo, be kita ko, pridedamas dalyvavusių akcininkų registravimo sąrašas, dokumentai, įrodantys, kad akcininkai buvo informuoti apie susirinkimo sušaukimą, ir pastabos dėl protokolo su jį pasirašiusių asmenų išvada; šie priedai būtini ir teikiant protokolą tretiesiems asmenims (5–6 d.). Jeigu visų bendrovės akcijų savininkas yra vienas asmuo, jo raštiški sprendimai prilyginami visuotinio akcininkų susirinkimo sprendimams (7 d.).",
+   "fingerprint": "7c2dc815f374",
+   "batch": "q-2026-12-22d",
+   "text": [
+    [
+     "d1",
+     "1. Visuotiniai akcininkų susirinkimai turi būti protokoluojami. Protokolas gali būti nerašomas, kai priimtus sprendimus pasirašo visi bendrovės akcininkai, taip pat kai bendrovėje yra vienas akcininkas."
+    ],
+    [
+     "d2",
+     "2. Protokolą pasirašo visuotinio akcininkų susirinkimo pirmininkas ir sekretorius, kartu gali pasirašyti ir visuotinio akcininkų susirinkimo įgalioti asmenys. Kai susirinkimo sekretorius nerenkamas, protokolą pasirašo susirinkimo pirmininkas. Kai visi dalyvaujantys susirinkime akcininkai balsavo raštu, protokolą pagal gautus balsus surašo ir pasirašo bendrovės vadovas."
+    ],
+    [
+     "d3",
+     "3. Protokolas turi būti surašytas ir pasirašytas ne vėliau kaip per 7 dienas nuo visuotinio akcininkų susirinkimo dienos. Elektroniniu būdu pasirašomas protokolas turi būti pasirašomas kvalifikuotu elektroniniu parašu, naudojant kvalifikuotą elektroninio parašo sertifikatą, kuris atitinka 2014 m. liepos 23 d. Europos Parlamento ir Tarybos reglamento (ES) Nr. 910/2014 dėl elektroninės atpažinties ir elektroninių operacijų patikimumo užtikrinimo paslaugų vidaus rinkoje, kuriuo panaikinama Direktyva 1999/93/EB, I priede nustatytus reikalavimus. Trečiųjų valstybių kvalifikuoti elektroniniai parašai, sudaryti naudojant kvalifikuotą elektroninio parašo sertifikatą, pripažįstami vadovaujantis Reglamento (ES) Nr. 910/2014 14 straipsniu."
+    ],
+    [
+     "d4",
+     "4. Visuotiniame akcininkų susirinkime dalyvavę asmenys turi teisę susipažinti su protokolu ir per 3 dienas nuo susipažinimo su juo momento, bet ne vėliau kaip per 10 dienų nuo visuotinio akcininkų susirinkimo dienos raštu pateikti savo pastabas ar nuomonę dėl protokole išdėstytų faktų ir protokolo surašymo."
+    ],
+    [
+     "d5",
+     "5. Prie visuotinio akcininkų susirinkimo protokolo turi būti pridedama:"
+    ],
+    [
+     "d5-p1",
+     "1) visuotiniame akcininkų susirinkime dalyvavusių akcininkų registravimo sąrašas;"
+    ],
+    [
+     "d5-p2",
+     "2) įgaliojimai ir kiti dokumentai, patvirtinantys asmenų teisę balsuoti;"
+    ],
+    [
+     "d5-p3",
+     "3) iš anksto raštu balsavusių akcininkų bendrieji balsavimo biuleteniai;"
+    ],
+    [
+     "d5-p4",
+     "4) dokumentai, įrodantys, kaip buvo balsuota elektroninių ryšių priemonėmis;"
+    ],
+    [
+     "d5-p5",
+     "5) dokumentai, įrodantys, kad akcininkai buvo informuoti apie visuotinio akcininkų susirinkimo sušaukimą;"
+    ],
+    [
+     "d5-p6",
+     "6) pastabos dėl protokolo ir protokolą pasirašiusių asmenų išvada dėl šių pastabų."
+    ],
+    [
+     "d6",
+     "6. Kai visuotinio akcininkų susirinkimo protokolas teikiamas tretiesiems asmenims, prie protokolo turi būti pridedami šio straipsnio 5 dalies 1, 5 ir 6 punktuose nurodyti dokumentai."
+    ],
+    [
+     "d7",
+     "7. Jeigu bendrovės visų akcijų savininkas yra vienas asmuo, jo raštiški sprendimai prilyginami visuotinio akcininkų susirinkimo sprendimams."
+    ],
+    [
+     "d8",
+     "8. Protokolai ar kiti dokumentai, kuriais įforminti visuotinio akcininkų susirinkimo sprendimai, yra oficialūs dokumentai. Jie saugomi ir tvarkomi Dokumentų ir archyvų įstatymo nustatyta tvarka. Šių dokumentų klastojimas baudžiamas įstatymų nustatyta tvarka."
     ]
    ]
   }

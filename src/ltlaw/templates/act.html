@@ -59,8 +59,8 @@
 {% endif %}
 
 {% if approval and act.u.nom == "punktas" %}
-<h2 id="patvirtinimas">Nutarimas, kuriuo patvirtintos {{ act.name | lower }}</h2>
-<p class="aka">Lietuvos Respublikos Vyriausybės nutarimas Nr. {{ act.number }}.</p>
+<h2 id="patvirtinimas">{{ act.approved_as[0] if act.approved_as else 'Teisės aktas' }}, kuriuo šis dokumentas patvirtintas</h2>
+{% if act.approved_as %}<p class="aka">{{ act.approved_as[1] }}.</p>{% endif %}
 {% for a in approval %}<div class="law">{% for t in a.blocks %}<p class="para">{{ t }}</p>{% endfor %}{% if a.notes %}<div class="notes">{% for n in a.notes %}{{ n | nrs }}{% if not loop.last %}<br>{% endif %}{% endfor %}</div>{% endif %}</div>{% endfor %}
 {% elif approval %}
 <h2 id="patvirtinimas">Kodekso patvirtinimo įstatymas</h2>

@@ -48,6 +48,28 @@
     },
     "note": "every claim checked; the errors found were corrected before publication"
    }
+  },
+  "q-2026-12-22d": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Opus",
+   "audit": {
+    "claims": 12,
+    "errors": 1,
+    "wrong": 0,
+    "misleading": 0,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 332,
+     "errors": 3,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its findings were corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
   }
  },
  "articles": {
@@ -105,6 +127,17 @@
     [
      "p15.4",
      "15.4. kompleksinius socialinės pedagogikos teorijos ir metodikos žinių kursus, patvirtintus Lietuvos Respublikos švietimo ir mokslo ministro, turi išklausyti socialiniai pedagogai (asmenys, nurodyti Nuostatų 7 ir 8 punktuose), neturintys socialinio pedagogo ar socialinio darbuotojo ir pedagogo kvalifikacijų."
+    ]
+   ]
+  },
+  "8": {
+   "summary": "Punkte išvardyta, kam gali būti suteikiama vyresniojo mokytojo ar vyresniojo pagalbos mokiniui specialisto kvalifikacinė kategorija (punktas). Asmuo turi būti įgijęs aukštąjį ar aukštesnįjį (specialųjį vidurinį, įgytą iki 1995 metų) išsilavinimą ir pedagogo kvalifikaciją (punktas). Dėl kvalifikacijos yra atskiros nuostatos: neformaliojo švietimo ar profesijos mokytojas turi būti išklausęs pedagoginių-psichologinių žinių kursą švietimo ir mokslo ministro nustatyta tvarka (punktas). Socialinis pedagogas turi turėti socialinio pedagogo kvalifikaciją, arba socialinio darbuotojo ir pedagogo kvalifikacijas, arba būti išklausęs ministro patvirtintą kompleksinį socialinės pedagogikos teorijos ir metodikos žinių kursą (punktas). Taip pat reikia ne mažesnio kaip ketverių paskutinių metų dalyko mokymo (pareigybės) darbo stažo (punktas). Be to, asmuo turi gebėti gerai organizuoti ir analizuoti ugdymo, mokymo ir mokymosi procesą, taip pat jis turi nuolat atnaujinti savo žinias, aktyviai dalyvauti metodinėje veikloje ir skleisti savo gerąją pedagoginio darbo patirtį institucijoje (punktas).",
+   "fingerprint": "363092b69a3d",
+   "batch": "q-2026-12-22d",
+   "text": [
+    [
+     "",
+     "8. Vyresniojo mokytojo ar vyresniojo pagalbos mokiniui specialisto kvalifikacinė kategorija gali būti suteikiama asmeniui, įgijusiam aukštąjį ar aukštesnįjį (specialųjį vidurinį, įgytą iki 1995 metų) išsilavinimą, pedagogo kvalifikaciją (neformaliojo švietimo ar profesijos mokytojui – išklausiusiam Lietuvos Respublikos švietimo ir mokslo ministro nustatyta tvarka pedagoginių-psichologinių žinių kursą; socialiniam pedagogui, turinčiam socialinio pedagogo kvalifikaciją ar socialinio darbuotojo ir pedagogo kvalifikacijas arba išklausiusiam Lietuvos Respublikos švietimo ir mokslo ministro patvirtintą kompleksinį socialinės pedagogikos teorijos ir metodikos žinių kursą), turinčiam ne mažesnį kaip ketverių paskutinių metų dalyko mokymo (pareigybės) darbo stažą, gebančiam gerai organizuoti ir analizuoti ugdymo, mokymo ir mokymosi procesą, nuolat atnaujinančiam savo žinias, aktyviai dalyvaujančiam metodinėje veikloje, skleidžiančiam savo gerąją pedagoginio darbo patirtį institucijoje."
     ]
    ]
   }

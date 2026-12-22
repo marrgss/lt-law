@@ -26,6 +26,28 @@
     },
     "note": "every claim checked; the errors found were corrected before publication"
    }
+  },
+  "q-2026-12-22d": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Opus",
+   "audit": {
+    "claims": 14,
+    "errors": 2,
+    "wrong": 0,
+    "misleading": 0,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 332,
+     "errors": 3,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its findings were corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
   }
  },
  "articles": {
@@ -208,6 +230,85 @@
     [
      "d9",
      "9. Perkančioji organizacija raštu pateiktą laimėjusį pasiūlymą (išskyrus atvejus, kai pirkimo sutartis sudaroma žodžiu), raštu sudarytą pirkimo sutartį, preliminariąją sutartį ir šių sutarčių pakeitimus, išskyrus informaciją, kuriai taikomi šio įstatymo 20 straipsnio 5 dalyje nurodyti konfidencialios informacijos apsaugos reikalavimai arba kurios atskleidimas prieštarautų informacijos ir duomenų apsaugą reguliuojantiems teisės aktams arba visuomenės interesams, pažeistų teisėtus konkretaus tiekėjo komercinius interesus arba turėtų neigiamą poveikį tiekėjų konkurencijai, ne vėliau kaip per 15 dienų nuo pirkimo sutarties ar preliminariosios sutarties sudarymo ar jų pakeitimo dienos, bet ne vėliau kaip iki pirmojo mokėjimo pagal jį pradžios, Viešųjų pirkimų tarnybos nustatyta tvarka turi paskelbti Centrinėje viešųjų pirkimų informacinėje sistemoje. Šis reikalavimas netaikomas pirkimams, kurie atlikti neskelbiamų derybų būdu (mažos vertės pirkimų atveju – neskelbiant apie pirkimą) esant šio įstatymo 71 straipsnio 1 dalies 2 punkto b ir c papunkčiuose ir 6 dalies 5, 6, 7 punktuose nustatytoms sąlygoms, jeigu jų metu laimėjusiu dalyviu nustatomas fizinis asmuo, ir esant šio įstatymo 71 straipsnio 1 dalies 2 punkto a papunktyje nustatytai sąlygai, taip pat laimėjusio pasiūlymo, pirkimo sutarties ar preliminariosios sutarties dalims, kai nėra techninių galimybių tokiu būdu paskelbti informacijos. Tokiu atveju perkančioji organizacija turi sudaryti galimybę susipažinti su nepaskelbtomis laimėjusio pasiūlymo, pirkimo sutarties ar preliminariosios sutarties dalimis. Informacija apie žodžiu sudarytas pirkimų sutartis skelbiama Viešųjų pirkimų tarnybos nustatyta tvarka. Šioje dalyje nurodytas perkančiosios organizacijos pareigas atlieka centrinė perkančioji organizacija, jeigu dėl šių pareigų atlikimo yra sudarytas perkančiosios organizacijos ir centrinės perkančiosios organizacijos susitarimas."
+    ]
+   ]
+  },
+  "45": {
+   "summary": "Laimėjusiu perkančioji organizacija nustato ekonomiškai naudingiausią pasiūlymą, jeigu, be kita ko, jis atitinka pirkimo dokumentų reikalavimus, tiekėjas nėra pašalintas, atitinka kvalifikacijos reikalavimus, per nustatytą terminą patikslino, papildė ar paaiškino prašytą informaciją, o kaina neviršija prieš pradedant procedūrą nustatytų pirkimui skirtų lėšų (1 d. 1–5 p.). Šią lėšų sumą galima keisti, kai ji nenurodyta pirkimo dokumentuose, ekonomiškai naudingiausio pasiūlymo kaina organizacijai priimtina ir ji gali pagrįsti kainos priimtinumą bei suderinamumą su racionalaus lėšų naudojimo principu (1 d. 5 p.). Jeigu kandidato ar dalyvio dokumentai ar duomenys apie atitiktį pirkimo dokumentų reikalavimams yra netikslūs, neišsamūs, klaidingi arba jų trūksta, organizacija gali, nepažeisdama lygiateisiškumo ir skaidrumo principų, prašyti juos patikslinti, papildyti arba paaiškinti per jos nustatytą protingą terminą (3 d.). Ji gali nuspręsti nesudaryti sutarties su ekonomiškai naudingiausią pasiūlymą pateikusiu tiekėju, jeigu nustato, kad pasiūlymas neatitinka šio įstatymo 17 straipsnyje nurodytų aplinkos apsaugos, socialinės ir darbo teisės įpareigojimų (2 d.). Mobilizacijos, karo, nepaprastosios padėties atveju arba Vyriausybei įvertinus grėsmės nacionaliniam saugumui riziką ir priėmus sprendimą taikyti šią nuostatą, organizacija gali atmesti paraišką ar pasiūlymą pagal bent vieną savo pasirinktą sąlygą, be kita ko, kai tiekėjas, subtiekėjas, ūkio subjektas, kurio pajėgumais remiamasi, siūlomų prekių (įskaitant jų sudedamąsias dalis, pakuotes) gamintojas ar juos kontroliuojantis asmuo yra juridinis asmuo, registruotas įstatymo 92 straipsnyje numatytame sąraše nurodytoje valstybėje ar teritorijoje, ar fizinis asmuo, nuolat ten gyvenantis arba turintis tokios valstybės pilietybę, arba kai iš ten kilusios prekės (įskaitant jų sudedamąsias dalis, pakuotes) ar teikiamos paslaugos (2¹ d. 1–3 p.). Tikrindama atitiktį 2¹ dalies 1–3 ir 6 punktų reikalavimams, organizacija iš tiekėjo reikalauja laisvos formos atitikties deklaracijos, o kilus abejonių dėl nurodytos informacijos teisingumo privalo paprašyti ekonomiškai naudingiausią pasiūlymą pateikusio tiekėjo ją patvirtinančių dokumentų ir (ar) paaiškinimų (5 d.).",
+   "fingerprint": "ad7ffc5ce98e",
+   "batch": "q-2026-12-22d",
+   "text": [
+    [
+     "d1",
+     "1. Perkančioji organizacija, vadovaudamasi šio įstatymo 55, 56 ir 57 straipsnių nuostatomis, laimėjusį nustato ekonomiškai naudingiausią pasiūlymą, jeigu tenkinamos visos šios sąlygos:"
+    ],
+    [
+     "d1-p1",
+     "1) pasiūlymas atitinka skelbime apie pirkimą, kvietime patvirtinti susidomėjimą ir pirkimo dokumentuose nustatytus reikalavimus, sąlygas ir kriterijus, atsižvelgiant ir į šio įstatymo 43 straipsnio, jeigu jis taikomas, nuostatas;"
+    ],
+    [
+     "d1-p2",
+     "2) pasiūlymą pateikęs tiekėjas nėra pašalintas vadovaujantis šio įstatymo 46 straipsniu;"
+    ],
+    [
+     "d1-p3",
+     "3) pasiūlymą pateikęs tiekėjas atitinka pirkimo dokumentuose nustatytus kvalifikacijos reikalavimus pagal šio įstatymo 47 straipsnį ir, jeigu taikytina, kokybės vadybos sistemos ir aplinkos apsaugos vadybos sistemos standartus, reikalaujamus pagal šio įstatymo 48 straipsnį, nediskriminacines taisykles ir kriterijus, nustatytus pagal šio įstatymo 54 straipsnį;"
+    ],
+    [
+     "d1-p4",
+     "4) pasiūlymą pateikęs tiekėjas per perkančiosios organizacijos nustatytą terminą patikslino, papildė, paaiškino informaciją, kaip nurodyta šio straipsnio 3 dalyje;"
+    ],
+    [
+     "d1-p5",
+     "5) pasiūlyta kaina neviršija pirkimui skirtų lėšų, nustatytų perkančiosios organizacijos prieš pradedant pirkimo procedūrą. Jeigu ekonomiškai naudingiausiame pasiūlyme nurodyta kaina viršija pirkimui skirtas lėšas, nustatytas perkančiosios organizacijos prieš pradedant pirkimo procedūrą, ir perkančioji organizacija pirkimo dokumentuose nėra nurodžiusi pirkimui skirtų lėšų sumos, kiti pasiūlymų eilėje esantys pasiūlymai laimėjusiais negali būti nustatyti. Pirkimui skirtų lėšų suma, nustatyta ir užfiksuota perkančiosios organizacijos rengiamuose dokumentuose prieš pradedant pirkimo procedūras, gali būti keičiama, kai ji nėra nurodyta pirkimo dokumentuose, perkančiajai organizacijai ekonomiškai naudingiausiame pasiūlyme nurodyta kaina yra priimtina ir perkančioji organizacija gali pagrįsti šios kainos priimtinumą ir suderinamumą su racionalaus lėšų naudojimo principu;"
+    ],
+    [
+     "d1-p6",
+     "6) nėra šio įstatymo 57 straipsnio 3 dalyje nustatytų aplinkybių."
+    ],
+    [
+     "d2",
+     "2. Perkančioji organizacija gali nuspręsti nesudaryti pirkimo sutarties su ekonomiškai naudingiausią pasiūlymą pateikusiu tiekėju, jeigu ji nustato, kad pasiūlymas neatitinka šio įstatymo 17 straipsnio 2 dalies 2 punkte nurodytų aplinkos apsaugos, socialinės ir darbo teisės įpareigojimų."
+    ],
+    [
+     "d2-1",
+     "2¹. Mobilizacijos, karo, nepaprastosios padėties atveju ar kai Lietuvos Respublikos Vyriausybė, įvertinusi riziką, kad veiksniai, dėl kurių buvo ar gali būti paskelbta mobilizacija, įvesta karo ar nepaprastoji padėtis, kelia grėsmę nacionaliniam saugumui, yra priėmusi sprendimą dėl šios nuostatos taikymo, perkančioji organizacija gali atmesti paraišką ar pasiūlymą, jeigu yra bent viena iš šių perkančiosios organizacijos pasirinktų sąlygų ar sąlygos dalių:"
+    ],
+    [
+     "d2-1-p1",
+     "1) tiekėjas, jo subtiekėjas, ūkio subjektai, kurių pajėgumais remiamasi, tiekėjo siūlomų prekių (įskaitant jų sudedamąsias dalis, pakuotes) gamintojas ar juos kontroliuojantys asmenys yra juridiniai asmenys, registruoti šio įstatymo 92 straipsnio 15 dalyje numatytame sąraše nurodytose valstybėse ar teritorijose;"
+    ],
+    [
+     "d2-1-p2",
+     "2) tiekėjas, jo subtiekėjas, ūkio subjektas, kurio pajėgumais remiamasi, tiekėjo siūlomų prekių (įskaitant jų sudedamąsias dalis, pakuotes) gamintojas ar juos kontroliuojantys asmenys yra fiziniai asmenys, nuolat gyvenantys šio įstatymo 92 straipsnio 15 dalyje numatytame sąraše nurodytose valstybėse ar teritorijose arba turintys šių valstybių pilietybę;"
+    ],
+    [
+     "d2-1-p3",
+     "3) prekių (įskaitant jų sudedamąsias dalis, pakuotes) kilmė yra ar paslaugos teikiamos iš šio įstatymo 92 straipsnio 15 dalyje numatytame sąraše nurodytų valstybių ar teritorijų;"
+    ],
+    [
+     "d2-1-p4",
+     "4) Lietuvos Respublikos Vyriausybė, vadovaudamasi Nacionaliniam saugumui užtikrinti svarbių objektų apsaugos įstatyme įtvirtintais kriterijais, yra priėmusi sprendimą, patvirtinantį, kad šios dalies 1 ir 2 punktuose nurodyti subjektai ar su jais ketinamas sudaryti (sudarytas) sandoris neatitinka nacionalinio saugumo interesų;"
+    ],
+    [
+     "d2-1-p5",
+     "5) perkančioji organizacija turi kompetentingų institucijų informacijos, kad šios dalies 1 ir 2 punktuose nurodyti subjektai turi interesų, galinčių kelti grėsmę nacionaliniam saugumui;"
+    ],
+    [
+     "d2-1-p6",
+     "6) tiekėjas, jo subtiekėjas, ūkio subjektas, kurio pajėgumais remiamasi, vykdo veiklą šio įstatymo 92 straipsnio 15 dalyje numatytame sąraše nurodytose valstybėse ar teritorijose arba yra ūkio subjektų grupės, kurios bet kuris narys vykdo veiklą šio įstatymo 92 straipsnio 15 dalyje numatytame sąraše nurodytose valstybėse ar teritorijose, narys arba jos vadovas, kitas valdymo ar priežiūros organo narys ar kitas asmuo (kiti asmenys), turintis (turintys) teisę atstovauti tiekėjui, subtiekėjui, ūkio subjektui, kurio pajėgumais remiamasi, ar jį kontroliuoti, jo vardu priimti sprendimą, sudaryti sandorį, ir tokiu būdu dalyvauja tokių ūkio subjektų grupių ir (ar) ūkio subjektų veikloje."
+    ],
+    [
+     "d3",
+     "3. Jeigu kandidatas ar dalyvis pateikė netikslius, neišsamius ar klaidingus dokumentus ar duomenis apie atitiktį pirkimo dokumentų reikalavimams arba šių dokumentų ar duomenų trūksta, perkančioji organizacija gali nepažeisdama lygiateisiškumo ir skaidrumo principų prašyti kandidatą ar dalyvį šiuos dokumentus ar duomenis patikslinti, papildyti arba paaiškinti per jos nustatytą protingą terminą. Pasiūlymai tikslinami, papildomi arba paaiškinami vadovaujantis Viešųjų pirkimų tarnybos nustatytomis taisyklėmis."
+    ],
+    [
+     "d4",
+     "4. Perkančioji organizacija gali nevertinti viso tiekėjo pasiūlymo, jeigu patikrinusi jo dalį nustato, kad, vadovaujantis šio įstatymo reikalavimais, pasiūlymas turi būti atmestas. Taikant šią nuostatą, pasiūlymas negali būti atmestas dėl to, kad jame nurodyta kaina viršija pirkimui skirtas lėšas, jeigu ekonomiškai naudingiausias pasiūlymas išrenkamas pagal sąnaudų arba kainos ar sąnaudų ir kokybės santykį ir perkančioji organizacija pirkimo dokumentuose nėra nurodžiusi pirkimui skirtų lėšų sumos, išskyrus atvejus, kai atmetami visi gauti pasiūlymai. Šios dalies nuostata netaikoma, jeigu perkančioji organizacija ketina pasinaudoti šio įstatymo 63 straipsnio 1 dalies 2 punkte nustatyta skelbiamų derybų sąlyga, kai leidžiama pakartotinai nebeskelbti skelbimo apie pirkimą."
+    ],
+    [
+     "d5",
+     "5. Perkančioji organizacija, tikrindama paraiškos ar pasiūlymo atitiktį šio įstatymo 45 straipsnio 21 dalies 1, 2, 3, 6 punktų reikalavimams, iš tiekėjo reikalauja pateikti laisvos formos atitikties deklaraciją. Jeigu perkančiajai organizacijai kyla abejonių dėl tiekėjo nurodytos informacijos, įrodančios šio įstatymo 45 straipsnio 21 dalies 1, 2, 3, 6 punktų reikalavimų atitiktį, teisingumo, ji privalo paprašyti ekonomiškai naudingiausią pasiūlymą pateikusio tiekėjo pateikti informaciją patvirtinančius šio įstatymo 51 straipsnio 12 dalyje nurodytus (vieną ar kelis) ar kitus perkančiajai organizacijai priimtinus dokumentus ir (ar) paaiškinimus. Perkančioji organizacija šių dokumentų ir (ar) paaiškinimų gali paprašyti ir iš kandidatų ar dalyvių bet kuriuo pirkimo procedūros metu, jeigu tai būtina siekiant užtikrinti tinkamą pirkimo procedūros atlikimą."
     ]
    ]
   }

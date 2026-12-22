@@ -415,6 +415,7 @@ class ActInfo:
     u: dict = None  # unit words (UNITS)
     paren: str = ""  # " (DK)" after the name, or ""
     tag: str = ""   # the abbreviation shown ("DK"), or "" for an act with none in use (seed `no_abbr`): cited by name
+    approved_as: tuple[str, str] | None = None  # rules: ("Įsakymas", "Lietuvos Respublikos energetikos ministro 2010 m. … įsakymas Nr. 1-38")
     cite: str = ""  # what precedes an article number: "DK" or "Vyriausybės įstatymo" ("… 5 str.")
     # where the official text is and whose consolidation this is (D-037: EU acts from EUR-Lex)
     official_site: str = "e-tar.lt"
@@ -1038,6 +1039,9 @@ class Site:
             ins = "įsakymu" if scope_act.get("kind") == "Įsakymas" else "nutarimu"
             info.full_title = (f"{scope_act['name']}, {approved_by(scope_act['name'])} {scope_act.get('issuer') or 'Lietuvos Respublikos Vyriausybės'} "
                                f"{source.lt_date(scope_act['adopted'])} {ins} Nr. {scope_act['number']}")
+            word = "įsakymas" if ins == "įsakymu" else "nutarimas"
+            who = scope_act.get("issuer") or "Lietuvos Respublikos Vyriausybės"
+            info.approved_as = (word.capitalize(), f"{who[:1].upper()}{who[1:]} {source.lt_date(scope_act['adopted'])} {word} Nr. {scope_act['number']}")
         u = info.u
         base_path = "/" + source.act_path(scope_act, info.tar)
         global EU_ACT
@@ -1122,7 +1126,7 @@ class Site:
         ref_aliases = self.references.aliases(b.text for a in arts for b in a.blocks[:3])
         self.terms_total = getattr(self, "terms_total", 0) + len(finder.terms)
         used: dict[str, list[str]] = {}  # a defined term's URL -> the articles that use it (the concept graph, S11)
-        explained, ex_records = explain.load(act_key), explain.records()  # plain-language explanations, labelled and audited (D-080)
+        explained, ex_records = explain.load(act_key), explain.published_records()  # plain-language explanations, labelled and audited (D-080)
         third = self.third.get(scope_act["dokumento_id"], [])  # others' findings about this act (D-081)
         third_labels = {x.label for x in arts}
         third_gone = {x.label for x in arts if _article_repealed(x)[0]} if third else set()
@@ -1254,7 +1258,7 @@ class Site:
                 "third_party_findings": found_here,
                 "explanation": ({"ai_generated": True, "summary": ex["summary"], "written_on": ex["written_on"],
                                  "audited": ex["audited"], "audit": ex["audit"]} if (ex := explain.for_article(
-                                     explained, a.label, printed_fingerprint(shown), shown_state, ex_records)) else None)})
+                                     explained, a.label, printed_fingerprint(shown), shown_state, ex_records, self.day)) else None)})
             cite = f"{info.cite} {unit_name(u, a.num.pretty(), shown.title)} ({info.full_title}, {ver})."
             art_json[-1]["cite"] = cite
             self.search_items.append([self.act_index, a.label, list_title(shown), self.base + url[a.label], a.num.pretty(), label])
@@ -1276,7 +1280,7 @@ class Site:
                       facts=fx,
                       practice=caselaw.block(cited.get(a.label, []), [fx["last"]["adopted"]] if fx else []),
                       etar_doc=ETAR_DOC,
-                      explanation=explain.for_article(explained, a.label, printed_fingerprint(shown), shown_state, ex_records),
+                      explanation=explain.for_article(explained, a.label, printed_fingerprint(shown), shown_state, ex_records, self.day),
                       eu_mentioned=eu_here, defined_terms=terms_here, refs_here=refs_here,
                       findings=[f for f in found_here if f["tier"] == "patikrinta"], third_source=self.third_source, jsonld=ld_json(ld), expires=st.expires,
                       art={"pretty": a.num.pretty(), "title": shown.title, "label": a.label}, status=s, status_label=label,
@@ -1841,7 +1845,7 @@ class Site:
             title = title[:1].upper() + title[1:]
             self.page("resolution.html", "/" + path, page_title=f"{title}: patvirtinti dokumentai", jsonld=None,
                       description=f"{title}: šioje svetainėje pateikiami jo patvirtinti dokumentai.", title=title,
-                      docs=docs, official=docs[0]["official_url"], nav=self.nav("home"))
+                      docs=docs, order=docs[0].get("kind") == "Įsakymas", official=docs[0]["official_url"], nav=self.nav("home"))
         # the site's "data checked": the day by which 90% of the acts were checked. The single oldest act made every page
         # say "not updated since" when one act lagged (CK, 2026-10-27: B62); a lagging act's own pages still say so
         days = sorted(a["fetched"] for a in acts)
@@ -1928,7 +1932,8 @@ class Site:
         self.page("about.html", "/apie/", page_title="Kaip veikia ši svetainė – šaltiniai, tikrinimas, ribojimai", jsonld=None,
                   description="Iš kur paimtas tekstas, kaip nustatoma, ar jis galioja šiandien, ir kaip tikrinama.",
                   validation=v, sums=sums, fetched=checked, ledger=self.ledger_totals, nav=self.nav("about"),
-                  explained=[{**e, "act": names.get(e["act"], e["act"])} for e in explain.summary()], ex_records={w: r | {"passed": explain.passes(r)} for w, r in explain.records().items()})
+                  explained=[{**e, "act": names.get(e["act"], e["act"])} for e in explain.summary()], ex_records={w: r | {"second": (s := explain.published_records().get(w)), "passed": explain.passes(s)}
+                              for w, r in explain.records().items()})
         index = {"name": "Atviri teisės aktai", "unofficial": True, "contact": CONTACT,
                  "notice": "Unofficial text. Official publication only in the Register of Legal Acts (e-tar.lt).",
                  "source": {"dataset": "https://data.gov.lt/datasets/2613/", "license": "CC BY 4.0",

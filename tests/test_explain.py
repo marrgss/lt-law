@@ -2,7 +2,7 @@
 from ltlaw.explain import for_article, linked, passes
 from ltlaw import explain
 
-DOC = {"batches": {"b1": {"written_on": "2026-12-21", "writer": "m", "audit": {"claims": 160, "errors": 0, "full": True, "fixed": True}},
+DOC = {"batches": {"b1": {"written_on": "2026-12-21", "writer": "m", "audit": {"claims": 160, "errors": 0, "full": True, "fixed": True, "second": {"claims": 160, "errors": 0}}},
                    "b2": {"written_on": "2026-12-21", "writer": "m", "audit": {"claims": 160, "errors": 1}}},
        "articles": {"52": {"summary": "Taip (1 d.). Ir taip (2 d. 3 p.).", "fingerprint": "abc", "batch": "b1"},
                     "53": {"summary": "X (1 d.).", "fingerprint": "def", "batch": "b2"}}}
@@ -37,10 +37,20 @@ def test_the_mark_rests_on_the_writers_whole_record():
     assert explain.pooled([dk]) == {"S": {"claims": 399, "errors": 3}}  # a batch not checked in full: not counted
     dropped = {"writer": "S", "why": "another draft was used", "audit": {**full, "errors": 5}}
     assert explain.pooled([dk, ck, dropped]) == {"S": {"claims": 479, "errors": 9}, "O": {"claims": 40, "errors": 0}}
+    assert not explain.shown_audited(full, {"claims": 439, "errors": 3})  # not checked a second time (D-090)
+    full["second"] = {"claims": 40, "errors": 0}
     assert explain.shown_audited(full, {"claims": 439, "errors": 3})
     assert not explain.shown_audited(full, {"claims": 439, "errors": 4})  # another act's errors lower the mark here too
     assert not explain.shown_audited({"claims": 400, "errors": 0}, {"claims": 439, "errors": 3})  # itself not checked in full
     assert not explain.shown_audited(full, None)
+
+
+def test_the_bar_judges_the_corrected_text_writer_by_writer():
+    """D-090: the second audits, each batch once however many acts it covers, never one writer's for another's."""
+    b = {"writer": "O", "audit": {"claims": 290, "errors": 8, "second": {"claims": 332, "errors": 3}}}
+    s = {"writer": "S", "audit": {"claims": 399, "errors": 11, "second": {"claims": 451, "errors": 8}}}
+    docs = [{"batches": {"d": b}}, {"batches": {"d": b, "k": s}}, {"batches": {"old": {"writer": "S", "audit": {"claims": 9, "errors": 0}}}}]
+    assert explain.second_checks(docs) == {"O": {"claims": 332, "errors": 3}, "S": {"claims": 451, "errors": 8}}
 
 
 def test_queue_rules():
@@ -100,3 +110,27 @@ def test_an_explanation_attaches_to_the_text_as_printed():
         published = {"title": None, "blocks": [{"kind": b.kind, "anchor": b.anchor, "text": display_text(b)} for b in blocks]}
         assert printed_fingerprint(a) == q.fp(published)
         assert (printed_fingerprint(a) == fingerprint(a)) == (blocks[0].num == "3")  # the raw one differs for 42¹
+
+
+def test_an_explanation_is_hidden_when_a_wording_dated_in_the_text_starts_to_apply():
+    """Statybos įst. 27 prints 1 d. 7 p. in three wordings, two from 2027-01-01 and -02: same text, another rule."""
+    doc = {"articles": {"27": {"summary": "Taisyklė (1 d.).", "fingerprint": "x", "batch": "b",
+                               "text": [["d1", "1. A"], ["", "27 straipsnio 1 dalies 7 punkto redakcija, įsigaliojanti 2027-01-01:"]]}},
+           "batches": {"b": {"written_on": "2026-12-22"}}}
+    assert for_article(doc, "27", "x", "current", {}, "2026-12-31") is not None
+    assert for_article(doc, "27", "x", "current", {}, "2027-01-01") is None
+    doc["batches"]["b"]["written_on"] = "2027-01-02"  # rewritten after it: shown
+    assert for_article(doc, "27", "x", "current", {}, "2027-01-05") is not None
+
+
+def test_a_sentence_starting_with_a_number_gets_its_own_line():
+    from ltlaw.explain import sentences
+    assert sentences("Straipsnis nustato tvarką (str.). 1 dalyje išvardyti darbai (1 d.). Leidimo nereikia (1¹ d.).") == \
+        ["Straipsnis nustato tvarką (str.).", "1 dalyje išvardyti darbai (1 d.).", "Leidimo nereikia (1¹ d.)."]
+
+
+def test_a_phone_reader_is_told_about_the_explanation_above_a_long_text():
+    """"Šiame puslapyje" is hidden on narrow screens; Statybos įst. 27's guide began 57 screens down with no link to it."""
+    from ltlaw.render import env
+    art, css = (env.loader.get_source(env, n)[0] for n in ("article.html", "site.css"))
+    assert art.index('class="jump"') < art.index('id="tekstas"') and ".onpage{display:block}.jump{display:none}" in css

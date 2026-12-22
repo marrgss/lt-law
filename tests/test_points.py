@@ -449,3 +449,11 @@ def test_an_added_point_already_in_the_text_is_known_by_its_note():
     assert not read_added_points(law, [*arts, own]).targets_article("323")
     own.notes = []
     assert read_added_points(law, [*arts, own]).targets_article("323")  # another order's 32³: not decided
+
+
+def test_a_chapter_heading_with_a_stray_full_stop():
+    """"IX. skyrius" (STR 2.01.02) and "VI.SKYRIUS" (NTR) are headings, not text of the point before them."""
+    from ltlaw.parse import _heading
+    assert _heading("IX. skyrius") == _heading("IX skyrius") != None  # noqa: E711
+    assert _heading("VI.SKYRIUS") == _heading("VI SKYRIUS")
+    assert _heading("IX. skyrius taikomas nuo 2026 m.") is None and _heading("IX. Skyriaus nuostatos") is None

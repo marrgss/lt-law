@@ -1,0 +1,44 @@
+{
+ "method": {
+  "writer": "Claude Opus (general-purpose agent), given only the article's text and its defined terms",
+  "auditor": "Claude Opus, independent agent: atomic claims checked against the official text",
+  "rules": "every sentence ends with its basis; qualifiers kept; no advice; no outside knowledge"
+ },
+ "batches": {
+  "q-2026-12-22d": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Opus",
+   "audit": {
+    "claims": 16,
+    "errors": 1,
+    "wrong": 0,
+    "misleading": 0,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 332,
+     "errors": 3,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its findings were corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
+  }
+ },
+ "articles": {
+  "19": {
+   "summary": "Punkte išvardytos maisto produktų grupės, kurias draudžiama naudoti vaikų maitinimui mokyklose; toliau paminėtos ne visos (punktas). Tarp jų yra traškučiai ir kiti riebaluose virti, skrudinti ar spraginti gaminiai, saldainiai, šokoladas ir jo gaminiai, valgomieji ledai, kramtomoji guma, gazuoti ir energiniai gėrimai, gėrimai ir maisto produktai, pagaminti iš kavamedžio pupelių kavos ar jos ekstrakto arba jų turintys, kavos pakaitalai, kisieliai, rūkyta žuvis, džiūvėsėliuose volioti ar jais pabarstyti kepti mėsos, paukštienos ir žuvies gaminiai, maisto papildai ir maisto produktai, pagaminti iš genetiškai modifikuotų organizmų ar jų turintys (punktas). Draudžiami ir maisto produktai bei patiekalai, neatitinkantys Tvarkos aprašo 3–5 prieduose nustatytų reikalavimų (punktas). Šaltai, karštai, mažai rūkyti mėsos gaminiai, mėsos gaminiai, kurių gamyboje naudotos rūkymo kvapiosios medžiagos, taip pat konservuoti mėsos ir žuvies gaminiai draudžiami, tačiau jie leidžiami bendrojo ugdymo įstaigose organizuojamų vasaros stovyklų metu ar sudarant maisto davinius (punktas). Subproduktai ir jų gaminiai draudžiami, išskyrus liežuvius ir kepenis (punktas). Jei gydytojas raštiškuose nurodymuose formoje Nr. E027-1 „Mokinio sveikatos pažymėjimas“ rekomenduoja vartoti šiame punkte išvardytus produktus, draudimas netaikomas tik to vaiko, kuriam pateikti šie nurodymai, maitinimui (punktas).",
+   "fingerprint": "c8ddaf9686e7",
+   "batch": "q-2026-12-22d",
+   "text": [
+    [
+     "",
+     "19. Vaikų maitinimui mokyklose draudžiamos naudoti šios maisto produktų grupės: bulvių, kukurūzų ar kitokie traškučiai, kiti riebaluose virti, skrudinti ar spraginti gaminiai; saldainiai; šokoladas ir šokolado gaminiai; valgomieji ledai; pieno produktai ir konditerijos gaminiai su glajumi, glaistu, šokoladu ar kremu; pieno produktai su alyvpalmių aliejumi; kramtomoji guma; gazuoti gėrimai; energiniai gėrimai; maisto produktai, papildyti B grupės vitaminais; nealkoholinis alus, sidras ir vynas; gėrimai ir maisto produktai, pagaminti iš (arba kurių sudėtyje yra) kavamedžio pupelių kavos ar jų ekstrakto; cikorijos, gilių ar grūdų gėrimai (kavos pakaitalai); kisieliai; arbata, kurioje yra pluoštinių kanapių dalių (išskyrus sėklas); sultinių, padažų koncentratai; padažai su spirgučiais; šaltai, karštai, mažai rūkyti mėsos gaminiai ir mėsos gaminiai, kurių gamyboje buvo naudojamos rūkymo kvapiosios medžiagos (jie leidžiami bendrojo ugdymo įstaigose organizuojamų vasaros stovyklų metu ar sudarant maisto davinius); rūkyta žuvis; konservuoti mėsos ir žuvies gaminiai (jie leidžiami bendrojo ugdymo įstaigose organizuojamų vasaros stovyklų metu ar sudarant maisto davinius); strimelės, pagautos Baltijos jūroje; nepramoninės gamybos konservuoti gaminiai; mechaniškai atskirta mėsa, žuvis ir maisto produktai, į kurių sudėtį įeina mechaniškai atskirta mėsa ar žuvis; subproduktai ir jų gaminiai (išskyrus liežuvius ir kepenis); džiūvėsėliuose volioti ar džiūvėsėliais pabarstyti kepti mėsos, paukštienos ir žuvies gaminiai; maisto papildai; maisto produktai, pagaminti iš genetiškai modifikuotų organizmų (toliau – GMO), arba maisto produktai, į kurių sudėtį įeina GMO; maisto produktai, į kurių sudėtį įeina iš dalies hidrinti augaliniai riebalai; maisto produktai ir patiekalai, neatitinkantys Tvarkos aprašo 3‒5 prieduose nustatytų reikalavimų. Jei gydytojo raštiškuose nurodymuose formoje Nr. E027-1 „Mokinio sveikatos pažymėjimas“, patvirtintoje Lietuvos Respublikos sveikatos apsaugos ministro 2004 m. gruodžio 24 d. įsakymu Nr. V-951 „Dėl Elektroninės statistinės apskaitos formos Nr. E027-1 „Mokinio sveikatos pažymėjimas“ patvirtinimo (toliau – Forma Nr. E027-1) rekomenduojami vartoti šiame punkte išvardyti maisto produktai, draudimas netaikomas tik vaiko (-ų), kuriam (-iems) pateikti gydytojo raštiški nurodymai (Forma Nr. E027-1), maitinimui."
+    ]
+   ]
+  }
+ }
+}

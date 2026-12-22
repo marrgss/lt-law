@@ -1,0 +1,139 @@
+{
+ "method": {
+  "writer": "Claude Opus (general-purpose agent), given only the article's text and its defined terms",
+  "auditor": "Claude Opus, independent agent: atomic claims checked against the official text",
+  "rules": "every sentence ends with its basis; qualifiers kept; no advice; no outside knowledge"
+ },
+ "batches": {
+  "q-2026-12-22d": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Opus",
+   "audit": {
+    "claims": 30,
+    "errors": 0,
+    "wrong": 0,
+    "misleading": 1,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 332,
+     "errors": 3,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its findings were corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
+  }
+ },
+ "articles": {
+  "10": {
+   "summary": "Punkte nurodyta, kokius dokumentus pareiškėjas pateikia kartu su prašymu įgaliotajam „Regitros“ darbuotojui; tai netaikoma, kai prašymas pateikiamas Portale (punktas). Reikia asmens dokumento, o jei anksčiau išduoto, neprarasto ar nesunaikinto vairuotojo pažymėjimo duomenų nėra Vairuotojų registre, – ir to pažymėjimo (10.1, 10.3 p.). Galiojanti vairuotojo sveikatos patikrinimo medicininė pažyma pateikiama, jei Taisyklių 17.5 papunktyje nurodytu atveju nustatoma, kad registre duomenų apie tokią pažymą nėra (10.2 p.). Jei pareiškėjo nuolatinė gyvenamoji vieta nebuvo ar nėra deklaruota Lietuvoje bent 185 dienas kiekvienais kalendoriniais metais, papildomai reikia dokumentų, patvirtinančių vieną iš nurodytų faktų, pavyzdžiui, gyvenimą Lietuvoje bent 185 dienas per kiekvienus kalendorinius metus, mokymąsi Lietuvoje ar užsienyje arba atvykimą nuolat gyventi į Lietuvą dėl asmeninių ir (ar) darbo ryšių (10.4 p.). Dokumentai priklauso nuo atvejo: dėl mokymosi pateikiami mokymo įstaigos dokumentai (Lietuvoje studijuojantiems tinka ir Studentų registro pažyma), dėl apibrėžtos trukmės užduoties – Lietuvoje registruoto darbdavio pažyma apie komandiruotę arba praktikos sutartis su užsienyje registruotu juridiniu asmeniu (10.4.1–10.4.3 p.). Taisyklių 9.3.5 ir 9.3.6 papunkčiuose nurodytais atvejais pateikiami dokumentai iš bent vieno iš dešimties papunkčių, pavyzdžiui, darbo sutartis su Lietuvoje registruotu darbdaviu, jo ne seniau kaip prieš 6 mėnesius išduota darbo santykių pažyma arba Užimtumo tarnybos pažyma apie registraciją joje (10.4.4 p.).",
+   "fingerprint": "4d3102b29618",
+   "batch": "q-2026-12-22d",
+   "text": [
+    [
+     "",
+     "10. Pateikdamas Prašymą įgaliotajam darbuotojui, pareiškėjas, išskyrus atvejus, kai Prašymas pateikiamas Portale, pateikia ir šiuos dokumentus:"
+    ],
+    [
+     "p10.1",
+     "10.1. asmens dokumentą;"
+    ],
+    [
+     "p10.2",
+     "10.2. galiojančią vairuotojo sveikatos patikrinimo medicininę pažymą, patvirtinančią, kad jo sveikatos būklė yra tinkama vairuoti atitinkamos (-ų) kategorijos (‑ų) motorines transporto priemones (toliau – medicininė pažyma), jei Taisyklių 17.5 papunktyje nurodytu atveju nustatoma, kad Vairuotojų registre nėra duomenų apie galiojančią medicininę pažymą. Medicininė pažyma išduodama Vairuotojų sveikatos tikrinimo reikalavimų ir tvarkos aprašo, patvirtinto Lietuvos Respublikos sveikatos apsaugos ministro 2000 m. gegužės 31 d. įsakymu Nr. 301 „Dėl Profilaktinių sveikatos tikrinimų sveikatos priežiūros įstaigose“ (toliau – Vairuotojų sveikatos tikrinimo reikalavimų ir tvarkos aprašas), nustatyta tvarka;"
+    ],
+    [
+     "p10.3",
+     "10.3. vairuotojo pažymėjimą, jeigu jo duomenų nėra Vairuotojų registre (anksčiau buvo išduotas, neprarastas ar nesunaikintas);"
+    ],
+    [
+     "p10.4",
+     "10.4. jei pareiškėjo nuolatinė gyvenamoji vieta nebuvo ar nėra deklaruota Lietuvos Respublikoje bent 185 dienas kiekvienais kalendoriniais metais – dokumentą (-us), kuriuo (-iais) patvirtinamas gyvenimo Lietuvos Respublikoje bent 185 dienas per kiekvienus kalendorinius metus arba studijavimo ar mokyklos lankymo Lietuvos Respublikoje ar užsienyje, arba apibrėžtos trukmės užduoties atlikimo užsienyje, arba darbo užsienyje ir nuolatinio grįžimo į Lietuvos Respubliką dėl asmeninių ryšių, arba atvykimo arba grįžimo nuolat gyventi į Lietuvos Respubliką dėl asmeninių ir (ar) darbo ryšių faktas:"
+    ],
+    [
+     "p10.4.1",
+     "10.4.1. Taisyklių 9.3.2 papunktyje nurodytu atveju pareiškėjas pateikia užsienio valstybės mokymo įstaigos išduotą (-us) dokumentą (-us) apie pareiškėjo studijavimą ar mokyklos lankymą;"
+    ],
+    [
+     "p10.4.2",
+     "10.4.2. Taisyklių 9.3.3 papunktyje nurodytu atveju pareiškėjas pateikia Lietuvos Respublikoje įsteigtos mokyklos ar Lietuvos Respublikoje veikiančios užsienio aukštosios mokyklos filialo išduotą (-us) dokumentą (-us) apie pareiškėjo studijavimą ar mokyklos lankymą arba pažymą iš Studentų registro apie pareiškėjo studijavimą;"
+    ],
+    [
+     "p10.4.3",
+     "10.4.3. Taisyklių 9.3.4 papunktyje nurodytu atveju pareiškėjas pateikia Lietuvos Respublikoje registruoto juridinio asmens (darbdavio) išduotą pažymą apie pareiškėjui skirtą komandiruotę (atliekamą apibrėžtos trukmės profesinę užduotį) arba praktikos sutartį su užsienyje registruotu juridiniu asmeniu;"
+    ],
+    [
+     "p10.4.4",
+     "10.4.4. Taisyklių 9.3.5 ir 9.3.6 papunkčiuose nurodytais atvejais pareiškėjas pateikia dokumentus iš bent vieno toliau nurodyto papunkčio:"
+    ],
+    [
+     "p10.4.4.1",
+     "10.4.4.1. valstybės įmonės Registrų centro išduotą (-as) pažymą (-as) apie pareiškėjo sutuoktinį ir (ar) nepilnametį (-čius) arba pilnametį (-čius) iki 24 metų vaiką (-us) bei jų deklaruotą gyvenamąją vietą Lietuvos Respublikoje arba įtraukimą į gyvenamosios vietos nedeklaravusių asmenų apskaitą ne trumpiau kaip 185 dienas per kalendorinius metus. Pilnamečio vaiko iki 24 metų atveju papildomai pateikiamas Lietuvos Respublikoje įsteigtos mokyklos ar Lietuvos Respublikoje veikiančios užsienio aukštosios mokyklos filialo išduotas dokumentas apie mokymąsi pagal vidurinio ugdymo programą ar pagal formaliojo profesinio mokymo programą ar studijavimą aukštojoje mokykloje pagal nuolatinės studijų formos programą arba pažyma iš Studentų registro;"
+    ],
+    [
+     "p10.4.4.2",
+     "10.4.4.2. Neįgalumo ir darbingumo nustatymo tarnybos prie Socialinės apsaugos ir darbo ministerijos sprendimą dėl specialių poreikių, nustatytų pareiškėjo artimajam kartu su asmeninį ryšį su asmeniu, dėl kurio priimtas sprendimas, patvirtinančiu dokumentu, tokiu kaip Savivaldybės civilinės metrikacijos įstaigos, Lietuvos Respublikos konsulinės įstaigos ar valstybės įmonės Registrų centro išduotu Lietuvos Respublikos teisingumo ministro nustatytos formos civilinės būklės akto įrašą liudijančiu išrašu apie vaiko gimimą ar sudarytą santuoką arba gimimo ar santuokos liudijimu;"
+    ],
+    [
+     "p10.4.4.3",
+     "10.4.4.3. įsiteisėjusį teismo sprendimą dėl globos paskyrimo neveiksniam asmeniui ar dėl paskirtos rūpybos veiksniam asmeniui, kai pareiškėjas teismo sprendimu paskirtas globėju ar rūpintoju;"
+    ],
+    [
+     "p10.4.4.4",
+     "10.4.4.4. civilinės metrikacijos įstaigos, Lietuvos Respublikos konsulinės įstaigos ar valstybės įmonės Registrų centro išduotą civilinės būklės akto įrašą liudijantį išrašą apie pareiškėjo vaiko gimimą ar sudarytą santuoką arba gimimo ar santuokos liudijimą kartu su valstybės įmonės Registrų centro pažyma apie asmens (pareiškėjo nepilnamečio vaiko ar sutuoktinio) duomenis (deklaruotą gyvenamąją vietą) ar savivaldybės seniūnijos pažyma apie pareiškėjo nepilnamečio vaiko (-ų) ar sutuoktinio deklaruotą gyvenamąją vietą arba apie įtraukimą į gyvenamosios vietos nedeklaravusių asmenų apskaitą ne mažiau kaip 185 dienas per kalendorinius metus;"
+    ],
+    [
+     "p10.4.4.5",
+     "10.4.4.5. ikimokyklinio, priešmokyklinio ar bendrojo ugdymo mokyklos arba profesinio mokymo mokyklos išduotą pažymą apie pareiškėjo nepilnamečio vaiko (-ų) mokyklos lankymą kartu su civilinės metrikacijos įstaigos, Lietuvos Respublikos konsulinės įstaigos ar valstybės įmonės Registrų centro išduotu civilinės būklės akto įrašą liudijančiu išrašu apie pareiškėjo vaiko gimimą arba pareiškėjo vaiko gimimo liudijimu;"
+    ],
+    [
+     "p10.4.4.6",
+     "10.4.4.6. darbo sutartį su Lietuvos Respublikoje registruotu juridiniu asmeniu (darbdaviu) arba ne seniau kaip prieš 6 mėnesius darbdavio išduotą pažymą, patvirtinančią pareiškėjo darbo santykius, arba valstybės tarnautojo pažymėjimą, arba Lietuvos Respublikos krašto apsaugos sistemos tarnybinį pažymėjimą​, arba Lietuvos policijos pareigūno tarnybinį pažymėjimą, arba vidaus tarnybos pareigūno pažymėjimą, arba profesinės karo tarnybos sutartį ar sutarties pratęsimą​;"
+    ],
+    [
+     "p10.4.4.7",
+     "10.4.4.7. Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos išduotą individualios veiklos pažymą ar verslo liudijimą; mažosios bendrijos vadovo atveju – su pareiškėju sudarytą civilinių paslaugų sutartį kartu su valstybės įmonės Registrų centro išduotu Juridinių asmenų registro išrašu apie mažosios bendrijos registravimo faktą bei pareiškėjo paskyrimą bendrijos vadovu; individualios įmonės savininko atveju – valstybės įmonės Registrų centro išduotą Juridinių asmenų registro išrašą apie registruotą individualią įmonę. Jei pareiškėjas nėra individualios įmonės savininkas, o yra paskirtas vadovas, papildomai pateikiama su pareiškėju individualios įmonės vardu sudaryta darbo arba civilinė sutartis;"
+    ],
+    [
+     "p10.4.4.8",
+     "10.4.4.8. Užimtumo tarnybos prie Lietuvos Respublikos socialinės apsaugos ir darbo ministerijos išduotą pažymą apie asmens registraciją užimtumo tarnyboje;"
+    ],
+    [
+     "p10.4.4.9",
+     "10.4.4.9. Statuso pažymėjimą, išduotą vadovaujantis Lietuvos Respublikos tarptautinių operacijų, pratybų ir kitų karinio bendradarbiavimo renginių įstatymo 12 straipsnio 1 dalimi;"
+    ],
+    [
+     "p10.4.4.10",
+     "10.4.4.10. Leidimą laikinai gyventi Lietuvos Respublikoje, patvirtinantį pareiškėjui suteiktą laikinąją apsaugą Lietuvos Respublikoje."
+    ]
+   ]
+  },
+  "30": {
+   "summary": "Jei pareiškėjas pristatymo ar perdavimo metu neturi galiojančio vairuotojo pažymėjimo, naujasis pažymėjimas galiojančiu skelbiamas automatiškai, jį pristačius į AB „Regitra“ padalinį arba perdavus Pasiuntiniui (punktas). Jei pareiškėjas turi galiojantį ankstesnį pažymėjimą, naujasis skelbiamas galiojančiu jį įteikus pareiškėjui, jam atstovaujančiam advokatui, pareiškėjo įgaliotam ar nurodytam asmeniui (punktas). Kai tokį pažymėjimą pristato Pasiuntinys, jis skelbiamas galiojančiu, kai pats pareiškėjas jį aktyvina Portale, kai, paskambinus „Regitros“ informacijos telefonu, įgaliotajam darbuotojui nurodomas pažymėjimo numeris arba kai „Regitra“ iš Pasiuntinio gauna informaciją apie įteikimą (punktas). Prieš paskelbiant pažymėjimą galiojančiu, automatiškai atliekami Taisyklių 17.4, 17.7 ir 17.8.2 papunkčiuose nurodyti patikrinimai; jis neskelbiamas galiojančiu, jei pareiškėjas neatitinka 17.4.3, 17.7.2 ir 17.8.2 papunkčiuose nurodytų sąlygų ar jam taikomos 17.4.1 ir 17.7.1 papunkčiuose nurodytos priemonės (punktas). Atsisakymo priežastis skambinančiam pareiškėjui pranešama telefonu, o aktyvinančiam pažymėjimą Portale – Portalo informacinėje sistemoje (punktas). Kokios tai sąlygos ir priemonės, vien iš šio punkto suprasti negalima (—).",
+   "fingerprint": "4df9428d3e90",
+   "batch": "q-2026-12-22d",
+   "text": [
+    [
+     "",
+     "30. Vairuotojo pažymėjimas skelbiamas galiojančiu automatiškai, Vairuotojų registre pažymint vairuotojo pažymėjimo būklę, įvardytą Lietuvos Respublikos kelių transporto priemonių vairuotojų registro nuostatuose, patvirtintuose Lietuvos Respublikos vidaus reikalų ministro 2007 m. balandžio 3 d. įsakymu Nr. 1V-121 „Dėl Lietuvos Respublikos kelių transporto priemonių vairuotojų registro įsteigimo ir jo nuostatų patvirtinimo“, (toliau – Nuostatai) jį pristačius į AB „Regitra“ padalinį arba perdavus Pasiuntiniui, jei pareiškėjas pristatymo ar perdavimo metu neturi galiojančio vairuotojo pažymėjimo."
+    ],
+    [
+     "",
+     "Vairuotojo pažymėjimas, nepaskelbtas galiojančiu todėl, kad pareiškėjas turi galiojantį ankstesnį vairuotojo pažymėjimą, skelbiamas galiojančiu jį įteikus pareiškėjui, jam atstovaujančiam advokatui, pareiškėjo įgaliotam ar nurodytam asmeniui."
+    ],
+    [
+     "",
+     "Pasiuntinio pristatytas nepaskelbtas galiojančiu todėl, kad pareiškėjas turi galiojantį ankstesnį vairuotojo pažymėjimą, vairuotojo pažymėjimas skelbiamas galiojančiu pačiam pareiškėjui aktyvinus vairuotojo pažymėjimą Portale, paskambinus AB „Regitra“ informacijos telefonu ir įgaliotajam darbuotojui nurodžius vairuotojo pažymėjimo numerį arba AB „Regitra“ gavus iš Pasiuntinio informaciją apie vairuotojo pažymėjimo įteikimą."
+    ],
+    [
+     "",
+     "Prieš paskelbiant vairuotojo pažymėjimą galiojančiu, automatiškai atliekami Taisyklių 17.4, 17.7 ir 17.8.2 papunkčiuose nurodyti patikrinimai. Jei pareiškėjas neatitinka Taisyklių 17.4.3, 17.7.2 ir 17.8.2 papunkčiuose nurodytų sąlygų ar jam taikomos Taisyklių 17.4.1 ir 17.7.1 papunkčiuose nurodytos priemonės, vairuotojo pažymėjimas neskelbiamas galiojančiu. Informacijos telefonu bendraujantis įgaliotasis darbuotojas atsisako vairuotojo pažymėjimą paskelbti galiojančiu, pranešdamas pareiškėjui atsisakymo priežastį telefonu. Pareiškėjui aktyvinant vairuotojo pažymėjimą Portale, apie atsisakymo paskelbti vairuotojo pažymėjimą galiojančiu priežastį pareiškėjas informuojamas Portalo informacinėje sistemoje."
+    ]
+   ]
+  }
+ }
+}

@@ -67,8 +67,11 @@ def main() -> None:
         if not a.dry_run:
             p.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
     for w, r in explain.records().items():
-        print(f"{w}'s record: {r['claims']} claims, {r['errors']} errors, bound {explain.lower_bound(r['claims'], r['errors']):.4f}"
-              f" ({'meets' if explain.passes(r) else 'below'} 98 %)" + (" before this batch" if a.dry_run else ""))
+        print(f"{w}'s drafts: {r['claims']} claims, {r['errors']} errors, bound {explain.lower_bound(r['claims'], r['errors']):.4f}"
+              f" " + (" before this batch" if a.dry_run else ""))
+    for w, r in explain.published_records().items():  # what the mark rests on (D-090)
+        print(f"{w}'s corrected texts, second audits: {r['claims']} claims, {r['errors']} errors, bound "
+              f"{explain.lower_bound(r['claims'], r['errors']):.4f} ({'meets' if explain.passes(r) else 'below'} 98 %)")
     for r in refused:
         print("REFUSED", r)
 

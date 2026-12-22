@@ -1,0 +1,115 @@
+{
+ "method": {
+  "writer": "Claude Opus (general-purpose agent), given only the article's text and its defined terms",
+  "auditor": "Claude Opus, independent agent: atomic claims checked against the official text",
+  "rules": "every sentence ends with its basis; qualifiers kept; no advice; no outside knowledge"
+ },
+ "batches": {
+  "q-2026-12-22d": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Opus",
+   "audit": {
+    "claims": 22,
+    "errors": 0,
+    "wrong": 0,
+    "misleading": 1,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 332,
+     "errors": 3,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its findings were corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
+  }
+ },
+ "articles": {
+  "6": {
+   "summary": "Kai realiai tikėtina, kad juridinis asmuo taps nemokus per artimiausius tris mėnesius, jo vadovas turi nedelsdamas apie tai informuoti juridinio asmens dalyvius ir siūlyti spręsti finansinių sunkumų klausimą (1 d. 1 p.). Vadovas taip pat turi imtis veiksmų kreditorių interesams apsaugoti ir vengti tyčinių ir (ar) didelio neatsargumo veiksmų, kuriais būtų keliamas pavojus juridinio asmens gyvybingumui, t. y. būsenai, kai jis vykdo ūkinę komercinę veiklą, leisiančią jam ateityje vykdyti savo prievoles (1 d. 2–3 p.). Juridiniam asmeniui tapus nemokiam, vadovas privalo nedelsdamas informuoti dalyvius apie nemokumą ir siūlyti spręsti mokumo atkūrimo klausimą, taip pat nedelsdamas inicijuoti nemokumo procesą (2 d. 1–2 p.). Jeigu nemokaus juridinio asmens susitarimas dėl pagalbos finansiniams sunkumams įveikti nevykdomas arba netinkamai vykdomas, vadovas privalo inicijuoti nemokumo procesą ne vėliau kaip per 5 darbo dienas nuo dienos, kai tai tapo žinoma ar turėjo būti žinoma (2 d. 3 p.). Pareigos saugoti kreditorių interesus ir vengti minėtų pavojingų veiksmų galioja ir juridiniam asmeniui tapus nemokiam (2 d. 4 p.). Kaip nemokumo procesas inicijuojamas ir kas gresia vadovui, nevykdančiam šių pareigų, iš šio straipsnio nematyti (—).",
+   "fingerprint": "d0e5465b3525",
+   "batch": "q-2026-12-22d",
+   "text": [
+    [
+     "d1",
+     "1. Esant juridinio asmens nemokumo tikimybei, juridinio asmens vadovas turi:"
+    ],
+    [
+     "d1-p1",
+     "1) nedelsdamas informuoti juridinio asmens dalyvius apie juridinio asmens nemokumo tikimybę ir siūlyti spręsti finansinių sunkumų klausimą;"
+    ],
+    [
+     "d1-p2",
+     "2) imtis veiksmų kreditorių interesams apsaugoti;"
+    ],
+    [
+     "d1-p3",
+     "3) vengti tyčinių ir (ar) didelio neatsargumo veiksmų, kuriais būtų keliamas pavojus juridinio asmens gyvybingumui."
+    ],
+    [
+     "d2",
+     "2. Juridiniam asmeniui tapus nemokiam, juridinio asmens vadovas privalo:"
+    ],
+    [
+     "d2-p1",
+     "1) nedelsdamas informuoti juridinio asmens dalyvius apie juridinio asmens nemokumą ir siūlyti spręsti juridinio asmens mokumo atkūrimo klausimą;"
+    ],
+    [
+     "d2-p2",
+     "2) nedelsdamas inicijuoti nemokumo procesą;"
+    ],
+    [
+     "d2-p3",
+     "3) ne vėliau kaip per 5 darbo dienas nuo dienos, kai tapo žinoma ar turėjo būti žinoma, kad susitarimas dėl pagalbos finansiniams sunkumams įveikti (toliau – susitarimas dėl pagalbos) yra nevykdomas arba netinkamai vykdomas, inicijuoti nemokumo procesą;"
+    ],
+    [
+     "d2-p4",
+     "4) vykdyti šio straipsnio 1 dalies 2 ir 3 punktuose nurodytas pareigas."
+    ]
+   ]
+  },
+  "41": {
+   "summary": "Kreditoriai savo reikalavimus ir juos pagrindžiančius dokumentus paskirtam nemokumo administratoriui pateikia per 30 dienų nuo dienos, kai teismo nutartis iškelti nemokumo bylą paskelbiama priežiūros institucijos interneto svetainėje, ir nurodo, kaip užtikrintas reikalavimų įvykdymas (1 d.). Reikalavimus, atsiradusius po bylos iškėlimo dėl nemokumo procedūrų vykdymo, administratoriui galima pateikti per 30 dienų nuo jų atsiradimo dienos (8 d.). Per nustatytą terminą nepateikus reikalavimo, reikalavimo teisė pasibaigia, išskyrus du atvejus: kai teismas pasinaudoja teise priimti pavėluotą reikalavimą, pripažinęs termino praleidimo priežastis svarbiomis, ir kai kreditoriaus civilinis ieškinys nemokumo bylą nagrinėjančiam teismui perduotas vadovaujantis Baudžiamojo proceso kodeksu arba Komercinio arbitražo įstatymu (4–6 d.). Administratorius patikrina reikalavimų pagrindimo dokumentus ir ne vėliau kaip per 30 dienų nuo reikalavimų pateikimo termino pabaigos perduoda reikalavimus tvirtinti teismui kartu su savo nuomone dėl jų pagrįstumo; administratoriaus prašymu teismas šį terminą gali pratęsti ne ilgesniam kaip 14 dienų laikotarpiui (2–3 d.). Reikalavimus pateikę kreditoriai savo interesų apsaugai turi teisę susipažinti su kitų reikalavimus pateikusių kreditorių sąrašu ir jų reikalavimų sumomis, o administratorius tokią galimybę sudaro per 20 dienų nuo prašymo gavimo dienos (7 d.).",
+   "fingerprint": "736ae1f068bd",
+   "batch": "q-2026-12-22d",
+   "text": [
+    [
+     "d1",
+     "1. Kreditoriai savo reikalavimus ir jų pagrindimo dokumentus per 30 dienų nuo teismo nutarties iškelti nemokumo bylą paskelbimo priežiūros institucijos interneto svetainėje dienos pateikia paskirtam nemokumo administratoriui, taip pat nurodo, kaip yra užtikrintas šių reikalavimų įvykdymas."
+    ],
+    [
+     "d2",
+     "2. Nemokumo administratorius patikrina kreditoriaus reikalavimo teisės pagrindimo dokumentus ir ne vėliau kaip per 30 dienų nuo reikalavimų pateikimo termino pabaigos perduoda kreditorių reikalavimus tvirtinti teismui ir prideda savo nuomonę dėl kreditorių reikalavimų pagrįstumo."
+    ],
+    [
+     "d3",
+     "3. Teismas nemokumo administratoriaus prašymu gali pratęsti šio straipsnio 2 dalyje nurodytą terminą, bet ne ilgesniam kaip 14 dienų laikotarpiui."
+    ],
+    [
+     "d4",
+     "4. Teismas turi teisę priimti iki nemokumo bylos iškėlimo atsiradusius kreditorių reikalavimus, pateiktus praleidus nustatytą terminą šio straipsnio 1, 2 ir 3 dalyse nustatyta tvarka, ir po nemokumo bylos iškėlimo atsiradusius kreditorių reikalavimus, pateiktus praleidus nustatytą terminą šio straipsnio 8 dalyje nustatyta tvarka, jeigu termino praleidimo priežastis pripažįsta svarbiomis."
+    ],
+    [
+     "d5",
+     "5. Kai kreditoriaus civiliniai ieškiniai nemokumo bylą nagrinėjančiam teismui perduodami vadovaujantis Baudžiamojo proceso kodeksu arba Komercinio arbitražo įstatymu, laikoma, kad terminai šiems reikalavimams pateikti nepraleisti."
+    ],
+    [
+     "d6",
+     "6. Jeigu kreditorius nepateikia reikalavimo per nustatytą terminą, jo reikalavimo teisė pasibaigia, išskyrus šio straipsnio 4 ir 5 dalyse nustatytus atvejus."
+    ],
+    [
+     "d7",
+     "7. Savo interesų apsaugai užtikrinti reikalavimus pateikę kreditoriai turi teisę susipažinti su kitų reikalavimus pateikusių kreditorių sąrašu ir jų pateiktų reikalavimų sumomis, o nemokumo administratorius per 20 dienų nuo tokio prašymo gavimo dienos sudaro galimybę su šia informacija susipažinti."
+    ],
+    [
+     "d8",
+     "8. Kreditoriai savo reikalavimus, atsiradusius po nemokumo bylos iškėlimo dėl nemokumo procedūrų vykdymo, gali pateikti paskirtam nemokumo administratoriui per 30 dienų nuo šių reikalavimų atsiradimo dienos šio straipsnio 1 dalyje nustatyta tvarka. Nemokumo administratorius patikrina kreditorių reikalavimo teisės pagrindimo dokumentus ir perduoda šiuos reikalavimus tvirtinti teismui šio straipsnio 2 dalyje nustatyta tvarka."
+    ]
+   ]
+  }
+ }
+}

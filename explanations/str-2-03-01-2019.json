@@ -1,0 +1,44 @@
+{
+ "method": {
+  "writer": "Claude Opus (general-purpose agent), given only the article's text and its defined terms",
+  "auditor": "Claude Opus, independent agent: atomic claims checked against the official text",
+  "rules": "every sentence ends with its basis; qualifiers kept; no advice; no outside knowledge"
+ },
+ "batches": {
+  "q-2026-12-22d": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Opus",
+   "audit": {
+    "claims": 6,
+    "errors": 0,
+    "wrong": 0,
+    "misleading": 0,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 332,
+     "errors": 3,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its findings were corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
+  }
+ },
+ "articles": {
+  "21": {
+   "summary": "Kai pėsčiųjų judėjimo maršruto išilginis nuolydis viršija 1:20 (5 proc.), turi būti įrengtos nuožulnos, išskyrus 75 punkte nurodytus atvejus (punktas). Tai taikoma miestų, miestelių ir kaimų viešosiose erdvėse, statinių išorėje ar viduje (punktas). Nuožulnos įrengiamos vadovaujantis standarto ISO 21542:2011 8 skyriumi, o jų išilginiai nuolydžiai, didžiausias pakilimo aukštis ir kiti parametrai nustatyti to skyriaus 2 lentelėje (punktas). Pačių šių parametrų ir 75 punkte nurodytų išimčių vien iš šio punkto sužinoti negalima (—).",
+   "fingerprint": "52e56990d50d",
+   "batch": "q-2026-12-22d",
+   "text": [
+    [
+     "",
+     "21. Kai pėsčiųjų judėjimo maršruto išilginis nuolydis miestų, miestelių ir kaimų viešosiose erdvėse, statinių išorėje ar viduje viršija 1:20 (5 proc.), išskyrus atvejus, nurodytus 75 punkte, turi būti įrengtos nuožulnos vadovaujantis ISO 21542:2011 8 skyriumi [5.10]. Nuožulnų išilginiai nuolydžiai, didžiausias pakilimo aukštis ir kiti parametrai nustatyti ISO 21542:2011 8 skyriaus 2 lentelėje [5.10]."
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "method": {
+  "writer": "Claude Opus (general-purpose agent), given only the article's text and its defined terms",
+  "auditor": "Claude Opus, independent agent: atomic claims checked against the official text",
+  "rules": "every sentence ends with its basis; qualifiers kept; no advice; no outside knowledge"
+ },
+ "batches": {
+  "q-2026-12-22d": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Opus",
+   "audit": {
+    "claims": 9,
+    "errors": 0,
+    "wrong": 0,
+    "misleading": 0,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 332,
+     "errors": 3,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its findings were corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
+  }
+ },
+ "articles": {
+  "28": {
+   "summary": "Kai atliekant vaiko situacijos vertinimą nustatomas rizikos veiksnys ar keli, taip pat turi būti nurodoma, ar yra nustatyta apsaugos veiksnių (punktas). Apsaugos veiksniai – tai veiksniai, kurie sumažina arba gali sumažinti nustatytų rizikos veiksnių įtaką vaiko saugumui bei jo teisių ir interesų užtikrinimui (punktas). Toks veiksnys yra tai, kad vaiko atstovai pagal įstatymą suvokia situaciją, žino galimos pagalbos vaikui ir (ar) sau būdus ir imasi aktyvių veiksmų bei efektyvių priemonių situacijai keisti (28.1 p.). Kitas – kai rizikos veiksniai nustatomi tik vienam iš vaiko atstovų pagal įstatymą, o kitas atstovas pagal įstatymą geba užtikrinti vaikui saugią aplinką, jo teises bei geriausius interesus (28.2 p.). Apsaugos veiksniu laikoma ir tai, kad nustatyti rizikos veiksniai nėra tiesiogiai susiję su vaiko atstovų pagal įstatymą veikimu ar neveikimu, o šie atstovai geba užtikrinti vaiko teises ir interesus (28.3 p.). Gali būti nurodomi ir kiti objektyvūs apsaugos veiksniai, kurie sumažina arba gali sumažinti nustatytų rizikos veiksnių įtaką vaiko saugumui (28.4 p.).",
+   "fingerprint": "072ab66d240e",
+   "batch": "q-2026-12-22d",
+   "text": [
+    [
+     "",
+     "28. Atliekant vaiko situacijos vertinimą ir nustatant rizikos veiksnį (-ius), taip pat turi būti nurodoma, ar yra nustatytas (-i) apsaugos veiksniai:"
+    ],
+    [
+     "p28.1",
+     "28.1. vaiko atstovai pagal įstatymą suvokia situaciją, žino galimos pagalbos vaikui ir (ar) sau būdus ir imasi aktyvių veiksmų bei efektyvių priemonių situacijai keisti;"
+    ],
+    [
+     "p28.2",
+     "28.2. rizikos veiksniai nustatomi tik vienam iš vaiko atstovų pagal įstatymą, o kitas vaiko atstovas pagal įstatymą geba užtikrinti vaikui saugią aplinką, jo teises bei geriausius interesus;"
+    ],
+    [
+     "p28.3",
+     "28.3. nustatyti rizikos veiksniai nėra tiesiogiai susiję su vaiko atstovų pagal įstatymą veikimu ar neveikimu, o vaiko atstovai pagal įstatymą geba užtikrinti vaiko teises ir interesus;"
+    ],
+    [
+     "p28.4",
+     "28.4. kiti objektyvūs apsaugos veiksniai, kurie sumažina arba gali sumažinti nustatytų rizikos veiksnių įtaką vaiko saugumui."
+    ]
+   ]
+  }
+ }
+}
