@@ -1,5 +1,6 @@
 """Plain-language explanations (explain.py, D-080): shown only for the text they explain, labelled, audit-gated."""
 from ltlaw.explain import for_article, linked, passes
+from ltlaw import explain
 
 DOC = {"batches": {"b1": {"written_on": "2026-12-21", "writer": "m", "audit": {"claims": 160, "errors": 0}},
                    "b2": {"written_on": "2026-12-21", "writer": "m", "audit": {"claims": 160, "errors": 1}}},
@@ -25,3 +26,35 @@ def test_basis_links_to_the_parts():
     h = str(linked("Taip <b> (1 d.). Ir (2 d. 3 p.). (3–4 d.)"))
     assert '(<a href="#d1">1 d.</a>)' in h and '(<a href="#d2-p3">2 d. 3 p.</a>)' in h and '(<a href="#d3">3–4 d.</a>)' in h
     assert "&lt;b&gt;" in h
+
+
+def test_small_full_batch_counts_with_the_acts_record():
+    doc = {"batches": {"a": {"audit": {"claims": 399, "errors": 3, "full": True, "fixed": True}},
+                       "b": {"audit": {"claims": 40, "errors": 0, "full": True, "fixed": True}},
+                       "c": {"audit": {"claims": 40, "errors": 0}}}}
+    assert explain.pooled(doc) == (439, 3)
+    assert explain.shown_audited(doc, doc["batches"]["b"]["audit"])        # pooled 439/3 meets the bound
+    doc["batches"]["b"]["audit"]["errors"] = 1                              # 439/4: 97.93 %, below it — honest, not hidden
+    assert not explain.shown_audited(doc, doc["batches"]["b"]["audit"])
+    assert not explain.shown_audited(doc, doc["batches"]["c"]["audit"])    # not checked in full: alone, 40 is too few
+    bad = {"batches": {"a": {"audit": {"claims": 60, "errors": 2, "full": True, "fixed": True}}}}
+    assert not explain.shown_audited(bad, bad["batches"]["a"]["audit"])
+
+
+def test_queue_rules():
+    import importlib.util, pathlib
+    spec = importlib.util.spec_from_file_location("q", pathlib.Path(__file__).resolve().parents[1] / "bin/explain_queue.py")
+    q = importlib.util.module_from_spec(spec); spec.loader.exec_module(q)
+    short = {"title": "Įstatymo įsigaliojimas", "blocks": [{"anchor": "d1", "text": "Šis įstatymas įsigalioja 2027 m. sausio 1 d."}]}
+    assert q.needs_none(short) == "trumpas"
+    long_ = {"title": "Įstatymo įsigaliojimas", "blocks": [{"anchor": "d1", "text": "x " * 200}]}
+    assert q.needs_none(long_) and not q.needs_none({**long_, "title": "Darbo sutarties nutraukimas"})
+    assert q.needs_none({"title": "X", "blocks": [{"kind": "editorial", "text": "y " * 300}, {"text": "trumpai"}]}) == "trumpas"
+    d = q.diff([["d1", "Terminas – 5 dienos."], ["d2", "Kita."]], [["d1", "Terminas – 10 dienų."], ["d2", "Kita."]])
+    assert d == ["-[d1] Terminas – 5 dienos.", "+[d1] Terminas – 10 dienų."]
+
+
+def test_basis_forms_link_to_their_part_or_point():
+    h = str(linked("A (1 d. 2, 5–6 p.). B (1–2 p.). C (str.). D (3–4 d.)."))
+    assert '(<a href="#d1-p2">1 d. 2, 5–6 p.</a>)' in h and '(<a href="#p1">1–2 p.</a>)' in h
+    assert "C (str.)." in h and '(<a href="#d3">3–4 d.</a>)' in h

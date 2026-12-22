@@ -1,0 +1,300 @@
+{
+ "method": {
+  "writer": "Claude Sonnet (general-purpose agent), given only the article's text and its defined terms",
+  "auditor": "Claude Opus, independent agent: atomic claims checked against the official text",
+  "rules": "every sentence ends with its basis; qualifiers kept; no advice; no outside knowledge"
+ },
+ "batches": {
+  "q-2026-12-22": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Sonnet",
+   "audit": {
+    "claims": 54,
+    "errors": 1,
+    "wrong": 0,
+    "misleading": 2,
+    "unsupported": 0,
+    "grammar": 2,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 188,
+     "errors": 1,
+     "grammar": 2,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its finding was corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
+  }
+ },
+ "articles": {
+  "2.24": {
+   "summary": "Asmuo turi teisę teismo tvarka reikalauti paneigti paskleistus duomenis, kurie žemina jo garbę ir orumą ir neatitinka tikrovės, taip pat atlyginti dėl to padarytą turtinę ir neturtinę žalą (1 d.). Po asmens mirties tokią teisę turi jo sutuoktinis, tėvai ir vaikai, jeigu tikrovės neatitinkančių duomenų apie mirusįjį paskleidimas kartu žemina ir jų garbę bei orumą; preziumuojama, kad paskleisti duomenys neatitinka tikrovės, kol juos paskleidęs asmuo neįrodo priešingai (1 d.). Jei tokie duomenys paskleisti per visuomenės informavimo priemonę, asmuo gali surašyti paneigimą ir pareikalauti jį nemokamai išspausdinti ar kitaip paskelbti; priemonė tai privalo padaryti per dvi savaites nuo paneigimo gavimo dienos ir gali atsisakyti tik jei paneigimo turinys prieštarauja gerai moralei (2 d.). Jei priemonė atsisako arba per tą terminą nepaskelbia, asmuo gali kreiptis į teismą pagal 1 dalį, o paneigimo tvarką ir terminus tada nustato teismas; žalos reikalavimą teismas nagrinėja nepaisant to, ar duomenis paskleidęs asmuo juos paneigė (3–4 d.). Visuomenės informavimo priemonė žalą privalo atlyginti tik kai žinojo ar turėjo žinoti, kad duomenys neatitinka tikrovės, taip pat kai juos paskelbė jos darbuotojai ar jie paskleisti anonimiškai, o priemonė atsisako nurodyti juos pateikusį asmenį; kitais atvejais žalą atlygina duomenis paskleidęs asmuo (5 d.). Paskleidęs tikrovės neatitinkančius duomenis asmuo atleidžiamas nuo civilinės atsakomybės, jeigu duomenys paskelbti apie viešą asmenį bei jo valstybinę ar visuomeninę veiklą, o paskelbęs įrodo, kad veikė sąžiningai siekdamas supažindinti visuomenę su tuo asmeniu ir jo veikla (6 d.). Jei nevykdomas teismo sprendimas paneigti duomenis, teismas nutartimi gali išieškoti iš atsakovo baudą už kiekvieną nevykdymo dieną ieškovo naudai, o šio straipsnio taisyklės taikomos ir juridinio asmens dalykinei reputacijai ginti, bet netaikomos teismo proceso dalyviams, kurie už teismo posėdžio metu pasakytas kalbas ir teismo dokumentuose paskelbtus duomenis neatsako (7–9 d.).",
+   "fingerprint": "dc066fafedbd",
+   "batch": "q-2026-12-22",
+   "text": [
+    [
+     "d1",
+     "1. Asmuo turi teisę reikalauti teismo tvarka paneigti paskleistus duomenis, žeminančius jo garbę ir orumą ir neatitinkančius tikrovės, taip pat atlyginti tokių duomenų paskleidimu jam padarytą turtinę ir neturtinę žalą. Po asmens mirties tokią teisę turi jo sutuoktinis, tėvai ir vaikai, jeigu tikrovės neatitinkančių duomenų apie mirusįjį paskleidimas kartu žemina ir jų garbę bei orumą. Preziumuojama, jog paskleisti duomenys neatitinka tikrovės, kol juos paskleidęs asmuo neįrodo priešingai."
+    ],
+    [
+     "d2",
+     "2. Jeigu tikrovės neatitinkantys duomenys buvo paskleisti per visuomenės informavimo priemonę (spaudoje, televizijoje, radijuje ir pan.), asmuo, apie kurį šie duomenys buvo paskleisti, turi teisę surašyti paneigimą ir pareikalauti, kad ta visuomenės informavimo priemonė šį paneigimą nemokamai išspausdintų ar kitaip paskelbtų. Visuomenės informavimo priemonė šį paneigimą privalo išspausdinti ar kitaip paskelbti per dvi savaites nuo jo gavimo dienos. Visuomenės informavimo priemonė turi teisę atsisakyti spausdinti ar paskelbti paneigimą tik tuo atveju, jeigu paneigimo turinys prieštarauja gerai moralei."
+    ],
+    [
+     "d3",
+     "3. Reikalavimą atlyginti turtinę ir neturtinę žalą nagrinėja teismas, nepaisydamas to, ar tokius duomenis paskleidęs asmuo juos paneigė, ar ne."
+    ],
+    [
+     "d4",
+     "4. Jeigu visuomenės informavimo priemonė atsisako spausdinti ar kitaip paskelbti paneigimą arba to nepadaro per šio straipsnio 2 dalyje nustatytą terminą, asmuo įgyja teisę kreiptis į teismą šio straipsnio 1 dalyje nustatyta tvarka. Duomenų, neatitinkančių tikrovės ir žeminančių kito asmens reputaciją, paneigimo tvarką ir terminus tokiu atveju nustato teismas."
+    ],
+    [
+     "d5",
+     "5. Visuomenės informavimo priemonė, paskleidusi asmens reputaciją žeminančius ir tikrovės neatitinkančius duomenis, privalo atlyginti asmeniui padarytą turtinę ir neturtinę žalą tik tais atvejais, kai ji žinojo ar turėjo žinoti, jog paskleisti duomenys neatitinka tikrovės, taip pat kai tuos duomenis paskelbė jos darbuotojai ar duomenys paskleisti anonimiškai, o visuomenės informavimo priemonė atsisako nurodyti tuos duomenis pateikusį asmenį. Visais kitais atvejais turtinę ir neturtinę žalą privalo atlyginti duomenis paskleidęs asmuo."
+    ],
+    [
+     "d6",
+     "6. Paskleidęs tikrovės neatitinkančius duomenis asmuo atleidžiamas nuo civilinės atsakomybės, jeigu tie duomenys yra paskelbti apie viešą asmenį bei jo valstybinę ar visuomeninę veiklą, o juos paskelbęs asmuo įrodo, kad jis veikė sąžiningai siekdamas supažindinti visuomenę su tuo asmeniu ir jo veikla."
+    ],
+    [
+     "d7",
+     "7. Jeigu nevykdomas teismo sprendimas, įpareigojantis paneigti tikrovės neatitinkančius duomenis, žeminančius asmens garbę ir orumą, teismas nutartimi gali išieškoti iš atsakovo baudą už kiekvieną teismo sprendimo nevykdymo dieną. Baudos dydį nustato teismas. Ji yra išieškoma ieškovo naudai, nepaisant neturtinės žalos atlyginimo."
+    ],
+    [
+     "d8",
+     "8. Šio straipsnio taisyklės taip pat yra taikomos ginant pažeistą juridinio asmens dalykinę reputaciją."
+    ],
+    [
+     "d9",
+     "9. Šio straipsnio taisyklės netaikomos teismo proceso dalyviams, kurie už teismo posėdžio metu pasakytas kalbas bei teismo dokumentuose paskelbtus duomenis neatsako."
+    ]
+   ]
+  },
+  "2.66": {
+   "summary": "Juridinių asmenų registre, be kita ko, turi būti nurodyti juridinio asmens pavadinimas, teisinė forma, kodas, buveinė (adresas), elektroninio pristatymo dėžutės adresas, organai, valdymo organų nariai, filialai ir atstovybės, veiklos apribojimai, teisinis statusas, pasibaigimas, registro duomenų ir dokumentų keitimo datos, finansiniai metai bei kiti įstatymų numatyti duomenys (1 d.). Registruojant juridinius asmenis, kurių dalyviai atsako pagal juridinio asmens prievoles, papildomai nurodomas dalyvio fizinio asmens vardas, pavardė, asmens kodas, korespondencijos adresas arba juridinio asmens pavadinimas, teisinė forma, kodas, buveinė (2 d.). Pasikeitus 1 ir 2 dalyse nurodytiems duomenims ar pakeitus steigimo dokumentus, juridinis asmuo per trisdešimt dienų nuo pakeitimų padarymo dienos privalo pateikti nustatytos formos prašymą įregistruoti pakeitimus (išskyrus 5 dalyje nurodytus atvejus, kai teismo procesinius dokumentus pateikia teismas); kartu pateikiami 2.64 straipsnio 2 dalies 4 punkte nurodyti dokumentai ir visas pakeisto dokumento tekstas, jei dokumentas keičiamas, o viešojo juridinio asmens pakeistų steigimo dokumentų, paskelbtų Teisės aktų registre, prašymo teikti nereikia (3 d.). Įstatymų nustatytais atvejais kasmet per trisdešimt dienų nuo patvirtinimo, jei įstatymai nenumato kito termino, registrui pateikiamas metinių finansinių ataskaitų rinkinys ir (arba) vadovybės ataskaita ar kitos 4 dalyje nurodytos ataskaitos, o kai auditas privalomas pagal įstatymus – kartu ir auditoriaus išvada (4 d.). Nemokumo proceso, vykdomo teismo tvarka, atvejais 1 dalies 11 ir 12 punktuose nurodyti duomenys registruojami teismo procesinių dokumentų pagrindu (5 d.). 1 dalies 1–8 ir 12 punktuose išvardytų duomenų bei steigimo dokumentų pakeitimai įsigalioja tik nuo įregistravimo registre dienos, išskyrus įstatymų numatytas išimtis (6 d.). Registro tvarkytojui teikiamuose dokumentuose neturi būti asmens duomenų, kurių pateikimo nenumato šis kodeksas ar kiti įstatymai, o registre asmens duomenys tvarkomi asmens tapatybės nustatymo, registro objekto registravimo, registro duomenų teikimo ir registro objektų apskaitos tikslais (7–8 d.).",
+   "fingerprint": "a3ffeaac0d0b",
+   "batch": "q-2026-12-22",
+   "text": [
+    [
+     "d1",
+     "1. Juridinių asmenų registre turi būti nurodyti:"
+    ],
+    [
+     "d1-p1",
+     "1) juridinio asmens pavadinimas;"
+    ],
+    [
+     "d1-p2",
+     "2) juridinio asmens teisinė forma;"
+    ],
+    [
+     "d1-p3",
+     "3) juridinio asmens kodas;"
+    ],
+    [
+     "d1-p4",
+     "4) juridinio asmens buveinė (adresas);"
+    ],
+    [
+     "d1-p5",
+     "5) juridinio asmens elektroninio pristatymo dėžutės adresas;"
+    ],
+    [
+     "d1-p6",
+     "6) juridinio asmens organai;"
+    ],
+    [
+     "d1-p7",
+     "7) juridinio asmens valdymo organų nariai (vardas, pavardė, asmens kodas, korespondencijos adresas);"
+    ],
+    [
+     "d1-p8",
+     "8) juridinio asmens valdymo organų nariai ir juridinio asmens dalyviai, turintys teisę juridinio asmens vardu sudaryti sandorius, jų teisių ribos;"
+    ],
+    [
+     "d1-p9",
+     "9) juridinio asmens filialai ir atstovybės (pavadinimai, kodai, buveinės, filialų ir atstovybių valdymo organų nariai);"
+    ],
+    [
+     "d1-p10",
+     "10) juridinio asmens veiklos apribojimai;"
+    ],
+    [
+     "d1-p11",
+     "11) juridinio asmens teisinis statusas;"
+    ],
+    [
+     "d1-p12",
+     "12) juridinio asmens pasibaigimas;"
+    ],
+    [
+     "d1-p13",
+     "13) juridinio asmens registro duomenų ir dokumentų keitimo datos;"
+    ],
+    [
+     "d1-p14",
+     "14) juridinio asmens finansiniai metai;"
+    ],
+    [
+     "d1-p15",
+     "15) Teisės aktų registro objekto identifikacinis kodas, jeigu viešasis juridinis asmuo veikia pagal įstatymą ar valstybės ar savivaldybės institucijos priimtą teisės aktą dėl viešojo juridinio asmens steigimo arba pagal Teisės aktų registre skelbiamus steigimo dokumentus;"
+    ],
+    [
+     "d1-p16",
+     "16) kiti įstatymų numatyti duomenys."
+    ],
+    [
+     "d2",
+     "2. Registruojant juridinius asmenis, kurių dalyviai atsako pagal juridinio asmens prievoles, papildomai turi būti nurodomi juridinio asmens dalyvio fizinio asmens vardas, pavardė, asmens kodas, korespondencijos adresas arba juridinio asmens pavadinimas, teisinė forma, kodas, buveinė."
+    ],
+    [
+     "d3",
+     "3. Kai pasikeičia šio straipsnio 1 ir 2 dalyse nurodyti duomenys, taip pat kai pakeičiami steigimo dokumentai, juridinis asmuo privalo (išskyrus šio straipsnio 5 dalyje nurodytus atvejus, kai teismo procesinius dokumentus pateikia teismas) pateikti nustatytos formos prašymą įregistruoti pakeitimus juridinių asmenų registre per trisdešimt dienų nuo pakeitimų padarymo dienos. Kartu su prašymu įregistruoti pakeitimą turi būti pateikti dokumentai, nurodyti šio kodekso 2.64 straipsnio 2 dalies 4 punkte, ir visas pakeisto dokumento tekstas, jei dokumentas keičiamas. Jei viešojo juridinio asmens pakeisti steigimo dokumentai ar jų pakeitimai paskelbti Teisės aktų registre, prašymo įregistruoti pakeitimus juridinių asmenų registre pateikti nereikia. Kai iki pakeitimo steigimo dokumentai Teisės aktų registre neturėjo būti paskelbti ar šio kodekso 2.46 straipsnio 4 dalyje nurodytas teisės aktas pripažįstamas netekusiu galios ir priimamas naujas teisės aktas, juridinių asmenų registrui turi būti pateiktas teisės akto, kuriuo keičiami ar tvirtinami viešojo juridinio asmens steigimo dokumentai, identifikacinis kodas Teisės aktų registre."
+    ],
+    [
+     "d4",
+     "4. Įstatymų nustatytais atvejais juridinių asmenų registrui pateikiamas juridinio asmens metinių finansinių ataskaitų rinkinys (metinių konsoliduotųjų finansinių ataskaitų rinkinys) ir (arba) vadovybės ataskaita (konsoliduotoji vadovybės ataskaita) ir, kai taikytina, deklaracija, nurodyta Lietuvos Respublikos įmonių ir įmonių grupių atskaitomybės įstatyme, ar veiklos ataskaita arba metinė ataskaita kiekvienais metais per trisdešimt dienų nuo jų patvirtinimo momento, jei įstatymai nenumato kito termino. Tais atvejais, kai finansinių ataskaitų auditas privalomas pagal įstatymus, kartu su audituotu metinių finansinių ataskaitų rinkiniu (metinių konsoliduotųjų finansinių ataskaitų rinkiniu) turi būti pateikta ir auditoriaus išvada. Kai į vadovybės ataskaitą (konsoliduotąją vadovybės ataskaitą) pagal įstatymus privaloma įtraukti informaciją tvarumo klausimais (konsoliduotąją informaciją tvarumo klausimais) arba pateikti tvarumo ataskaitą (konsoliduotąją tvarumo ataskaitą), kartu su vadovybės ataskaita (konsoliduotąja vadovybės ataskaita) arba tvarumo ataskaita (konsoliduotąja tvarumo ataskaita) turi būti pateikta tvarumo atskaitomybės užtikrinimo išvada ir, kai taikytina, pareiškimas, nurodytas Įmonių ir įmonių grupių atskaitomybės įstatyme. Juridinio asmens mokėjimų valdžios institucijoms ataskaita (konsoliduotoji mokėjimų valdžios institucijoms ataskaita), pelno mokesčio informacijos ataskaita ir, kai taikytina, pareiškimas, nurodytas Įmonių ir įmonių grupių atskaitomybės įstatyme, juridinių asmenų registrui teikiami įstatymų nustatytais atvejais ir tvarka."
+    ],
+    [
+     "d5",
+     "5. Lietuvos Respublikos juridinių asmenų nemokumo įstatyme nustatytais atvejais, kai nemokumo procesas vykdomas teismo tvarka, šio straipsnio 1 dalies 11 ir 12 punktuose nurodyti duomenys ir kiti su juridinio asmens teisinio statuso registravimu (išregistravimu) susiję duomenys juridinių asmenų registre registruojami teismo procesinių dokumentų (nutarčių, sprendimų) pagrindu."
+    ],
+    [
+     "d6",
+     "6. Šio straipsnio 1 dalies 1–8 ir 12 punktuose išvardytų duomenų, taip pat steigimo dokumentų pakeitimai įsigalioja tik nuo jų įregistravimo juridinių asmenų registre dienos, išskyrus įstatymų numatytas išimtis."
+    ],
+    [
+     "d7",
+     "7. Juridinių asmenų registro tvarkytojui teikiamuose dokumentuose neturi būti nurodyta asmens duomenų, kurių pateikimo juridinių asmenų registrui nenumato šis kodeksas ar kiti įstatymai."
+    ],
+    [
+     "d8",
+     "8. Asmens duomenys juridinių asmenų registre tvarkomi asmens tapatybės nustatymo, registro objekto registravimo, registro duomenų teikimo ir registro objektų apskaitos tikslais."
+    ]
+   ]
+  },
+  "6.499": {
+   "summary": "Pasibaigus nuomos sutarčiai, nuomininkas privalo grąžinti nuomotojui daiktą tokios būklės, kokios gavo, atsižvelgiant į normalų nusidėvėjimą, arba sutartyje sulygtos būklės (1 d.). Jei nuomininkas daiktą grąžina pavėluotai, nuomotojas turi teisę reikalauti, kad jis sumokėtų nuomos mokestį už visą pavėlavimo laiką ir atlygintų nuostolius (2 d.). Jei nuomininkas daikto negrąžina, jis turi atlyginti nuomotojui daikto vertę, sumokėti nuomos mokestį ir atlyginti kitus nuomotojo patirtus nuostolius (3 d.).",
+   "fingerprint": "136f03ab82dc",
+   "batch": "q-2026-12-22",
+   "text": [
+    [
+     "d1",
+     "1. Nuomos sutarčiai pasibaigus, nuomininkas privalo grąžinti nuomotojui daiktą tokios būklės, kokios gavo, atsižvelgiant į normalų nusidėvėjimą, arba sutartyje sulygtos būklės."
+    ],
+    [
+     "d2",
+     "2. Jeigu nuomininkas daiktą grąžina pavėluotai, tai nuomotojas turi teisę reikalauti, kad nuomininkas sumokėtų nuomos mokestį už visą laiką, kurį buvo pavėluota grąžinti daiktą bei atlyginti nuostolius."
+    ],
+    [
+     "d3",
+     "3. Kai nuomininkas daikto negrąžina, jis turi atlyginti nuomotojui to daikto vertę, taip pat sumokėti nuomos mokestį bei atlyginti kitus nuomotojo patirtus nuostolius."
+    ]
+   ]
+  },
+  "6.580": {
+   "summary": "Gyvenamosios patalpos nuomos sutartyje turi būti nurodyta išnuomojamų patalpų adresas, kambarių ir kitokių patalpų skaičius, plotas, patalpose esanti inžinerinė (techninė) įranga, priklausiniai, naudojimosi bendro naudojimo patalpomis sąlygos, nuomos mokesčio dydis ir jo mokėjimo terminai bei atsiskaitymų už komunalinius patarnavimus tvarka (1 d.). Joje gali būti numatomos ir kitos sąlygos (2 d.). Nuomotojas privalo gyvenamosios patalpos nuomos sutarties sudarymo metu perduoti nuomininkui gyvenamojo namo savininkų bendrijos įstatų kopiją arba kopiją kitokio dokumento, kuriame nustatytos bendro naudojimo patalpų priežiūros, naudojimo, išlaikymo ir kitos taisyklės, o ta kopija yra neatskiriama sutarties dalis (3 d.). Nuomininkas neturi teisės reikalauti nutraukti gyvenamosios patalpos nuomos sutartį vien dėl to, kad nuomotojas jam tos kopijos neperdavė (3 d.). Negalioja tos gyvenamosios patalpos nuomos sutarties sąlygos, kurios nustato nuomininko civilinę atsakomybę be kaltės arba suteikia nuomotojui teisę vienašališkai keisti sutarties sąlygas (4 d. 1–2 p.). Negalioja ir sąlygos, kurios daro nuomininko teises priklausomas nuo jo šeimos narių skaičiaus, išskyrus atvejus, kai teisių pasikeitimas pateisinamas gyvenamosios patalpos dydžiu, arba riboja nuomininko teisę pirkti daiktus ar gauti paslaugas iš asmenų, kuriuos jis nori pasirinkti savo nuožiūra (4 d. 3–4 p.). Taip pat negalioja sąlygos, kurios suteikia nuomotojui teisę reikalauti iš karto sumokėti nuomos mokestį už visą nuomos terminą, jeigu nuomininkas nesumoka už vieną periodą, arba vienašališkai įvertinti patalpos būklę ir konstatuoti, kad ji tinkama gyventi, arba nustato didesnę nuomininko civilinę atsakomybę, nei faktiškai yra nuomotojui padarytos žalos dydis (4 d. 5–7 p.).",
+   "fingerprint": "0d0d27421157",
+   "batch": "q-2026-12-22",
+   "text": [
+    [
+     "d1",
+     "1. Sutartyje turi būti nurodytas išnuomojamų patalpų adresas, kambarių ir kitokių patalpų skaičius, plotas, patalpose esanti inžinerinė (techninė) įranga, priklausiniai ir naudojimosi bendro naudojimo patalpomis sąlygos, nuomos mokesčio dydis ir šio mokesčio mokėjimo terminai, atsiskaitymų už komunalinius patarnavimus tvarka."
+    ],
+    [
+     "d2",
+     "2. Gyvenamosios patalpos nuomos sutartyje gali būti numatomos ir kitos sąlygos."
+    ],
+    [
+     "d3",
+     "3. Nuomotojas privalo gyvenamosios patalpos nuomos sutarties sudarymo metu perduoti nuomininkui gyvenamojo namo savininkų bendrijos įstatų kopiją arba kopiją kitokio dokumento, kuriame yra nustatytos bendro naudojimo patalpų priežiūros, naudojimo, išlaikymo ir kitos taisyklės. Šio dokumento kopija yra neatskiriama gyvenamosios patalpos nuomos sutarties dalis. Tačiau nuomininkas neturi teisės reikalauti nutraukti gyvenamosios patalpos nuomos sutartį vien tuo pagrindu, kad nuomotojas jam neperdavė šio dokumento kopijos."
+    ],
+    [
+     "d4",
+     "4. Negalioja gyvenamosios patalpos nuomos sutarties sąlygos, kurios:"
+    ],
+    [
+     "d4-p1",
+     "1) nustato nuomininko civilinę atsakomybę be kaltės;"
+    ],
+    [
+     "d4-p2",
+     "2) suteikia teisę nuomotojui vienašališkai keisti nuomos sutarties sąlygas;"
+    ],
+    [
+     "d4-p3",
+     "3) daro nuomininko teises priklausomas nuo jo šeimos narių skaičiaus, išskyrus atvejus, kai nuomininko teisių pasikeitimas šiuo atveju yra pateisinamas gyvenamosios patalpos dydžiu;"
+    ],
+    [
+     "d4-p4",
+     "4) riboja nuomininko teisę pirkti daiktus ar gauti paslaugas iš asmenų, kuriuos nuomininkas nori pasirinkti savo nuožiūra;"
+    ],
+    [
+     "d4-p5",
+     "5) suteikia nuomotojui teisę reikalauti iš nuomininko sumokėti iš karto nuomos mokestį už visą nuomos terminą, jeigu nuomininkas nesumoka nuomos mokesčio už vieną periodą;"
+    ],
+    [
+     "d4-p6",
+     "6) suteikia nuomotojui teisę vienašališkai įvertinti gyvenamosios patalpos būklę ir konstatuoti, kad ji tinkama gyventi;"
+    ],
+    [
+     "d4-p7",
+     "7) nustato didesnę nuomininko civilinę atsakomybę, nei faktiškai yra nuomotojui padarytos žalos dydis."
+    ]
+   ]
+  },
+  "6.664": {
+   "summary": "Jeigu įstatymas ar rangos sutartis nustato darbų rezultato kokybės garantinį terminą, darbų rezultatas turi atitikti nustatytus kokybės reikalavimus visą garantinį terminą (1 d.). Kokybės garantija taikoma visoms darbų rezultato sudėtinėms dalims, jeigu rangos sutartis nenustato ko kita (2 d.). Jeigu darbų defektai nustatomi per garantinį terminą, rangovas privalo neatlygintinai juos pašalinti arba atlyginti užsakovui jų šalinimo išlaidas (3 d.).",
+   "fingerprint": "d9b3fd4c45ea",
+   "batch": "q-2026-12-22",
+   "text": [
+    [
+     "d1",
+     "1. Jeigu įstatymas ar rangos sutartis nustato darbų rezultato kokybės garantinį terminą, darbų rezultatas turi atitikti nustatytus kokybės reikalavimus visą garantinį terminą."
+    ],
+    [
+     "d2",
+     "2. Kokybės garantija taikoma visoms darbų rezultato sudėtinėms dalims, jeigu rangos sutartis nenustato ko kita."
+    ],
+    [
+     "d3",
+     "3. Jeigu darbų defektai nustatomi per garantinį terminą, rangovas privalo neatlygintinai juos pašalinti arba atlyginti užsakovui jų šalinimo išlaidas."
+    ]
+   ]
+  },
+  "6.666": {
+   "summary": "Jeigu įstatymas ar rangos sutartis nenustato ko kita, užsakovas turi teisę pareikšti reikalavimus dėl darbų rezultato trūkumų su sąlyga, kad jie buvo nustatyti per šiame straipsnyje nustatytus terminus (1 d.). Kai garantinis terminas nenustatytas, trūkumai turi būti nustatyti per protingą terminą, bet ne ilgesnį kaip dveji metai nuo darbų rezultato perdavimo, jeigu įstatymas ar rangos sutartis nenustato kitokio termino (2 d.). Užsakovas turi teisę pareikšti reikalavimus dėl trūkumų, kurie buvo nustatyti per garantinį terminą (3 d.). Jeigu sutartis nustato trumpesnį nei dvejų metų garantinį terminą, o užsakovas trūkumus nustatė pasibaigus garantiniam terminui, bet nepraėjus dvejiems metams nuo darbų rezultato perdavimo momento, rangovas už juos atsako, jei užsakovas įrodo, kad trūkumai atsirado iki perdavimo momento arba dėl iki to momento atsiradusių priežasčių (4 d.). Jeigu rangos sutartis nenustato ko kita, garantinis terminas skaičiuojamas nuo momento, kai darbų rezultatą priėmė arba turėjo priimti užsakovas (5 d.). Garantiniam terminui skaičiuoti taikomos 6.335 straipsnio 2–6 dalyse nustatytos taisyklės, jeigu ko kita nenustato įstatymai, rangos sutartis ar kitokia išvada nedarytina atsižvelgiant į konkrečios rangos sutarties esmę (6 d.). Kas nustatyta 6.335 straipsnyje, iš šio straipsnio neaišku (—).",
+   "fingerprint": "13b072ab873b",
+   "batch": "q-2026-12-22",
+   "text": [
+    [
+     "d1",
+     "1. Jeigu įstatymas ar rangos sutartis nenustato ko kita, užsakovas turi teisę pareikšti reikalavimus dėl darbų rezultato trūkumų su sąlyga, jei jie buvo nustatyti per šiame straipsnyje nustatytus terminus."
+    ],
+    [
+     "d2",
+     "2. Kai nėra nustatytas garantinis terminas, darbų rezultato trūkumai turi būti nustatyti per protingą terminą, bet ne ilgesnį kaip dveji metai nuo darbų rezultato perdavimo, jeigu įstatymas ar rangos sutartis nenustato kitokio termino."
+    ],
+    [
+     "d3",
+     "3. Užsakovas turi teisę pareikšti reikalavimus dėl darbų rezultato trūkumų, kurie buvo nustatyti per garantinį terminą."
+    ],
+    [
+     "d4",
+     "4. Jeigu sutartis nustato trumpesnį nei dvejų metų garantinį terminą, o trūkumus užsakovas nustatė jau pasibaigus garantiniam terminui, bet nepraėjus dvejiems metams nuo darbų rezultato perdavimo momento, rangovas atsako už šiuos trūkumus, jei užsakovas įrodo, kad trūkumai atsirado iki darbų rezultato perdavimo užsakovui momento arba dėl priežasčių, atsiradusių iki šio momento."
+    ],
+    [
+     "d5",
+     "5. Jeigu rangos sutartis nenustato ko kita, garantinis terminas pradedamas skaičiuoti nuo to momento, kai darbų rezultatą priėmė arba turėjo priimti užsakovas."
+    ],
+    [
+     "d6",
+     "6. Garantiniam terminui skaičiuoti taikomos šio kodekso 6.335 straipsnio 2–6 dalyse nustatytos taisyklės, jeigu ko kita nenustato įstatymai, rangos sutartis ar kitokia išvada nedarytina atsižvelgiant į konkrečios rangos sutarties esmę."
+    ]
+   ]
+  }
+ }
+}

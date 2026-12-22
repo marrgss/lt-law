@@ -56,6 +56,17 @@ def resolve(token: str, labels) -> str | None:
     return hits.pop() if len(hits) == 1 else None
 
 
+
+def sup(words: str, href: str) -> str:
+    """The link's words escaped; a superscript the open data printed flat ("5651 straipsnio" for 565¹) shown raised,
+    when the link resolved it ("…/565-1/"): the same characters, the official text's form (D-002 unchanged)."""
+    m = re.search(r"/(\d+)-(\d+)/(?:#|$)", href)
+    w = str(escape(words))
+    if not m:
+        return w
+    a, b = m.groups()
+    return re.sub(rf"(?<![\d.]){a}{b}(?=\s+straipsn)", f"{a}<sup>{b}</sup>", w, count=1)
+
 class Others:
     """References to other acts in scope: "Lietuvos Respublikos darbo kodekso 52 straipsnio" → DK 52, and without
     "Lietuvos Respublikos" when the name starts with a capital ("Energetikos įstatymo 23 straipsnio", the usual form in
@@ -180,7 +191,7 @@ class Linker:
         for s, e, href in sorted(spans):
             if s < pos:
                 continue  # overlapping matches: the first wins
-            out += [str(escape(text[pos:s])), f'<a class="xref" href="{escape(href)}">{escape(text[s:e])}</a>']
+            out += [str(escape(text[pos:s])), f'<a class="xref" href="{escape(href)}">{sup(text[s:e], href)}</a>']
             pos = e
             self.made += 1
             if record and self.sink is not None and not href.startswith("#"):  # a part of the same article: not a reference

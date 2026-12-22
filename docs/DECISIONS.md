@@ -1477,3 +1477,24 @@ or revert the merge.
     compute every night (D-075's observations), so the block does not depend on others staying online.
   - Projects without a licence are linked, not copied. Nothing is installed or run from them.
 - **Cost:** none.
+
+## D-083 (2026-12-22): Explanations are durable work, redone only when the law changes
+- **Why:** D-080's pilot was treated as one batch, and covering 150,000 articles that way looked like a job for a
+  hosted model. But an explanation, once written and audited, stays right for as long as the article's text is
+  unchanged, and texts change slowly (about 300–2,400 article texts a month, October–December 2026). Readers are
+  spread thinly (the most-read article: 42 reads a week), so what helps is steady coverage, not one large batch.
+- **So:**
+  - Each explanation is stored with the fingerprint and the text (by part) of the article it explains, and every
+    build reuses it. A changed or repealed article loses its block until it is rewritten and audited (D-080).
+  - A standing queue (`bin/explain_queue.py`, from the site's own published data) lists first the explanations made
+    stale by a change, with the old and new text and the diff, and then the next articles in force without one:
+    by reads from AI assistants fetching for a person, then amendments, codes first. Short, entry-into-force,
+    purpose and definition-list articles need none.
+  - An update keeps the old audited sentences the change does not touch and rewrites only what it does; the
+    auditor still checks every claim of the new block.
+  - Small batches are checked in full and corrected; the "checked" mark uses the act's pooled record of fully
+    checked batches against D-080's bound, so a bad batch lowers the mark for the whole act (shown honestly).
+  - The work runs in sessions on the existing subscription, changes first, backlog as capacity allows.
+    `bin/explain_apply.py` refuses a draft whose article changed after its packet was made.
+- **Cost:** none. A hosted model would only speed up the backlog; that stays a separate decision with its own cost
+  approval (amends D-080's cost line).

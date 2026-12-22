@@ -416,7 +416,7 @@ def main() -> None:
                     broken.append(f"{p.parent.relative_to(a.out)} → {href}")
                     return m.group(2)
                 return m.group(0)
-            h2 = re.sub(r'<a class="xref" href="([^"]+)">([^<]*)</a>', target_ok, h)
+            h2 = re.sub(r'<a class="xref" href="([^"]+)">((?:[^<]|</?sup>)*)</a>', target_ok, h)  # words may carry a raised ¹ (xref.sup)
             if h2 != h:
                 p.write_text(h2)
                 h = h2

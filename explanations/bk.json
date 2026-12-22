@@ -1,0 +1,77 @@
+{
+ "method": {
+  "writer": "Claude Sonnet (general-purpose agent), given only the article's text and its defined terms",
+  "auditor": "Claude Opus, independent agent: atomic claims checked against the official text",
+  "rules": "every sentence ends with its basis; qualifiers kept; no advice; no outside knowledge"
+ },
+ "batches": {
+  "q-2026-12-22": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Sonnet",
+   "audit": {
+    "claims": 8,
+    "errors": 0,
+    "wrong": 0,
+    "misleading": 0,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 188,
+     "errors": 1,
+     "grammar": 2,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its finding was corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
+  }
+ },
+ "articles": {
+  "213": {
+   "summary": "Baudžiama už netikrų ar suklastotų pinigų arba vertybinių popierių, esančių Lietuvos ar kitos valstybės apyvartoje arba oficialiai patvirtintų, bet į apyvartą dar neišleistų, gaminimą, klastojimą, įgijimą, importavimą, eksportavimą, gabenimą, laikymą ar realizavimą (1 d.). Taip pat baudžiama už įrangos, programinės įrangos, elektroninių duomenų ar kitokių priemonių (įskaitant apsaugos priemones ar specialiąsias medžiagas), tiesiogiai skirtų ar pritaikytų netikriems pinigams ar vertybiniams popieriams gaminti ar tikriems klastoti, gaminimą, įgijimą, laikymą ar realizavimą (1 d.). Už tai skiriama bauda, laisvės apribojimas, areštas arba laisvės atėmimas iki ketverių metų (1 d.). Jei tokie netikri ar suklastoti pinigai ar vertybiniai popieriai pagaminti, suklastoti, įgyti, importuoti, eksportuoti, gabenti, laikyti ar realizuoti dideliu kiekiu arba yra didelės vertės, skiriamas laisvės atėmimas nuo trejų iki dešimties metų (2 d.). Kas gavęs kaip tikrus realizavo nedidelį kiekį žinomai netikrų ar suklastotų Lietuvos ar kitos valstybės apyvartoje esančių pinigų ar vertybinių popierių, baudžiamas viešaisiais darbais, bauda, laisvės apribojimu, areštu arba laisvės atėmimu iki dvejų metų (3 d.). Ta pati bausmė kaip pagal 1 dalį (bauda, laisvės apribojimas, areštas arba laisvės atėmimas iki ketverių metų) gresia tam, kas turėdamas teisę gaminti tikrus pinigus, bet pažeisdamas nustatytą gamybos tvarką ar sąlygas, gamino apyvartoje esančius ar oficialiai patvirtintus, bet dar neišleistus pinigus, taip pat tam, kas žinodamas apie tokį pažeidimą juos laikė, importavo, eksportavo, gabeno, įgijo ar realizavo (4 d.). Už šiame straipsnyje numatytas veikas atsako ir juridinis asmuo (5 d.).",
+   "fingerprint": "fec08335f3fa",
+   "batch": "q-2026-12-22",
+   "text": [
+    [
+     "d1",
+     "1. Tas, kas gamino netikrus ar klastojo tikrus Lietuvos ar kitos valstybės apyvartoje esančius ar oficialiai patvirtintus, bet į apyvartą dar neišleistus pinigus arba vertybinius popierius arba įgijo, importavo, eksportavo, gabeno, laikė ar realizavo netikrus arba suklastotus Lietuvos ar kitos valstybės apyvartoje esančius ar oficialiai patvirtintus, bet į apyvartą dar neišleistus pinigus arba vertybinius popierius, arba gamino, įgijo, laikė ar realizavo įrangą, programinę įrangą, elektroninius duomenis ar kitokias priemones, įskaitant bet kokias apsaugos priemones ar specialiąsias medžiagas, tiesiogiai skirtas ar pritaikytas netikriems pinigams ar vertybiniams popieriams gaminti ar tikriems pinigams ar vertybiniams popieriams klastoti,"
+    ],
+    [
+     "",
+     "baudžiamas bauda arba laisvės apribojimu, arba areštu, arba laisvės atėmimu iki ketverių metų."
+    ],
+    [
+     "d2",
+     "2. Tas, kas pagamino, suklastojo, įgijo, importavo, eksportavo, gabeno, laikė arba realizavo didelį kiekį arba didelės vertės netikrų ar suklastotų Lietuvos ar kitos valstybės apyvartoje esančių ar oficialiai patvirtintų, bet į apyvartą dar neišleistų pinigų arba vertybinių popierių,"
+    ],
+    [
+     "",
+     "baudžiamas laisvės atėmimu nuo trejų iki dešimties metų."
+    ],
+    [
+     "d3",
+     "3. Tas, kas gavęs kaip tikrus realizavo nedidelį kiekį žinomai netikrų ar suklastotų Lietuvos ar kitos valstybės apyvartoje esančių pinigų ar vertybinių popierių,"
+    ],
+    [
+     "",
+     "baudžiamas viešaisiais darbais arba bauda, arba laisvės apribojimu, arba areštu, arba laisvės atėmimu iki dvejų metų."
+    ],
+    [
+     "d4",
+     "4. Tas, kas turėdamas teisę gaminti tikrus pinigus, tačiau pažeisdamas nustatytą pinigų gamybos tvarką ar sąlygas gamino Lietuvos ar kitos valstybės apyvartoje esančius ar oficialiai patvirtintus, bet į apyvartą dar neišleistus pinigus, taip pat tas, kas laikė, importavo, eksportavo, gabeno, įgijo ar realizavo tokius pinigus, žinodamas, kad jie pagaminti pažeidžiant nustatytą pinigų gamybos tvarką ar sąlygas,"
+    ],
+    [
+     "",
+     "baudžiamas bauda arba laisvės apribojimu, arba areštu, arba laisvės atėmimu iki ketverių metų."
+    ],
+    [
+     "d5",
+     "5. Už šiame straipsnyje numatytas veikas atsako ir juridinis asmuo."
+    ]
+   ]
+  }
+ }
+}

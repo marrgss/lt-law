@@ -17,7 +17,31 @@
     "grammar": 19,
     "audited_on": "2026-12-21",
     "note": "the 3 errors and 19 grammar slips found were corrected before publication",
-    "fixed": true
+    "fixed": true,
+    "full": true
+   }
+  },
+  "q-2026-12-22": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Sonnet",
+   "audit": {
+    "claims": 18,
+    "errors": 0,
+    "wrong": 0,
+    "misleading": 0,
+    "unsupported": 0,
+    "grammar": 0,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 188,
+     "errors": 1,
+     "grammar": 2,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its finding was corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
    }
   }
  },
@@ -25,182 +49,1385 @@
   "34": {
    "summary": "Kiekvienoje darbo sutartyje turi būti susitarta dėl darbo funkcijos, darbo apmokėjimo ir darbovietės (1 d.). Darbo funkcija gali būti bet kokių veiksmų, paslaugų ar veiklos atlikimas arba tam tikros profesijos, specialybės, kvalifikacijos darbas, ir ji apibrėžiama darbo sutartyje, pareiginiuose nuostatuose ar darbo (veiklos) apraše (2 d.). Darbuotojo prašymu darbdavys turi raštu pateikti informaciją apie susitartos darbo funkcijos turinį ir apimtį (darbo normą) ar darbo funkcijai keliamus reikalavimus per penkias darbo dienas nuo tos dienos, kai prašymas buvo pateiktas darbdaviui (2 d.). Darbo užmokestį šalys nustato per mėnesį (mėnesio algą) arba už darbo valandą (valandinį atlygį), ir jis negali būti mažesnis už Vyriausybės patvirtintą minimaliąją mėnesinę algą ar minimalųjį valandinį atlygį; dėl priedų, priemokų, premijų ar kito papildomo apmokėjimo šalys gali sulygti papildomai (3 d.). Dėl darbovietės, kurioje darbuotojas atliks savo darbo funkciją, susitaria darbdavys ir darbuotojas, o darbo funkcijos atlikimo vieta gali nesutapti su darbovietės vieta (4 d.). Jeigu darbuotojas neturi pagrindinės darbo funkcijos atlikimo vietos arba ji nėra nuolatinė, jo darboviete laikoma ta darbovietė, iš kurios jis gauna nurodymus (4 d.).",
    "fingerprint": "821d050da348",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Kiekvienoje darbo sutartyje turi būti susitarta dėl darbo funkcijos, darbo apmokėjimo ir darbovietės."
+    ],
+    [
+     "d2",
+     "2. Darbo funkcija gali būti laikomas bet kokių veiksmų, paslaugų ar veiklos atlikimas, taip pat tam tikros profesijos, specialybės, kvalifikacijos darbas. Darbo funkcija apibrėžiama darbo sutartyje, pareiginiuose nuostatuose ar darbo (veiklos) apraše. Darbuotojo prašymu informaciją apie susitartos darbo funkcijos turinį ir jos apimtį (darbo normą) ar darbo funkcijai keliamus reikalavimus darbdavys turi pateikti raštu per penkias darbo dienas nuo darbuotojo prašymo pateikimo darbdaviui dienos."
+    ],
+    [
+     "d3",
+     "3. Darbo sutartyje šalys nustato darbo užmokestį per mėnesį (mėnesio algą) ar darbo valandą (valandinį atlygį), kuris negali būti mažesnis už Lietuvos Respublikos Vyriausybės patvirtintą minimaliąją mėnesinę algą ar minimalųjį valandinį atlygį. Darbo sutarties šalys gali sulygti ir dėl priedų, priemokų, premijų ar kitokio papildomo apmokėjimo pagal įvairias darbo apmokėjimo sistemas."
+    ],
+    [
+     "d4",
+     "4. Darbdavys ir darbuotojas taip pat susitaria dėl darbovietės, kurioje savo darbo funkciją atliks darbuotojas. Darbo funkcijos atlikimo vieta gali nesutapti su darbovietės vieta. Jeigu darbuotojas neturi pagrindinės darbo funkcijos atlikimo vietos ar ji nėra nuolatinė, darbuotojo darboviete laikoma ta darbovietė, iš kurios darbuotojas gauna nurodymus."
+    ]
+   ]
   },
   "36": {
    "summary": "Sudarydamos darbo sutartį, šalys gali sulygti dėl išbandymo, kad patikrintų, ar darbuotojas tinka sulygtam darbui ir ar sulygtas darbas tinka darbuotojui (1 d.). Išbandymo terminas negali būti ilgesnis kaip trys mėnesiai, neįskaitant laiko, kurį darbuotojas nebuvo darbe dėl laikinojo nedarbingumo, atostogų ar kitų svarbių priežasčių; jeigu terminuota sutartis sudaroma trumpesniam negu šešių mėnesių laikotarpiui, išbandymo terminas turi būti proporcingas sutarties terminui, t. y. atitinkamai trumpesnis negu trys mėnesiai (2 d.). Darbuotojui, kurio sutartyje nustatytas mėnesinis darbo užmokestis yra ne mažesnis negu du Valstybės duomenų agentūros paskutinio paskelbto šalies ūkio vidutinio mėnesinio bruto darbo užmokesčio dydžiai, gali būti taikomas kitoks terminas, ne ilgesnis kaip šeši mėnesiai (taip pat neįskaitant nebuvimo darbe dėl laikinojo nedarbingumo, atostogų ar kitų svarbių priežasčių), o jei terminuota sutartis su juo sudaroma trumpesniam negu dvylikos mėnesių laikotarpiui, terminas turi būti proporcingas sutarties terminui, t. y. atitinkamai trumpesnis negu šeši mėnesiai (2 d.). Pratęsti išbandymo laikotarpį šalių susitarimu draudžiama (2 d.). Darbdavys, pripažinęs išbandymo rezultatus nepatenkinamais, iki išbandymo termino pabaigos gali nutraukti sutartį, raštu įspėjęs darbuotoją prieš tris darbo dienas iki sutarties pasibaigimo, ir išeitinės išmokos nemoka (3 d.). Darbuotojas iki išbandymo termino pabaigos gali pateikti prašymą nutraukti sutartį ir raštu įspėja darbdavį prieš tris darbo dienas, o šį įspėjimą galima atšaukti ne vėliau kaip kitą darbo dieną po jo pateikimo; neatšauktas įspėjimas pabaigia sutartį, o darbdavys ne vėliau kaip paskutinę darbo dieną privalo įforminti sutarties pasibaigimą (4 d.).",
    "fingerprint": "79cb04af0df4",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Siekiant patikrinti, ar darbuotojas tinka sulygtam darbui, taip pat ar sulygtas darbas tinka darbuotojui, sudarydamos darbo sutartį darbo sutarties šalys gali sulygti dėl išbandymo."
+    ],
+    [
+     "d2",
+     "2. Išbandymo terminas negali būti ilgesnis negu trys mėnesiai, neįskaitant laiko, kurį darbuotojas nebuvo darbe dėl laikinojo nedarbingumo, atostogų ar kitų svarbių priežasčių. Jeigu terminuota darbo sutartis sudaroma trumpesniam negu šešių mėnesių laikotarpiui, išbandymo terminas turi būti proporcingas šios sutarties terminui (atitinkamai trumpesnis negu trys mėnesiai). Darbuotojui, kurio darbo sutartyje nustatytas mėnesinis darbo užmokestis yra ne mažesnis negu du Valstybės duomenų agentūros paskutinio paskelbto šalies ūkio vidutinio mėnesinio bruto darbo užmokesčio dydžiai, gali būti taikomas kitoks išbandymo terminas, kuris negali viršyti šešių mėnesių, neįskaitant laiko, kurį darbuotojas nebuvo darbe dėl laikinojo nedarbingumo, atostogų ar kitų svarbių priežasčių. Jeigu terminuota darbo sutartis su šiuo darbuotoju sudaroma trumpesniam negu dvylikos mėnesių laikotarpiui, išbandymo terminas turi būti proporcingas šios sutarties terminui (atitinkamai trumpesnis negu šeši mėnesiai). Pratęsti išbandymo laikotarpį darbo sutarties šalių susitarimu draudžiama."
+    ],
+    [
+     "d3",
+     "3. Pripažinęs, kad išbandymo rezultatai nepatenkinami, darbdavys iki išbandymo termino pabaigos gali priimti sprendimą nutraukti darbo sutartį, apie tai raštu įspėjęs darbuotoją prieš tris darbo dienas iki darbo sutarties pasibaigimo, ir nemokėti išeitinės išmokos."
+    ],
+    [
+     "d4",
+     "4. Darbuotojas iki išbandymo termino pabaigos gali pateikti prašymą nutraukti darbo sutartį. Darbuotojas apie tai raštu įspėja darbdavį prieš tris darbo dienas iki darbo sutarties nutraukimo. Šis įspėjimas gali būti atšauktas ne vėliau kaip kitą darbo dieną po jo pateikimo. Darbuotojo pateiktas ir neatšauktas įspėjimas pabaigia darbo sutartį ir darbdavys ne vėliau kaip paskutinę darbo dieną privalo įforminti darbo sutarties pasibaigimą."
+    ]
+   ]
   },
   "38": {
    "summary": "Šalys gali sulygti, kad darbuotojas tam tikrą laiką nevykdys tam tikros darbo veiklos pagal darbo sutartį su kitu darbdaviu ir nevykdys su darbo funkcijomis susijusios savarankiškos komercinės ar gamybinės veiklos, jeigu ši veikla tiesiogiai konkuruotų su darbdavio vykdoma veikla (1 d.). Toks susitarimas gali būti sudarytas darbo sutarties galiojimo laikotarpiu ar (ir) pasibaigus sutarčiai, o pasibaigus sutarčiai jis galioja ne ilgiau kaip dvejus metus po sutarties pasibaigimo (1 d.). Susitarimai dėl nekonkuravimo galimi tik su darbuotojais, turinčiais specialių žinių ar gebėjimų, kurie gali būti pritaikyti konkuruojančioje su darbdaviu įmonėje, įstaigoje, organizacijoje ar pradėjus vykdyti savarankišką veiklą ir taip padaryti darbdaviui žalos (2 d.). Susitarime turi būti apibrėžta draudžiama darbuotojui darbo ar profesinė veikla, nekonkuravimo kompensacijos dydis, nekonkuravimo teritorija ir susitarimo galiojimo terminas, o nekonkuravimo su darbdaviu laikotarpiu darbuotojui turi būti mokama kompensacija, ne mažesnė kaip keturiasdešimt procentų jo vidutinio darbo užmokesčio (3 d.). Darbuotojas, pažeidęs susitarimą, privalo sulygtam susitarimo laikotarpiui nutraukti konkuruojančią darbo ar profesinę veiklą, grąžinti gautą kompensaciją ir atlyginti darbdaviui padarytą žalą, o išankstiniai susitarimai dėl netesybų, viršijantys darbuotojo gaunamą nekonkuravimo kompensaciją už tris mėnesius, negalioja (4 d.). Darbuotojas turi teisę vienašališkai nutraukti susitarimą dėl nekonkuravimo, kai darbdavys daugiau kaip du mėnesius vėluoja sumokėti nekonkuravimo kompensaciją ar jos dalį (5 d.).",
    "fingerprint": "90de88678d93",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Darbo sutarties šalys gali sulygti dėl to, kad darbuotojas tam tikrą laiką nevykdys tam tikros darbo veiklos pagal darbo sutartį su kitu darbdaviu, taip pat nevykdys su darbo funkcijomis susijusios savarankiškos komercinės arba gamybinės veiklos, jeigu ši veikla tiesiogiai konkuruotų su darbdavio vykdoma veikla. Šis susitarimas gali būti sudaromas darbo sutarties galiojimo laikotarpiu ar (ir) pasibaigus darbo sutarčiai. Pasibaigus darbo sutarčiai, šis susitarimas galioja ne ilgiau kaip dvejus metus po darbo sutarties pasibaigimo."
+    ],
+    [
+     "d2",
+     "2. Susitarimai dėl nekonkuravimo galimi tik su darbuotojais, turinčiais specialių žinių ar gebėjimų, kurie gali būti pritaikyti konkuruojančioje su darbdaviu įmonėje, įstaigoje, organizacijoje ar pradėjus vykdyti savarankišką veiklą ir taip padaryti darbdaviui žalos."
+    ],
+    [
+     "d3",
+     "3. Susitarime dėl nekonkuravimo turi būti apibrėžta draudžiama darbuotojui darbo ar profesinė veikla, nekonkuravimo kompensacijos darbuotojui dydis, nekonkuravimo teritorija ir susitarimo dėl nekonkuravimo galiojimo terminas. Nekonkuravimo su darbdaviu laikotarpiu darbuotojui turi būti mokama kompensacija, kurios dydis – ne mažiau kaip keturiasdešimt procentų darbuotojo vidutinio darbo užmokesčio."
+    ],
+    [
+     "d4",
+     "4. Darbuotojas, pažeidęs susitarimą dėl nekonkuravimo, privalo sulygtam susitarimo dėl nekonkuravimo laikotarpiui nutraukti konkuruojančią darbo ar profesinę veiklą, grąžinti gautą kompensaciją ir atlyginti darbdaviui padarytą žalą. Išankstiniai susitarimai dėl netesybų, viršijantys darbuotojo gaunamą nekonkuravimo kompensaciją už tris mėnesius, negalioja."
+    ],
+    [
+     "d5",
+     "5. Darbuotojas turi teisę vienašališkai nutraukti susitarimą dėl nekonkuravimo, kai darbdavys daugiau kaip du mėnesius vėluoja sumokėti nekonkuravimo kompensaciją ar jos dalį."
+    ]
+   ]
   },
   "40": {
    "summary": "Tiek sudarant darbo sutartį, tiek ją vykdant, galima susitarti dėl ne viso darbo laiko, t. y. darbo laiko normos, mažesnės negu darbuotojui pagal jo darbo veiklą taikoma norma; ji nustatoma mažinant darbo valandų skaičių per dieną, darbo dienų skaičių per darbo savaitę ar mėnesį arba darant ir viena, ir kita, ir gali būti nustatyta terminuotai arba neterminuotai (1–2 d.). Darbuotojas, sulygęs dirbti ne visą darbo laiką, jeigu nesusitarta kitaip, ne dažniau kaip kartą per šešis mėnesius turi teisę prašyti pakeisti ne viso darbo laiko sąlygą, o darbdavys turi apsvarstyti prašymą ir per dešimt darbo dienų pranešti motyvuotą sprendimą (3 d.). Darbuotojas, kurio darbo santykiai su darbdaviu trunka ne trumpiau kaip trejus metus, turi teisę raštu prašyti laikinai dirbti ne visą darbo laiką, o prašymas sutrumpinti darbo dieną iki keturių valandų per dieną arba sumažinti darbo dienų skaičių iki trijų per savaitę tenkinamas, jeigu jis pateiktas ne mažiau kaip prieš trisdešimt dienų iki įsigaliojimo, o ne visas darbo laikas bus dirbamas ne ilgiau kaip vienus metus (4 d.). Pakartotinai prašyti darbuotojas turi teisę tik išdirbęs visą darbo laiką tokį laikotarpį, kurį dirbo ne visą darbo laiką, o darbdavys gali atsisakyti tenkinti prašymą laikinai dirbti ne visą darbo dieną tik dėl svarbių priežasčių (4 d.). Šie 4 dalyje nustatyti ribojimai dėl ne viso darbo laiko nustatymo ir jo trukmės negalioja, jeigu darbdavys sutinka su kitokiomis darbuotojo pasiūlytomis sąlygomis arba jeigu prašymas pagal sveikatos priežiūros įstaigos dokumentą pagrįstas sveikatos būkle, negalia arba būtinybe slaugyti ar prižiūrėti šeimos narį ar kartu su darbuotoju gyvenantį asmenį, taip pat jeigu to reikalauja nėščia, neseniai pagimdžiusi ar krūtimi maitinanti darbuotoja, darbuotojas, auginantis vaiką iki aštuonerių metų, ar darbuotojas, vienas auginantis vaiką iki keturiolikos metų arba vaiką su negalia iki aštuoniolikos metų; šie darbuotojai grįžti dirbti viso darbo laiko sąlygomis gali raštu įspėję darbdavį prieš dvi savaites, išskyrus atvejus, kai darbdavys sutinka nesilaikyti šio termino (5 d.). Dirbantiems ne visą darbo laiką tai neturi įtakos kasmetinių atostogų trukmei, darbo stažo apskaičiavimui, skyrimui į aukštesnes pareigas ir kvalifikacijos tobulinimui ir neapriboja jokių jų darbo teisių, palyginti su darbuotojais, dirbančiais tokį patį ar vienodos vertės darbą viso darbo laiko sąlygomis, atsižvelgiant į darbo stažą, kvalifikaciją ir kitas aplinkybes, o mokama proporcingai dirbtam laikui arba atliktam darbui, palyginti su darbu viso darbo laiko sąlygomis (6 d.).",
    "fingerprint": "3b85504f4d30",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Tiek sudarant darbo sutartį, tiek ją vykdant, gali būti susitarta dėl ne viso darbo laiko, tai yra darbo laiko normos, kuri yra mažesnė, negu darbuotojui pagal jo darbo veiklą taikoma darbo laiko norma."
+    ],
+    [
+     "d2",
+     "2. Ne visas darbo laikas nustatomas sumažinant darbo valandų skaičių per dieną, sumažinant darbo dienų skaičių per darbo savaitę ar darbo mėnesį arba darant ir viena, ir kita. Sąlyga dėl ne viso darbo laiko gali būti nustatyta terminuotai arba neterminuotai."
+    ],
+    [
+     "d3",
+     "3. Darbuotojas, sulygęs dirbti ne visą darbo laiką, jeigu nesusitarta kitaip, ne dažniau kaip kartą per šešis mėnesius turi teisę prašyti pakeisti ne viso darbo laiko sąlygą. Darbdavys turi apsvarstyti šį prašymą ir pranešti darbuotojui savo motyvuotą sprendimą per dešimt darbo dienų."
+    ],
+    [
+     "d4",
+     "4. Darbo sutarties vykdymo metu darbuotojas, kurio darbo santykiai su darbdaviu trunka ne trumpiau kaip trejus metus, turi teisę pateikti prašymą raštu laikinai dirbti ne visą darbo laiką. Darbuotojo prašymas pakeisti darbo laiką, sutrumpinant darbo dieną iki keturių valandų per dieną, arba sumažinti darbo dienų skaičių iki trijų darbo dienų per darbo savaitę tenkinamas, jeigu jis pateiktas ne mažiau kaip prieš trisdešimt dienų iki jo įsigaliojimo, o ne visą darbo laiką bus dirbama ne ilgiau kaip vienus metus. Pakartotinai prašyti nustatyti ne visą darbo laiką darbuotojas turi teisę tik išdirbęs visą darbo laiką tokį laikotarpį, kurį jis dirbo ne visą darbo laiką. Darbdavys gali atsisakyti tenkinti darbuotojo prašymą laikinai dirbti ne visą darbo dieną tik dėl svarbių priežasčių."
+    ],
+    [
+     "d5",
+     "5. Šio straipsnio 4 dalyje nustatyti ribojimai dėl ne viso darbo laiko nustatymo ir jo trukmės negalioja, jeigu darbdavys sutinka su kitokiomis darbuotojo pasiūlytomis ne viso darbo laiko sąlygomis arba jeigu darbuotojo prašymas pagal sveikatos priežiūros įstaigos dokumentą pagrįstas darbuotojo sveikatos būkle, negalia arba būtinybe slaugyti ar prižiūrėti šeimos narį ar kartu su darbuotoju gyvenantį asmenį, taip pat jeigu to reikalauja nėščia, neseniai pagimdžiusi ar krūtimi maitinanti darbuotoja, darbuotojas, auginantis vaiką iki aštuonerių metų, ar darbuotojas, vienas auginantis vaiką iki keturiolikos metų arba vaiką su negalia iki aštuoniolikos metų. Šie darbuotojai grįžti dirbti viso darbo laiko sąlygomis gali raštu įspėję darbdavį prieš dvi savaites, išskyrus atvejus, kai darbdavys sutinka nesilaikyti šio termino."
+    ],
+    [
+     "d6",
+     "6. Darbas ne viso darbo laiko sąlygomis dirbantiems darbuotojams neturi įtakos nustatant kasmetinių atostogų trukmę, apskaičiuojant darbo stažą, skiriant į aukštesnes pareigas, tobulinant kvalifikaciją, jis neapriboja jokių darbuotojo darbo teisių, palyginti su darbuotojais, dirbančiais tokį patį ar vienodos vertės darbą viso darbo laiko sąlygomis, atsižvelgiant į darbo stažą, kvalifikaciją ir kitas aplinkybes. Už darbą ne viso darbo laiko sąlygomis mokama proporcingai dirbtam laikui arba atliktam darbui, palyginti su darbu, dirbamu viso darbo laiko sąlygomis."
+    ],
+    [
+     "d7",
+     "7. Darbdavio atsisakymas leisti dirbti ne visą darbo laiką, taip pat vienodų darbo sąlygų nustatymo pažeidimas gali būti ginčijamas darbo ginčams dėl teisės nagrinėti nustatyta tvarka."
+    ],
+    [
+     "d8",
+     "8. Darbdaviai reguliariai, ne rečiau kaip kartą per kalendorinius metus, pareikalavus darbo tarybai, o jeigu jos nėra, – darbdavio lygmeniu veikiančiai profesinei sąjungai, privalo teikti informaciją apie ne visą darbo laiką įmonėje, įstaigoje, organizacijoje dirbančius darbuotojus, nurodydami darbuotojų, dirbančių ne visą darbo laiką, skaičių, pareigybes, ir, jeigu pareigybių grupėje yra daugiau negu du darbuotojai, nurodyti darbo užmokesčio vidurkį pagal pareigybių grupes ir lytį."
+    ]
+   ]
   },
   "42": {
    "summary": "Darbo sutartis laikoma sudaryta, kai šalys susitaria dėl būtinųjų darbo sutarties sąlygų, nurodytų 34 straipsnyje (1 d.). Apie sutarties sudarymą ir darbuotojo priėmimą į darbą nustatyta tvarka privaloma pranešti Valstybinio socialinio draudimo fondo administravimo įstaigai mažiausiai prieš vieną darbo dieną iki numatytos darbo pradžios, o apie sutarties sudarymą ir juridinio asmens vienasmenio valdymo organo priėmimą į darbą – mažiausiai prieš vieną darbo valandą iki numatytos darbo pradžios (2 d.). Reikalavimas pranešti prieš vieną darbo dieną netaikomas, jeigu asmuo priimamas pagal sutartį, kurioje nurodyta, kad jo darbo vieta – ne Lietuvos Respublikoje, ir jeigu pagal Europos Sąjungos socialinės apsaugos sistemų koordinavimo reglamentus arba Lietuvos Respublikos tarptautines sutartis jam taikomi ne Lietuvos Respublikos teisės aktai socialinio draudimo srityje (2 d.). Sutartis įsigalioja darbuotojui pradėjus dirbti (3 d.). Jeigu sutartis sudaryta, bet neįsigaliojo ne dėl darbuotojo kaltės, darbdavys privalo sumokėti kompensaciją, ne mažesnę negu darbuotojo darbo užmokestis už sulygtą darbo laikotarpį, bet ne ilgesnį kaip vienas mėnuo; jeigu neįsigaliojo dėl darbuotojo kaltės – darbuotojui iš anksto neinformavus darbdavio prieš tris darbo dienas iki sutartos darbo pradžios – darbuotojas privalo atlyginti darbdaviui padarytą žalą, ne didesnę negu darbo užmokestis už sulygtą darbo laikotarpį, bet ne ilgesnį kaip dvi savaitės (3 d.). Darbdavys leidžia darbuotojui pradėti dirbti tik tada, kai pasirašytinai supažindina jį su darbo sąlygomis, tvarką darbovietėje nustatančiomis darbo teisės normomis ir darbuotojų saugos ir sveikatos reikalavimais (4 d.).",
    "fingerprint": "3fe4bd71d038",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Darbo sutartis laikoma sudaryta, kai šalys susitaria dėl būtinųjų darbo sutarties sąlygų (šio kodekso 34 straipsnis)."
+    ],
+    [
+     "d2",
+     "2. Apie darbo sutarties sudarymą ir darbuotojo priėmimą į darbą nustatyta tvarka privaloma pranešti Valstybinio socialinio draudimo fondo administravimo įstaigai mažiausiai prieš vieną darbo dieną iki numatytos darbo pradžios. Šis reikalavimas netaikomas, jeigu asmuo priimamas į darbą pagal darbo sutartį, kurioje nurodyta, kad asmens darbo vieta – ne Lietuvos Respublikoje, ir jeigu pagal Europos Sąjungos socialinės apsaugos sistemų koordinavimo reglamentus arba Lietuvos Respublikos tarptautines sutartis šiam asmeniui taikomi ne Lietuvos Respublikos teisės aktai socialinio draudimo srityje. Apie darbo sutarties sudarymą ir juridinio asmens vienasmenio valdymo organo priėmimą į darbą nustatyta tvarka privaloma pranešti Valstybinio socialinio draudimo fondo administravimo įstaigai mažiausiai prieš vieną darbo valandą iki numatytos darbo pradžios."
+    ],
+    [
+     "d3",
+     "3. Darbo sutartis įsigalioja darbuotojui pradėjus dirbti. Jeigu darbo sutartis buvo sudaryta, tačiau ji neįsigaliojo ne dėl darbuotojo kaltės, darbdavys privalo sumokėti darbuotojui kompensaciją, kurios dydis ne mažesnis, negu darbuotojo darbo užmokestis už sulygtą darbo laikotarpį, tačiau ne ilgesnį negu vienas mėnuo. Jeigu darbo sutartis buvo sudaryta, tačiau neįsigaliojo dėl darbuotojo kaltės – darbuotojui iš anksto neinformavus darbdavio prieš tris darbo dienas iki sutartos darbo pradžios, darbuotojas privalo atlyginti darbdaviui padarytą žalą, kurios dydis ne didesnis, negu darbuotojo darbo užmokestis už sulygtą darbo laikotarpį, tačiau ne ilgesnį negu dvi savaitės."
+    ],
+    [
+     "d4",
+     "4. Darbdavys leidžia darbuotojui pradėti dirbti tik tada, kai pasirašytinai supažindina darbuotoją su darbo sąlygomis, tvarką darbovietėje nustatančiomis darbo teisės normomis, darbuotojų saugos ir sveikatos reikalavimais."
+    ]
+   ]
   },
   "43": {
    "summary": "Darbo sutartis sudaroma raštu dviem egzemplioriais (1 d.). Darbo sutarties pakeitimai taip pat daromi raštu (2 d.). Pavyzdinę darbo sutarties formą tvirtina socialinės apsaugos ir darbo ministras (3 d.). Kokios pasekmės kyla, jei sutartis ar jos pakeitimas nesudaryti raštu, iš šio straipsnio vieno suprasti negalima (—).",
    "fingerprint": "3f169c343423",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Darbo sutartis sudaroma raštu dviem egzemplioriais."
+    ],
+    [
+     "d2",
+     "2. Darbo sutarties pakeitimai taip pat daromi raštu."
+    ],
+    [
+     "d3",
+     "3. Lietuvos Respublikos socialinės apsaugos ir darbo ministras tvirtina pavyzdinę darbo sutarties formą."
+    ]
+   ]
   },
   "45": {
    "summary": "Darbdavio iniciatyva pakeisti būtinąsias ar papildomas darbo sutarties sąlygas, nustatytą darbo laiko režimo rūšį ar perkelti darbuotoją dirbti į kitą vietovę galima tik su darbuotojo rašytiniu sutikimu (1 d.). Darbuotojo sutikimas arba nesutikimas dirbti pasiūlytomis pakeistomis sąlygomis, kitos rūšies darbo laiko režimu ar kitoje vietovėje turi būti išreikštas per darbdavio nustatytą terminą, kuris negali būti trumpesnis negu penkios darbo dienos (2 d.). Darbuotojo atsisakymas dirbti pasiūlytomis pakeistomis sąlygomis gali būti laikomas priežastimi nutraukti darbo santykius darbdavio iniciatyva be darbuotojo kaltės 57 straipsnyje nustatyta tvarka, tačiau atsisakymas dirbti už sumažintą darbo užmokestį negali būti laikomas teisėta priežastimi nutraukti sutartį (2 d.). Dėl neteisėto sutarties pakeitimo darbuotojas turi teisę kreiptis į darbo ginčus dėl teisės nagrinėjantį organą, prašydamas įpareigoti darbdavį vykdyti sutartį ir atlyginti žalą, o jeigu to nepadaro per tris mėnesius nuo tada, kai sužinojo ar turėjo sužinoti apie teisių pažeidimą, laikoma, kad jis sutiko dirbti pasiūlytomis pakeistomis sąlygomis (3 d.). Darbo sąlygos, nepaminėtos 1 dalyje, darbdavio sprendimu gali būti keičiamos, pasikeitus jas reglamentuojančioms taisyklėms ar ekonominio, organizacinio ar gamybinio būtinumo atvejais (4 d.). Apie šių sąlygų pakeitimus darbuotojas turi būti informuotas prieš protingą terminą, o darbdavys sudaro pakankamas sąlygas darbuotojui pasirengti būsimiems pasikeitimams (4 d.).",
    "fingerprint": "23dd045cbbdb",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Pakeisti būtinąsias darbo sutarties sąlygas, papildomas darbo sutarties sąlygas, nustatytą darbo laiko režimo rūšį ar perkelti darbuotoją dirbti į kitą vietovę darbdavio iniciatyva galima tik su darbuotojo rašytiniu sutikimu."
+    ],
+    [
+     "d2",
+     "2. Darbuotojo sutikimas arba nesutikimas dirbti pasiūlytomis pakeistomis būtinosiomis ar papildomomis darbo sutarties sąlygomis, kitos rūšies darbo laiko režimu ar kitoje vietovėje turi būti išreikštas per darbdavio nustatytą terminą, kuris negali būti trumpesnis negu penkios darbo dienos. Darbuotojo atsisakymas dirbti pasiūlytomis pakeistomis sąlygomis, gali būti laikomas priežastimi nutraukti darbo santykius darbdavio iniciatyva be darbuotojo kaltės šio kodekso 57 straipsnyje nustatyta tvarka. Darbuotojo atsisakymas dirbti už sumažintą darbo užmokestį negali būti laikomas teisėta priežastimi nutraukti darbo sutartį."
+    ],
+    [
+     "d3",
+     "3. Dėl neteisėto darbo sutarties pakeitimo darbuotojas turi teisę kreiptis į darbo ginčus dėl teisės nagrinėjantį organą, prašydamas įpareigoti darbdavį vykdyti darbo sutartį ir atlyginti atsiradusią žalą. Darbuotojui to nepadarius per tris mėnesius nuo to momento, kai darbuotojas sužinojo ar turėjo sužinoti apie jo teisių pažeidimą, laikoma, kad darbuotojas sutiko dirbti pasiūlytomis pakeistomis darbo sąlygomis."
+    ],
+    [
+     "d4",
+     "4. Šio straipsnio 1 dalyje nepaminėtos darbo sąlygos darbdavio sprendimu gali būti keičiamos, pasikeitus jas reglamentuojančioms taisyklėms ar ekonominio, organizacinio ar gamybinio būtinumo atvejais. Apie šių sąlygų pakeitimus darbuotojas turi būti informuotas prieš protingą terminą. Darbdavys sudaro pakankamas sąlygas darbuotojui pasirengti būsimiems pasikeitimams."
+    ]
+   ]
   },
   "47": {
    "summary": "Darbdavys darbuotojui ar darbuotojų grupei gali skelbti prastovą, kai negali suteikti sutartyje sulygto darbo dėl objektyvių priežasčių ne dėl darbuotojo kaltės ir darbuotojas nesutinka dirbti kito pasiūlyto darbo, arba kai negali suteikti sulygto darbo dėl Vyriausybės paskelbtos ekstremaliosios situacijos ir (ar) karantino laikotarpiu nustatytų veiklos ribojimų ir dėl darbo organizavimo ypatumų nėra galimybės sulygto darbo dirbti nuotoliniu būdu arba darbuotojas nesutinka dirbti kito pasiūlyto darbo (1 d.). Pirmuoju atveju, kai prastova trunka iki vienos darbo dienos, mokamas vidutinis darbo užmokestis ir darbdavys turi teisę reikalauti darbuotojo būti darbovietėje; kai ji ilgesnė negu viena darbo diena, bet ne ilgesnė kaip trys darbo dienos, negali būti reikalaujama atvykti į darbovietę kasdien ilgesniam negu viena valanda laikui, už buvimą darbovietėje mokamas vidutinis darbo užmokestis, o už kitą prastovos laiką, kai darbuotojas neprivalo būti darbe, – du trečdaliai vidutinio darbo užmokesčio (2 d. 1–2 p.). Kai prastova paskelbta neterminuotai arba ilgesniam negu trijų darbo dienų laikotarpiui, darbuotojas neprivalo atvykti į darbovietę, bet turi būti pasirengęs atvykti kitą darbo dieną po darbdavio pranešimo, o už prastovos laiką iki trijų darbo dienų mokama pagal minėtas taisykles, už kitą prastovos laikotarpį paliekama keturiasdešimt procentų vidutinio darbo užmokesčio (2 d. 3 p.). Pirmuoju atveju kiekvieną kalendorinį mėnesį darbuotojo prastovos laikotarpiu to mėnesio darbo užmokestis negali būti mažesnis negu minimalioji mėnesinė alga, kai sutartyje sulygta visa darbo laiko norma (2 d. 4 p.). Darbdavys gali paskelbti ir dalinę prastovą tam tikram laikotarpiui, sumažindamas darbo laiko normą per savaitę (ne mažiau kaip keturiasdešimt procentų darbo laiko normos, o jeigu trumpinamas darbo valandų per dieną skaičius, darbo diena negali būti trumpesnė negu trys valandos) ir raštu nustatydamas dirbamas dienas, darbo dienos pradžią ir pabaigą bei dalinės prastovos laiką (2 d. 5 p.). Antruoju atveju (ekstremalioji situacija ir (ar) karantinas) darbdavys ne vėliau kaip prieš darbuotojo darbo dieną (pamainą) iki prastovos ar dalinės prastovos paskelbimo arba atšaukimo apie prastovos paskelbimą darbuotojui ir jos atšaukimą informuoja Valstybinę darbo inspekciją, iš darbuotojo negali būti reikalaujama atvykti į darbovietę, o darbo užmokestis negali būti mažesnis negu minimalioji mėnesinė alga, kai sutartyje sulygta visa darbo laiko norma (3 d.).",
    "fingerprint": "230154d13d9d",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Darbdavys darbuotojui ar darbuotojų grupei gali skelbti prastovą, kai:"
+    ],
+    [
+     "d1-p1",
+     "1) darbdavys negali suteikti darbuotojui darbo sutartyje sulygto darbo dėl objektyvių priežasčių ne dėl darbuotojo kaltės ir darbuotojas nesutinka dirbti kito jam pasiūlyto darbo;"
+    ],
+    [
+     "d1-p2",
+     "2) darbdavys negali suteikti darbuotojui darbo sutartyje sulygto darbo dėl Lietuvos Respublikos Vyriausybės paskelbtos ekstremaliosios situacijos ir (ar) karantino laikotarpiu nustatytų veiklos ribojimų ir dėl darbo organizavimo ypatumų nėra galimybės sulygto darbo dirbti nuotoliniu būdu arba kai darbuotojas nesutinka dirbti kito jam pasiūlyto darbo."
+    ],
+    [
+     "d2",
+     "2. Šio straipsnio 1 dalies 1 punkte nustatytu atveju:"
+    ],
+    [
+     "d2-p1",
+     "1) kai darbdavys paskelbia prastovą, trunkančią iki vienos darbo dienos, darbuotojui mokamas vidutinis jo darbo užmokestis ir darbdavys turi teisę reikalauti darbuotojo būti darbovietėje;"
+    ],
+    [
+     "d2-p2",
+     "2) kai darbdavys paskelbia prastovą ilgesniam laikotarpiui negu viena darbo diena, bet ne ilgiau kaip trims darbo dienoms, negali būti reikalaujama, kad darbuotojas atvyktų į darbovietę kasdien ilgesniam negu viena valanda laikui. Buvimo darbovietėje per prastovą laiku jam mokamas vidutinis jo darbo užmokestis, o kitu prastovos laikotarpiu, kai darbuotojas neprivalo būti darbe, jam mokama du trečdaliai vidutinio jo darbo užmokesčio;"
+    ],
+    [
+     "d2-p3",
+     "3) kai darbdavys paskelbia prastovą neterminuotai arba ilgesniam negu trijų darbo dienų laikotarpiui, darbuotojas neprivalo atvykti į darbovietę, tačiau turi būti pasirengęs atvykti į darbovietę kitą darbo dieną po darbdavio pranešimo. Už prastovos laiką iki trijų darbo dienų mokama šios dalies 1 ir 2 punktuose nustatyta tvarka, o už kitą prastovos laikotarpį jam paliekama keturiasdešimt procentų vidutinio jo darbo užmokesčio;"
+    ],
+    [
+     "d2-p4",
+     "4) kiekvieną kalendorinį mėnesį darbuotojo prastovos laikotarpiu darbuotojo gaunamas darbo užmokestis už tą mėnesį negali būti mažesnis negu Lietuvos Respublikos Vyriausybės patvirtinta minimalioji mėnesinė alga, kai jo darbo sutartyje sulygta visa darbo laiko norma;"
+    ],
+    [
+     "d2-p5",
+     "5) darbdavys gali paskelbti darbuotojui dalinę prastovą tam tikram laikotarpiui sumažindamas darbuotojo darbo laiko normą per savaitę (ne mažiau kaip keturiasdešimt procentų darbo laiko normos, o jeigu trumpinamas darbo valandų per dieną skaičius, darbo diena negali būti trumpesnė negu trys valandos), raštu nustatydamas, kuriomis dienomis darbuotojas dirbs, paliekamos dirbti darbo dienos pradžią ir pabaigą ir dalinės prastovos laiką. Dalinės prastovos laikotarpiais už laiką, kai darbuotojas neprivalo būti darbe, jam mokama šios dalies 2 ir 3 punktuose nustatyta tvarka."
+    ],
+    [
+     "d3",
+     "3. Paskelbus prastovą šio straipsnio 1 dalies 2 punkte nustatytu atveju:"
+    ],
+    [
+     "d3-p1",
+     "1) ne vėliau kaip prieš darbuotojo darbo dieną (pamainą) iki prastovos arba dalinės prastovos paskelbimo arba atšaukimo darbdavys apie prastovos paskelbimą darbuotojui ir jos atšaukimą informuoja Valstybinę darbo inspekciją per Valstybinio socialinio draudimo fondo valdybos prie Socialinės apsaugos ir darbo ministerijos informacinę sistemą Lietuvos Respublikos vyriausiojo valstybinio darbo inspektoriaus nustatyta ir su Valstybinio socialinio draudimo fondo valdyba prie Socialinės apsaugos ir darbo ministerijos suderinta tvarka. Valstybinei darbo inspekcijai pateikti duomenys ne vėliau kaip prieš vieną darbo dieną iki jų pasikeitimo turi būti tikslinami, kai prastova yra pratęsiama ar keičiasi kita nustatyta tvarka pateikta informacija apie paskelbtą prastovą;"
+    ],
+    [
+     "d3-p2",
+     "2) iš darbuotojo negali būti reikalaujama, kad jis atvyktų į darbovietę;"
+    ],
+    [
+     "d3-p3",
+     "3) prastovos laikotarpiu darbdavys darbuotojui moka darbo užmokestį, ne mažesnį kaip Lietuvos Respublikos Vyriausybės patvirtinta minimalioji mėnesinė alga, kai jo darbo sutartyje sulygta visa darbo laiko norma. Darbdaviui, išskyrus darbdavį, kurio teisinė forma yra biudžetinė įstaiga, patirtų darbo užmokesčio už prastovą išlaidų dalis kompensuojama Lietuvos Respublikos užimtumo įstatyme nustatytu dydžiu ir tvarka;"
+    ],
+    [
+     "d3-p4",
+     "4) darbdavys gali paskelbti darbuotojui dalinę prastovą tam tikram laikotarpiui sumažindamas darbuotojo darbo laiko normą per savaitę (ne mažiau kaip keturiasdešimt procentų darbo laiko normos, o jeigu trumpinamas darbo valandų per dieną skaičius, darbo diena negali būti trumpesnė negu trys valandos), raštu nustatydamas, kuriomis dienomis darbuotojas dirbs, paliekamos dirbti darbo dienos pradžią ir pabaigą ir dalinės prastovos laiką. Tokiu atveju už darbo laiką mokamas darbo užmokestis, o už dalinės prastovos laiką mokama šios dalies 3 punkte nustatyta tvarka proporcingai."
+    ]
+   ]
   },
   "52": {
    "summary": "Nuotolinis darbas – darbo organizavimo forma ar darbo atlikimo būdas, kai darbuotojas jam priskirtas darbo funkcijas ar jų dalį visą arba dalį darbo laiko su darbdaviu suderinta tvarka reguliariai atlieka sulygtoje, darbo sutarties šalims priimtinoje vietoje, kuri yra kita negu darbovietė, taip pat naudodamas informacines ir elektroninių ryšių technologijas (1 d.). Dirbti nuotoliniu būdu skiriama darbuotojo prašymu arba šalių susitarimu, o darbuotojo atsisakymas dirbti nuotoliniu būdu negali būti teisėta priežastis nutraukti sutartį ar pakeisti darbo sąlygas (2 d.). Darbdavys privalo tenkinti prašymą dirbti nuotoliniu būdu, jeigu to reikalauja nėščia, neseniai pagimdžiusi ar krūtimi maitinanti darbuotoja, darbuotojas, auginantis vaiką iki aštuonerių metų, darbuotojas, vienas auginantis vaiką iki keturiolikos metų arba vaiką su negalia iki aštuoniolikos metų, arba darbuotojas, pagal sveikatos priežiūros įstaigos dokumentą pateikęs prašymą, pagrįstą sveikatos būkle, negalia arba būtinybe slaugyti ar prižiūrėti šeimos narį ar kartu su darbuotoju gyvenantį asmenį, išskyrus atvejus, kai prašymo negalima tenkinti dėl darbdavio darbo organizavimo ar gamybos proceso ypatumų, nebent kolektyvinėje sutartyje susitarta kitaip (2 d.). Skiriant dirbti nuotoliniu būdu, raštu nustatomi darbo vietos reikalavimai (jeigu tokie keliami), darbui suteikiamos naudoti darbo priemonės ir aprūpinimo jomis tvarka, naudojimosi jomis taisyklės bei nurodomas padalinys, skyrius ar asmuo, kuriam darbuotojas turi atsiskaityti už atliktą darbą (3 d.). Jeigu dirbdamas nuotoliniu būdu darbuotojas patiria papildomų išlaidų, susijusių su jo darbu, darbo priemonių įsigijimu, įsirengimu ir naudojimu, jos privalo būti kompensuotos, nebent kolektyvinėje sutartyje susitarta kitaip, o kompensacijos dydį ir mokėjimo sąlygas šalys nustato susitarimu (4 d.). Savo darbo laiką darbuotojas skirsto savo nuožiūra, nepažeisdamas maksimaliųjų darbo ir minimaliųjų poilsio laiko reikalavimų, o nuotolinis darbas nesukelia darbo stažo apskaičiavimo, skyrimo į aukštesnes pareigas ir kvalifikacijos tobulinimo ribojimų (5–6 d.).",
    "fingerprint": "7595ea8784d1",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Nuotolinis darbas yra darbo organizavimo forma arba darbo atlikimo būdas, kai darbuotojas jam priskirtas darbo funkcijas ar jų dalį visą arba dalį darbo laiko su darbdaviu suderinta tvarka reguliariai atlieka nuotoliniu būdu, tai yra sulygtoje darbo sutarties šalims priimtinoje kitoje, negu yra darbovietė, vietoje, taip pat naudodamas informacines ir elektroninių ryšių technologijas (teledarbas)."
+    ],
+    [
+     "d2",
+     "2. Dirbti nuotoliniu būdu skiriama darbuotojo prašymu arba šalių susitarimu. Darbuotojo atsisakymas dirbti nuotoliniu būdu negali būti teisėta priežastis nutraukti darbo sutartį ar pakeisti darbo sąlygas. Darbdavys privalo tenkinti darbuotojo prašymą dirbti nuotoliniu būdu, jeigu to reikalauja nėščia, neseniai pagimdžiusi ar krūtimi maitinanti darbuotoja, darbuotojas, auginantis vaiką iki aštuonerių metų, darbuotojas, vienas auginantis vaiką iki keturiolikos metų arba vaiką su negalia iki aštuoniolikos metų, arba darbuotojas, pagal sveikatos priežiūros įstaigos dokumentą pateikęs prašymą, pagrįstą sveikatos būkle, negalia arba būtinybe slaugyti ar prižiūrėti šeimos narį ar kartu su darbuotoju gyvenantį asmenį, išskyrus atvejus, kai negalima tenkinti darbuotojo prašymo dėl darbdavio darbo organizavimo ar gamybos proceso ypatumų, nebent kolektyvinėje sutartyje susitarta kitaip."
+    ],
+    [
+     "d3",
+     "3. Skiriant dirbti nuotoliniu būdu, raštu nustatomi darbo vietos reikalavimai (jeigu tokie keliami), darbui suteikiamos naudoti darbo priemonės, aprūpinimo jomis tvarka, naudojimosi darbo priemonėmis taisyklės, taip pat nurodomas darbovietės padalinys, skyrius ar atsakingas asmuo, kuriam darbuotojas turi atsiskaityti už atliktą darbą darbdavio nustatyta tvarka."
+    ],
+    [
+     "d4",
+     "4. Jeigu dirbdamas nuotoliniu būdu darbuotojas patiria papildomų išlaidų, susijusių su jo darbu, darbo priemonių įsigijimu, įsirengimu ir naudojimu, jos privalo būti kompensuotos, nebent kolektyvinėje sutartyje susitarta kitaip. Kompensacijos dydį ir jos mokėjimo sąlygas darbo sutarties šalys nustato susitarimu."
+    ],
+    [
+     "d5",
+     "5. Nuotolinio darbo atveju darbuotojo dirbtas laikas apskaičiuojamas darbdavio nustatyta tvarka. Savo darbo laiką darbuotojas skirsto savo nuožiūra, nepažeisdamas maksimaliųjų darbo ir minimaliųjų poilsio laiko reikalavimų."
+    ],
+    [
+     "d6",
+     "6. Nuotolinis darbas nesukelia darbo stažo apskaičiavimo, skyrimo į aukštesnes pareigas, kvalifikacijos tobulinimo ribojimų, neriboja ir nevaržo kitų darbuotojo darbo teisių. Darbdavio nustatyta nuotolinio darbo įgyvendinimo tvarka neturi pažeisti darbuotojo asmens duomenų apsaugos ir jo teisės į privatų gyvenimą."
+    ],
+    [
+     "d7",
+     "7. Darbdavys privalo sudaryti sąlygas nuotolinį darbą dirbantiems darbuotojams bendrauti ir bendradarbiauti su kitais darbdavio darbovietėje dirbančiais darbuotojais ir darbuotojų atstovais, gauti iš darbdavio informaciją."
+    ],
+    [
+     "d8",
+     "8. Darbdavys privalo reguliariai, ne rečiau kaip kartą per kalendorinius metus, pareikalavus darbo tarybai, informuoti darbo tarybą, o jeigu jos nėra, – darbdavio lygmeniu veikiančią profesinę sąjungą apie nuotolinio darbo būklę įmonėje, įstaigoje, organizacijoje, nurodydamas taip dirbančių darbuotojų skaičių, pareigybes ir, jeigu pareigybių grupėje yra daugiau negu du darbuotojai, darbo užmokesčio vidurkį pagal pareigybių grupes ir lytį."
+    ]
+   ]
   },
   "53": {
    "summary": "Darbo sutartis pasibaigia ją nutraukus šalių susitarimu, vienos iš šalių iniciatyva, darbdavio valia arba nesant šalių valios (1–4 p.). Ji taip pat pasibaigia mirus sutarties šaliai – fiziniam asmeniui (5 p.). Ji pasibaigia ir socialinės apsaugos ir darbo ministro nustatyta tvarka, kai neįmanoma nustatyti darbdavio – fizinio asmens ar darbdavio atstovų buvimo vietos (6 p.). Ji pasibaigia ir kitais šiame kodekse ir kituose įstatymuose nustatytais pagrindais (7 p.). Kada ir kaip taikomas kiekvienas pagrindas, iš šio straipsnio vieno suprasti negalima, nes jis tik išvardija pagrindus (—).",
    "fingerprint": "6043d4c458b4",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "",
+     "Darbo sutartis pasibaigia:"
+    ],
+    [
+     "p1",
+     "1) nutraukus darbo sutartį šalių susitarimu;"
+    ],
+    [
+     "p2",
+     "2) nutraukus darbo sutartį vienos iš šalių iniciatyva;"
+    ],
+    [
+     "p3",
+     "3) nutraukus darbo sutartį darbdavio valia;"
+    ],
+    [
+     "p4",
+     "4) nutraukus darbo sutartį nesant šalių valios;"
+    ],
+    [
+     "p5",
+     "5) mirus darbo sutarties šaliai – fiziniam asmeniui;"
+    ],
+    [
+     "p6",
+     "6) Lietuvos Respublikos socialinės apsaugos ir darbo ministro nustatyta tvarka, kai neįmanoma nustatyti darbdavio – fizinio asmens ar darbdavio atstovų buvimo vietos;"
+    ],
+    [
+     "p7",
+     "7) kitais šiame kodekse ir kituose įstatymuose nustatytais pagrindais."
+    ]
+   ]
   },
   "54": {
    "summary": "Bet kuri darbo sutarties šalis gali pasiūlyti kitai šaliai nutraukti sutartį (1 d.). Pasiūlymas turi būti pateiktas raštu ir jame turi būti išdėstytos nutraukimo sąlygos (nuo kada pasibaigia darbo santykiai, koks yra kompensacijos dydis, kokia nepanaudotų atostogų suteikimo tvarka, atsiskaitymo tvarka ir kita) (2 d.). Nutraukimo sąlygos gali būti ribojamos tam tikrą veiklą reglamentuojančių įstatymų (2 d.). Jeigu kita šalis sutinka su pasiūlymu, ji sutikimą išreiškia raštu, o jeigu per penkias darbo dienas neatsako į pasiūlymą, laikoma, kad pasiūlymas atmestas (3 d.). Sudarytas susitarimas ar raštu išreikštas sutikimas pabaigia sutartį juose nurodytomis sąlygomis, o darbdavys ne vėliau kaip paskutinę darbo dieną privalo įforminti sutarties pasibaigimą (4 d.).",
    "fingerprint": "75918bb3613b",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Bet kuri darbo sutarties šalis gali pasiūlyti kitai darbo sutarties šaliai nutraukti darbo sutartį."
+    ],
+    [
+     "d2",
+     "2. Pasiūlymas nutraukti darbo sutartį turi būti pateiktas raštu. Jame turi būti išdėstytos darbo sutarties nutraukimo sąlygos (nuo kada pasibaigia darbo santykiai, koks yra kompensacijos dydis, kokia nepanaudotų atostogų suteikimo tvarka, atsiskaitymo tvarka ir kita). Darbo sutarties nutraukimo sąlygos gali būti ribojamos tam tikrą veiklą reglamentuojančiais įstatymais."
+    ],
+    [
+     "d3",
+     "3. Jeigu kita darbo sutarties šalis sutinka su pasiūlymu, ji sutikimą išreiškia raštu. Jeigu darbo sutarties šalis per penkias darbo dienas neatsako į pasiūlymą, laikoma, kad pasiūlymas nutraukti darbo sutartį atmestas."
+    ],
+    [
+     "d4",
+     "4. Sudarytas susitarimas dėl darbo sutarties nutraukimo ar darbo sutarties šalies raštu išreikštas sutikimas su pasiūlymu nutraukti darbo sutartį pabaigia darbo sutartį juose nurodytomis sąlygomis ir darbdavys ne vėliau kaip paskutinę darbo dieną privalo įforminti darbo sutarties pasibaigimą."
+    ]
+   ]
   },
   "55": {
    "summary": "Neterminuotą ir terminuotą darbo sutartį darbuotojas gali nutraukti rašytiniu pareiškimu, apie tai įspėjęs darbdavį ne vėliau kaip prieš dvidešimt kalendorinių dienų, išskyrus atvejus, kai darbdavys sutinka įspėjimo terminą trumpinti ar jo netaikyti (1 d.). Pareiškimą nutraukti sutartį darbuotojas turi teisę atšaukti ne vėliau kaip per tris darbo dienas nuo jo padavimo dienos, išskyrus atvejus, kai sutartis jau nutraukta (2 d.). Vėliau pareiškimą jis gali atšaukti tik su darbdavio sutikimu (2 d.). Pareiškimas pabaigia sutartį pasibaigus įspėjimo terminui, išskyrus 2 dalyje nustatytą atvejį (3 d.). Darbdavys ne vėliau kaip paskutinę darbo dieną privalo įforminti sutarties pasibaigimą (3 d.).",
    "fingerprint": "0f2fb16059f1",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Neterminuota darbo sutartis ir terminuota darbo sutartis gali būti nutrauktos darbuotojo rašytiniu pareiškimu, apie tai įspėjus darbdavį ne vėliau kaip prieš dvidešimt kalendorinių dienų, išskyrus atvejus, kai darbdavys sutinka įspėjimo terminą trumpinti ar jo netaikyti."
+    ],
+    [
+     "d2",
+     "2. Darbuotojas turi teisę atšaukti pareiškimą nutraukti darbo sutartį ne vėliau kaip per tris darbo dienas nuo jo padavimo dienos, išskyrus atvejus, kai darbo sutartis jau nutraukta. Vėliau jis gali atšaukti pareiškimą tik su darbdavio sutikimu."
+    ],
+    [
+     "d3",
+     "3. Darbuotojo pareiškimas pabaigia darbo sutartį pasibaigus įspėjimo terminui, išskyrus šio straipsnio 2 dalyje nustatytą atvejį, ir darbdavys ne vėliau kaip paskutinę darbo dieną privalo įforminti darbo sutarties pasibaigimą."
+    ]
+   ]
   },
   "56": {
    "summary": "Darbuotojas gali nutraukti darbo sutartį rašytiniu pareiškimu, įspėjęs darbdavį ne vėliau kaip prieš penkias darbo dienas, jeigu yra viena iš šio straipsnio 1 dalyje nurodytų priežasčių (1 d.). Viena jų – darbuotojo prastova ne dėl darbuotojo kaltės tęsiasi ilgiau kaip trisdešimt dienų iš eilės arba sudaro daugiau kaip keturiasdešimt penkias dienas per paskutinius dvylika mėnesių; kita – darbuotojui du mėnesius iš eilės ir daugiau nemokamas visas jam priklausantis darbo užmokestis (mėnesinė alga) arba darbdavys ilgiau kaip du mėnesius iš eilės nevykdo savo įsipareigojimų, kuriuos nustato darbuotojų saugą ir sveikatą reglamentuojančios darbo teisės normos (1 d. 1–2 p.). Priežastis taip pat yra tai, kad darbuotojas negali tinkamai atlikti savo darbo funkcijos dėl ligos ar negalios arba dėl to, kad slaugo ar prižiūri šeimos narį (vaiką, tėvą (įtėvį, rūpintoją), motiną (įmotę, rūpintoją), sutuoktinį, sutuoktinę) ar kartu su darbuotoju gyvenantį asmenį, kuriam nustatytas individualios pagalbos teikimo išlaidų kompensacijos poreikis (iki 2023 m. gruodžio 31 d. – specialusis nuolatinės slaugos ar specialusis nuolatinės priežiūros (pagalbos) poreikis) (1 d. 3 p.). Priežastis yra ir tai, kad pagal neterminuotą darbo sutartį dirbantis darbuotojas sukako socialinio draudimo senatvės pensijos amžių dirbdamas pas tą darbdavį (1 d. 4 p.). Nutraukiant sutartį šiuo pagrindu, darbdavys privalo išmokėti dviejų vidutinių darbo užmokesčių dydžio išeitinę išmoką, o jeigu darbo santykiai tęsiasi trumpiau negu vienus metus, – vieno vidutinio darbo užmokesčio dydžio išeitinę išmoką (2 d.). Darbuotojo pareiškimas pabaigia sutartį pasibaigus įspėjimo terminui, o darbdavys ne vėliau kaip paskutinę darbo dieną privalo įforminti sutarties pasibaigimą (3 d.).",
    "fingerprint": "7fa6a38e8931",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Darbo sutartis gali būti nutraukta darbuotojo rašytiniu pareiškimu, apie tai įspėjus darbdavį ne vėliau kaip prieš penkias darbo dienas, jeigu:"
+    ],
+    [
+     "d1-p1",
+     "1) darbuotojo prastova ne dėl darbuotojo kaltės tęsiasi ilgiau kaip trisdešimt dienų iš eilės arba jeigu ji sudaro daugiau kaip keturiasdešimt penkias dienas per paskutinius dvylika mėnesių;"
+    ],
+    [
+     "d1-p2",
+     "2) darbuotojui du mėnesius iš eilės ir daugiau nemokamas visas jam priklausantis darbo užmokestis (mėnesinė alga) arba jeigu darbdavys ilgiau kaip du mėnesius iš eilės nevykdo savo įsipareigojimų, kuriuos nustato darbuotojų saugą ir sveikatą reglamentuojančios darbo teisės normos;"
+    ],
+    [
+     "d1-p3",
+     "3) darbuotojas negali tinkamai atlikti savo darbo funkcijos dėl ligos ar negalios arba dėl to, kad slaugo ar prižiūri šeimos narį (vaiką, tėvą (įtėvį, rūpintoją), motiną (įmotę, rūpintoją), sutuoktinį, sutuoktinę) ar kartu su darbuotoju gyvenantį asmenį, kuriam nustatytas individualios pagalbos teikimo išlaidų kompensacijos poreikis (iki 2023 m. gruodžio 31 d. – specialusis nuolatinės slaugos ar specialusis nuolatinės priežiūros (pagalbos) poreikis);"
+    ],
+    [
+     "d1-p4",
+     "4) pagal neterminuotą darbo sutartį dirbantis darbuotojas sukako socialinio draudimo senatvės pensijos amžių (toliau – senatvės pensijos amžius) dirbdamas pas tą darbdavį."
+    ],
+    [
+     "d2",
+     "2. Nutraukiant darbo sutartį šiame straipsnyje nustatytu pagrindu, darbdavys privalo išmokėti darbuotojui dviejų jo vidutinio darbo užmokesčių dydžio išeitinę išmoką, o jeigu darbo santykiai tęsiasi trumpiau negu vienus metus, – vieno jo vidutinio darbo užmokesčio dydžio išeitinę išmoką."
+    ],
+    [
+     "d3",
+     "3. Darbuotojo pareiškimas pabaigia darbo sutartį pasibaigus įspėjimo terminui ir darbdavys ne vėliau kaip paskutinę darbo dieną privalo įforminti darbo sutarties pasibaigimą."
+    ]
+   ]
   },
   "57": {
    "summary": "Darbdavys turi teisę nutraukti neterminuotą arba terminuotą darbo sutartį prieš terminą, nesant darbuotojo kaltės, dėl šių priežasčių: darbuotojo atliekama darbo funkcija darbdaviui tampa perteklinė dėl darbo organizavimo pakeitimų ar kitų su darbdavio veikla susijusių priežasčių; darbuotojas nepasiekia sutartų darbo rezultatų pagal 5 dalyje numatytą rezultatų gerinimo planą; darbuotojas atsisako dirbti pakeistomis būtinosiomis ar papildomomis sutarties sąlygomis arba keisti darbo laiko režimo rūšį ar darbo vietovę; darbuotojas nesutinka su darbo santykių tęstinumu verslo ar jo dalies perdavimo atveju; teismas ar darbdavio organas priima sprendimą, dėl kurio pasibaigia darbdavys (1 d.). Darbo organizavimo pakeitimai ar kitos su darbdavio veikla susijusios priežastys gali būti pagrindas nutraukti sutartį tik tada, kai jie realūs ir lemia konkretaus darbuotojo ar jų grupės atliekamos darbo funkcijos ar funkcijų nereikalingumą, ir tik tada, kai laikotarpiu nuo įspėjimo iki penkių darbo dienų iki įspėjimo laikotarpio pabaigos darbovietėje nėra laisvos darbo vietos, į kurią darbuotojas galėtų būti perkeltas su jo sutikimu (2 d.). Jeigu perteklinę funkciją atlieka keli darbuotojai, o atleidžiama tik dalis jų, atrankos kriterijus patvirtina darbdavys, suderinęs su darbo taryba, o kai jos nėra – su profesine sąjunga, atranką vykdo darbdavio sudaryta komisija, į kurią turi būti įtrauktas bent vienas darbo tarybos narys, o nustatant kriterijus turi būti užtikrinta pirmenybės teisė būti paliktiems dirbti, taikoma kitų to darbdavio tos pačios specialybės darbuotojų atžvilgiu toje pačioje darbo vietovėje: tiems, kurie toje darbovietėje buvo sužaloti arba susirgo profesine liga; kurie augina tris ir daugiau vaikų iki keturiolikos metų arba vieni augina vaiką iki keturiolikos metų ar vaiką su negalia iki aštuoniolikos metų, arba vieni prižiūri kitus šeimos narius, kuriems nustatytas mažesnis negu penkiasdešimt penkių procentų dalyvumo lygis (iki 2023 m. gruodžio 31 d. – darbingumo lygis arba didelių ar vidutinių specialiųjų poreikių lygis); kurie turi ne mažiau kaip dešimties metų nepertraukiamąjį darbo stažą pas tą darbdavį, išskyrus sukakusius senatvės pensijos amžių dirbdami to darbdavio įmonėje; kuriems iki senatvės pensijos amžiaus liko ne daugiau kaip treji metai; kuriems tokia teisė nustatyta kolektyvinėje sutartyje; kurie išrinkti į darbuotojų atstovų, veikiančių darbdavio lygmeniu, valdymo organų narius (3 d.). Šio straipsnio 3 dalies 1–5 punktuose nustatyta pirmenybės teisė taikoma darbuotojams, kurių kvalifikacija nėra žemesnė už kitų tos pačios specialybės darbuotojų, dirbančių toje įmonėje, įstaigoje, organizacijoje, kvalifikaciją (4 d.). Darbo rezultatai gali būti priežastis nutraukti sutartį, jeigu darbuotojui raštu buvo nurodyti darbo trūkumai ir nepasiekti asmeniniai rezultatai, bendrai sudarytas ne trumpesnis negu dviejų mėnesių rezultatų gerinimo planas ir šio plano vykdymo rezultatai nepatenkinami, o atsisakymas dirbti pakeistomis sąlygomis ar keisti darbo laiko režimo rūšį ar darbo vietovę gali būti priežastis, kai darbdavio siūlymas pagrįstas reikšmingomis ekonominio, organizacinio ar gamybinio būtinumo priežastimis (5–6 d.). Sutartis nutraukiama įspėjus darbuotoją prieš vieną mėnesį, o jeigu darbo santykiai tęsiasi trumpiau negu vienus metus, – prieš dvi savaites; šie terminai dvigubinami darbuotojams, kuriems iki senatvės pensijos amžiaus likę mažiau kaip penkeri metai, ir trigubinami darbuotojams, kurie augina vaiką iki keturiolikos metų arba vaiką su negalia iki aštuoniolikos metų, nėščioms darbuotojoms, darbuotojams su negalia ir darbuotojams, pateikusiems išrašą dėl ligos, įtrauktos į sveikatos apsaugos ministro įsakymu patvirtintą sunkių ligų sąrašą, taip pat darbuotojams, kuriems iki senatvės pensijos amžiaus likę mažiau kaip dveji metai; atleidžiamam darbuotojui išmokama dviejų vidutinių darbo užmokesčių dydžio išeitinė išmoka, o jeigu darbo santykiai tęsiasi trumpiau negu vienus metus, – pusės vidutinio darbo užmokesčio dydžio, ir papildomai įstatymo nustatyta tvarka išmokama ilgalaikio darbo išmoka pagal nepertraukiamą darbo stažą pas tą darbdavį (7–9 d.).",
    "fingerprint": "0d56893c9530",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Darbdavys turi teisę nutraukti neterminuotą arba terminuotą darbo sutartį prieš terminą dėl šių priežasčių:"
+    ],
+    [
+     "d1-p1",
+     "1) darbuotojo atliekama darbo funkcija darbdaviui tampa pertekline dėl darbo organizavimo pakeitimų ar kitų priežasčių, susijusių su darbdavio veikla;"
+    ],
+    [
+     "d1-p2",
+     "2) darbuotojas nepasiekia sutartų darbo rezultatų pagal šio straipsnio 5 dalyje numatytą rezultatų gerinimo planą;"
+    ],
+    [
+     "d1-p3",
+     "3) darbuotojas atsisako dirbti pakeistomis būtinosiomis ar papildomomis darbo sutarties sąlygomis arba keisti darbo laiko režimo rūšį ar darbo vietovę;"
+    ],
+    [
+     "d1-p4",
+     "4) darbuotojas nesutinka su darbo santykių tęstinumu verslo ar jo dalies perdavimo atveju;"
+    ],
+    [
+     "d1-p5",
+     "5) teismas ar darbdavio organas priima sprendimą, dėl kurio pasibaigia darbdavys."
+    ],
+    [
+     "d2",
+     "2. Darbo organizavimo pakeitimai ar kitos priežastys, susijusios su darbdavio veikla, gali būti priežastis nutraukti darbo sutartį tik tuo atveju, kai jie yra realūs ir lemia konkretaus darbuotojo ar jų grupės atliekamos darbo funkcijos ar darbo funkcijų nereikalingumą. Darbo sutartis šiuo pagrindu gali būti nutraukta tik tada, kai laikotarpiu nuo įspėjimo apie darbo sutarties nutraukimą iki penkių darbo dienų iki įspėjimo laikotarpio pabaigos darbovietėje nėra laisvos darbo vietos, į kurią darbuotojas galėtų būti perkeltas su jo sutikimu."
+    ],
+    [
+     "d3",
+     "3. Jeigu perteklinę darbo funkciją atlieka keletas darbuotojų, o atleidžiama tik dalis iš jų, atleidžiamų darbuotojų atrankos kriterijus patvirtina darbdavys, suderinęs su darbo taryba, kai jos nėra, – su profesine sąjunga. Tokiu atveju atranką vykdo ir pasiūlymus dėl darbuotojų atleidimo teikia darbdavio sudaryta komisija, į kurią turi būti įtrauktas bent vienas darbo tarybos narys. Nustatant atleidžiamų darbuotojų atrankos kriterijus, turi būti užtikrinama darbuotojų pirmenybės teisė būti paliktiems dirbti, taikoma šiems darbuotojams visų kitų atitinkamo darbdavio tos pačios specialybės darbuotojų atžvilgiu toje pačioje darbo vietovėje:"
+    ],
+    [
+     "d3-p1",
+     "1) kurie toje darbovietėje buvo sužaloti arba susirgo profesine liga;"
+    ],
+    [
+     "d3-p2",
+     "2) kurie augina tris ir daugiau vaikų iki keturiolikos metų arba vieni augina vaiką iki keturiolikos metų ar vaiką su negalia iki aštuoniolikos metų, arba vieni prižiūri kitus šeimos narius, kuriems nustatytas mažesnis negu penkiasdešimt penkių procentų dalyvumo lygis (iki 2023 m. gruodžio 31 d. – darbingumo lygis arba didelių ar vidutinių specialiųjų poreikių lygis);"
+    ],
+    [
+     "d3-p3",
+     "3) kurie turi ne mažiau kaip dešimties metų nepertraukiamąjį darbo stažą pas tą darbdavį, išskyrus darbuotojus, kurie sukako senatvės pensijos amžių dirbdami to darbdavio įmonėje;"
+    ],
+    [
+     "d3-p4",
+     "4) kuriems iki senatvės pensijos amžiaus liko ne daugiau kaip treji metai;"
+    ],
+    [
+     "d3-p5",
+     "5) kuriems tokia teisė nustatyta kolektyvinėje sutartyje;"
+    ],
+    [
+     "d3-p6",
+     "6) kurie yra išrinkti į darbuotojų atstovų, veikiančių darbdavio lygmeniu, valdymo organų narius."
+    ],
+    [
+     "d4",
+     "4. Šio straipsnio 3 dalies 1–5 punktuose nustatyta pirmenybės teisė būti paliktiems dirbti taikoma darbuotojams, kurių kvalifikacija nėra žemesnė už kitų tos pačios specialybės darbuotojų, dirbančių toje įmonėje, įstaigoje, organizacijoje, kvalifikaciją."
+    ],
+    [
+     "d5",
+     "5. Darbuotojo darbo rezultatai gali būti priežastis nutraukti darbo sutartį, jeigu darbuotojui raštu buvo nurodyti jo darbo trūkumai ir nepasiekti asmeniniai rezultatai ir buvo bendrai sudarytas rezultatų gerinimo planas, apimantis laikotarpį, ne trumpesnį negu du mėnesiai, ir šio plano vykdymo rezultatai nepatenkinami."
+    ],
+    [
+     "d6",
+     "6. Darbuotojo atsisakymas dirbti pakeistomis būtinosiomis ar papildomomis darbo sutarties sąlygomis arba keisti darbo laiko režimo rūšį ar darbo vietovę gali būti priežastis nutraukti darbo sutartį, kai darbdavio siūlymas keisti darbo sąlygas yra pagrįstas reikšmingomis ekonominio, organizacinio ar gamybinio būtinumo priežastimis."
+    ],
+    [
+     "d7",
+     "7. Darbo sutartis nutraukiama įspėjus darbuotoją prieš vieną mėnesį, o jeigu darbo santykiai tęsiasi trumpiau negu vienus metus, – prieš dvi savaites. Šie įspėjimo terminai dvigubinami darbuotojams, kuriems iki įstatymų nustatyto senatvės pensijos amžiaus likę mažiau kaip penkeri metai, ir trigubinami darbuotojams, kurie augina vaiką iki keturiolikos metų arba vaiką su negalia iki aštuoniolikos metų, nėščioms darbuotojoms, darbuotojams su negalia ir darbuotojams, pateikusiems išrašą dėl ligos, įtrauktos į sveikatos apsaugos ministro įsakymu patvirtintą sunkių ligų sąrašą, taip pat darbuotojams, kuriems iki įstatymų nustatyto senatvės pensijos amžiaus likę mažiau kaip dveji metai."
+    ],
+    [
+     "d8",
+     "8. Atleidžiamam darbuotojui turi būti išmokėta dviejų jo vidutinių darbo užmokesčių dydžio išeitinė išmoka, o jeigu darbo santykiai tęsiasi trumpiau negu vienus metus, – pusės jo vidutinio darbo užmokesčio dydžio išeitinė išmoka."
+    ],
+    [
+     "d9",
+     "9. Atleidžiamam darbuotojui įstatymo nustatyta tvarka papildomai išmokama ilgalaikio darbo išmoka, atsižvelgiant į to darbuotojo nepertraukiamą darbo stažą pas tą darbdavį."
+    ]
+   ]
   },
   "58": {
    "summary": "Darbdavys turi teisę nutraukti sutartį be įspėjimo ir nemokėti išeitinės išmokos, jeigu darbuotojas dėl savo kalto veikimo ar neveikimo pažeidžia pareigas, kurias nustato darbo teisės normos ar darbo sutartis; priežastis gali būti šiurkštus pareigų pažeidimas arba per paskutinius dvylika mėnesių darbuotojo padarytas antras toks pat pažeidimas (1–2 d.). Šiurkščiu pažeidimu gali būti laikomas: neatvykimas į darbą visą darbo dieną ar pamainą be pateisinamos priežasties; pasirodymas neblaiviam ar apsvaigusiam nuo narkotinių, toksinių ar psichotropinių medžiagų darbo metu darbo vietoje, išskyrus atvejus, kai apsvaigimą sukėlė profesinių pareigų vykdymas; atsisakymas tikrintis sveikatą, kai pagal darbo teisės normas tai privaloma; smurtas ar priekabiavimas, diskriminacinio pobūdžio veiksmai ar garbės ir orumo pažeidimas kitų darbuotojų ar trečiųjų asmenų atžvilgiu darbo metu ar darbo vietoje; tyčia padaryta turtinė žala darbdaviui ar bandymas ją tyčia padaryti; darbo metu ar darbo vietoje padaryta nusikaltimo požymių turinti veika; kiti pažeidimai, kuriais šiurkščiai pažeidžiamos darbo pareigos (3 d.). Prieš priimdamas sprendimą nutraukti sutartį, darbdavys privalo pareikalauti darbuotojo rašytinio paaiškinimo, išskyrus atvejus, kai darbuotojas per darbdavio nustatytą protingą laikotarpį jo nepateikia (4 d.). Dėl antro tokio paties pažeidimo sutartis gali būti nutraukta tik tada, jeigu ir pirmasis pažeidimas buvo nustatytas, darbuotojas turėjo galimybę dėl jo pasiaiškinti ir darbdavys per vieną mėnesį nuo pažeidimo paaiškėjimo dienos, neįskaitant laiko, kurį darbuotojas nebuvo darbe dėl laikinojo nedarbingumo ar atostogų, įspėjo darbuotoją apie galimą atleidimą už antrą tokį pažeidimą (4 d.). Sprendimą darbdavys turi priimti įvertinęs pažeidimo ar pažeidimų sunkumą ir padarinius, padarymo aplinkybes, darbuotojo kaltę, priežastinį ryšį tarp veikos ir padarinių, jo elgesį ir darbo rezultatus iki pažeidimo, o atleidimas turi būti proporcinga pažeidimui ar jų visumai priemonė (5 d.). Sprendimą darbdavys turi priimti ne vėliau kaip per vieną mėnesį nuo pažeidimo paaiškėjimo dienos ir ne vėliau kaip per šešis mėnesius nuo jo padarymo dienos, neįskaitant laiko, kurį darbuotojas nebuvo darbe dėl laikinojo nedarbingumo ar atostogų, o terminas pratęsiamas iki dvejų metų, jeigu pažeidimas paaiškėja atlikus auditą, inventorizaciją ar veiklos patikrinimą (6 d.).",
    "fingerprint": "5231f489d90c",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Darbdavys turi teisę nutraukti darbo sutartį be įspėjimo ir nemokėti išeitinės išmokos, jeigu darbuotojas dėl savo kalto veikimo ar neveikimo padaro pareigų, kurias nustato darbo teisės normos ar darbo sutartis, pažeidimą."
+    ],
+    [
+     "d2",
+     "2. Priežastis nutraukti darbo sutartį gali būti:"
+    ],
+    [
+     "d2-p1",
+     "1) šiurkštus darbuotojo darbo pareigų pažeidimas;"
+    ],
+    [
+     "d2-p2",
+     "2) per paskutinius dvylika mėnesių darbuotojo padarytas antras toks pat darbo pareigų pažeidimas."
+    ],
+    [
+     "d3",
+     "3. Šiurkščiu darbo pareigų pažeidimu gali būti laikomas:"
+    ],
+    [
+     "d3-p1",
+     "1) neatvykimas į darbą visą darbo dieną ar pamainą be pateisinamos priežasties;"
+    ],
+    [
+     "d3-p2",
+     "2) pasirodymas neblaiviam ar apsvaigusiam nuo narkotinių, toksinių ar psichotropinių medžiagų darbo metu darbo vietoje, išskyrus atvejus, kai tokį apsvaigimą sukėlė profesinių pareigų vykdymas;"
+    ],
+    [
+     "d3-p3",
+     "3) atsisakymas tikrintis sveikatą, kai toks tikrinimas pagal darbo teisės normas privalomas;"
+    ],
+    [
+     "d3-p4",
+     "4) smurtas ar priekabiavimas, įskaitant psichologinį smurtą ir smurtą ar priekabiavimą dėl lyties (smurtas ar priekabiavimas, nukreiptas prieš asmenis dėl jų lyties arba neproporcingai paveikiantis tam tikros lyties asmenis, įskaitant seksualinį priekabiavimą), diskriminacinio pobūdžio veiksmai ar garbės ir orumo pažeidimas kitų darbuotojų ar trečiųjų asmenų atžvilgiu darbo metu ar darbo vietoje;"
+    ],
+    [
+     "d3-p5",
+     "5) tyčia padaryta turtinė žala darbdaviui ar bandymas tyčia padaryti jam turtinės žalos;"
+    ],
+    [
+     "d3-p6",
+     "6) darbo metu ar darbo vietoje padaryta nusikaltimo požymių turinti veika;"
+    ],
+    [
+     "d3-p7",
+     "7) kiti pažeidimai, kuriais šiurkščiai pažeidžiamos darbuotojo darbo pareigos."
+    ],
+    [
+     "d4",
+     "4. Prieš priimdamas sprendimą nutraukti darbo sutartį, darbdavys privalo pareikalauti darbuotojo rašytinio paaiškinimo, išskyrus atvejus, kai darbuotojas per darbdavio nustatytą protingą laikotarpį šio paaiškinimo nepateikia. Darbo sutartis dėl darbuotojo padaryto antro tokio paties darbo pareigų pažeidimo gali būti nutraukta tik tada, jeigu ir pirmasis pažeidimas buvo nustatytas, darbuotojas turėjo galimybę dėl jo pasiaiškinti ir darbdavys per vieną mėnesį nuo pažeidimo paaiškėjimo dienos, neįskaitant laiko, kurį darbuotojas nebuvo darbe dėl laikinojo nedarbingumo ar atostogų, darbuotoją įspėjo apie galimą atleidimą už antrą tokį pažeidimą."
+    ],
+    [
+     "d5",
+     "5. Sprendimą nutraukti darbo sutartį dėl darbuotojo padaryto pažeidimo darbdavys turi priimti įvertinęs pažeidimo ar pažeidimų sunkumą ir padarinius, padarymo aplinkybes, darbuotojo kaltę, priežastinį ryšį tarp darbuotojo veikos ir atsiradusių padarinių, jo elgesį ir darbo rezultatus iki pažeidimo ar pažeidimų padarymo. Atleidimas iš darbo turi būti proporcinga pažeidimui ar jų visumai priemonė."
+    ],
+    [
+     "d6",
+     "6. Sprendimą nutraukti darbo sutartį dėl darbuotojo padaryto pažeidimo darbdavys turi priimti ne vėliau kaip per vieną mėnesį nuo pažeidimo paaiškėjimo dienos ir ne vėliau kaip per šešis mėnesius nuo jo padarymo dienos, neįskaitant laiko, kurį darbuotojas nebuvo darbe dėl laikinojo nedarbingumo ar atostogų. Terminas pratęsiamas iki dvejų metų, jeigu darbuotojo padarytas pažeidimas paaiškėja atlikus auditą, inventorizaciją ar veiklos patikrinimą."
+    ]
+   ]
   },
   "59": {
    "summary": "Darbdavys turi teisę darbdavio valia nutraukti sutartį su darbuotoju dėl pagrįstos priežasties, įspėjęs jį prieš tris darbo dienas ir sumokėjęs ne mažesnę kaip šešių mėnesių jo vidutinio darbo užmokesčio dydžio išeitinę išmoką (1 d.). Šios teisės neturi biudžetinės įstaigos, valstybės ar savivaldybės įmonės, viešosios įstaigos, kurių savininkė yra valstybė ar savivaldybė, ir Lietuvos bankas (1 d.). Sutartis šiuo pagrindu negali būti nutraukta dėl informacijos apie pažeidimą pateikimo Pranešėjų apsaugos įstatymo nustatyta tvarka ir dėl dalyvavimo byloje prieš darbdavį, kaltinamą teisės pažeidimais (2 d.). Ji negali būti nutraukta ir dėl kreipimosi į administracinius organus dėl lyties, rasės, tautybės, pilietybės, kalbos, kilmės, socialinės padėties, tikėjimo, įsitikinimų ar pažiūrų, amžiaus, lytinės orientacijos, negalios, etninės priklausomybės, religijos, santuokinės ir šeiminės padėties, ketinimo turėti vaiką, priklausymo politinėms partijoms, profesinėms sąjungoms ir asociacijoms, dėl to, kad darbuotojas naudojasi ar naudojosi šiame kodekse numatytomis teisėmis, ar dėl kitų diskriminacinių motyvų (2 d.). Kas laikoma pagrįsta priežastimi, iš šio straipsnio nematyti (—).",
    "fingerprint": "d754fc0efc22",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Darbdavys, išskyrus biudžetines įstaigas, valstybės ar savivaldybės įmones, viešąsias įstaigas, kurių savininkė yra valstybė ar savivaldybė, ir Lietuvos banką, turi teisę darbdavio valia nutraukti darbo sutartį su darbuotoju dėl pagrįstos priežasties, įspėjęs jį prieš tris darbo dienas ir sumokėjęs jam ne mažesnę kaip šešių mėnesių jo vidutinio darbo užmokesčio dydžio išeitinę išmoką."
+    ],
+    [
+     "d2",
+     "2. Darbo sutartis šio straipsnio pagrindu negali būti nutraukta dėl informacijos apie pažeidimą pateikimo Pranešėjų apsaugos įstatymo nustatyta tvarka, dalyvavimo byloje prieš darbdavį, kaltinamą teisės pažeidimais, taip pat dėl kreipimosi į administracinius organus dėl lyties, rasės, tautybės, pilietybės, kalbos, kilmės, socialinės padėties, tikėjimo, įsitikinimų ar pažiūrų, amžiaus, lytinės orientacijos, negalios, etninės priklausomybės, religijos, santuokinės ir šeiminės padėties, ketinimo turėti vaiką, priklausymo politinėms partijoms, profesinėms sąjungoms ir asociacijoms, dėl to, kad darbuotojas naudojasi ar naudojosi šiame kodekse numatytomis teisėmis, ar kitų diskriminacinių motyvų."
+    ]
+   ]
   },
   "60": {
    "summary": "Darbo sutartis privalo būti nutraukta be įspėjimo, kai įsiteisėja teismo sprendimas ar nuosprendis, kuriuo darbuotojas nuteisiamas bausme, dėl kurios negali dirbti darbo, arba jeigu darbuotojui įstatymų nustatyta tvarka atimama teisė dirbti tam tikrą darbą ar eiti tam tikras pareigas ar darbuotojas neatitinka jam taikomų įstatyme nustatytų nepriekaištingos reputacijos reikalavimų (1 d. 1–2 p.). Taip pat – kai darbuotojo iki šešiolikos metų vienas iš tėvų, vaiko atstovas pagal įstatymą, vaiko sveikatą prižiūrintis gydytojas arba mokslo metų laikotarpiu mokykla, kurioje vaikas mokosi, reikalauja nutraukti sutartį (1 d. 3 p.). Taip pat – kai darbuotojas pagal sveikatos priežiūros įstaigos išvadą nebegali eiti pareigų ar dirbti to darbo ir nesutinka būti perkeltas į kitas toje darbovietėje esančias laisvas jo sveikatą atitinkančias pareigas ar darbą arba kai tokių pareigų ar darbo toje darbovietėje nėra (1 d. 4 p.). Taip pat – kai į darbą grąžinamas darbuotojas, į kurio vietą buvo priimtas atleidžiamas darbuotojas; institucijos, vykdančios nelegalaus darbo kontrolę, kompetentingo pareigūno reikalavimu, jeigu nustatomas užsieniečio nelegalaus darbo atvejis; kai sutartis prieštarauja įstatymams, šių prieštaravimų negalima pašalinti ir darbuotojas nesutinka arba negali būti perkeltas į kitą toje darbovietėje esančią laisvą darbo vietą (1 d. 5–7 p.). Darbdavys, gavęs priežastį patvirtinantį dokumentą ar kitaip apie ją sužinojęs, privalo ne vėliau kaip per penkias darbo dienas nuo dokumento gavimo ar sužinojimo dienos nutraukti sutartį, o 1 dalies 5 punkto atveju, nepriėmus sprendimo nurodytu laiku, priežastis nutraukti sutartį laikoma pasibaigusia (2 d.). Išeitinė išmoka: 4 punkto atveju – dviejų mėnesių vidutinio darbo užmokesčio dydžio (jeigu darbo santykiai tęsiasi trumpiau negu vienus metus, – vieno mėnesio), 5 ir 7 punktų atvejais – vieno mėnesio vidutinio darbo užmokesčio dydžio (jeigu trumpiau negu vienus metus, – pusės mėnesio), išskyrus 7 punkte išvardytus atvejus, kai prieštaravimas įstatymams atsirado dėl darbuotojo kaltės (3 d.).",
    "fingerprint": "c5b82c7fd89a",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Darbo sutartis privalo būti nutraukta be įspėjimo:"
+    ],
+    [
+     "d1-p1",
+     "1) kai įsiteisėja teismo sprendimas arba teismo nuosprendis, kuriuo darbuotojas nuteisiamas bausme, dėl kurios negali dirbti darbo;"
+    ],
+    [
+     "d1-p2",
+     "2) jeigu darbuotojui įstatymų nustatyta tvarka atimama teisė dirbti tam tikrą darbą ar eiti tam tikras pareigas arba darbuotojas neatitinka jam taikomų įstatyme nustatytų nepriekaištingos reputacijos reikalavimų;"
+    ],
+    [
+     "d1-p3",
+     "3) kai darbuotojo iki šešiolikos metų vienas iš tėvų arba vaiko atstovas pagal įstatymą, arba vaiko sveikatą prižiūrintis gydytojas, arba mokslo metų laikotarpiu mokykla, kurioje vaikas mokosi, reikalauja nutraukti darbo sutartį;"
+    ],
+    [
+     "d1-p4",
+     "4) kai darbuotojas pagal sveikatos priežiūros įstaigos išvadą nebegali eiti šių pareigų ar dirbti šio darbo ir jis nesutinka būti perkeltas į kitas toje darbovietėje esančias laisvas jo sveikatą atitinkančias pareigas ar darbą arba kai tokių pareigų ar darbo toje darbovietėje nėra;"
+    ],
+    [
+     "d1-p5",
+     "5) į darbą grąžinus darbuotoją, į kurio vietą buvo priimtas atleidžiamas darbuotojas;"
+    ],
+    [
+     "d1-p6",
+     "6) institucijos, vykdančios nelegalaus darbo kontrolę, kompetentingo pareigūno reikalavimu, jeigu nustatomas užsieniečio nelegalaus darbo atvejis;"
+    ],
+    [
+     "d1-p7",
+     "7) kai darbo sutartis prieštarauja įstatymams ir šių prieštaravimų negalima pašalinti, o darbuotojas nesutinka arba negali būti perkeltas į kitą toje darbovietėje esančią laisvą darbo vietą."
+    ],
+    [
+     "d2",
+     "2. Darbdavys, gavęs šio straipsnio 1 dalyje nurodytą priežastį patvirtinantį dokumentą ar kitaip apie ją sužinojęs, privalo ne vėliau kaip per penkias darbo dienas nuo dokumento gavimo ar sužinojimo dienos nutraukti darbo sutartį. Šio straipsnio 1 dalies 5 punkte nustatytu atveju nepriėmus sprendimo nurodytu laiku, priežastis nutraukti darbo sutartį laikoma pasibaigusia."
+    ],
+    [
+     "d3",
+     "3. Šio straipsnio 1 dalies 4 punkte nustatytu atveju darbuotojui išmokama dviejų mėnesių jo vidutinio darbo užmokesčio dydžio išeitinė išmoka (jeigu darbo santykiai tęsiasi trumpiau negu vienus metus, – vieno mėnesio jo vidutinio darbo užmokesčio dydžio išeitinė išmoka), 5 ir 7 punktuose nustatytais atvejais – vieno mėnesio darbuotojo vidutinio darbo užmokesčio dydžio išeitinė išmoka (jeigu darbo santykiai tęsiasi trumpiau negu vienus metus, – pusės mėnesio jo vidutinio darbo užmokesčio dydžio išeitinė išmoka), išskyrus 7 punkte išvardytus atvejus, kai darbo sutarties prieštaravimas įstatymams atsirado dėl darbuotojo kaltės."
+    ]
+   ]
   },
   "61": {
    "summary": "Su nėščia darbuotoja jos nėštumo laiku ir iki jos kūdikiui sukaks keturi mėnesiai, sutartis gali būti nutraukta šalių susitarimu, jos iniciatyva, jos iniciatyva išbandymo metu, nesant šalių valios, kai baigiasi terminuota sutartis suėjus jos terminui arba kai teismas ar darbdavio organas priima sprendimą, dėl kurio pasibaigia darbdavys; nėštumas patvirtinamas darbdaviui pateikus gydytojo pažymą apie nėštumą (1 d.). Nuo darbdavio sužinojimo apie nėštumą dienos, iki kūdikiui sukaks keturi mėnesiai, darbdavys negali įspėti nėščios darbuotojos apie būsimą nutraukimą ar priimti sprendimo nutraukti sutartį kitais, negu nurodyta 1 dalyje, pagrindais (2 d.). Jeigu per šį laikotarpį atsirado pagrindas nutraukti sutartį, nėščia darbuotoja gali būti įspėta ar sprendimas gali būti priimtas tik šiam laikotarpiui pasibaigus, o jeigu darbuotojai suteiktos nėštumo ir gimdymo atostogos ar atostogos vaikui prižiūrėti, iki kūdikiui sukaks keturi mėnesiai, sutartį galima nutraukti tik šioms atostogoms pasibaigus (2 d.). Su darbuotojais, auginančiais vaiką iki trejų metų, sutartis negali būti nutraukta darbdavio iniciatyva, jeigu nėra darbuotojo kaltės (nuoroda į 57 straipsnio 1 dalies 1–3 punktus), o su esančiais nėštumo ir gimdymo, tėvystės ar vaiko priežiūros atostogose – darbdavio valia (nuoroda į 59 straipsnį) (3 d.). Draudžiama atleisti darbdavio iniciatyva nesant darbuotojo kaltės ar darbdavio valia darbuotoją, pašauktą atlikti privalomąją karo tarnybą, savanorišką nenuolatinę karo tarnybą arba alternatyviąją krašto apsaugos tarnybą (4 d.). Jeigu darbuotojas, pasibaigus 4 dalyje nustatytiems laikotarpiams, neatvyksta į darbą, sutartis gali būti nutraukta šiame skyriuje nustatytais nutraukimo pagrindais (5 d.).",
    "fingerprint": "f6089b92ce4d",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Darbo sutartis su nėščia darbuotoja jos nėštumo laiku ir iki jos kūdikiui sukaks keturi mėnesiai gali būti nutraukta šalių susitarimu, jos iniciatyva, jos iniciatyva išbandymo metu, nesant darbo sutarties šalių valios, taip pat kai baigiasi terminuota darbo sutartis suėjus jos terminui arba teismas ar darbdavio organas priima sprendimą, dėl kurio pasibaigia darbdavys. Darbuotojos nėštumo faktas patvirtinamas darbdaviui pateikus gydytojo pažymą apie nėštumą."
+    ],
+    [
+     "d2",
+     "2. Nuo darbdavio sužinojimo apie darbuotojos nėštumą dienos, iki jos kūdikiui sukaks keturi mėnesiai, darbdavys negali įspėti nėščios darbuotojos apie būsimą darbo sutarties nutraukimą ar priimti sprendimą nutraukti darbo sutartį kitais, negu nurodyta šio straipsnio 1 dalyje, pagrindais. Jeigu šiuo laikotarpiu atsirado pagrindas nutraukti darbo sutartį, nėščia darbuotoja gali būti įspėta apie darbo sutarties nutraukimą ar sprendimas nutraukti darbo sutartį gali būti priimtas tik šiam laikotarpiui pasibaigus. Jeigu darbuotojai yra suteikiamos nėštumo ir gimdymo atostogos arba atostogos vaikui prižiūrėti laikotarpiu, iki jos kūdikiui sukaks keturi mėnesiai, darbo sutartį galima nutraukti tik šioms atostogoms pasibaigus."
+    ],
+    [
+     "d3",
+     "3. Su darbuotojais, auginančiais vaiką iki trejų metų, darbo sutartis negali būti nutraukta darbdavio iniciatyva, jeigu nėra darbuotojo kaltės (šio kodekso 57 straipsnio 1 dalies 1–3 punktai). Su darbuotojais, esančiais nėštumo ir gimdymo, tėvystės ar vaiko priežiūros atostogose, darbo sutartis negali būti nutraukta darbdavio valia (šio kodekso 59 straipsnis)."
+    ],
+    [
+     "d4",
+     "4. Draudžiama atleisti iš darbo darbdavio iniciatyva nesant darbuotojo kaltės ar darbdavio valia darbuotoją, pašauktą atlikti privalomąją karo tarnybą, savanorišką nenuolatinę karo tarnybą arba alternatyviąją krašto apsaugos tarnybą."
+    ],
+    [
+     "d5",
+     "5. Jeigu darbuotojas, pasibaigus šio straipsnio 4 dalyje nustatytiems laikotarpiams, neatvyksta į darbą, darbo sutartis su juo gali būti nutraukiama šiame skyriuje nustatytais darbo sutarties nutraukimo pagrindais."
+    ]
+   ]
   },
   "62": {
    "summary": "Įsiteisėjus teismo nutarčiai iškelti darbdaviui bankroto bylą ar kreditorių susirinkimui priėmus sprendimą vykdyti bankroto procesą ne teismo tvarka, nemokumo administratorius sudaro darbuotojų, su kuriais bus sudarytos terminuotos sutartys dirbti darbovietėje bankroto proceso metu, sąrašą, o tokios sutartys negali trukti ilgiau kaip iki bankroto proceso pabaigos (1 d.). Darbuotojai raštu įspėjami apie būsimą sutarties nutraukimą per tris darbo dienas, o 63 straipsnio 1 dalyje nurodyto grupės darbuotojų atleidimo atveju – ne vėliau kaip per septynias darbo dienas nuo teismo nutarties įsiteisėjimo arba nuo kreditorių susirinkimo sprendimo priėmimo dienos, ir penkioliktą darbo dieną nuo įspėjimo įteikimo dienos su jais nutraukiamos sutartys (2 d.). Kai įspėjimo negalima įteikti darbo vietoje, jis laikomas įteiktu praėjus penkioms darbo dienoms nuo išsiuntimo registruotąja pašto siunta darbuotojo deklaruotos gyvenamosios vietos ar kitu jo nurodytu (darbdaviui žinomu) adresu dienos arba nuo perdavimo elektroninių ryšių priemonėmis dienos, jeigu, įteikus tokiu būdu, įmanoma nustatyti informacijos turinį, jos pateikėją, pateikimo faktą ir laiką, taip pat sudarytos protingos galimybės ją išsaugoti (2 d.). Atleidžiant darbuotojus dėl darbdavio bankroto 64 straipsnio 4 dalies nuostatos ir šio kodekso nustatyti sutarties nutraukimo apribojimai netaikomi (3 d.). Pagal 2 dalį atleidžiamiems darbuotojams išmokama dviejų jų vidutinių darbo užmokesčių dydžio išeitinė išmoka, o jeigu jų darbo santykiai tęsiasi trumpiau negu vienus metus, – pusės jų vidutinio darbo užmokesčio dydžio, ir papildomai įstatymo nustatyta tvarka išmokama ilgalaikio darbo išmoka pagal nepertraukiamą darbo stažą pas tą darbdavį (4–5 d.).",
    "fingerprint": "295bd99494f7",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Įsiteisėjus teismo nutarčiai iškelti darbdaviui bankroto bylą ar kreditorių susirinkimui priėmus sprendimą vykdyti bankroto procesą ne teismo tvarka, nemokumo administratorius sudaro darbuotojų, su kuriais bus sudarytos terminuotos darbo sutartys dirbti darbovietėje bankroto proceso metu, sąrašą. Tokios terminuotos darbo sutartys negali trukti ilgiau kaip iki įmonės bankroto proceso pabaigos."
+    ],
+    [
+     "d2",
+     "2. Per tris darbo dienas arba šio kodekso 63 straipsnio 1 dalyje nurodyto grupės darbuotojų atleidimo atveju – ne vėliau kaip per septynias darbo dienas nuo teismo nutarties iškelti įmonei bankroto bylą įsiteisėjimo arba nuo kreditorių susirinkimo sprendimo vykdyti įmonės bankroto procesą ne teismo tvarka priėmimo dienos darbuotojai raštu įspėjami apie būsimą darbo sutarties nutraukimą ir penkioliktą darbo dieną nuo tokio įspėjimo įteikimo dienos su jais nutraukiamos darbo sutartys. Įspėjimas darbuotojui apie būsimą darbo sutarties nutraukimą, kai jo negalima įteikti darbo vietoje, laikomas įteiktu praėjus penkioms darbo dienoms nuo jo išsiuntimo registruotąja pašto siunta darbuotojo deklaruotos gyvenamosios vietos ar kitu darbuotojo nurodytu (darbdaviui žinomu) adresu dienos arba nuo perdavimo elektroninių ryšių priemonėmis (elektroniniu paštu, mobiliaisiais įrenginiais ir kita) dienos, jeigu, įteikus įspėjimą elektroninių ryšių priemonėmis, įmanoma nustatyti informacijos turinį, jos pateikėją, pateikimo faktą ir laiką, taip pat sudarytos protingos galimybės šią informaciją išsaugoti."
+    ],
+    [
+     "d3",
+     "3. Atleidžiant darbuotojus dėl darbdavio bankroto šio kodekso 64 straipsnio 4 dalies nuostatos ir šio kodekso nustatyti darbo sutarties nutraukimo apribojimai netaikomi."
+    ],
+    [
+     "d4",
+     "4. Šio straipsnio 2 dalyje numatytu atveju atleidžiamiems darbuotojams išmokama dviejų jų vidutinių darbo užmokesčių dydžio išeitinė išmoka, o jeigu jų darbo santykiai tęsiasi trumpiau negu vienus metus, – pusės jų vidutinio darbo užmokesčio dydžio išeitinė išmoka."
+    ],
+    [
+     "d5",
+     "5. Atleidžiamam darbuotojui įstatymo nustatyta tvarka papildomai išmokama ilgalaikio darbo išmoka, atsižvelgiant į to darbuotojo nepertraukiamą darbo stažą pas tą darbdavį."
+    ]
+   ]
   },
   "63": {
    "summary": "Grupės darbuotojų atleidimu laikomas sutarčių nutraukimas darbdavio iniciatyva be darbuotojo kaltės (57 straipsnis), darbdavio valia (59 straipsnis) ar šalių susitarimu (54 straipsnis), kurį inicijuoja darbdavys, per ne ilgesnį kaip trisdešimt kalendorinių dienų laikotarpį, arba atleidimas dėl darbdavio bankroto (62 straipsnis), kai atleisti numatoma dešimt ir daugiau darbuotojų darbovietėje, kurioje vidutinis darbuotojų skaičius yra nuo dvidešimt iki devyniasdešimt devynių, ne mažiau kaip dešimt procentų darbuotojų, kai vidutinis skaičius yra nuo vieno šimto iki dviejų šimtų devyniasdešimt devynių, arba trisdešimt ir daugiau, kai vidutinis skaičius yra trys šimtai ir daugiau; skaičiuojamas ne mažiau kaip penkių darbuotojų sutarčių nutraukimas, o atvejai, kai darbuotojus numatoma atleisti suėjus sutarties terminui, grupės atleidimu nelaikomi (1–2 d.). Prieš priimdamas sprendimą nutraukti sutartį ar inicijuoti jos nutraukimą, darbdavys privalo informuoti darbo tarybą, o kai jos nėra – darbdavio lygmeniu veikiančią profesinę sąjungą, ir su ja konsultuotis dėl atleidimo padarinių sušvelninimo priemonių (perkvalifikavimo, perkėlimo į kitas darbo vietas, darbo laiko režimo pokyčių, didesnių negu šiame kodekse numatytos išeitinių išmokų, įspėjimo terminų pratęsimo, laisvo laiko darbo paieškoms ir kita) (3 d.). Apie numatomą grupės atleidimą darbdavys privalo raštu pranešti Užimtumo tarnybai pasibaigus konsultacijoms su darbo taryba ar profesine sąjunga ir ne vėliau kaip prieš trisdešimt dienų iki darbo santykių pasibaigimo, bet ne vėliau kaip įspėdamas grupės darbuotojus, o pranešimo kopiją pateikia darbo tarybai ar profesinei sąjungai (4 d.). Dėl darbdavio bankroto Užimtumo tarnybai ir darbo tarybai ar profesinei sąjungai apie grupės atleidimą turi būti pranešta ne vėliau kaip įspėjant grupės darbuotojus (4 d.). Sutartis negali būti nutraukta pažeidus pareigą pranešti Užimtumo tarnybai, darbo tarybai ar profesinei sąjungai arba pareigą konsultuotis, o darbdavio bankroto atveju 3, 4 ir 5 dalių nuostatos dėl konsultavimosi su darbo taryba ar profesine sąjunga netaikomos (5–6 d.).",
    "fingerprint": "27735678143f",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Grupės darbuotojų atleidimu laikomas darbo sutarčių nutraukimas darbdavio iniciatyva be darbuotojo kaltės (šio kodekso 57 straipsnis), darbdavio valia (šio kodekso 59 straipsnis) ar darbo sutarties šalių susitarimu (šio kodekso 54 straipsnis), kurį inicijuoja darbdavys, per ne ilgesnį kaip trisdešimt kalendorinių dienų laikotarpį arba kai dėl darbdavio bankroto (šio kodekso 62 straipsnis) numatoma atleisti iš darbo:"
+    ],
+    [
+     "d1-p1",
+     "1) dešimt ir daugiau darbuotojų darbovietėje, kurioje vidutinis darbuotojų skaičius yra nuo dvidešimt iki devyniasdešimt devynių darbuotojų;"
+    ],
+    [
+     "d1-p2",
+     "2) ne mažiau kaip dešimt procentų darbuotojų darbovietėje, kurioje vidutinis darbuotojų skaičius yra nuo vieno šimto iki dviejų šimtų devyniasdešimt devynių darbuotojų;"
+    ],
+    [
+     "d1-p3",
+     "3) trisdešimt ir daugiau darbuotojų darbovietėje, kurioje vidutinis darbuotojų skaičius yra trys šimtai ir daugiau darbuotojų."
+    ],
+    [
+     "d2",
+     "2. Apskaičiuojant šio straipsnio 1 dalyje nurodytą nutraukiamų darbo sutarčių skaičių, skaičiuojamas ne mažiau kaip penkių darbuotojų darbo sutarčių nutraukimas. Grupės darbuotojų atleidimu nelaikomi atvejai, kai darbuotojus numatoma atleisti iš darbo suėjus darbo sutarties terminui. Apskaičiuojant šio straipsnio 1 dalyje nurodytą dėl darbdavio bankroto numatomų atleisti darbuotojų skaičių, vidutinis darbuotojų skaičius nustatomas remiantis teismo nutarties iškelti bankroto bylą įsiteisėjimo arba kreditorių susirinkimo sprendimo vykdyti bankroto procesą ne teismo tvarka priėmimo dienos duomenimis."
+    ],
+    [
+     "d3",
+     "3. Prieš priimdamas sprendimą nutraukti darbo sutartį ar inicijuoti darbo sutarties nutraukimą, darbdavys privalo informuoti darbo tarybą, kai jos nėra, – darbdavio lygmeniu veikiančią profesinę sąjungą ir konsultuotis su ja dėl būsimo grupės darbuotojų atleidimo iš darbo padarinių sušvelninimo (perkvalifikavimo, perkėlimo į kitas darbo vietas, darbo laiko režimo pokyčių, didesnių, negu šiame kodekse numatytos, išeitinių išmokų, įspėjimo terminų pratęsimo, laisvo laiko darbo paieškoms ir kita) priemonių. Konsultacijų metu šalys turi siekti sudaryti susitarimą dėl galimų neigiamų pasekmių realaus sušvelninimo."
+    ],
+    [
+     "d4",
+     "4. Apie numatomą grupės darbuotojų atleidimą darbdavys privalo raštu pranešti Užimtumo tarnybai prie Lietuvos Respublikos socialinės apsaugos ir darbo ministerijos (toliau – Užimtumo tarnyba) Lietuvos Respublikos socialinės apsaugos ir darbo ministro nustatyta tvarka, pasibaigus konsultacijoms su darbo taryba ar darbdavio lygmeniu veikiančia profesine sąjunga, ir ne vėliau kaip prieš trisdešimt dienų iki darbo santykių pasibaigimo, bet ne vėliau kaip įspėdamas grupės darbuotojus apie jų atleidimą. Darbdavys tokio pranešimo kopiją, o darbdavio bankroto atveju – pranešimą apie numatomą grupės darbuotojų atleidimą pateikia darbo tarybai ar darbdavio lygmeniu veikiančiai profesinei sąjungai, kuri gali pateikti Užimtumo tarnybai savo pastabas ir pasiūlymus. Apie grupės darbuotojų atleidimą dėl darbdavio bankroto Užimtumo tarnybai ir darbo tarybai ar darbdavio lygmeniu veikiančiai profesinei sąjungai turi būti pranešta ne vėliau kaip įspėjant grupės darbuotojus apie jų atleidimą."
+    ],
+    [
+     "d5",
+     "5. Darbo sutartis negali būti nutraukta pažeidus pareigą pranešti Užimtumo tarnybai, darbo tarybai ar darbdavio lygmeniu veikiančiai profesinei sąjungai apie numatomą grupės darbuotojų atleidimą ar pareigą konsultuotis su darbo taryba ar su darbdavio lygmeniu veikiančia profesine sąjunga."
+    ],
+    [
+     "d6",
+     "6. Darbdavio bankroto atveju šio straipsnio 3, 4 ir 5 dalių nuostatos dėl konsultavimosi su darbo taryba ar darbdavio lygmeniu veikiančia profesine sąjunga netaikomos."
+    ]
+   ]
   },
   "64": {
    "summary": "Jeigu kodeksas ar kiti įstatymai nustato darbdavio pareigą įspėti darbuotoją apie sutarties nutraukimą, įspėjimas turi būti pateiktas raštu, o jame turi būti nurodyta nutraukimo priežastis, įstatymo norma su nutraukimo pagrindu ir darbo santykių pasibaigimo diena (1–2 d.). Įspėjimas darbuotojui perduodamas nedelsiant, o jeigu darbuotojas ginčija atleidimo teisėtumą, įspėjimo įteikimo įrodinėjimo našta tenka darbdaviui (3 d.). Jeigu įteikto įspėjimo termino pabaigos metu darbuotojas yra laikinai nedarbingas ar išėjęs suteiktų atostogų, termino pabaiga nukeliama iki nedarbingumo ar atostogų pabaigos (4 d.). Darbdavys su darbuotojo sutikimu turi teisę bet kada iki įspėjimo termino pabaigos priimti sprendimą nutraukti sutartį, nukeldamas darbo santykių pasibaigimo dieną į paskutinę įspėjimo termino dieną ir neleisdamas darbuotojui įspėjimo metu dirbti, bet sumokėdamas už visą įspėjimo laikotarpį jam priklausantį darbo užmokestį (5 d.). Darbuotojo prašymu įspėjimo termino laikotarpiu jam turi būti suteikta ne mažiau kaip dešimt procentų buvusios darbo laiko normos naujo darbo paieškoms, kurio metu paliekamas jo darbo užmokestis, o jeigu šalys susitaria dėl didesnės dalies, jos apmokėjimas sprendžiamas šalių susitarimu (6 d.). Sudarytas susitarimas dėl sutarties nutraukimo ar šalies raštu išreikštas sutikimas su pasiūlymu nutraukti sutartį pabaigia sutartį juose nurodytomis sąlygomis, o darbdavys ne vėliau kaip paskutinę darbo dieną privalo įforminti sutarties pasibaigimą (7 d.).",
    "fingerprint": "7fea749702f7",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Jeigu šis kodeksas ar kiti įstatymai nustato darbdavio pareigą įspėti darbuotoją apie darbo sutarties nutraukimą, šis įspėjimas turi būti pateiktas raštu."
+    ],
+    [
+     "d2",
+     "2. Įspėjime nutraukti darbo sutartį turi būti nurodytos darbo sutarties nutraukimo priežastis ir įstatymo norma, kurioje nurodytas darbo sutarties nutraukimo pagrindas, darbo santykių pasibaigimo diena."
+    ],
+    [
+     "d3",
+     "3. Įspėjimas nutraukti darbo sutartį darbuotojui perduodamas nedelsiant. Jeigu darbuotojas ginčija atleidimo iš darbo teisėtumą, įspėjimo įteikimo įrodinėjimo našta tenka darbdaviui."
+    ],
+    [
+     "d4",
+     "4. Jeigu darbuotojas įteikto įspėjimo termino pabaigos metu yra laikinai nedarbingas, yra išėjęs suteiktų atostogų, įspėjimo termino pabaiga nukeliama iki laikinojo nedarbingumo ar atostogų pabaigos."
+    ],
+    [
+     "d5",
+     "5. Darbdavys su darbuotojo sutikimu turi teisę bet kada iki įspėjimo termino pabaigos priimti sprendimą nutraukti darbo sutartį, nukeldamas darbo santykių pasibaigimo dieną į paskutinę įspėjimo termino dieną ir neleisdamas darbuotojui įspėjimo metu dirbti, tačiau sumokėdamas už visą įspėjimo laikotarpį jam priklausantį darbo užmokestį."
+    ],
+    [
+     "d6",
+     "6. Darbuotojo prašymu įspėjimo termino laikotarpiu jam turi būti suteikta ne mažiau kaip dešimt procentų buvusios darbo laiko normos naujo darbo paieškoms, kurio metu darbuotojui paliekamas jo darbo užmokestis. Šalims susitarus dėl didesnės negu dešimt procentų buvusios darbo laiko normos, šios darbo laiko dalies apmokėjimas yra sprendžiamas šalių susitarimu."
+    ],
+    [
+     "d7",
+     "7. Sudarytas susitarimas dėl darbo sutarties nutraukimo ar šalies raštu išreikštas sutikimas su pasiūlymu nutraukti darbo sutartį pabaigia darbo sutartį juose nurodytomis sąlygomis ir darbdavys ne vėliau kaip paskutinę darbo dieną privalo įforminti darbo sutarties pasibaigimą."
+    ]
+   ]
   },
   "67": {
    "summary": "Terminuota darbo sutartis – sutartis, sudaroma tam tikram laikui arba tam tikrų darbų atlikimo laikui (1 d.). Jos terminas gali būti nustatomas iki tam tikros kalendorinės datos, tam tikram dienomis, savaitėmis, mėnesiais ar metais skaičiuojamam terminui, iki tam tikros užduoties įvykdymo ar tam tikrų aplinkybių atsiradimo, pasikeitimo ar pasibaigimo (2 d.). Terminuota sutartis tampa neterminuota, kai darbo santykių buvimo laikotarpiu išnyksta aplinkybės, dėl kurių buvo apibrėžtas sutarties terminas (3 d.). Terminuotų darbo sutarčių nuolatinio pobūdžio darbams negali būti daugiau kaip dvidešimt procentų visų darbdavio sudarytų darbo sutarčių skaičiaus (4 d.).",
    "fingerprint": "c46949fc8d68",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Terminuota darbo sutartis – darbo sutartis, sudaroma tam tikram laikui arba tam tikrų darbų atlikimo laikui."
+    ],
+    [
+     "d2",
+     "2. Terminuotos darbo sutarties terminas gali būti nustatomas iki tam tikros kalendorinės datos, tam tikram dienomis, savaitėmis, mėnesiais ar metais skaičiuojamam terminui, iki tam tikros užduoties įvykdymo ar tam tikrų aplinkybių atsiradimo, pasikeitimo ar pasibaigimo."
+    ],
+    [
+     "d3",
+     "3. Terminuota darbo sutartis tampa neterminuota, kai darbo santykių buvimo laikotarpiu išnyksta aplinkybės, dėl kurių buvo apibrėžtas sutarties terminas."
+    ],
+    [
+     "d4",
+     "4. Terminuotų darbo sutarčių nuolatinio pobūdžio darbams negali būti daugiau kaip dvidešimt procentų visų darbdavio sudarytų darbo sutarčių skaičiaus."
+    ]
+   ]
   },
   "68": {
    "summary": "Maksimalus terminuotos sutarties terminas, taip pat paeiliui einančių terminuotų sutarčių, sudarytų su tuo pačiu darbuotoju tai pačiai darbo funkcijai atlikti, bendra maksimali trukmė yra dveji metai, išskyrus atvejus, kai darbuotojas priimamas laikinai dirbti į laikinai nesančio darbuotojo darbo vietą (1 d.). Paeiliui einančiomis laikomos sutartys, kurias skiria ne ilgesnis kaip dviejų mėnesių laikotarpis (1 d.). Jeigu nustatytas ar pratęstas terminas arba tokių paeiliui einančių sutarčių bendra trukmė yra ilgesnė kaip dveji metai (išskyrus laikinai nesančio darbuotojo atvejį), sutartis laikoma neterminuota, o laikotarpiai tarp terminuotų sutarčių įskaitomi į darbo santykių su darbdaviu trukmę, tačiau neturi būti apmokami (2 d.). Su tuo pačiu darbuotoju paeiliui einančių terminuotų sutarčių, sudarytų skirtingoms darbo funkcijoms atlikti, bendra trukmė negali viršyti penkerių metų, o pažeidus šį reikalavimą, sutartis tampa neterminuota ir laikotarpiai tarp sutarčių įskaitomi į darbo santykių trukmę, tačiau neturi būti apmokami (3 d.). Terminuotų sutarčių, kurių maksimalus terminas negali būti ilgesnis kaip penkeri metai, sudarymo galimybę su renkamais ar skiriamais darbuotojais, kūrybinių profesijų ir mokslo darbuotojais, kolegialių renkamųjų organų skiriamais darbuotojais ar kitais darbuotojais viešojo intereso gynimo tikslais nustato kiti įstatymai, o kitos šio straipsnio nuostatos tokioms sutartims netaikomos (4 d.). Šio straipsnio taikymo išimtis gali nustatyti ir kitos šio kodekso nuostatos (5 d.).",
    "fingerprint": "ebf39d002801",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Maksimalus terminuotos darbo sutarties terminas, taip pat paeiliui einančių terminuotų darbo sutarčių, kurios yra sudarytos su tuo pačiu darbuotoju tai pačiai darbo funkcijai atlikti, bendra maksimali trukmė yra dveji metai, išskyrus atvejus, jeigu darbuotojas priimamas laikinai dirbti į laikinai nesančio darbuotojo darbo vietą. Paeiliui einančiomis terminuotomis darbo sutartimis laikomos darbo sutartys, kurias skiria ne ilgesnis kaip dviejų mėnesių laikotarpis."
+    ],
+    [
+     "d2",
+     "2. Jeigu nustatytas ar pratęstas terminuotos darbo sutarties terminas yra ilgesnis kaip dveji metai, taip pat paeiliui einančių terminuotų darbo sutarčių, kaip jos apibrėžtos šio straipsnio 1 dalyje, išskyrus atvejus, jeigu darbuotojas priimamas laikinai dirbti į laikinai nesančio darbuotojo darbo vietą, bendra trukmė ilgesnė kaip dveji metai, tokia sutartis laikoma neterminuota. Tokiu atveju laikotarpiai tarp terminuotų darbo sutarčių įskaitomi į darbuotojo darbo santykių su darbdaviu trukmę, tačiau neturi būti apmokami."
+    ],
+    [
+     "d3",
+     "3. Su tuo pačiu darbuotoju paeiliui einančių terminuotų darbo sutarčių, sudarytų skirtingoms darbo funkcijoms atlikti, bendra trukmė negali viršyti penkerių metų. Pažeidus šį reikalavimą, tokia darbo sutartis tampa neterminuota, o laikotarpiai tarp terminuotų darbo sutarčių įskaitomi į darbuotojo darbo santykių su darbdaviu trukmę, tačiau neturi būti apmokami."
+    ],
+    [
+     "d4",
+     "4. Terminuotų darbo sutarčių, kurių maksimalus terminas negali būti ilgesnis kaip penkeri metai, sudarymo galimybę su renkamais ar skiriamais darbuotojais, kūrybinių profesijų ir mokslo darbuotojais, kolegialių renkamųjų organų skiriamais darbuotojais ar kitais darbuotojais viešojo intereso gynimo tikslais nustato kiti įstatymai. Tokios sutartys gali būti sudaromos arba pratęstos įstatymo nustatytu pagrindu ir kitos šio straipsnio nuostatos joms netaikomos."
+    ],
+    [
+     "d5",
+     "5. Šio straipsnio taikymo išimtis taip pat gali nustatyti kitos šio kodekso nuostatos."
+    ]
+   ]
   },
   "112": {
    "summary": "Darbo laiko norma – laiko trukmė, kurią darbuotojas vidutiniškai per tam tikrą laikotarpį turi dirbti darbdaviui, kad atliktų pareigas pagal sutartį (neskaitant papildomo darbo ir viršvalandžių), ir ji turi būti nustatyta sutartyje, nurodant darbo valandas per savaitę, per dieną ar kitą apskaitinį laikotarpį, nepažeidžiant maksimaliojo darbo laiko ir minimaliojo poilsio laiko reikalavimų (1–2 d.). Darbuotojo darbo laiko norma yra keturiasdešimt valandų per savaitę, nebent darbo teisės normos darbuotojui nustato sutrumpintą normą arba šalys susitaria dėl ne viso darbo laiko (3 d.). Vyriausybė nustato sutrumpintas normas asmenims, kurių darbo pobūdis susijęs su didesne protine, emocine įtampa, ir darbuotojams, dirbantiems aplinkoje, kurioje, įvertinus riziką, nustatyta, kad sveikatai kenksmingų veiksnių dydžiai viršija leistinus ir techninėmis ar kitomis priemonėmis jų sumažinti iki nekenksmingų neįmanoma (4 d.). Biudžetinių įstaigų, valstybės ir savivaldybės įmonių, viešųjų įstaigų, kurių savininkė yra valstybė ar savivaldybė, ir Lietuvos banko darbuotojams, kurie augina vaikus iki trejų metų, nustatoma sutrumpinta trisdešimt dviejų valandų per savaitę norma, už nedirbtą dalį paliekant nustatytą darbo užmokestį, ir ji taikoma vienam iš tėvų (įtėvių) ar globėjų jų pasirinkimu, iki vaikui sukanka treji metai (5 d.). Švenčių dienų išvakarėse darbo diena sutrumpinama viena valanda, išskyrus pagal sutrumpintą normą dirbančius darbuotojus, paliekant darbo užmokestį (6 d.). Tiems darbuotojams, kurių darbo užmokestis priklauso nuo darbo normų, už šią sutrumpintą valandą mokamas vidutinis darbo užmokestis, o jeigu dėl darbo organizavimo ypatumų ar nepertraukiamos darbdavio veiklos darbo dienos sutrumpinti darbuotojui nėra galimybės, už šią valandą mokama kaip už viršvalandinį darbą (6 d.).",
    "fingerprint": "3a65b3e29c14",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Darbo laiko norma, tai yra laiko trukmė, kurią darbuotojas vidutiniškai per tam tikrą laikotarpį turi dirbti darbdaviui, kad atliktų pareigas pagal darbo sutartį (neskaitant papildomo darbo ir viršvalandžių), turi būti nustatyta darbo sutartyje."
+    ],
+    [
+     "d2",
+     "2. Darbo laiko norma nurodoma darbo valandomis per savaitę, darbo valandomis per dieną ar kitą apskaitinį laikotarpį, nepažeidžiant šio kodekso ar kitų darbo teisės normų nustatytų maksimaliojo darbo laiko ir minimaliojo poilsio laiko trukmės reikalavimų."
+    ],
+    [
+     "d3",
+     "3. Darbuotojo darbo laiko norma yra keturiasdešimt valandų per savaitę, nebent darbo teisės normos darbuotojui nustato sutrumpintą darbo laiko normą arba šalys susitaria dėl ne viso darbo laiko."
+    ],
+    [
+     "d4",
+     "4. Lietuvos Respublikos Vyriausybė nustato sutrumpintas darbo laiko normas asmenims, kurių darbo pobūdis yra susijęs su didesne protine, emocine įtampa, ir šių darbų, profesijų ir pareigybių sąrašą, ir sutrumpintas darbo laiko normas darbuotojams, dirbantiems darbo aplinkoje, kurioje, įvertinus riziką, nustatyta, kad sveikatai kenksmingų veiksnių dydžiai viršija darbuotojų saugos ir sveikatos norminių teisės aktų leistinus dydžius (kiekius) ir techninėmis ar kitomis priemonėmis jų kiekio darbo aplinkoje sumažinti iki sveikatai nekenksmingų dydžių neįmanoma, ir jų darbo apmokėjimo tvarką."
+    ],
+    [
+     "d5",
+     "5. Biudžetinių įstaigų, valstybės ir savivaldybės įmonių, viešųjų įstaigų, kurių savininkė yra valstybė ar savivaldybė, ir Lietuvos banko darbuotojams, kurie augina vaikus iki trejų metų, nustatoma sutrumpinta trisdešimt dviejų valandų per savaitę darbo laiko norma, už nedirbtą darbo laiko normos dalį paliekant nustatytą darbo užmokestį. Ši sutrumpinta darbo laiko norma taikoma vienam iš tėvų (įtėvių) ar globėjų jų pasirinkimu, iki vaikui sukanka treji metai."
+    ],
+    [
+     "d6",
+     "6. Švenčių dienų išvakarėse darbo dienos trukmė sutrumpinama viena valanda, išskyrus pagal sutrumpintą darbo laiko normą dirbančius darbuotojus, paliekant darbo užmokestį. Tiems darbuotojams, kurių darbo užmokestis priklauso nuo darbo normų, už šią sutrumpintą valandą mokamas jų vidutinis darbo užmokestis. Jeigu dėl darbo organizavimo ypatumų ar nepertraukiamos darbdavio veiklos sutrumpinti darbo dienos darbuotojui nėra galimybės, už šią valandą mokama kaip už viršvalandinį darbą."
+    ]
+   ]
   },
   "113": {
    "summary": "Darbo laiko režimas – darbo laiko normos paskirstymas per darbo dieną (pamainą), savaitę, mėnesį ar kitą apskaitinį laikotarpį, kuris negali viršyti trijų paeiliui einančių mėnesių (1 d.). Darbdavys privalo tenkinti prašymą dirbti pageidaujamu darbo laiko režimu, jeigu to prašo nėščia, neseniai pagimdžiusi ar krūtimi maitinanti darbuotoja, darbuotojas, auginantis vaiką iki aštuonerių metų, darbuotojas, vienas auginantis vaiką iki keturiolikos metų arba vaiką su negalia iki aštuoniolikos metų, taip pat darbuotojas, pateikęs prašymą, pagrįstą sveikatos priežiūros įstaigos dokumentu apie sveikatos būklę arba būtinybe slaugyti ar prižiūrėti šeimos narį ar kartu su juo gyvenantį asmenį, išskyrus atvejus, kai prašymo negalima tenkinti dėl darbdavio darbo organizavimo ar gamybos proceso ypatumų (1 d.). Jeigu darbo teisės normos ar sutartis nenustato kitaip, režimą vienam ar keliems darbuotojams, jų grupei ar visiems darbovietės darbuotojams nustato darbdavys, pasirinkdamas vieną iš rūšių: nekintančią darbo dienos (pamainos) trukmę ir darbo dienų per savaitę skaičių; suminę darbo laiko apskaitą, kai viso apskaitinio laikotarpio norma įvykdoma per apskaitinį laikotarpį; lankstų grafiką, kai darbuotojas privalo darbovietėje būti fiksuotomis dienos (pamainos) valandomis, o kitas tos dienos valandas gali dirbti prieš ar po jų; suskaidytos darbo dienos režimą, kai tą pačią dieną dirbama su pertrauka pailsėti ir pavalgyti, ilgesne negu nustatyta maksimali pertraukos trukmė; individualų režimą (2 d.). Jeigu nenustatyta kitaip, laikoma, kad norma įvykdoma per vienos savaitės apskaitinį laikotarpį, kai dirbama penkias dienas per savaitę, o kiekvienos savaitės darbo dienomis valandų skaičius yra vienodas (3 d.). Darbuotojai privalo dirbti darbo (pamainų) grafikuose, kuriuose nurodomos darbo pradžios ir pabaigos valandos ir darbo dienos, nustatytu laiku (4 d.). Darbo laiko režimą valstybės ir savivaldybių įmonėse, įstaigose ir organizacijose nustato Vyriausybė, vadovaudamasi šio skyriaus nuostatomis (5 d.).",
    "fingerprint": "cb4553b9572e",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Darbo laiko režimas – darbo laiko normos paskirstymas per darbo dieną (pamainą), savaitę, mėnesį ar kitą apskaitinį laikotarpį, kuris negali viršyti trijų paeiliui einančių mėnesių. Darbdavys privalo tenkinti darbuotojo prašymą dirbti jo pageidaujamu darbo laiko režimu, jeigu to prašo nėščia, neseniai pagimdžiusi ar krūtimi maitinanti darbuotoja, darbuotojas, auginantis vaiką iki aštuonerių metų, darbuotojas, vienas auginantis vaiką iki keturiolikos metų arba vaiką su negalia iki aštuoniolikos metų, taip pat darbuotojas, pateikęs prašymą, pagrįstą sveikatos priežiūros įstaigos dokumentu apie jo sveikatos būklę arba būtinybe slaugyti ar prižiūrėti šeimos narį ar kartu su juo gyvenantį asmenį, išskyrus atvejus, kai darbuotojo prašymo negalima tenkinti dėl darbdavio darbo organizavimo ar gamybos proceso ypatumų."
+    ],
+    [
+     "d2",
+     "2. Jeigu darbo teisės normos ar darbo sutartis nenustato kitaip, darbo laiko režimą vienam ar keliems darbuotojams (darbuotojų grupei) arba visiems darbuotojams darbovietėje nustato darbdavys, nustatydamas vieną iš šių darbo laiko režimo rūšių:"
+    ],
+    [
+     "d2-p1",
+     "1) nekintančią darbo dienos (pamainos) trukmę ir darbo dienų per savaitę skaičių;"
+    ],
+    [
+     "d2-p2",
+     "2) suminę darbo laiko apskaitą, kai viso apskaitinio laikotarpio darbo laiko norma įvykdoma per apskaitinį laikotarpį;"
+    ],
+    [
+     "d2-p3",
+     "3) lankstų darbo grafiką, kai darbuotojas privalo darbovietėje būti fiksuotomis darbo dienos (pamainos) valandomis, o kitas tos dienos (pamainos) valandas gali dirbti prieš ar po šių valandų;"
+    ],
+    [
+     "d2-p4",
+     "4) suskaidytos darbo dienos laiko režimą, kai tą pačią dieną (pamainą) dirbama su pertrauka pailsėti ir pavalgyti, kurios trukmė ilgesnė negu nustatyta maksimali pertraukos pailsėti ir pavalgyti trukmė;"
+    ],
+    [
+     "d2-p5",
+     "5) individualų darbo laiko režimą."
+    ],
+    [
+     "d3",
+     "3. Jeigu nenustatyta kitaip, laikoma, kad darbo laiko norma įvykdoma per apskaitinį vienos savaitės laikotarpį, kai dirbama penkias dienas per savaitę, o kiekvienos savaitės darbo dienomis valandų skaičius yra vienodas."
+    ],
+    [
+     "d4",
+     "4. Darbuotojai privalo dirbti darbo (pamainų) grafikuose, kuriuose nurodomos darbo pradžios ir pabaigos valandos ir darbo dienos, nustatytu laiku."
+    ],
+    [
+     "d5",
+     "5. Darbuotojų darbo laiko režimą valstybės ir savivaldybių įmonėse, įstaigose ir organizacijose nustato Lietuvos Respublikos Vyriausybė, vadovaudamasi šio skyriaus nuostatomis."
+    ]
+   ]
   },
   "114": {
    "summary": "Jeigu šio kodekso normos nenustato kitaip, vidutinis darbo laikas, įskaitant viršvalandžius, tačiau neįskaitant darbo pagal susitarimą dėl papildomo darbo, per kiekvieną septynių dienų laikotarpį negali būti ilgesnis kaip keturiasdešimt aštuonios valandos (1 p.). Darbo laikas, įskaitant viršvalandžius ir darbą pagal susitarimą dėl papildomo darbo, per darbo dieną (pamainą) negali būti ilgesnis kaip dvylika valandų, neįskaitant pietų pertraukos, ir šešiasdešimt valandų per kiekvieną septynių dienų laikotarpį (2 p.). Negali būti dirbama daugiau kaip šešias dienas per septynias paeiliui einančias dienas (4 p.). Turi būti laikomasi darbo laiko režimo ypatumų dirbantiems naktį darbuotojams (nuoroda į 117 straipsnį), nėščioms, neseniai pagimdžiusioms ir krūtimi maitinančioms darbuotojoms ir asmenims iki aštuoniolikos metų, kaip nustatyta Darbuotojų saugos ir sveikatos įstatyme (3 p.).",
    "fingerprint": "f4f93c1c70a0",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "",
+     "Jeigu šio kodekso normos nenustato kitaip, darbo laiko režimas negali pažeisti šių maksimaliojo darbo laiko reikalavimų:"
+    ],
+    [
+     "p1",
+     "1) vidutinis darbo laikas, įskaitant viršvalandžius, tačiau neįskaitant darbo pagal susitarimą dėl papildomo darbo, per kiekvieną septynių dienų laikotarpį negali būti ilgesnis kaip keturiasdešimt aštuonios valandos;"
+    ],
+    [
+     "p2",
+     "2) darbo laikas, įskaitant viršvalandžius ir darbą pagal susitarimą dėl papildomo darbo, per darbo dieną (pamainą) negali būti ilgesnis kaip dvylika valandų, neįskaitant pietų pertraukos, ir šešiasdešimt valandų per kiekvieną septynių dienų laikotarpį;"
+    ],
+    [
+     "p3",
+     "3) turi būti laikomasi darbo laiko režimo ypatumų dirbantiems naktį darbuotojams (šio kodekso 117 straipsnis), nėščioms, neseniai pagimdžiusioms ir krūtimi maitinančioms darbuotojoms ir asmenims iki aštuoniolikos metų, kaip nustatyta Lietuvos Respublikos darbuotojų saugos ir sveikatos įstatyme;"
+    ],
+    [
+     "p4",
+     "4) negali būti dirbama daugiau kaip šešias dienas per septynias paeiliui einančias dienas;"
+    ],
+    [
+     "p5",
+     "5) neteko galios."
+    ]
+   ]
   },
   "119": {
    "summary": "Viršvalandžiai – laikas, kada darbuotojas faktiškai dirba viršydamas darbo laiko režimo jam nustatytą darbo dienos (pamainos) ar apskaitinio laikotarpio bendrą darbo laiko trukmę (1 d.). Darbdavys viršvalandinius darbus gali nurodyti dirbti tik su darbuotojo rašytiniu sutikimu, išskyrus išimtinius atvejus, kai dirbami visuomenei būtini nenumatyti darbai ar siekiama užkirsti kelią nelaimėms, pavojams, avarijoms ar gaivalinėms nelaimėms ar likviduoti jų skubiai šalintinas pasekmes; kai būtina užbaigti darbą ar pašalinti gedimą, dėl kurio didelis darbuotojų skaičius turėtų nutraukti darbą ar sugestų medžiagos, produktai ar įrenginiai; arba kai tai numatyta kolektyvinėje sutartyje (2 d.). Per septynių paeiliui einančių kalendorinių dienų laikotarpį negali būti dirbama ilgiau kaip aštuonias valandas viršvalandžių, nebent darbuotojas savo sutikimą dirbti iki dvylikos valandų viršvalandžių per savaitę išreikštų raštu, o tada negali būti pažeista maksimali vidutinė keturiasdešimt aštuonių valandų darbo laiko trukmė per savaitę, skaičiuojant per apskaitinį laikotarpį (3 d.). Maksimali viršvalandžių trukmė per metus yra vienas šimtas aštuoniasdešimt valandų, o kolektyvinėje sutartyje gali būti susitarta dėl ilgesnės viršvalandžių trukmės (3 d.). Dirbant viršvalandžius, negali būti pažeisti maksimaliojo darbo laiko ir minimaliojo poilsio laiko reikalavimai (4 d.). Darbuotojai su negalia gali būti skiriami dirbti viršvalandinius darbus tik su jų sutikimu (5 d.).",
    "fingerprint": "51fcc4a00090",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Viršvalandžiai – laikas, kada darbuotojas faktiškai dirba viršydamas darbo laiko režimo jam nustatytą darbo dienos (pamainos) ar apskaitinio laikotarpio bendrą darbo laiko trukmę."
+    ],
+    [
+     "d2",
+     "2. Darbdavys viršvalandinius darbus gali nurodyti dirbti tik su darbuotojo rašytiniu sutikimu, išskyrus tokius išimtinius atvejus, kai:"
+    ],
+    [
+     "d2-p1",
+     "1) dirbami visuomenei būtini nenumatyti darbai ar siekiama užkirsti kelią nelaimėms, pavojams, avarijoms ar gaivalinėms nelaimėms ar likviduoti jų skubiai šalintinas pasekmes;"
+    ],
+    [
+     "d2-p2",
+     "2) būtina užbaigti darbą ar pašalinti gedimą, dėl kurio didelis darbuotojų skaičius turėtų nutraukti darbą ar sugestų medžiagos, produktai ar įrenginiai;"
+    ],
+    [
+     "d2-p3",
+     "3) tai numatyta kolektyvinėje sutartyje."
+    ],
+    [
+     "d3",
+     "3. Per septynių paeiliui einančių kalendorinių dienų laikotarpį negali būti dirbama ilgiau kaip aštuonias valandas viršvalandžių, nebent darbuotojas savo sutikimą dirbti iki dvylikos valandų viršvalandžių per savaitę išreikštų raštu. Tokiais atvejais negali būti pažeista maksimali vidutinė keturiasdešimt aštuonių valandų darbo laiko trukmė per savaitę, skaičiuojant per apskaitinį laikotarpį. Maksimali viršvalandžių trukmė per metus – vienas šimtas aštuoniasdešimt valandų. Kolektyvinėje sutartyje gali būti susitarta dėl ilgesnės viršvalandžių trukmės."
+    ],
+    [
+     "d4",
+     "4. Dirbant viršvalandžius, negali būti pažeisti maksimaliojo darbo laiko ir minimaliojo poilsio laiko reikalavimai."
+    ],
+    [
+     "d5",
+     "5. Darbuotojai su negalia gali būti skiriami dirbti viršvalandinius darbus tik su jų sutikimu."
+    ]
+   ]
   },
   "122": {
    "summary": "Poilsio laikas – laisvas nuo darbo laikas (1 d.). Jeigu šio kodekso normos nenustato kitaip, darbo laiko režimas negali pažeisti šių reikalavimų: per darbo dieną (pamainą) darbuotojui suteikiamos fiziologinės pertraukos pagal poreikį ir specialios pertraukos, dirbant lauko sąlygomis (lauke arba nešildomose patalpose), profesinės rizikos sąlygomis, taip pat dirbant sunkų fizinį ar didelės protinės įtampos reikalaujantį darbą, o jų trukmę ir nustatymo sąlygas nustato Vyriausybė (2 d. 1 p., 4 d.). Ne vėliau kaip po penkių valandų darbo turi būti suteikta pietų pertrauka pailsėti ir pavalgyti, ne trumpesnė negu trisdešimt minučių ir ne ilgesnė kaip dvi valandos, nebent šalys susitaria dėl suskaidytos darbo dienos laiko režimo, ir per ją darbuotojas gali palikti darbovietę (2 d. 2 p.). Kasdienio nepertraukiamojo poilsio tarp darbo dienų (pamainų) trukmė negali būti trumpesnė kaip vienuolika valandų iš eilės, o per septynių paeiliui einančių dienų laikotarpį darbuotojui turi būti suteiktas bent trisdešimt penkių valandų nepertraukiamojo poilsio laikas (2 d. 3 p.). Jeigu darbo dienos (pamainos) trukmė yra daugiau kaip dvylika valandų, bet ne daugiau kaip dvidešimt keturios valandos, nepertraukiamojo poilsio tarp darbo dienų (pamainų) laikas negali būti mažesnis negu dvidešimt keturios valandos, o jeigu budėjimas trunka dvidešimt keturias valandas, poilsio laikas trunka ne mažiau kaip dvidešimt keturias valandas (2 d. 3–4 p.). Darbuotojams, atliekantiems darbus, kurių metu dėl gamybos sąlygų negalima daryti pertraukos pailsėti ir pavalgyti, turi būti suteikiama galimybė pavalgyti darbo laiku (3 d.).",
    "fingerprint": "670950b269ec",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Poilsio laikas – laisvas nuo darbo laikas."
+    ],
+    [
+     "d2",
+     "2. Jeigu šio kodekso normos nenustato kitaip, darbo laiko režimas negali pažeisti šių minimaliojo poilsio laiko reikalavimų:"
+    ],
+    [
+     "d2-p1",
+     "1) per darbo dieną (pamainą) darbuotojui suteikiamos fiziologinės pertraukos pagal darbuotojo poreikį ir specialios pertraukos, dirbant lauko sąlygomis (lauke arba nešildomose patalpose), profesinės rizikos sąlygomis, taip pat dirbant sunkų fizinį ar didelės protinės įtampos reikalaujantį darbą;"
+    ],
+    [
+     "d2-p2",
+     "2) ne vėliau kaip po penkių valandų darbo darbuotojams turi būti suteikta pietų pertrauka, skirta pailsėti ir pavalgyti. Šios pertraukos trukmė negali būti trumpesnė negu trisdešimt minučių ir ne ilgesnė kaip dvi valandos, nebent šalys susitaria dėl suskaidytos darbo dienos laiko režimo. Per pietų pertrauką darbuotojas gali palikti darbovietę;"
+    ],
+    [
+     "d2-p3",
+     "3) kasdienio nepertraukiamojo poilsio tarp darbo dienų (pamainų) trukmė negali būti trumpesnė kaip vienuolika valandų iš eilės, o per septynių paeiliui einančių dienų laikotarpį darbuotojui turi būti suteiktas bent trisdešimt penkių valandų nepertraukiamojo poilsio laikas. Jeigu darbuotojo darbo dienos (pamainos) trukmė yra daugiau kaip dvylika valandų, bet ne daugiau kaip dvidešimt keturios valandos, nepertraukiamojo poilsio tarp darbo dienų (pamainų) laikas negali būti mažesnis negu dvidešimt keturios valandos;"
+    ],
+    [
+     "d2-p4",
+     "4) jeigu budėjimas trunka dvidešimt keturias valandas, poilsio laikas trunka ne mažiau kaip dvidešimt keturias valandas."
+    ],
+    [
+     "d3",
+     "3. Pertraukų trukmę, jų pradžią, pabaigą ir kitas sąlygas nustato darbo teisės normos ir darbo dienos (pamainų) grafikai. Darbuotojams, atliekantiems darbus, kurių metu dėl gamybos sąlygų negalima daryti pertraukos pailsėti ir pavalgyti, turi būti suteikiama galimybė pavalgyti darbo laiku."
+    ],
+    [
+     "d4",
+     "4. Specialių pertraukų, numatytų šio straipsnio 2 dalies 1 punkte, trukmę per darbo dieną (pamainą) ir jų nustatymo sąlygas nustato Lietuvos Respublikos Vyriausybė."
+    ]
+   ]
   },
   "126": {
    "summary": "Kasmetinės atostogos – laisvas nuo darbo laikas, suteikiamas darbuotojui pailsėti ir darbingumui susigrąžinti, mokant jam atostoginius (1 d.). Darbuotojams, išskyrus 3 dalyje nurodytus, suteikiamos ne trumpesnės kaip dvidešimt darbo dienų (jeigu dirbama penkias darbo dienas per savaitę) arba dvidešimt keturių darbo dienų (jeigu dirbama šešias darbo dienas per savaitę) kasmetinės atostogos, o jeigu darbo dienų per savaitę skaičius yra mažesnis arba skirtingas, – ne trumpesnės kaip keturių savaičių atostogos (2 d.). Darbuotojams iki aštuoniolikos metų, darbuotojams, vieniems auginantiems vaiką iki keturiolikos metų arba vaiką su negalia iki aštuoniolikos metų, ir darbuotojams su negalia suteikiamos dvidešimt penkių darbo dienų (jeigu dirbama penkias dienas per savaitę) arba trisdešimties darbo dienų (jeigu dirbama šešias dienas per savaitę) atostogos, o jeigu darbo dienų per savaitę skaičius yra mažesnis arba skirtingas, – penkių savaičių atostogos (3 d.). Atostogos skaičiuojamos darbo dienomis, o švenčių dienos į atostogų trukmę neįskaičiuojamos (4 d.). Darbo ir kolektyvinės sutartys bei darbo teisės normos gali nustatyti ilgesnės trukmės atostogas (5 d.).",
    "fingerprint": "f4edaf31a93e",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Kasmetinės atostogos – laisvas nuo darbo laikas, suteikiamas darbuotojui pailsėti ir darbingumui susigrąžinti, mokant jam atostoginius."
+    ],
+    [
+     "d2",
+     "2. Darbuotojams, išskyrus šio straipsnio 3 dalyje nurodytus darbuotojus, suteikiamos ne mažiau kaip dvidešimt darbo dienų (jeigu dirbama penkias darbo dienas per savaitę) arba ne mažiau kaip dvidešimt keturių darbo dienų (jeigu dirbama šešias darbo dienas per savaitę) kasmetinės atostogos. Jeigu darbo dienų per savaitę skaičius yra mažesnis arba skirtingas, darbuotojui turi būti suteiktos ne trumpesnės kaip keturių savaičių trukmės atostogos."
+    ],
+    [
+     "d3",
+     "3. Darbuotojams iki aštuoniolikos metų, darbuotojams, vieniems auginantiems vaiką iki keturiolikos metų arba vaiką su negalia iki aštuoniolikos metų, ir darbuotojams su negalia suteikiamos dvidešimt penkių darbo dienų kasmetinės atostogos (jeigu dirbama penkias darbo dienas per savaitę) arba trisdešimties darbo dienų kasmetinės atostogos (jeigu dirbama šešias darbo dienas per savaitę). Jeigu darbo dienų per savaitę skaičius yra mažesnis arba skirtingas, šioje dalyje nurodytiems darbuotojams turi būti suteikiamos penkių savaičių trukmės kasmetinės atostogos."
+    ],
+    [
+     "d4",
+     "4. Atostogos skaičiuojamos darbo dienomis. Švenčių dienos į atostogų trukmę neįskaičiuojamos."
+    ],
+    [
+     "d5",
+     "5. Darbo ir kolektyvinės sutartys, darbo teisės normos gali nustatyti ilgesnės trukmės atostogas."
+    ]
+   ]
   },
   "127": {
    "summary": "Teisė pasinaudoti dalimi kasmetinių atostogų (arba gauti piniginę kompensaciją už jas kodekso nustatytu atveju) atsiranda, kai darbuotojas įgauna teisę į bent vienos darbo dienos trukmės atostogas (2 d.). Darbo metai, už kuriuos suteikiamos kasmetinės atostogos, prasideda nuo darbuotojo darbo pagal darbo sutartį pradžios (3 d.). Į darbo metams tenkančių darbo dienų skaičių, be kita ko, įskaitomos faktiškai dirbtos dienos, darbo dienos komandiruotėje, dienos, kuriomis nedirbta dėl laikinojo nedarbingumo, sergančių šeimos narių slaugymo, kasmetinių, pailgintų, papildomų, nėštumo ir gimdymo, tėvystės ar mokymosi atostogų, iki dešimt darbo dienų per metus suteiktos nemokamos atostogos darbuotojo prašymu ir su darbdavio sutikimu ir kiti 4 dalyje išvardyti laikotarpiai (4 d.). Teisė pasinaudoti visomis ar dalimi kasmetinių atostogų (arba gauti piniginę kompensaciją už jas kodekso nustatytu atveju) prarandama praėjus trejiems metams nuo kalendorinių metų, kuriais buvo įgyta teisė į visos trukmės kasmetines atostogas, pabaigos, išskyrus atvejus, kai darbuotojas faktiškai negalėjo jomis pasinaudoti (5 d.). Aukštesnio negu darbdavio lygmens kolektyvinėje sutartyje šis terminas gali būti sutrumpintas iki dvejų metų ir gali būti numatyta piniginė kompensacija už kasmetinių atostogų dalį, viršijančią 126 straipsnio 2 dalyje nustatytą atostogų už dvejus darbo metus trukmę (5 d.). Kasmetines atostogas pakeisti pinigine kompensacija draudžiama, išskyrus darbo santykių pasibaigimą, kai sumokama kompensacija už nepanaudotas visos trukmės atostogas ar jų dalį, taikant 5 dalyje nustatytus apribojimus, ir išskyrus atvejį, kai kompensacija už atostogų dalį numatyta aukštesnio negu darbdavio lygmens kolektyvinėje sutartyje (6 d.).",
    "fingerprint": "b9ca659e523b",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Neteko galios."
+    ],
+    [
+     "d2",
+     "2. Teisė pasinaudoti dalimi kasmetinių atostogų (arba gauti piniginę kompensaciją už jas šio kodekso nustatytu atveju) atsiranda, kai darbuotojas įgauna teisę į bent vienos darbo dienos trukmės atostogas."
+    ],
+    [
+     "d3",
+     "3. Darbo metai, už kuriuos suteikiamos kasmetinės atostogos, prasideda nuo darbuotojo darbo pagal darbo sutartį pradžios."
+    ],
+    [
+     "d4",
+     "4. Į darbo metams, už kuriuos suteikiamos kasmetinės atostogos, tenkančių darbo dienų skaičių įskaitoma:"
+    ],
+    [
+     "d4-p1",
+     "1) faktiškai dirbtos darbo dienos ir darbo laikas, nurodytas šio kodekso 111 straipsnio 2 dalyje;"
+    ],
+    [
+     "d4-p2",
+     "2) darbo dienos komandiruotėje;"
+    ],
+    [
+     "d4-p3",
+     "3) darbo dienos, kuriomis nedirbta dėl darbuotojo laikinojo nedarbingumo, sergančių šeimos narių slaugymo, kasmetinių, pailgintų, papildomų atostogų, nėštumo ir gimdymo atostogų, tėvystės atostogų, mokymosi atostogų;"
+    ],
+    [
+     "d4-p4",
+     "4) iki dešimt darbo dienų trukmės per metus suteiktos nemokamos atostogos darbuotojo prašymu ir su darbdavio sutikimu, taip pat kitos šio kodekso 137 straipsnio 1 dalyje nurodyto termino suteiktos nemokamos atostogos;"
+    ],
+    [
+     "d4-p5",
+     "5) kūrybinės atostogos, jeigu dėl to susitariama šalių susitarimu ar tai numatyta darbo teisės normose;"
+    ],
+    [
+     "d4-p6",
+     "6) teisėto streiko laikas;"
+    ],
+    [
+     "d4-p7",
+     "7) priverstinės pravaikštos laikas;"
+    ],
+    [
+     "d4-p8",
+     "8) laikas visuomeninėms valstybinėms, piliečio ar kitoms pareigoms vykdyti;"
+    ],
+    [
+     "d4-p9",
+     "9) papildomas poilsio laikas darbuotojams, auginantiems vaikus;"
+    ],
+    [
+     "d4-p10",
+     "10) darbuotojų atstovavimą įgyvendinančių asmenų pareigų vykdymo laikas ir laikas jų mokymui ir švietimui (šio kodekso 168 straipsnio 1 ir 2 dalys);"
+    ],
+    [
+     "d4-p11",
+     "11) kiti įstatymų nustatyti laikotarpiai."
+    ],
+    [
+     "d5",
+     "5. Teisė pasinaudoti visomis ar dalimi kasmetinių atostogų (arba gauti piniginę kompensaciją už jas šio kodekso nustatytu atveju) prarandama praėjus trejiems metams nuo kalendorinių metų, kuriais buvo įgyta teisė į visos trukmės kasmetines atostogas, pabaigos, išskyrus atvejus, kai darbuotojas faktiškai negalėjo jomis pasinaudoti. Aukštesnio negu darbdavio lygmens kolektyvinėje sutartyje šis terminas gali būti sutrumpintas iki dvejų metų, taip pat numatyta piniginė kompensacija už kasmetinių atostogų dalį, viršijančią šio kodekso 126 straipsnio 2 dalyje nustatytą kasmetinių atostogų už dvejus darbo metus trukmę, nustatant šios kompensacijos apskaičiavimo ir mokėjimo taisykles."
+    ],
+    [
+     "d6",
+     "6. Kasmetines atostogas pakeisti pinigine kompensacija draudžiama, išskyrus darbo santykių pasibaigimą, kai darbuotojui sumokama kompensacija už nepanaudotas visos trukmės kasmetines atostogas ar jų dalį, taikant šio straipsnio 5 dalyje nustatytus apribojimus, ir išskyrus šio straipsnio 5 dalyje nurodytą atvejį, kai piniginė kompensacija už kasmetinių atostogų dalį numatyta aukštesnio negu darbdavio lygmens kolektyvinėje sutartyje."
+    ]
+   ]
   },
   "128": {
    "summary": "Kasmetinės atostogos turi būti suteikiamos bent kartą per darbo metus, o bent viena atostogų dalis negali būti trumpesnė kaip dešimt darbo dienų arba ne mažiau kaip dvylika darbo dienų (jeigu dirbama šešias darbo dienas per savaitę), o jeigu darbo dienų per savaitę skaičius yra mažesnis arba skirtingas, – dvi savaitės (1 d.). Už pirmuosius darbo metus visos atostogos paprastai suteikiamos išdirbus bent pusę darbo metams tenkančių darbo dienų, tačiau, nesuėjus šešiems nepertraukiamojo darbo mėnesiams, darbuotojo prašymu jos suteikiamos nėščioms darbuotojoms prieš nėštumo ir gimdymo atostogas arba po jų; darbuotojams jų vaiko motinos nėštumo ir gimdymo atostogų metu, prieš tėvystės atostogas arba po jų; darbovietėje taikomų vasaros atostogų metu; mokyklų pedagogams pirmaisiais darbo metais mokinių ir studentų vasaros atostogų metu; kitais darbo teisės normų nustatytais atvejais (2 d.). Už antruosius ir paskesnius darbo metus atostogos suteikiamos bet kuriuo darbo metų laiku pagal atostogų suteikimo eilę darbovietėje, kuri sudaroma kolektyvinėje sutartyje ar darbdavio ir darbo tarybos susitarime, ar kitose darbo teisės normose numatyta tvarka nuo birželio 1 dienos iki kitų metų gegužės 31 dienos, jeigu juose nenustatoma kitaip (3 d.). Eilė sudaroma atsižvelgiant į pageidavimus prioriteto tvarka: nėščių darbuotojų ir darbuotojų, auginančių bent vieną vaiką iki trejų metų; darbuotojų, auginančių bent vieną vaiką iki keturiolikos metų ar vaiką su negalia iki aštuoniolikos metų; darbuotojų, auginančių du ir daugiau vaikų; darbuotojų, paskutiniais kalendoriniais metais atostogavusių mažiau negu dešimt darbo dienų; darbuotojų, turinčių nepanaudotų atostogų už praėjusius darbo metus (4 d.). Darbdavys privalo tenkinti prašymą suteikti atostogas nėščioms darbuotojoms prieš nėštumo ir gimdymo atostogas arba po jų; darbuotojams jų vaiko motinos nėštumo ir gimdymo atostogų metu, prieš tėvystės atostogas arba po jų; darbuotojams, kurie mokosi nenutraukdami darbo, derindami atostogas prie egzaminų, įskaitų, diplominio darbo rengimo, laboratorinių darbų ir konsultacijų laiko; darbuotojams, slaugantiems sergančius šeimos narius ir asmenis su negalia, taip pat darbuotojams, sergantiems chroniškomis ligomis, kurių paūmėjimas priklauso nuo atmosferos sąlygų, esant sveikatos priežiūros įstaigos rekomendacijai, bei darbuotojams, kurių prašymas pagrįstas sveikatos priežiūros įstaigos išvada apie sveikatos būklę (5 d.). Kasmetinės atostogos įforminamos darbdavio nustatyta tvarka (6 d.).",
    "fingerprint": "3a6a88bc0c1a",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Kasmetinės atostogos turi būti suteikiamos bent kartą per darbo metus. Bent viena iš kasmetinių atostogų dalių negali būti trumpesnė kaip dešimt darbo dienų arba ne mažiau kaip dvylika darbo dienų (jeigu dirbama šešias darbo dienas per savaitę), o jeigu darbo dienų per savaitę skaičius yra mažesnis arba skirtingas, atostogų dalis negali būti trumpesnė kaip dvi savaitės."
+    ],
+    [
+     "d2",
+     "2. Už pirmuosius darbo metus visos kasmetinės atostogos paprastai suteikiamos išdirbus bent pusę darbo metams tenkančių darbo dienų skaičiaus. Nesuėjus šešiems nepertraukiamojo darbo mėnesiams, darbuotojo prašymu kasmetinės atostogos suteikiamos:"
+    ],
+    [
+     "d2-p1",
+     "1) nėščioms darbuotojoms prieš nėštumo ir gimdymo atostogas arba po jų;"
+    ],
+    [
+     "d2-p2",
+     "2) darbuotojams jų vaiko motinos nėštumo ir gimdymo atostogų metu, prieš tėvystės atostogas arba po jų;"
+    ],
+    [
+     "d2-p3",
+     "3) darbovietėje taikomų vasaros atostogų metu;"
+    ],
+    [
+     "d2-p4",
+     "4) mokyklų pedagogams pirmaisiais darbo metais kasmetinės atostogos suteikiamos mokinių ir studentų vasaros atostogų metu, nepaisant to, kada šie pedagogai pradėjo dirbti toje mokykloje;"
+    ],
+    [
+     "d2-p5",
+     "5) kitais darbo teisės normų nustatytais atvejais."
+    ],
+    [
+     "d3",
+     "3. Už antruosius ir paskesnius darbo metus kasmetinės atostogos suteikiamos bet kuriuo darbo metų laiku, pagal kasmetinių atostogų suteikimo eilę darbovietėje. Tokia eilė sudaroma kolektyvinėje sutartyje ar darbdavio ir darbo tarybos susitarime, ar kitose darbo teisės normose numatyta tvarka nuo birželio 1 dienos iki kitų metų gegužės 31 dienos, jeigu juose nenustatoma kitaip."
+    ],
+    [
+     "d4",
+     "4. Kasmetinių atostogų suteikimo eilė darbovietėje sudaroma, atsižvelgiant į šių darbuotojų pageidavimus (prioriteto tvarka):"
+    ],
+    [
+     "d4-p1",
+     "1) nėščios darbuotojos ir darbuotojai, auginantys bent vieną vaiką iki trejų metų;"
+    ],
+    [
+     "d4-p2",
+     "2) darbuotojai, auginantys bent vieną vaiką iki keturiolikos metų ar vaiką su negalia iki aštuoniolikos metų;"
+    ],
+    [
+     "d4-p3",
+     "3) darbuotojai, auginantys du ir daugiau vaikų;"
+    ],
+    [
+     "d4-p4",
+     "4) darbuotojai, paskutiniais kalendoriniais metais atostogavę mažiau negu dešimt darbo dienų;"
+    ],
+    [
+     "d4-p5",
+     "5) darbuotojai, turintys nepanaudotų kasmetinių atostogų už praėjusius darbo metus."
+    ],
+    [
+     "d5",
+     "5. Darbdavys privalo tenkinti darbuotojo prašymą suteikti kasmetines atostogas:"
+    ],
+    [
+     "d5-p1",
+     "1) nėščioms darbuotojoms prieš nėštumo ir gimdymo atostogas arba po jų;"
+    ],
+    [
+     "d5-p2",
+     "2) darbuotojams jų vaiko motinos nėštumo ir gimdymo atostogų metu, prieš tėvystės atostogas arba po jų;"
+    ],
+    [
+     "d5-p3",
+     "3) darbuotojams, kurie mokosi nenutraukdami darbo, derindami kasmetines atostogas prie egzaminų, įskaitų laikymo, diplominio (bakalauro, magistro) darbo rengimo, laboratorinių darbų ir konsultacijų laiko;"
+    ],
+    [
+     "d5-p4",
+     "4) darbuotojams, slaugantiems sergančius šeimos narius ir asmenis su negalia, taip pat darbuotojams, sergantiems chroniškomis ligomis, kurių paūmėjimas priklauso nuo atmosferos sąlygų, esant sveikatos priežiūros įstaigos rekomendacijai, bei darbuotojams, kurių prašymas pagrįstas sveikatos priežiūros įstaigos išvada apie jų sveikatos būklę."
+    ],
+    [
+     "d6",
+     "6. Kasmetinės atostogos įforminamos darbdavio nustatyta tvarka."
+    ]
+   ]
   },
   "130": {
    "summary": "Kasmetinių atostogų laiku darbuotojui paliekamas jo vidutinis darbo užmokestis (atostoginiai) (1 d.). Atostoginiai išmokami ne vėliau kaip paskutinę darbo dieną prieš kasmetinių atostogų pradžią (2 d.). Atostoginiai už atostogų dalį, viršijančią dvidešimt darbo dienų (jeigu dirbama penkias dienas per savaitę), dvidešimt keturias darbo dienas (jeigu dirbama šešias dienas per savaitę) ar keturias savaites (jeigu darbo dienų per savaitę skaičius yra mažesnis arba skirtingas), mokami atostogų metu darbo užmokesčio mokėjimo tvarka ir terminais (2 d.). Darbuotojo atskiru prašymu, suteikus kasmetines atostogas, atostoginiai mokami įprasta darbo užmokesčio mokėjimo tvarka (3 d.). Jeigu darbdavys uždelsė atsiskaityti už kasmetines atostogas, uždelsimo laikotarpis pridedamas prie kitų kasmetinių atostogų, jeigu darbuotojas pateikė prašymą per pirmas tris darbo dienas po kasmetinių atostogų (4 d.).",
    "fingerprint": "1d78d4f43c40",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Kasmetinių atostogų laiku darbuotojui paliekamas jo vidutinis darbo užmokestis (atostoginiai)."
+    ],
+    [
+     "d2",
+     "2. Atostoginiai išmokami ne vėliau kaip paskutinę darbo dieną prieš kasmetinių atostogų pradžią. Atostoginiai už atostogų dalį, viršijančią dvidešimt darbo dienų (jeigu dirbama penkias darbo dienas per savaitę) ar dvidešimt keturių darbo dienų (jeigu dirbama šešias darbo dienas per savaitę), ar keturių savaičių (jeigu darbo dienų per savaitę skaičius yra mažesnis arba skirtingas) trukmę, darbuotojui mokami atostogų metu darbo užmokesčio mokėjimo tvarka ir terminais."
+    ],
+    [
+     "d3",
+     "3. Darbuotojo atskiru prašymu, suteikus kasmetines atostogas, atostoginiai mokami įprasta darbo užmokesčio mokėjimo tvarka."
+    ],
+    [
+     "d4",
+     "4. Jeigu darbdavys uždelsė atsiskaityti už kasmetines atostogas, laikotarpis, kurį buvo uždelsta atsiskaityti, pridedamas prie kitų kasmetinių atostogų, jeigu darbuotojas pateikė prašymą per pirmas tris darbo dienas po kasmetinių atostogų."
+    ]
+   ]
   },
   "141": {
    "summary": "Darbuotojo darbo užmokestis per mėnesį negali būti mažesnis negu nustatytas minimalusis darbo užmokestis (1 d.). Minimalusis darbo užmokestis (minimalusis valandinis atlygis ar minimalioji mėnesinė alga) – mažiausias leidžiamas atlygis už nekvalifikuotą darbą darbuotojui atitinkamai už vieną valandą ar visą kalendorinio mėnesio darbo laiko normą, o nekvalifikuotu darbu laikomas darbas, kuriam atlikti nekeliami jokie specialūs kvalifikacinių įgūdžių ar profesinių gebėjimų reikalavimai (2 d.). Minimalųjį valandinį atlygį ir minimaliąją mėnesinę algą tvirtina Vyriausybė, gavusi trišalės tarybos rekomendaciją ir atsižvelgdama į finansų ministerijos skelbiamą ekonominės raidos scenarijų bei Valstybės duomenų agentūros paskelbtus šalies ūkio vystymosi rodiklius, kartu įvertindama tokius kriterijus kaip perkamąją galią atsižvelgiant į pragyvenimo išlaidas, bendrą darbo užmokesčio lygį ir jo pasiskirstymą, darbo užmokesčio augimo greitį, ilgalaikius darbo našumo lygius ir pokyčius (3 d.). Trišalė taryba savo išvadą Vyriausybei pateikia kiekvienais metais iki birželio 15 dienos arba iki kitos Vyriausybės prašomos datos, o pagal pastabą šios 3 dalies nuostatos taikomos derantis dėl 2026 metais ir vėliau taikomo minimalaus valandinio atlygio ir minimalios mėnesinės algos ir juos tvirtinant (3 d.). Kolektyvinėse sutartyse gali būti nustatyti didesni, negu 3 dalyje nustatyti, minimaliojo valandinio atlygio ir minimaliosios mėnesinės algos dydžiai (4 d.).",
    "fingerprint": "d53b5ea8d920",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Darbuotojo darbo užmokestis per mėnesį negali būti mažesnis, negu šio straipsnio nustatyta tvarka nustatytas minimalusis darbo užmokestis."
+    ],
+    [
+     "d2",
+     "2. Minimalusis darbo užmokestis (minimalusis valandinis atlygis ar minimalioji mėnesinė alga) – mažiausias leidžiamas atlygis už nekvalifikuotą darbą darbuotojui atitinkamai už vieną valandą ar visą kalendorinio mėnesio darbo laiko normą. Nekvalifikuotu darbu laikomas darbas, kuriam atlikti nekeliami jokie specialūs kvalifikacinių įgūdžių ar profesinių gebėjimų reikalavimai."
+    ],
+    [
+     "d3",
+     "3. Minimalųjį valandinį atlygį ir minimaliąją mėnesinę algą tvirtina Lietuvos Respublikos Vyriausybė, gavusi Lietuvos Respublikos trišalės tarybos rekomendaciją ir atsižvelgdama į Lietuvos Respublikos finansų ministerijos skelbiamą ekonominės raidos scenarijų bei Valstybės duomenų agentūros paskelbtus šalies ūkio vystymosi rodiklius, kartu įvertindama tokius kriterijus kaip perkamąją galią atsižvelgiant į pragyvenimo išlaidas, bendrą darbo užmokesčio lygį ir jo pasiskirstymą, darbo užmokesčio augimo greitį, ilgalaikius darbo našumo lygius ir pokyčius. Lietuvos Respublikos trišalė taryba, rengdama rekomendaciją, aptaria šioje dalyje nurodytus kriterijus ir kitą informaciją, reikalingą minimaliajai mėnesinei algai nustatyti ir jos deramumui įvertinti. Lietuvos Respublikos trišalė taryba savo išvadą Lietuvos Respublikos Vyriausybei pateikia kiekvienais metais iki birželio 15 dienos arba iki kitos Lietuvos Respublikos Vyriausybės prašomos datos."
+    ],
+    [
+     "d4",
+     "4. Kolektyvinėse sutartyse gali būti nustatyti didesni, negu šio straipsnio 3 dalyje nustatyti minimaliojo valandinio atlygio ir minimaliosios mėnesinės algos dydžiai."
+    ]
+   ]
   },
   "144": {
    "summary": "Už darbą poilsio dieną, kuri nenustatyta pagal darbo (pamainos) grafiką, ir už darbą švenčių dieną mokamas ne mažesnis kaip dvigubas darbuotojo darbo užmokestis (1–2 d.). Už darbą naktį ir už viršvalandinį darbą mokamas ne mažesnis kaip pusantro darbuotojo darbo užmokesčio dydžio užmokestis (3–4 d.). Už viršvalandinį darbą poilsio dieną, kuri nenustatyta pagal darbo (pamainos) grafiką, ar viršvalandinį darbą naktį mokamas ne mažesnis kaip dvigubas užmokestis, o už viršvalandinį darbą švenčių dieną ir (arba) švenčių naktį – ne mažesnis kaip du su puse darbuotojo darbo užmokesčio dydžio (4 d.). Darbuotojo prašymu darbo poilsio ar švenčių dienomis laikas ar viršvalandinio darbo laikas, padauginti iš 1–4 dalyse nustatyto atitinkamo dydžio, gali būti pridedami prie kasmetinių atostogų laiko (5 d.). Juridinio asmens vienasmenio valdymo organo darbo poilsio dieną, švenčių dieną, naktį ir viršvalandinio darbo apskaita tvarkoma, bet už tą darbą nemokama, nebent šalys darbo sutartyje susitaria kitaip, o juridinio asmens vadovaujančių darbuotojų (nuoroda į 101 straipsnio 3 ir 4 dalis) tokio darbo apskaita tvarkoma ir už jį mokama kaip už darbą įprastiniu darbo laiko režimu, nebent šalys sutartyje susitaria kitaip; tokių vadovaujančių darbuotojų skaičius negali sudaryti daugiau negu dvidešimt procentų darbdavio darbuotojų vidutinio skaičiaus, o jų sąrašą nustato darbo teisės normos (6 d.). Už darbą, kai yra nukrypimų nuo normalių darbo sąlygų, taip pat kai padidinamas darbuotojo darbo mastas, mokamas padidintas, palyginti su normaliomis darbo sąlygomis, darbo užmokestis, nurodytas 139 straipsnio 2 dalies 1–5 punktuose, o konkrečius dydžius nustato kolektyvinės ir darbo sutartys (7 d.).",
    "fingerprint": "a576dd110782",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Už darbą poilsio dieną, kuri nenustatyta pagal darbo (pamainos) grafiką, mokamas ne mažesnis kaip dvigubas darbuotojo darbo užmokestis."
+    ],
+    [
+     "d2",
+     "2. Už darbą švenčių dieną mokamas ne mažesnis kaip dvigubas darbuotojo darbo užmokestis."
+    ],
+    [
+     "d3",
+     "3. Už darbą naktį mokamas ne mažesnis kaip pusantro darbuotojo darbo užmokesčio dydžio užmokestis."
+    ],
+    [
+     "d4",
+     "4. Už viršvalandinį darbą mokamas ne mažesnis kaip pusantro darbuotojo darbo užmokesčio dydžio užmokestis. Už viršvalandinį darbą poilsio dieną, kuri nenustatyta pagal darbo (pamainos) grafiką, ar viršvalandinį darbą naktį mokamas ne mažesnis kaip dvigubas darbuotojo darbo užmokestis, o už viršvalandinį darbą švenčių dieną ir (arba) viršvalandinį darbą švenčių naktį – ne mažesnis kaip du su puse darbuotojo darbo užmokesčio dydžio užmokestis."
+    ],
+    [
+     "d5",
+     "5. Darbuotojo prašymu darbo poilsio ar švenčių dienomis laikas ar viršvalandinio darbo laikas, padauginti iš šio straipsnio 1–4 dalyse nustatyto atitinkamo dydžio, gali būti pridedami prie kasmetinių atostogų laiko."
+    ],
+    [
+     "d6",
+     "6. Juridinio asmens vienasmenio valdymo organo darbo poilsio dieną, švenčių dieną, darbo naktį ir viršvalandinio darbo apskaita yra tvarkoma, tačiau už tą darbą nėra mokama, nebent šalys darbo sutartyje susitaria kitaip. Juridinio asmens vadovaujančių darbuotojų (šio kodekso 101 straipsnio 3 ir 4 dalys) darbo poilsio dieną, švenčių dieną, darbo naktį ir viršvalandinio darbo apskaita yra tvarkoma ir už jį mokama kaip už darbą įprastiniu darbo laiko režimu, nebent šalys darbo sutartyje susitaria kitaip. Tokių juridinio asmens vadovaujančių darbuotojų skaičius įmonėje, įstaigoje ar organizacijoje negali sudaryti daugiau negu dvidešimt procentų darbdavio darbuotojų vidutinio skaičiaus. Tokių darbuotojų sąrašą nustato darbo teisės normos."
+    ],
+    [
+     "d7",
+     "7. Už darbą, kai yra nukrypimų nuo normalių darbo sąlygų, taip pat kai padidinamas darbuotojo darbo mastas, mokamas padidintas, palyginti su normaliomis darbo sąlygomis, darbo užmokestis, nurodytas šio kodekso 139 straipsnio 2 dalies 1–5 punktuose. Konkretūs apmokėjimo dydžiai nustatomi kolektyvinėse ir darbo sutartyse."
+    ],
+    [
+     "d8",
+     "8. Neteko galios nuo 2023-06-01"
+    ]
+   ]
   },
   "146": {
    "summary": "Darbo užmokestis darbuotojui mokamas ne rečiau kaip du kartus per mėnesį, o jeigu darbuotojas prašo, – kartą per mėnesį (1 d.). Bet kuriuo atveju už darbą per kalendorinį mėnesį negali būti atsiskaitoma vėliau negu per dešimt darbo dienų nuo jo pabaigos, jeigu darbo teisės normos ar darbo sutartis nenustato kitaip (1 d.). Darbo sutarčiai pasibaigus, visos darbuotojo su darbo santykiais susijusios išmokos išmokamos nutraukiant sutartį, bet ne vėliau kaip iki darbo santykių pabaigos, nebent šalys atleidimo metu susitaria, kad darbo užmokesčio ar su juo susijusių išmokų dalis, viršijanti vieno mėnesio vidutinio darbo užmokesčio dydį, bus išmokama kitu sutartu laiku, tačiau ne vėliau kaip per tris mėnesius nuo atleidimo iš darbo dienos (2 d.). Dalis, neviršijanti vieno mėnesio vidutinio darbo užmokesčio dydžio, visais atvejais turi būti sumokama ne vėliau kaip darbo santykių pasibaigimo dieną, nebent atleidimo metu buvo susitarta, kad su darbuotoju bus atsiskaityta ne vėliau kaip per dešimt darbo dienų nuo atleidimo iš darbo dienos (2 d.).",
    "fingerprint": "5ed743130032",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Darbo užmokestis darbuotojui mokamas ne rečiau kaip du kartus per mėnesį, o jeigu darbuotojas prašo, – kartą per mėnesį. Bet kuriuo atveju už darbą per kalendorinį mėnesį negali būti atsiskaitoma vėliau negu per dešimt darbo dienų nuo jo pabaigos, jeigu darbo teisės normos ar darbo sutartis nenustato kitaip."
+    ],
+    [
+     "d2",
+     "2. Darbo sutarčiai pasibaigus, visos darbuotojo su darbo santykiais susijusios išmokos išmokamos, kai nutraukiama darbo sutartis su darbuotoju, bet ne vėliau kaip iki darbo santykių pabaigos, nebent šalys atleidimo metu susitaria, kad darbo užmokesčio ar su juo susijusių išmokų dalis, viršijanti darbuotojo vieno mėnesio vidutinio darbo užmokesčio dydį, bus išmokama kitu šalių sutartu laiku, tačiau ne vėliau kaip per tris mėnesius nuo darbuotojo atleidimo iš darbo dienos. Darbo užmokesčio ar su juo susijusių išmokų dalis, neviršijanti darbuotojo vieno mėnesio vidutinio darbo užmokesčio dydžio, visais atvejais turi būti sumokama ne vėliau kaip darbo santykių pasibaigimo dieną, nebent atleidimo metu buvo susitarta, kad su darbuotoju bus atsiskaityta ne vėliau kaip per dešimt darbo dienų nuo jo atleidimo iš darbo dienos."
+    ]
+   ]
   },
   "150": {
    "summary": "Išskaitos iš darbuotojo darbo užmokesčio gali būti daromos tik kodekso ar kitų įstatymų nustatytais atvejais (1 d.). Šiame straipsnyje nurodyta, kad išskaitos gali būti daromos grąžinti perduotoms ir darbuotojo nepanaudotoms pagal paskirtį darbdavio pinigų sumoms, grąžinti dėl skaičiavimo klaidų permokėtoms sumoms, atlyginti žalai, kurią darbuotojas dėl savo kaltės padarė darbdaviui, ir išieškoti atostoginiams už suteiktas atostogas, viršijančias įgytą teisę į visos trukmės ar dalies kasmetines atostogas, kai sutartis nutraukta darbuotojo iniciatyva be svarbių priežasčių (nuoroda į 55 straipsnį) arba dėl darbuotojo kaltės darbdavio iniciatyva (nuoroda į 58 straipsnį) (2 d.). Darbdavys turi teisę duoti nurodymą padaryti išskaitą ne vėliau kaip per vieną mėnesį nuo tos dienos, kurią sužinojo ar galėjo sužinoti apie atsiradusį išskaitos pagrindą (3 d.). Išskaitų iš darbo užmokesčio dydžiai nustatyti Civilinio proceso kodekse (4 d.).",
    "fingerprint": "efaeae6c8793",
-   "batch": "dk-2026-12-21"
+   "batch": "dk-2026-12-21",
+   "text": [
+    [
+     "d1",
+     "1. Išskaitos iš darbuotojo darbo užmokesčio gali būti daromos tik šio kodekso ar kitų įstatymų nustatytais atvejais."
+    ],
+    [
+     "d2",
+     "2. Išskaitos gali būti daromos šiais atvejais:"
+    ],
+    [
+     "d2-p1",
+     "1) grąžinti perduotoms ir darbuotojo nepanaudotoms pagal paskirtį darbdavio pinigų sumoms;"
+    ],
+    [
+     "d2-p2",
+     "2) grąžinti sumoms, permokėtoms dėl skaičiavimo klaidų;"
+    ],
+    [
+     "d2-p3",
+     "3) atlyginti žalai, kurią darbuotojas dėl savo kaltės padarė darbdaviui;"
+    ],
+    [
+     "d2-p4",
+     "4) išieškoti atostoginiams už suteiktas atostogas, viršijančias įgytą teisę į visos trukmės ar dalies kasmetines atostogas, darbo sutartį nutraukus darbuotojo iniciatyva be svarbių priežasčių (šio kodekso 55 straipsnis) arba dėl darbuotojo kaltės darbdavio iniciatyva (šio kodekso 58 straipsnis)."
+    ],
+    [
+     "d3",
+     "3. Darbdavys turi teisę duoti nurodymą padaryti išskaitą ne vėliau kaip per vieną mėnesį nuo tos dienos, kurią darbdavys sužinojo ar galėjo sužinoti apie atsiradusį išskaitos pagrindą."
+    ],
+    [
+     "d4",
+     "4. Išskaitų iš darbo užmokesčio dydžiai nustatyti Lietuvos Respublikos civilinio proceso kodekse."
+    ],
+    [
+     "d5",
+     "5. Neteko galios nuo 2018-09-01."
+    ],
+    [
+     "d6",
+     "6. Neteko galios nuo 2018-09-01."
+    ]
+   ]
+  },
+  "206": {
+   "summary": "Darbdavys, įdarbinantis vidutiniškai dvidešimt ir daugiau darbuotojų, privalo informuoti darbo tarybą ir su ja konsultuotis priimdamas sprendimus dėl šių vietinių norminių teisės aktų patvirtinimo ar pakeitimo (1 d.). Tai darbo tvarkos taisyklės, nustatančios bendrąją tvarką įmonėje, darbo normų nustatymo taisyklės ar darbo normos, darbo apmokėjimo sistema, kai nėra ją nustatančios kolektyvinės sutarties, ir naujų technologinių procesų įvedimo tvarka (1 d. 1–4 p.). Taip pat informacinių ir komunikacinių technologijų naudojimo bei darbuotojų stebėsenos ir kontrolės darbo vietoje tvarka, priemonių, galinčių pažeisti darbuotojų privataus gyvenimo apsaugą, nustatymas, darbuotojų asmens duomenų saugojimo politika ir jos įgyvendinimo priemonės, lygių galimybių politikos įgyvendinimo ir vykdymo priežiūros principų įgyvendinimo priemonės, įtampą darbe mažinančių priemonių nustatymas ir kiti darbuotojų socialinei ir ekonominei padėčiai aktualūs teisės aktai (1 d. 5–10 p.). Darbo taryba apie būsimus sprendimus informuojama prieš dešimt darbo dienų iki planuojamo jų patvirtinimo (2 d.). Ne vėliau kaip per tris darbo dienas nuo informacijos gavimo dienos darbo taryba gali pareikalauti pradėti konsultacijas, o darbdavio konsultacijos su ja pradedamos ne vėliau kaip per tris darbo dienas nuo to pareikalavimo; dėl 1 dalyje nustatytų sprendimų gali būti sudaromi darbdavio ir darbo tarybų susitarimai (3 d.). Kai nėra darbo tarybos arba jos funkcijas įgyvendinančio darbuotojų patikėtinio, darbdavys privalo pateikti informaciją darbdavio lygmeniu veikiančiai profesinei sąjungai, kuri turi teisę pareikšti savo nuomonę dėl būsimų sprendimų (4 d.). Darbdavys privalo vesti konsultacijas ne trumpiau kaip penkias darbo dienas nuo pirmos konsultavimosi dienos, nebent darbuotojų atstovai sutinka su kitokiu terminu (5 d.).",
+   "fingerprint": "af0f72ad927b",
+   "batch": "q-2026-12-22",
+   "text": [
+    [
+     "d1",
+     "1. Darbdavys, įdarbinantis vidutiniškai dvidešimt ir daugiau darbuotojų, privalo informuoti darbo tarybą ir su ja konsultuotis priimdamas sprendimus dėl šių vietinių norminių teisės aktų patvirtinimo ar pakeitimo:"
+    ],
+    [
+     "d1-p1",
+     "1) dėl darbo tvarkos taisyklių, nustatančių bendrąją tvarką įmonėje;"
+    ],
+    [
+     "d1-p2",
+     "2) dėl darbo normų nustatymo taisyklių ar darbo normų;"
+    ],
+    [
+     "d1-p3",
+     "3) dėl darbo apmokėjimo sistemos, kai nėra tai nustatančios kolektyvinės sutarties;"
+    ],
+    [
+     "d1-p4",
+     "4) dėl naujų technologinių procesų įvedimo tvarkos;"
+    ],
+    [
+     "d1-p5",
+     "5) dėl informacinių ir komunikacinių technologijų naudojimo bei darbuotojų stebėsenos ir kontrolės darbo vietoje tvarkos;"
+    ],
+    [
+     "d1-p6",
+     "6) dėl darbuotojų privataus gyvenimo apsaugą galinčių pažeisti priemonių nustatymo;"
+    ],
+    [
+     "d1-p7",
+     "7) dėl darbuotojų asmens duomenų saugojimo politikos ir jos įgyvendinimo priemonių;"
+    ],
+    [
+     "d1-p8",
+     "8) dėl lygių galimybių politikos įgyvendinimo ir vykdymo priežiūros principų įgyvendinimo priemonių;"
+    ],
+    [
+     "d1-p9",
+     "9) dėl įtampą darbe mažinančių priemonių nustatymo;"
+    ],
+    [
+     "d1-p10",
+     "10) dėl kitų darbuotojų socialinei ir ekonominei padėčiai aktualių teisės aktų."
+    ],
+    [
+     "d2",
+     "2. Apie tokius būsimus sprendimus dėl vietinių norminių teisės aktų darbo taryba informuojama prieš dešimt darbo dienų iki planuojamo jų patvirtinimo."
+    ],
+    [
+     "d3",
+     "3. Ne vėliau kaip per tris darbo dienas nuo informacijos gavimo dienos darbo taryba gali pareikalauti pradėti konsultacijas. Suteiktos informacijos pagrindu ne vėliau kaip per tris darbo dienas nuo darbo tarybos pareikalavimo pradedamos darbdavio konsultacijos su darbo taryba. Dėl šio straipsnio 1 dalyje nustatytų darbdavio sprendimų gali būti sudaromi darbdavio ir darbo tarybų susitarimai."
+    ],
+    [
+     "d4",
+     "4. Kai įmonėje, įstaigoje ar organizacijoje nėra darbo tarybos arba jos funkcijas įgyvendinančio darbuotojų patikėtinio, darbdavys privalo pateikti informaciją darbdavio lygmeniu veikiančiai profesinei sąjungai. Profesinė sąjunga turi teisę pareikšti savo nuomonę darbdaviui dėl būsimų darbdavio sprendimų."
+    ],
+    [
+     "d5",
+     "5. Darbdavys privalo vesti konsultacijas ne trumpiau kaip penkias darbo dienas nuo pirmos konsultavimosi dienos, nebent darbuotojų atstovai sutinka su kitokiu terminu."
+    ]
+   ]
   }
  }
 }

@@ -1,0 +1,107 @@
+{
+ "method": {
+  "writer": "Claude Sonnet (general-purpose agent), given only the article's text and its defined terms",
+  "auditor": "Claude Opus, independent agent: atomic claims checked against the official text",
+  "rules": "every sentence ends with its basis; qualifiers kept; no advice; no outside knowledge"
+ },
+ "batches": {
+  "q-2026-12-22": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Sonnet",
+   "audit": {
+    "claims": 31,
+    "errors": 2,
+    "wrong": 0,
+    "misleading": 1,
+    "unsupported": 0,
+    "grammar": 1,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 188,
+     "errors": 1,
+     "grammar": 2,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its finding was corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
+  }
+ },
+ "articles": {
+  "33": {
+   "summary": "Kai administracinis nurodymas surašomas Kodekso 610 straipsnyje nustatytais pagrindais, asmeniui siūloma sumokėti pusę minimalios baudos, nustatytos Kodekso specialiosios dalies straipsnyje (straipsnio dalyje), pagal kurį (kurią) atsakoma už jo padarytą nusižengimą (1 d. 1 p.). Jei asmuo padarė pakartotinį nusižengimą, numatytą šiame punkte išvardytuose Kodekso straipsniuose ir jų dalyse, siūloma ne pusė, o visa minimali bauda, nustatyta tame specialiosios dalies straipsnyje (straipsnio dalyje) (1 d. 1 p.). Tokiu nurodymu viešieji darbai nesiūlomi, nesiūlomas ir įpareigojimas dalyvauti prevencijos, intervencijos, resocializacijos ar kitose programose (kursuose), taip pat draudimas lankytis viešosiose vietose vykstančiuose renginiuose (1 d. 2, 5–6 p.). Jei straipsnyje už nusižengimą numatytas privalomas specialiosios teisės atėmimas, nustatomas terminas, lygus minimaliam už tą nusižengimą nustatytam atėmimo terminui (1 d. 3 p.). Už nusižengimus, už kuriuos pagal specialiąją dalį gali būti skiriamas specialiosios teisės atėmimas, ši priemonė nesiūloma, išskyrus Kodekse nustatytus atvejus, kai nurodymas surašomas už pakartotinį nusižengimą; tokio pakartotinio nusižengimo atveju į protokolą gali būti įrašomas pasiūlymas sutikti su atėmimu minimaliam terminui (1 d. 3 p.). Kai iš asmens paimtas iš civilinės apyvartos išimtas turtas ar turtas, kurio civilinė apyvarta ribojama, o asmuo traukiamas atsakomybėn už neteisėtą jo valdymą, naudojimą ar disponavimą juo, arba paimtas turtas, kurį pagal specialiosios dalies straipsnį privaloma konfiskuoti (išskyrus 610 straipsnio 2 dalies 5 punkte nurodytą atvejį), asmeniui įvykdžius nurodymą pareigūnas per dešimt darbo dienų nuo 610 straipsnio 1 dalyje nurodytų terminų pabaigos priima nutarimą konfiskuoti turtą; už nusižengimus, už kuriuos gali būti skiriamas turto konfiskavimas, ši priemonė nesiūloma (1 d. 4 p.). 612 straipsnyje numatytais atvejais siūlomos baudos dydis lygus pusei didžiausios minimalios baudos, o pakartotinio nusižengimo, numatyto 2 dalyje išvardytuose straipsniuose, atveju – didžiausiai minimaliai baudai, nustatytai straipsniuose, pagal kuriuos kvalifikuojama veika; jei tuose straipsniuose numatytas privalomas specialiosios teisės atėmimas, jo trukmė lygi ilgiausiam juose nustatytam minimaliam terminui (2 d.).",
+   "fingerprint": "76684d86ecb2",
+   "batch": "q-2026-12-22",
+   "text": [
+    [
+     "d1",
+     "1. Šio kodekso 610 straipsnyje nustatytais pagrindais surašant administracinį nurodymą:"
+    ],
+    [
+     "d1-p1",
+     "1) asmeniui siūloma sumokėti pusę minimalios baudos, nustatytos šio kodekso specialiosios dalies straipsnyje (straipsnio dalyje), kuriame (kurioje) nustatyta atsakomybė už asmens padarytą administracinį nusižengimą, o jei asmuo padarė pakartotinį administracinį nusižengimą, numatytą šio kodekso 223 straipsnio 2 dalyje, 414 straipsnio 1 dalyje, 415 straipsnio 1, 2 ir 6 dalyse, 416 straipsnio 2, 3, 4 ir 5 dalyse, 417 straipsnyje, 418 straipsnio 1 dalyje, 419 straipsnio 1 dalyje, 4191 straipsnio 1 dalyje, 420 straipsnio 1 dalyje, 421 straipsnyje, 432 straipsnio 1 dalyje, 459 straipsnio 1, 4 ir 5 dalyse, 463 straipsnyje, – minimalią baudą, nustatytą šio kodekso specialiosios dalies straipsnyje (straipsnio dalyje), kuriame (kurioje) nustatyta atsakomybė už asmens padarytą administracinį nusižengimą;"
+    ],
+    [
+     "d1-p2",
+     "2) viešieji darbai asmeniui nesiūlomi;"
+    ],
+    [
+     "d1-p3",
+     "3) asmeniui nustatomas specialiosios teisės atėmimo terminas lygus minimaliam specialiosios teisės atėmimo terminui, nustatytam už asmens padarytą administracinį nusižengimą, jei straipsnyje už šį nusižengimą numatytas privalomas asmeniui suteiktos specialiosios teisės atėmimas. Surašant administracinį nurodymą (išskyrus šio kodekso nustatytus atvejus, kai administracinis nurodymas surašomas už asmens padarytą pakartotinį administracinį nusižengimą) už administracinius nusižengimus, už kuriuos pagal šio kodekso specialiąją dalį gali būti skiriamas asmeniui suteiktos specialiosios teisės atėmimas, ši administracinio poveikio priemonė nesiūloma. Jei asmuo padarė pakartotinį administracinį nusižengimą, už kurį gali būti surašomas administracinis nurodymas ir pagal šio kodekso specialiąją dalį gali būti skiriamas asmeniui suteiktos specialiosios teisės atėmimas, į administracinio nusižengimo protokolą gali būti įrašomas pasiūlymas sutikti su specialiosios teisės atėmimu minimaliam specialiosios teisės atėmimo terminui;"
+    ],
+    [
+     "d1-p4",
+     "4) kai administracinio nusižengimo byloje iš asmens paimtas turtas, kuris išimtas iš civilinės apyvartos, arba turtas, kurio civilinė apyvarta yra apribota, o asmuo traukiamas administracinėn atsakomybėn už neteisėtą šio turto valdymą, naudojimą ar disponavimą juo, taip pat kai administracinio nusižengimo byloje iš asmens paimtas turtas, kurį pagal šio kodekso specialiosios dalies straipsnį privaloma konfiskuoti (išskyrus šio kodekso 610 straipsnio 2 dalies 5 punkte nurodytą atvejį), asmeniui nustatyta tvarka įvykdžius administracinį nurodymą, pareigūnas, surašęs administracinį nurodymą, ar kitas šios institucijos įgaliotas pareigūnas per dešimt darbo dienų nuo šio kodekso 610 straipsnio 1 dalyje nurodytų terminų pabaigos priima nutarimą konfiskuoti turtą. Surašant administracinį nurodymą už administracinius nusižengimus, už kuriuos pagal šio kodekso specialiąją dalį gali būti skiriamas turto konfiskavimas, ši administracinio poveikio priemonė nesiūloma;"
+    ],
+    [
+     "d1-p5",
+     "5) įpareigojimas dalyvauti alkoholizmo ir narkomanijos prevencijos, ankstyvosios intervencijos, sveikatos priežiūros, resocializacijos, bendravimo su vaikais tobulinimo, smurtinio elgesio keitimo ar kitose programose (kursuose) nesiūlomas;"
+    ],
+    [
+     "d1-p6",
+     "6) draudimas lankytis viešosiose vietose vykstančiuose renginiuose nesiūlomas."
+    ],
+    [
+     "d2",
+     "2. Šio kodekso 612 straipsnyje numatytais atvejais administraciniu nurodymu siūlomos baudos dydis lygus pusei didžiausios minimalios baudos, o kai asmuo padarė pakartotinį administracinį nusižengimą, numatytą šio kodekso 223 straipsnio 2 dalyje, 414 straipsnio 1 dalyje, 415 straipsnio 1, 2 ir 6 dalyse, 416 straipsnio 2, 3, 4 ir 5 dalyse, 417 straipsnyje, 418 straipsnio 1 dalyje, 419 straipsnio 1 dalyje, 4191 straipsnio 1 dalyje, 420 straipsnio 1 dalyje, 421 straipsnyje, 432 straipsnio 1 dalyje, 459 straipsnio 1, 4 ir 5 dalyse, 463 straipsnyje, – didžiausia minimali bauda, nustatyta šio kodekso straipsniuose, pagal kuriuos kvalifikuojama asmens veika. Jeigu šio kodekso straipsniuose, pagal kuriuos kvalifikuojama asmens veika, numatyta administracinio poveikio priemonė – privalomas asmeniui suteiktos specialiosios teisės atėmimas, specialiosios teisės atėmimo trukmė lygi ilgiausiam šiuose straipsniuose nustatytam minimaliam skiriamo specialiosios teisės atėmimo terminui."
+    ]
+   ]
+  },
+  "621": {
+   "summary": "Nutarimus, kuriuos priima 615 straipsnio 1 dalyje nurodytos institucijos, ir 608 straipsnio 6 dalyje nurodytus nutarimus administracinių nusižengimų bylose apylinkės teismui gali apskųsti asmuo, dėl kurio nutarimas priimtas, ir nukentėjusysis (ar jų atstovai); 592 straipsnio 5 dalyje nurodytais atvejais – ir prokuroras (str.). Be to, 608 straipsnio 6 dalyje nurodytus nutarimus, priimtus 565¹ straipsnio 1 punkte nustatytu pagrindu, apylinkės teismui gali apskųsti asmuo, kuris pranešė apie administracinio nusižengimo požymių turinčios veikos padarymą, jeigu jis yra nurodęs, kad šia veika jam padaryta fizinė, turtinė ar neturtinė žala (str.). Kas nurodyta 615, 608, 592 ir 565¹ straipsniuose, vien iš šio straipsnio neaišku (—).",
+   "fingerprint": "1c7ea1b34f01",
+   "batch": "q-2026-12-22",
+   "text": [
+    [
+     "",
+     "Šio kodekso 615 straipsnio 1 dalyje nurodytų institucijų nutarimus, taip pat šio kodekso 608 straipsnio 6 dalyje nurodytus nutarimus administracinių nusižengimų bylose apylinkės teismui gali apskųsti asmuo, dėl kurio atitinkamas nutarimas priimtas, nukentėjusysis (ar jų atstovai), o šio kodekso 592 straipsnio 5 dalyje nurodytais atvejais – ir prokuroras. Šio kodekso 5651 straipsnio 1 punkte nustatytu pagrindu priimtus šio kodekso 608 straipsnio 6 dalyje nurodytus nutarimus apylinkės teismui gali apskųsti asmuo, kuris pranešė apie administracinio nusižengimo požymių turinčios veikos padarymą, jeigu jis yra nurodęs, kad šia veika jam padaryta fizinė, turtinė ar neturtinė žala."
+    ]
+   ]
+  },
+  "675": {
+   "summary": "Nutarimus skirti baudą vykdo Valstybinė mokesčių inspekcija ir antstoliai šiame kodekse, Civilinio proceso kodekse ir Mokesčių administravimo įstatyme nustatyta tvarka (1 d.). Administracinėn atsakomybėn traukiamas asmuo baudą turi sumokėti ne vėliau kaip per keturiasdešimt kalendorinių dienų nuo nutarimo skirti baudą išsiuntimo ar išdavimo jam dienos (2 d.). Jei nutarimas skirti baudą apskųstas, tas terminas – keturiasdešimt kalendorinių dienų nuo nutarties, kuria skundas nepatenkintas, išsiuntimo ar išdavimo dienos (2 d.). Teismas ar bylą ne teismo tvarka nagrinėjanti institucija (pareigūnas), priimdami nutarimą, asmens prašymu, kai jis pateikia įrodymus (pavyzdžiui, turto pažymas, turto deklaracijas, pažymas apie darbo užmokestį ir socialines išmokas), atsižvelgdami į jo materialinę padėtį, kitas reikšmingas aplinkybes ir baudos dydį gali išdėstyti baudos mokėjimą per laikotarpį iki dvejų metų (3 d.). Jei tas prašymas paduodamas bylą ne teismo tvarka nagrinėjančiai institucijai (pareigūnui) arba teismui ne teismo posėdžio metu, jis privalo būti rašytinis, o teismui ne teismo posėdžio metu jis paduodamas per instituciją, kurios pareigūnas atliko tyrimą; po nutarimo priėmimo išdėstymo klausimai sprendžiami pagal Mokesčių administravimo įstatymą (3 d.). Skirdami baudą, atsižvelgdami į asmens sunkią materialinę padėtį ir kitas reikšmingas aplinkybes, jo prašymu, kai jis pateikia įrodymus, teismas ar institucija (pareigūnas) tuo pačiu nutarimu gali visą baudą ar jos dalį pakeisti viešaisiais darbais (4 d.). Ir šis prašymas, jei paduodamas institucijai (pareigūnui) arba teismui ne teismo posėdžio metu, privalo būti rašytinis, o teismui ne teismo posėdžio metu jis paduodamas per instituciją, kurios pareigūnas atliko tyrimą (4 d.).",
+   "fingerprint": "b80b76a86d0d",
+   "batch": "q-2026-12-22",
+   "text": [
+    [
+     "d1",
+     "1. Nutarimus skirti baudą vykdo Valstybinė mokesčių inspekcija, antstoliai šiame kodekse, Civilinio proceso kodekse, Mokesčių administravimo įstatyme nustatyta tvarka."
+    ],
+    [
+     "d2",
+     "2. Administracinėn atsakomybėn traukiamas asmuo baudą turi sumokėti ne vėliau kaip per keturiasdešimt kalendorinių dienų nuo nutarimo skirti baudą išsiuntimo ar išdavimo jam dienos, o apskundus nutarimą skirti baudą, – ne vėliau kaip per keturiasdešimt kalendorinių dienų nuo nutarties, kuria skundas nepatenkintas, išsiuntimo ar išdavimo dienos."
+    ],
+    [
+     "d3",
+     "3. Atsižvelgdami į administracinėn atsakomybėn traukiamo asmens materialinę padėtį, kitas reikšmingas aplinkybes, asmens prašymu, kai jis pateikia įrodymus (nekilnojamojo ir kilnojamojo turto pažymas, turto deklaracijas, pažymas apie darbo užmokestį ir gaunamas socialines išmokas ar pan.), teismas ar administracinio nusižengimo bylą ne teismo tvarka nagrinėjanti institucija (pareigūnas), priimdami nutarimą administracinio nusižengimo byloje, gali paskirtos baudos mokėjimą išdėstyti per laikotarpį iki dvejų metų, atsižvelgdami į paskirtos baudos dydį. Asmens prašymas išdėstyti baudos mokėjimą, paduodamas administracinio nusižengimo bylą ne teismo tvarka nagrinėjančiai institucijai (pareigūnui) arba teismui ne teismo posėdžio metu, privalo būti rašytinis. Šis prašymas teismui ne teismo posėdžio metu paduodamas per instituciją, kurios pareigūnas atliko administracinio nusižengimo tyrimą. Po nutarimo priėmimo paskirtos baudos mokėjimo išdėstymo klausimai sprendžiami Mokesčių administravimo įstatyme nustatyta tvarka."
+    ],
+    [
+     "d4",
+     "4. Teismas ar administracinio nusižengimo bylą ne teismo tvarka nagrinėjanti institucija (pareigūnas), skirdami baudą, atsižvelgdami į administracinėn atsakomybėn traukiamo asmens sunkią materialinę padėtį, kitas reikšmingas aplinkybes, šio asmens prašymu, kai jis pateikia įrodymus (nekilnojamojo ir kilnojamojo turto pažymas, turto deklaracijas, pažymas apie darbo užmokestį ir gaunamas socialines išmokas ar pan.), gali tuo pačiu nutarimu visą baudą ar jos dalį pakeisti viešaisiais darbais. Asmens prašymas pakeisti baudą (jos dalį) viešaisiais darbais, paduodamas administracinio nusižengimo bylą ne teismo tvarka nagrinėjančiai institucijai (pareigūnui) arba teismui ne teismo posėdžio metu, privalo būti rašytinis. Šis prašymas teismui ne teismo posėdžio metu paduodamas per instituciją, kurios pareigūnas atliko administracinio nusižengimo tyrimą."
+    ]
+   ]
+  }
+ }
+}

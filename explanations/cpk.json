@@ -1,0 +1,393 @@
+{
+ "method": {
+  "writer": "Claude Sonnet (general-purpose agent), given only the article's text and its defined terms",
+  "auditor": "Claude Opus, independent agent: atomic claims checked against the official text",
+  "rules": "every sentence ends with its basis; qualifiers kept; no advice; no outside knowledge"
+ },
+ "batches": {
+  "q-2026-12-22": {
+   "written_on": "2026-12-22",
+   "writer": "Claude Sonnet",
+   "audit": {
+    "claims": 79,
+    "errors": 2,
+    "wrong": 0,
+    "misleading": 2,
+    "unsupported": 0,
+    "grammar": 3,
+    "audited_on": "2026-12-22",
+    "full": true,
+    "fixed": true,
+    "second": {
+     "claims": 188,
+     "errors": 1,
+     "grammar": 2,
+     "audited_on": "2026-12-22",
+     "note": "independent re-audit of the corrected text; its finding was corrected"
+    },
+    "note": "every claim checked; the errors found were corrected before publication"
+   }
+  }
+ },
+ "articles": {
+  "135": {
+   "summary": "Teismui pareiškiamas ieškinys turi atitikti bendruosius procesinių dokumentų turinio reikalavimus, o be to, ieškinyje nurodoma: ieškinio suma, jeigu ieškinys turi būti įkainotas, aplinkybės, kuriomis ieškovas grindžia savo reikalavimą (faktinis ieškinio pagrindas), ir ieškovo reikalavimas (ieškinio dalykas) (1 d. 1–2, 4 p.). Taip pat nurodomi įrodymai, patvirtinantys ieškovo išdėstytas aplinkybes, liudytojų gyvenamosios vietos ir kitokių įrodymų buvimo vieta (1 d. 3 p.). Nurodoma ieškovo nuomonė dėl sprendimo už akių priėmimo, jeigu byloje nebus pateiktas atsiliepimas į ieškinį arba paruošiamasis procesinis dokumentas (1 d. 5 p.). Nurodoma ir ieškovo nuomonė dėl taikos sutarties sudarymo galimybių, kai ieškovas pageidauja ją pateikti, ir dėl ketinimo bei galimybių ginčą spręsti teisminės mediacijos būdu (1 d. 7 p.). Taip pat nurodoma informacija, ar byla bus vedama per advokatą, o jei taip – advokato vardas, pavardė ir darbo vietos adresas (1 d. 6 p.). Prie ieškinio turi būti pridėti dokumentai ir kiti įrodymai, kuriais ieškovas grindžia reikalavimus, duomenys, kad žyminis mokestis sumokėtas, bei prašymai išreikalauti įrodymus, kurių ieškovas pateikti negali, nurodant priežastis, kodėl jų negalima pateikti (2 d.).",
+   "fingerprint": "0b016ae18d42",
+   "batch": "q-2026-12-22",
+   "text": [
+    [
+     "d1",
+     "1. Teismui pareiškiamas ieškinys turi atitikti bendruosius reikalavimus, keliamus procesinių dokumentų turiniui. Ieškinyje, be to, nurodoma:"
+    ],
+    [
+     "d1-p1",
+     "1) ieškinio suma, jeigu ieškinys turi būti įkainotas;"
+    ],
+    [
+     "d1-p2",
+     "2) aplinkybės, kuriomis ieškovas grindžia savo reikalavimą (faktinis ieškinio pagrindas);"
+    ],
+    [
+     "d1-p3",
+     "3) įrodymai, patvirtinantys ieškovo išdėstytas aplinkybes, liudytojų gyvenamosios vietos ir kitokių įrodymų buvimo vietą;"
+    ],
+    [
+     "d1-p4",
+     "4) ieškovo reikalavimas (ieškinio dalykas);"
+    ],
+    [
+     "d1-p5",
+     "5) ieškovo nuomonė dėl sprendimo už akių priėmimo, jeigu byloje nebus pateiktas atsiliepimas į pareikštą ieškinį arba paruošiamasis procesinis dokumentas;"
+    ],
+    [
+     "d1-p6",
+     "6) informacija, ar byla bus vedama per advokatą. Jeigu byla bus vedama per advokatą, taip pat nurodomas advokato vardas, pavardė, darbo vietos adresas;"
+    ],
+    [
+     "d1-p7",
+     "7) ieškovo nuomonė dėl taikos sutarties sudarymo galimybių, kai ieškovas pageidauja ją pateikti, ir dėl ketinimo bei galimybių ginčą spręsti teisminės mediacijos būdu."
+    ],
+    [
+     "d2",
+     "2. Prie ieškinio turi būti pridėti dokumentai ir kiti įrodymai, kuriais ieškovas grindžia savo reikalavimus, taip pat duomenys, kad žyminis mokestis sumokėtas, bei prašymai dėl įrodymų, kurių ieškovas pateikti negali, išreikalavimo, nurodant priežastis, kodėl negalima pateikti šių įrodymų."
+    ]
+   ]
+  },
+  "512": {
+   "summary": "Skundas dėl antstolių ar notarinių veiksmų gali būti paduodamas ne vėliau kaip per dvidešimt dienų nuo tos dienos, kurią skundą pateikiantis asmuo sužinojo arba turėjo sužinoti apie skundžiamo veiksmo atlikimą arba atsisakymą jį atlikti (str.). Šiuo atveju skundas negali būti paduotas vėliau kaip per devyniasdešimt dienų nuo skundžiamo veiksmo atlikimo (str.).",
+   "fingerprint": "eccd657da94e",
+   "batch": "q-2026-12-22",
+   "text": [
+    [
+     "",
+     "Skundas dėl antstolių ar notarinių veiksmų gali būti paduodamas ne vėliau kaip per dvidešimt dienų nuo tos dienos, kurią skundą pateikiantis asmuo sužinojo arba turėjo sužinoti apie skundžiamo veiksmo atlikimą arba atsisakymą jį atlikti, bet ne vėliau kaip per devyniasdešimt dienų nuo skundžiamo veiksmo atlikimo."
+    ]
+   ]
+  },
+  "541": {
+   "summary": "Priimdamas sprendimą nutraukti santuoką abiejų sutuoktinių bendru sutikimu, teismas patvirtina sutuoktinių pateiktą sutartį dėl santuokos nutraukimo pasekmių, jeigu ši sutartis atitinka įstatymų reikalavimus (1 d.). Priimdamas sprendimą nutraukti santuoką vieno sutuoktinio prašymu, teismas taip pat turi išspręsti sutuoktinių nepilnamečių vaikų gyvenamosios vietos, dalyvavimo juos auklėjant ir bendravimo su skyrium gyvenančiu tėvu (motina) tvarkos nustatymo ir jų išlaikymo klausimus, taip pat vieno sutuoktinio išlaikymo ir jų bendro turto padalijimo klausimus (2 d.). Išimtis nustatyta tuo atveju, kai turtas padalytas bendru sutuoktinių susitarimu, patvirtintu notaro, arba yra įsiteisėjęs teismo sprendimas dėl bendro turto padalijimo (2 d.). Santuoka laikoma nutraukta nuo teismo sprendimo ją nutraukti įsiteisėjimo dienos (3 d.). Teismas ne vėliau kaip kitą darbo dieną po tos įsiteisėjimo dienos privalo sprendimą elektroninių ryšių priemonėmis išsiųsti santuoką įregistravusiai civilinės metrikacijos įstaigai, kad ši Civilinės būklės aktų registravimo įstatymo nustatyta tvarka įregistruotų santuokos nutraukimą (3 d.).",
+   "fingerprint": "936892b2ef65",
+   "batch": "q-2026-12-22",
+   "text": [
+    [
+     "d1",
+     "1. Priimdamas sprendimą nutraukti santuoką abiejų sutuoktinių bendru sutikimu, teismas patvirtina sutuoktinių pateiktą sutartį dėl santuokos nutraukimo pasekmių, jeigu ši sutartis atitinka įstatymų reikalavimus."
+    ],
+    [
+     "d2",
+     "2. Priimdamas sprendimą nutraukti santuoką vieno sutuoktinio prašymu, teismas taip pat turi išspręsti sutuoktinių nepilnamečių vaikų gyvenamosios vietos, dalyvavimo juos auklėjant ir nepilnamečių vaikų bendravimo su skyrium gyvenančiu tėvu (motina) tvarkos nustatymo ir jų išlaikymo, taip pat vieno sutuoktinio išlaikymo bei jų bendro turto padalijimo klausimus, išskyrus atvejus, kai turtas padalytas bendru sutuoktinių susitarimu, patvirtintu notaro, arba yra įsiteisėjęs teismo sprendimas dėl bendro turto padalijimo."
+    ],
+    [
+     "d3",
+     "3. Santuoka laikoma nutraukta nuo teismo sprendimo ją nutraukti įsiteisėjimo dienos. Teismas ne vėliau kaip kitą darbo dieną po teismo sprendimo nutraukti santuoką įsiteisėjimo dienos privalo šį sprendimą elektroninių ryšių priemonėmis išsiųsti santuoką įregistravusiai civilinės metrikacijos įstaigai, kad ši Lietuvos Respublikos civilinės būklės aktų registravimo įstatymo nustatyta tvarka įregistruotų santuokos nutraukimą."
+    ]
+   ]
+  },
+  "65": {
+   "summary": "Teisėjas privalo nusišalinti nuo bylos nagrinėjimo arba jam gali būti pareikštas nušalinimas šiais pagrindais (1 d.). Jis yra dalyvaujantis byloje asmuo arba su tokiu asmeniu susijęs teisiniais santykiais, dėl kurių bylos baigtis gali turėti įtakos jo teisėms ar pareigoms (1 d. 1 p.). Jis su šalimis ar kitais dalyvaujančiais byloje asmenimis susijęs giminystės (tiesiosios aukštutinės ir tiesiosios žemutinės linijos giminaičiai, tikrieji bei netikrieji broliai ir seserys, įtėviai ir įvaikiai) ar svainystės ryšiais arba su viena iš šalių ar kitais dalyvaujančiais asmenimis jį sieja santuokos, globos ar rūpybos santykiai (1 d. 2–3 p.). Jis toje byloje buvo arba yra vienos iš šalių ar kitų dalyvaujančių byloje asmenų atstovas, arba pats, jo sutuoktinis (sugyventinis) ar artimieji giminaičiai yra tiesiogiai ar netiesiogiai suinteresuoti bylos baigtimi (1 d. 4–5 p.). Jis dalyvavo priimant sprendimą byloje žemesniosios ar aukštesniosios instancijos teisme arba šioje byloje dalyvavo kaip liudytojas, ekspertas, prokuroras, valstybės ar savivaldybės institucijos atstovas (1 d. 6 p.). Jis šioje byloje vykdė teisminę mediaciją arba vykdė mediaciją dėl ginčo tarp tų pačių šalių, dėl to paties dalyko ir tuo pačiu pagrindu (1 d. 7 p.). Pagrindai, susiję su santuoka, globa ar rūpyba, lieka galioti ir tada, kai santuoka, globa ar rūpyba yra pasibaigusi (2 d.).",
+   "fingerprint": "c355397b320d",
+   "batch": "q-2026-12-22",
+   "text": [
+    [
+     "d1",
+     "1. Teisėjas privalo nusišalinti nuo bylos nagrinėjimo arba jam gali būti pareikštas nušalinimas:"
+    ],
+    [
+     "d1-p1",
+     "1) bylose, kuriose jis yra dalyvaujantis byloje asmuo arba su dalyvaujančiu byloje asmeniu susijęs tokiais teisiniais santykiais, dėl kurių bylos baigtis gali turėti įtakos jo teisėms arba pareigoms;"
+    ],
+    [
+     "d1-p2",
+     "2) jeigu jis yra su šalimis ar kitais dalyvaujančiais byloje asmenimis susijęs giminystės (tiesiosios aukštutinės ir tiesiosios žemutinės linijos giminaičiai, tikrieji bei netikrieji broliai ir seserys, įtėviai ir įvaikiai) ar svainystės ryšiais;"
+    ],
+    [
+     "d1-p3",
+     "3) jeigu jį su viena iš šalių ar kitais dalyvaujančiais byloje asmenimis sieja santuokos, globos ar rūpybos santykiai;"
+    ],
+    [
+     "d1-p4",
+     "4) byloje, kurioje jis buvo arba yra vienos iš šalių arba kitų dalyvaujančių byloje asmenų atstovas;"
+    ],
+    [
+     "d1-p5",
+     "5) jeigu jis pats, jo sutuoktinis (sugyventinis) arba jo artimieji giminaičiai yra tiesiogiai ar netiesiogiai suinteresuoti bylos baigtimi;"
+    ],
+    [
+     "d1-p6",
+     "6) jeigu jis dalyvavo priimant sprendimą byloje žemesniosios ar aukštesniosios instancijos teisme arba šioje byloje dalyvavo kaip liudytojas, ekspertas, prokuroras, valstybės ar savivaldybės institucijos atstovas;"
+    ],
+    [
+     "d1-p7",
+     "7) jeigu jis šioje byloje vykdė teisminę mediaciją arba vykdė mediaciją dėl ginčo tarp tų pačių šalių, dėl to paties dalyko ir tuo pačiu pagrindu."
+    ],
+    [
+     "d2",
+     "2. Teisėjo nušalinimo pagrindai, susiję su santuoka, globa ar rūpyba, lieka galioti ir tais atvejais, kai santuoka, globa ar rūpyba yra pasibaigusi."
+    ]
+   ]
+  },
+  "711": {
+   "summary": "Jeigu varžytynes laimėjęs varžytynių dalyvis per nustatytą terminą nesumoka visos turto kainos, jo sumokėtas varžytynių dalyvio mokestis 753 straipsnyje nustatyta tvarka skiriamas skolininko skoloms ir vykdymo išlaidoms padengti (1 d.). Jeigu paaiškėja, kad varžytynių dalyvis neturėjo teisės dalyvauti varžytynėse, jo sumokėtas varžytynių dalyvio mokestis panaudojamas pagal tą pačią 1 dalyje nustatytą tvarką (2 d.). Jeigu varžytynes laimėjęs dalyvis, kuris neturėjo teisės dalyvauti varžytynėse, sumokėjo ne visą kainą už nupirktą turtą, jo sumokėta suma pereina valstybės nuosavybėn (3 d.). Jeigu toks dalyvis sumokėjo visą kainą, visos sumokėtos sumos panaudojamos pagal 1 dalyje nustatytą tvarką, o turtas pereina valstybės nuosavybėn (4 d.).",
+   "fingerprint": "009a0c7464d8",
+   "batch": "q-2026-12-22",
+   "text": [
+    [
+     "d1",
+     "1. Jeigu varžytynes laimėjęs varžytynių dalyvis per nustatytą terminą nesumoka visos turto kainos, varžytynių dalyvio mokestis šio Kodekso 753 straipsnyje nustatyta tvarka skiriamas skolininko skoloms ir vykdymo išlaidoms padengti."
+    ],
+    [
+     "d2",
+     "2. Jeigu paaiškėja, kad varžytynių dalyvis neturėjo teisės dalyvauti varžytynėse, jo sumokėtas varžytynių dalyvio mokestis panaudojamas šio straipsnio 1 dalyje nustatyta tvarka."
+    ],
+    [
+     "d3",
+     "3. Jeigu varžytynes laimėjęs varžytynių dalyvis, kuris neturėjo teisės dalyvauti varžytynėse, sumokėjo ne visą kainą už varžytynėse nupirktą turtą, jo sumokėta suma pereina valstybės nuosavybėn."
+    ],
+    [
+     "d4",
+     "4. Jeigu varžytynes laimėjęs varžytynių dalyvis, kuris neturėjo teisės dalyvauti varžytynėse, sumokėjo visą kainą už varžytynėse nupirktą turtą, visos sumokėtos sumos panaudojamos šio straipsnio 1 dalyje nustatyta tvarka, o turtas pereina valstybės nuosavybėn."
+    ]
+   ]
+  },
+  "737": {
+   "summary": "Išieškojimo iš darbo užmokesčio taisyklės taip pat taikomos išieškant iš skolininkui priklausančių apmokestinamųjų individualios veiklos pajamų, atskaičius nuo jų mokėtinus (sumokėtus) mokesčius, ir autorinio atlyginimo už literatūros, mokslo ar meno kūrinį ir išradimą, dėl kurio išduotas patentas (1–2 p.). Tos pačios taisyklės taikomos išieškant iš mokinių, studentų stipendijų ir iš sumų, gaunamų atlyginti žalai, padarytai suluošinimu ar kitaip sužalojus sveikatą, taip pat atėmus maitintojo gyvybę (3–4 p.). Jos taikomos ir išieškant iš laimėjimų loterijose, konkursuose, varžybose bei iš dividendų (5–6 p.). Jos taikomos ir išieškant iš pensijų, išskyrus mokamas pagal Šalpos pensijų įstatymą, taip pat iš pensijų išmokų (7–8 p.). Kokios tai taisyklės, iš šio straipsnio neaišku (—).",
+   "fingerprint": "8b6adef4ad48",
+   "batch": "q-2026-12-22",
+   "text": [
+    [
+     "",
+     "Išieškojimo iš darbo užmokesčio taisyklės taip pat taikomos ir išieškant iš skolininkui priklausančių:"
+    ],
+    [
+     "p1",
+     "1) apmokestinamųjų individualios veiklos pajamų, atskaičius nuo jų mokėtinus (sumokėtus) mokesčius;"
+    ],
+    [
+     "p2",
+     "2) autorinio atlyginimo už literatūros, mokslo ar meno kūrinį ir išradimą, dėl kurio išduotas patentas;"
+    ],
+    [
+     "p3",
+     "3) mokinių, studentų stipendijų;"
+    ],
+    [
+     "p4",
+     "4) sumų, gaunamų atlyginti žalai, padarytai suluošinimu ar kitaip sužalojus sveikatą, taip pat atėmus maitintojo gyvybę;"
+    ],
+    [
+     "p5",
+     "5) laimėjimų loterijose, konkursuose, varžybose;"
+    ],
+    [
+     "p6",
+     "6) dividendų;"
+    ],
+    [
+     "p7",
+     "7) pensijų, išskyrus mokamas pagal Lietuvos Respublikos šalpos pensijų įstatymą (toliau – Šalpos pensijų įstatymas);"
+    ],
+    [
+     "p8",
+     "8) pensijų išmokų."
+    ]
+   ]
+  },
+  "739": {
+   "summary": "Negalima išieškoti iš sumų, kurios skolininkui priklauso kaip kompensacinės išmokos už darbuotojui priklausančių įrankių nusidėvėjimą ir kitos kompensacijos, mokamos dirbant nukrypstant nuo normalių darbo sąlygų, taip pat kaip sumos, mokamos darbuotojui, vykstančiam į tarnybinę komandiruotę, perkeliamam, priimamam į darbą ir pasiųstam dirbti į kitas vietoves (1–2 p.). Negalima išieškoti ir iš motinystės, tėvystės ir vaiko priežiūros išmokų, išmokų vaikams pagal Išmokų vaikams įstatymą, laidojimo pašalpos ir vienišo asmens išmokos pagal Vienišo asmens išmokos įstatymą (3–5, 10 p.). Negalima išieškoti iš išmokų pagal Šalpos pensijų įstatymą ir Tikslinių kompensacijų įstatymą bei kitų tikslinių socialinių išmokų, pašalpų ir kompensacijų iš valstybės ir savivaldybių biudžetų nepasiturinčių gyventojų socialinei paramai (6 p.). Negalima išieškoti ir iš socialinio draudimo našlaičių ir našlių pensijų pagal Socialinio draudimo pensijų įstatymą, valstybinės našlaičių pensijos pagal Valstybinių pensijų įstatymą, pareigūnų ir karių valstybinės našlaičių pensijos pagal Pareigūnų ir karių valstybinių pensijų įstatymą, valstybinės signataro našlaičių rentos ir Respublikos Prezidento našlaičių valstybinės rentos (7 p.). Negalima išieškoti iš išeitinių išmokų, išskyrus atvejus, kai vykdomi 736 straipsnio 1 dalies 1 punkte nurodyti išieškojimai; jei skolininkui išmokama didesnė negu vieno mėnesio vidutinio darbo užmokesčio išeitinė išmoka, vykdant tuos išieškojimus 736 straipsnyje nustatyto dydžio išskaitos daromos atskirai iš kiekvieno mėnesio vidutinio darbo užmokesčio išeitinės išmokos (8 p.). Negalima išieškoti iš laisvės atėmimo vietų įstaigoje atidarytoje nuteistojo asmeninėje sąskaitoje esančių piniginių lėšų, neviršijančių pusės Bausmių vykdymo kodekso 38 straipsnio 3 dalyje nustatytų dydžių, ir iš pensijų fonde sukaupto pensijų turto, išmokėto Pensijų kaupimo įstatymo 4 straipsnio 8 dalies 5 punkte nustatytais pagrindais (9, 11 p.).",
+   "fingerprint": "67accaeafc2b",
+   "batch": "q-2026-12-22",
+   "text": [
+    [
+     "",
+     "Negalima išieškoti iš sumų, kurios priklauso skolininkui kaip:"
+    ],
+    [
+     "p1",
+     "1) kompensacinės išmokos už darbuotojui priklausančių įrankių nusidėvėjimą ir kaip kitos kompensacijos, kurios mokamos, kai dirbama nukrypstant nuo normalių darbo sąlygų;"
+    ],
+    [
+     "p2",
+     "2) sumos, mokamos darbuotojui, vykstančiam į tarnybinę komandiruotę, perkeliamam, priimamam į darbą ir pasiųstam dirbti į kitas vietoves;"
+    ],
+    [
+     "p3",
+     "3) motinystės, tėvystės ir vaiko priežiūros išmokos;"
+    ],
+    [
+     "p4",
+     "4) išmokos vaikams, mokamos pagal Lietuvos Respublikos išmokų vaikams įstatymą;"
+    ],
+    [
+     "p5",
+     "5) laidojimo pašalpa;"
+    ],
+    [
+     "p6",
+     "6) išmokos, mokamos pagal Šalpos pensijų įstatymą ir Lietuvos Respublikos tikslinių kompensacijų įstatymą, ir kitos tikslinės socialinės išmokos, pašalpos ir kompensacijos iš valstybės ir savivaldybių biudžetų nepasiturinčių gyventojų socialinei paramai;"
+    ],
+    [
+     "p7",
+     "7) socialinio draudimo našlaičių pensija ir socialinio draudimo našlių pensija, mokamos pagal Lietuvos Respublikos socialinio draudimo pensijų įstatymą, valstybinė našlaičių pensija, mokama pagal Lietuvos Respublikos valstybinių pensijų įstatymą, pareigūnų ir karių valstybinė našlaičių pensija, mokama pagal Lietuvos Respublikos pareigūnų ir karių valstybinių pensijų įstatymą, valstybinė signataro našlaičių renta, Respublikos Prezidento našlaičių valstybinė renta;"
+    ],
+    [
+     "p8",
+     "8) išeitinės išmokos, išskyrus atvejus, kai vykdomi šio Kodekso 736 straipsnio 1 dalies 1 punkte nurodyti išieškojimai. Jeigu skolininkui išmokama didesnė negu vieno mėnesio jo vidutinio darbo užmokesčio išeitinė išmoka, vykdant šio Kodekso 736 straipsnio 1 dalies 1 punkte nurodytus išieškojimus, šio Kodekso 736 straipsnyje nustatyto dydžio išskaitos daromos atskirai iš kiekvieno mėnesio vidutinio darbo užmokesčio išeitinės išmokos;"
+    ],
+    [
+     "p9",
+     "9) laisvės atėmimo vietų įstaigoje atidarytoje nuteistojo asmeninėje sąskaitoje esančios piniginės lėšos, neviršijančios pusės Lietuvos Respublikos bausmių vykdymo kodekso 38 straipsnio 3 dalyje nustatytų dydžių;"
+    ],
+    [
+     "p10",
+     "10) vienišo asmens išmoka, mokama pagal Lietuvos Respublikos vienišo asmens išmokos įstatymą."
+    ],
+    [
+     "p11",
+     "11) Lietuvos Respublikos pensijų kaupimo įstatymo 4 straipsnio 8 dalies 5 punkte nustatytais pagrindais išmokėtas pensijų fonde sukauptas pensijų turtas."
+    ]
+   ]
+  },
+  "740": {
+   "summary": "Nutraukus darbo sutartį su skolininku arba pasibaigus periodinėms išmokoms, asmuo, kuriam buvo pateiktas patvarkymas dėl išieškojimo iš darbo užmokesčio ar kitų pajamų, per tris darbo dienas nuo visiško atsiskaitymo su skolininku praneša patvarkymą pateikusiam antstoliui (1 d.). Pranešime nurodoma įmonės, įstaigos, organizacijos pavadinimas, adresas, kiekvienos išskaitos data, dydis ir bendra išskaitų suma (1 d.). Jei patvarkymas nebaigtas vykdyti, darbdavys antstoliui turi nurodyti naują skolininko darbo vietą, jeigu ji yra žinoma, ir jo paskutinę žinomą gyvenamąją vietą (2 d.). Apie visišką patvarkymo įvykdymą darbdavys raštu praneša patvarkymą pateikusiam antstoliui (2 d.).",
+   "fingerprint": "1bb910899019",
+   "batch": "q-2026-12-22",
+   "text": [
+    [
+     "d1",
+     "1. Nutraukus darbo sutartį su skolininku arba pasibaigus periodinėms išmokoms, asmuo, kuriam buvo pateiktas patvarkymas dėl išieškojimo iš darbo užmokesčio ar kitų pajamų, per tris darbo dienas nuo visiško atsiskaitymo su skolininku praneša patvarkymą pateikusiam antstoliui, nurodydamas šiuos atliktų mokėjimų duomenis: įmonės, įstaigos, organizacijos pavadinimą, adresą, kiekvienos išskaitos datą, dydį, bendrą išskaitų sumą."
+    ],
+    [
+     "d2",
+     "2. Nebaigęs vykdyti patvarkymo, darbdavys antstoliui turi nurodyti naują skolininko darbo vietą, jeigu ji yra žinoma, ir jo paskutinę žinomą gyvenamąją vietą. Apie patvarkymo visišką įvykdymą darbdavys raštu praneša patvarkymą pateikusiam antstoliui."
+    ]
+   ]
+  },
+  "80": {
+   "summary": "Žyminis mokestis mokamas už kiekvieną ieškinį (pradinį ar priešieškinį), pareiškimą dėl ikisutartinių santykių, trečiojo asmens, pareiškusio savarankišką reikalavimą dėl ginčo dalyko, pareiškimą jau pradėtoje byloje ir pareiškimą ypatingosios teisenos bylose (1 d.). Turtiniuose ginčuose nuo ieškinio sumos iki trisdešimties tūkstančių eurų mokestis yra 3 procentai, bet ne mažiau kaip dvidešimt eurų; nuo didesnės kaip trisdešimt tūkstančių eurų sumos iki vieno šimto tūkstančių eurų – devyni šimtai eurų plius 2 procentai nuo sumos, viršijančios trisdešimt tūkstančių eurų; nuo didesnės kaip vienas šimtas tūkstančių eurų sumos – du tūkstančiai trys šimtai eurų plius 1 procentas nuo sumos, viršijančios vieną šimtą tūkstančių eurų, o bendras mokestis negali viršyti penkiolikos tūkstančių eurų (1 d. 1 p.). Ginčuose dėl sutarčių modifikavimo mokestis yra du šimtai eurų, išskyrus ginčus dėl sutarčių turtinio pobūdžio nuostatų modifikavimo; bylose dėl juridinio asmens veiklos tyrimo – trys šimtai eurų; kituose ginčuose – vienas šimtas eurų; ypatingosios teisenos bylose – penkiasdešimt eurų, išskyrus šiame Kodekse numatytus atvejus (1 d. 2–3, 6, 9 p.). Bylose dėl teismo įsakymų mokama ketvirtadalis sumos, mokėtinos už ieškinį, bet ne mažiau kaip dešimt eurų; dokumentinio proceso bylose – pusė tos sumos, bet ne mažiau kaip dešimt eurų; grupės ieškinio bylose dydis nustatomas pagal XXIV¹ skyriaus taisykles (1 d. 7–8, 11 p.). Už pareiškimą dėl juridinio asmens bankroto ar restruktūrizavimo bylos iškėlimo mokama penki šimtai eurų, išskyrus atvejus, kai pareiškimą paduoda juridinio asmens savininkas (savininkai), vadovas, likvidatorius, buvęs ar esamas darbuotojas, valstybės institucija ar įstaiga, taip pat kai pareiškimas dėl bankroto bylos iškėlimo grindžiamas tuo, kad juridinis asmuo neturi turto ar pajamų, iš kurių galėjo būti išieškomos skolos, ir dėl šios priežasties antstolis grąžino kreditoriui vykdomuosius dokumentus (1 d. 10 p.). Bylose, kuriose ginčijami viešųjų pirkimų sprendimai, mokestis priklauso nuo pirkimo rūšies (mažos vertės – 300 arba 350 eurų; supaprastinti, išskyrus mažos vertės, – 1 000 arba 2 000; tarptautiniai, išskyrus skirtus ypatingos valstybinės svarbos projektams, – 3 000 arba 5 000; tarptautiniai, skirti tokiems projektams, – 10 000 arba 15 000 eurų) ir nuo to, ar ieškinys pareiškiamas iki, ar po perkančiosios organizacijos pranešimo apie sprendimą nustatyti laimėjusį pasiūlymą (pirmoji suma – iki pranešimo, antroji – po jo); ginčijant tarptautinių koncesijų suteikimą mokama penki tūkstančiai eurų, o mažesnės vertės koncesijų – du tūkstančiai eurų (1 d. 4–5 p.). Kiti dydžiai ir lengvatos nustatyti 2–8 dalyse: už kai kuriuos atskiruosius skundus (už kitus žyminis mokestis nemokamas), sprendimo už akių peržiūrėjimą, apeliacinius ir kasacinius skundus bei prašymus dėl proceso atnaujinimo, prašymus dėl laikinųjų apsaugos priemonių ir skundus dėl arbitražo sprendimo, taip pat sumažintas (75 procentų) mokestis esant elektroniniam pateikimui ar ankstesnei mediacijai, su sąlygomis ir išimtimis, kurių čia neaprašome (2–8 d.).",
+   "fingerprint": "b20fc2f52edc",
+   "batch": "q-2026-12-22",
+   "text": [
+    [
+     "d1",
+     "1. Už kiekvieną ieškinį (pradinį ar priešieškinį), pareiškimą dėl ikisutartinių santykių, trečiojo asmens, pareiškusio savarankišką reikalavimą dėl ginčo dalyko, pareiškimą jau pradėtoje byloje, pareiškimą ypatingosios teisenos bylose mokamas tokio dydžio žyminis mokestis:"
+    ],
+    [
+     "d1-p1",
+     "1) turtiniuose ginčuose – nuo ieškinio sumos: iki trisdešimt tūkstančių eurų – 3 procentai, bet ne mažiau kaip dvidešimt eurų; nuo didesnės kaip trisdešimt tūkstančių eurų sumos iki vieno šimto tūkstančių eurų – devyni šimtai eurų plius 2 procentai nuo ieškinio sumos, viršijančios trisdešimt tūkstančių eurų; nuo didesnės kaip vieno šimto tūkstančių eurų sumos – du tūkstančiai trys šimtai eurų plius 1 procentas nuo ieškinio sumos, viršijančios vieną šimtą tūkstančių eurų. Bendras žyminio mokesčio dydis turtiniuose ginčuose negali viršyti penkiolikos tūkstančių eurų;"
+    ],
+    [
+     "d1-p2",
+     "2) ginčuose dėl sutarčių modifikavimo (pakeitimo, nutraukimo ir kt.) – dviejų šimtų eurų, išskyrus ginčus dėl sutarčių turtinio pobūdžio nuostatų modifikavimo;"
+    ],
+    [
+     "d1-p3",
+     "3) bylose dėl juridinio asmens veiklos tyrimo – trijų šimtų eurų;"
+    ],
+    [
+     "d1-p4",
+     "4) bylose, kuriose ginčijami sprendimai, priimti atliekant viešuosius pirkimus:"
+    ],
+    [
+     "",
+     "a) mažos vertės pirkimus, kai ieškinys pareiškiamas iki perkančiosios organizacijos pranešimo apie jos priimtą sprendimą nustatyti laimėjusį pasiūlymą, – trijų šimtų eurų, o kai ieškinys pareiškiamas po perkančiosios organizacijos pranešimo apie jos priimtą sprendimą nustatyti laimėjusį pasiūlymą, – trijų šimtų penkiasdešimt eurų;"
+    ],
+    [
+     "",
+     "b) supaprastintus pirkimus (išskyrus mažos vertės pirkimus), kai ieškinys pareiškiamas iki perkančiosios organizacijos pranešimo apie jos priimtą sprendimą nustatyti laimėjusį pasiūlymą, – tūkstančio eurų, o kai ieškinys pareiškiamas po perkančiosios organizacijos pranešimo apie jos priimtą sprendimą nustatyti laimėjusį pasiūlymą, – dviejų tūkstančių eurų;"
+    ],
+    [
+     "",
+     "c) tarptautinius pirkimus, išskyrus tarptautinius pirkimus, skirtus ypatingos valstybinės svarbos projektams įgyvendinti, kai ieškinys pareiškiamas iki perkančiosios organizacijos pranešimo apie jos priimtą sprendimą nustatyti laimėjusį pasiūlymą, – trijų tūkstančių eurų, o kai ieškinys pareiškiamas po perkančiosios organizacijos pranešimo apie jos priimtą sprendimą nustatyti laimėjusį pasiūlymą, – penkių tūkstančių eurų;"
+    ],
+    [
+     "",
+     "d) tarptautinius pirkimus, skirtus ypatingos valstybinės svarbos projektams įgyvendinti, kai ieškinys pareiškiamas iki perkančiosios organizacijos pranešimo apie jos priimtą sprendimą nustatyti laimėjusį pasiūlymą, – dešimt tūkstančių eurų, o kai ieškinys pareiškiamas po perkančiosios organizacijos pranešimo apie jos priimtą sprendimą nustatyti laimėjusį pasiūlymą, – penkiolikos tūkstančių eurų;"
+    ],
+    [
+     "d1-p5",
+     "5) bylose, kuriose ginčijami sprendimai, priimti suteikiant:"
+    ],
+    [
+     "",
+     "a) tarptautines koncesijas, – penkių tūkstančių eurų;"
+    ],
+    [
+     "",
+     "b) koncesijas, kurių vertė mažesnė už tarptautinių koncesijų vertę, – dviejų tūkstančių eurų;"
+    ],
+    [
+     "d1-p6",
+     "6) kituose ginčuose – vieno šimto eurų;"
+    ],
+    [
+     "d1-p7",
+     "7) bylose dėl teismo įsakymų – ketvirtadalis sumos, mokėtinos už ieškinį, bet ne mažiau kaip dešimt eurų;"
+    ],
+    [
+     "d1-p8",
+     "8) dokumentinio proceso tvarka nagrinėjamose bylose – pusė sumos, mokėtinos už ieškinį, bet ne mažiau kaip dešimt eurų;"
+    ],
+    [
+     "d1-p9",
+     "9) ypatingosios teisenos bylose – penkiasdešimt eurų, išskyrus šiame Kodekse numatytus atvejus;"
+    ],
+    [
+     "d1-p10",
+     "10) už pareiškimus dėl juridinio asmens bankroto ar restruktūrizavimo bylos iškėlimo – penkių šimtų eurų, išskyrus atvejus, kai pareiškimą paduoda juridinio asmens savininkas (savininkai), vadovas, likvidatorius, buvęs ar esamas darbuotojas, valstybės institucija ar įstaiga, taip pat kai pareiškimas dėl juridinio asmens bankroto bylos iškėlimo grindžiamas tuo, kad juridinis asmuo neturi turto ar pajamų, iš kurių galėjo būti išieškomos skolos, ir dėl šios priežasties antstolis grąžino kreditoriui vykdomuosius dokumentus;"
+    ],
+    [
+     "d1-p11",
+     "11) grupės ieškinio bylose žyminio mokesčio dydis nustatomas pagal šio Kodekso XXIV1 skyriaus taisykles."
+    ],
+    [
+     "d2",
+     "2. Už atskiruosius skundus žyminis mokestis nemokamas, išskyrus atskiruosius skundus dėl nutarčių dėl laikinųjų apsaugos priemonių ir atskiruosius skundus bankroto ar restruktūrizavimo bylose. Už šioje dalyje nurodytus atskiruosius skundus mokamas penkiasdešimt eurų žyminis mokestis."
+    ],
+    [
+     "d3",
+     "3. Už pareiškimą dėl sprendimo už akių peržiūrėjimo mokamas penkiasdešimt eurų žyminis mokestis."
+    ],
+    [
+     "d4",
+     "4. Už apeliacinius, kasacinius skundus ir prašymus dėl proceso atnaujinimo mokamas tokio paties dydžio žyminis mokestis, koks mokėtinas pareiškiant ieškinį (pareiškimą ypatingosios teisenos bylose). Turtiniuose ginčuose už apeliacinius, kasacinius skundus ir prašymus dėl proceso atnaujinimo šio straipsnio 1 dalies 1 punkte nurodyti žyminio mokesčio dydžiai skaičiuojami nuo ginčijamos sumos."
+    ],
+    [
+     "d5",
+     "5. Už prašymus dėl laikinųjų apsaugos priemonių taikymo mokamas penkiasdešimt eurų žyminis mokestis, išskyrus prašymus dėl Civiliniame kodekse numatytų šeimos bylose taikomų laikinųjų apsaugos priemonių. Už prašymus taikyti laikinąsias apsaugos priemones arba įrodymų užtikrinimo ar rinkimo priemones, kurios susijusios su nacionaliniuose ar užsienio arbitražuose arba užsienio teismuose nagrinėjamomis bylomis, taip pat kurios susijusios su nacionaliniuose ar užsienio arbitražuose arba užsienio teismuose nagrinėtinomis bylomis (iki ieškinio atitinkamam teismui ar arbitražui pareiškimo), mokamas vieno šimto eurų žyminis mokestis."
+    ],
+    [
+     "d6",
+     "6. Už skundus dėl arbitražo sprendimo mokamas penkių šimtų eurų žyminis mokestis."
+    ],
+    [
+     "d7",
+     "7. Šiame straipsnyje nurodytus procesinius dokumentus ir jų priedus pateikiant teismui tik elektroninių ryšių priemonėmis bei išreiškus pageidavimą procesinius dokumentus gauti tik šiomis priemonėmis, mokama 75 procentai už atitinkamą procesinį dokumentą mokėtinos žyminio mokesčio sumos, bet ne mažiau kaip penki eurai."
+    ],
+    [
+     "d8",
+     "8. Jeigu prieš kreipdamosi į teismą šalys ginčą sprendė mediacijos būdu, mokama 75 procentai šio straipsnio 1 dalyje nurodytos mokėtinos žyminio mokesčio sumos, bet ne mažiau kaip penki eurai. Šioje dalyje nurodytu atveju teismui turi būti pateikti rašytiniai įrodymai apie ginčo sprendimą mediacijos būdu. Šioje dalyje nurodyta žyminio mokesčio lengvata netaikoma, jeigu paaiškėja, kad šalis prašymą perduoti ginčą spręsti mediacijos būdu pareiškė nesąžiningai arba nesąžiningai naudojosi mediacija, arba mediacijos metu reiškė nesąžiningus prašymus. Šioje dalyje nurodyta žyminio mokesčio lengvata taip pat netaikoma, kai Lietuvos Respublikos mediacijos įstatymo nustatyta tvarka buvo vykdoma privalomoji mediacija."
+    ]
+   ]
+  }
+ }
+}

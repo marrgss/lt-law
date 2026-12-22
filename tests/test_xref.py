@@ -151,3 +151,10 @@ def test_explicit_superscripts_in_other_acts_and_rules():
     ket = Linker("/ta/K/", "p", {"65": set(), "65-1": set(), "30": {"p30.8-1"}}, points=True)
     assert '/ta/K/p/65-1/"' in ket.html("šių Taisyklių 65¹ punktas", "1")
     assert '/ta/K/p/30/#p30.8-1"' in ket.html("pagal Taisyklių 30.8¹ papunktį", "1")
+
+
+def test_flattened_superscript_in_a_resolved_link_is_raised():
+    from ltlaw.xref import sup
+    assert sup("Šio kodekso 5651 straipsnio 1 punkte", "https://x/ta/A/str/565-1/") == "Šio kodekso 565<sup>1</sup> straipsnio 1 punkte"
+    assert sup("Šio kodekso 5651 straipsnio", "https://x/ta/A/str/5651/") == "Šio kodekso 5651 straipsnio"  # really 5651
+    assert sup("21 straipsnio 2 dalyje", "https://x/ta/A/str/21-1/#d2") == "21 straipsnio 2 dalyje"            # shown unflattened
