@@ -275,5 +275,8 @@ ul.hits .act-n{display:block;color:var(--muted);font-size:var(--fs-meta)}
   .box{border:1px solid #999;background:#fff!important;color:#000!important}
   .badge{border:1px solid #000;background:#fff!important;color:#000!important}
   main[data-cite]::after{content:"Citata: " attr(data-cite);display:block;margin-top:18px;font-size:9pt;color:#333}
+  #paaiskinimas,details.rel,.es-notes,.src-links a:not(.btn-official){display:none!important}
+  .btn-official{background:#fff!important;color:#000!important;border:0!important;padding:0!important;min-height:0!important}
+  .btn-official::after{content:": " attr(href);font-size:9pt}
   footer{font-size:9pt;color:#333}
 }
