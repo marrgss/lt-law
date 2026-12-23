@@ -1,5 +1,7 @@
 """What an amending act changes, and when: a doubt about one of its sentences must not reach provisions it leaves alone,
 and no provision it does change may lose its warning."""
+import json
+
 import pytest
 
 from ltlaw import source
@@ -335,12 +337,17 @@ def test_the_scopes_own_end_date_goes_before_the_headers():
     assert st.expires is None and st.articles["1"].state == "current"
 
 
-@pytest.mark.parametrize("snapshot,gone,state", [
-    ("2026-11-04", "2027-01-01", "repealed"),   # STR 2.02.11: no consolidation, the end known ahead from the register
-    ("2026-10-18", "2026-06-25", "current"),    # NTRĮ: the repealing law's adoption, written after it
-    (None, "2027-01-01", "current")])
-def test_an_end_the_register_gave_ahead_has_come_though_it_was_not_read_since(tmp_path, monkeypatch, snapshot, gone, state):
-    monkeypatch.setattr(source, "snapshots", lambda doc: [tmp_path / f"{snapshot}.json"] if snapshot else [])
+@pytest.mark.parametrize("copies,gone,state", [
+    ({"2026-11-04": ON}, ON, "repealed"),                # STR 2.02.11: no consolidation, the end known ahead from the register
+    ({"2026-11-28": ON, ON: ON}, ON, "repealed"),        # read again on the day (00:10), another text, still "galioja"
+    ({ON: ON}, ON, "repealed"),
+    ({"2026-10-18": "2026-06-25"}, "2026-06-25", "current"),  # NTRĮ: the repealing law's adoption, written after it
+    ({"2026-06-01": None, "2026-10-18": "2026-06-25"}, "2026-06-25", "current"),
+    ({}, ON, "current")])
+def test_an_end_the_register_gave_ahead_has_come_though_it_still_says_in_force(tmp_path, monkeypatch, copies, gone, state):
+    for d, end in copies.items():
+        (tmp_path / f"{d}.json").write_text(json.dumps({"row": {"galioj_busena": "galioja", "negalioja": end}}))
+    monkeypatch.setattr(source, "snapshots", lambda doc: sorted(tmp_path.glob("*.json")))
     st = ActStatus(ON, "current", articles={"1": Status("current", [])})
     apply_register_state(st, {"galioj_busena": "galioja", "negalioja": gone}, ON, {"dokumento_id": "X"})
     assert st.articles["1"].state == state

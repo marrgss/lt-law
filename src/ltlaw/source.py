@@ -230,7 +230,7 @@ def snapshot(dokumento_id: str, root: pathlib.Path = DATA / "dokumentas", day: s
     prev = sorted(out.parent.glob("[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].json"))
     if day != "fixed" and prev:
         last = json.loads(prev[-1].read_text())
-        if all(last["row"].get(k) == row.get(k) for k in ("tekstas_lt", "galioj_busena", "negalioja", "eu_converter")):
+        if all(last["row"].get(k) == row.get(k) for k in ("tekstas_lt", "galioj_busena", "isigalioja", "negalioja", "eu_converter")):
             write_atomic((out.parent / "checked.txt"), now)  # unchanged: keep the archive small, remember the check
             if row.get("_revision"):
                 write_atomic((out.parent / "revision.txt"), f"{row['_revision']} {now}")

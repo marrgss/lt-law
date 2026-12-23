@@ -65,7 +65,7 @@ def _article(x: dict) -> dict:
             "place": [" ".join(p for p in (h.get("num"), h.get("kind")) if p) + (f" – {h['title']}" if h.get("title") else "")
                       for h in x.get("path") or []],
             "status": {k: st.get(k) for k in ("state", "label", "day", "label_valid_until", "reasons", "note",
-                                               "future_change", "repealed_from", "applies_from") if st.get(k)},
+                                               "future_change", "repealed_from", "applies_from", "in_force_by_date") if st.get(k)},
             "source": _source(x.get("text"), st),
             "text": [{"anchor": b.get("anchor"), "text": b["text"]} for b in x.get("blocks") or []],
             "amended_by": sorted({r["nr"] for r in refs}),
@@ -125,6 +125,7 @@ def write_site(write, acts: list[dict], search_items: list[list], upcoming: list
         "name": a["name"], "unit": a["unit"], "url": a["url"], "official_url": a["official_url"], "n": a["n"],
         "counts": a["counts"], "chunks": a["api_chunks"], "consolidation_valid_from": a.get("consolidation_valid_from"),
         "consolidation_valid_to": a.get("consolidation_valid_to"), "expires": a.get("expires"),
+        **({"in_force_by_date": a["in_force_by_date"]} if a.get("in_force_by_date") else {}),
         **({"names": a["names"]} if a.get("names") else {}), **({"genitive": a["genitive"]} if a.get("genitive") else {})} for a in acts]},
         ensure_ascii=False, separators=(",", ":")))
     for k in range(0, len(search_items), ITEMS_PER_FILE):

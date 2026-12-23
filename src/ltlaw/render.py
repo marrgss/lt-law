@@ -1135,7 +1135,10 @@ class Site:
                 f.write_bytes(base64.b64decode(m.group(2)))
                 IMAGES[n] = f"{base_path.rstrip('/')}/img/{n}.{ext}"
         version = version_words(act.version_from, act.version_to)
-        common = dict(act=info, act_url=self.base + base_path, version=version, version_from=act.version_from or "", fetched=fetched, eu=is_eu)
+        common = dict(act=info, act_url=self.base + base_path, version=version, version_from=act.version_from or "", fetched=fetched, eu=is_eu,
+                      started=st.started)
+        # an act that took effect by its own date, which the register's open data have not reached: the same fact for programs (additive)
+        by_date = {"in_force_by_date": st.started} if st.started else {}
         arts = act.main.articles
         # acronyms are the words this act itself writes in capitals in its text (PVM, ES, VMI)
         acr = {w for x in arts for b in x.blocks for w in re.findall(r"\b[A-ZĄČĘĖĮŠŲŪŽ]{2,4}\b", b.text)}
@@ -1319,7 +1322,7 @@ class Site:
                            "part_pending_from": None if tt else s.part_pending, "note": None if tt else s.note,
                            "label_valid_until": _day_before(changes_on) if changes_on else None,
                            "reasons": [] if tt else s.reasons,
-                           "applies_from": s.applies_from if shown_state in ("pending", "repealed") else None},
+                           "applies_from": s.applies_from if shown_state in ("pending", "repealed") else None, **by_date},
                 "text": {"consolidation_valid_from": text_from, "consolidation_valid_to": text_to,
                          "source": tt.origin if tt else "Dokumentas"},
                 "blocks": [{"kind": x["kind"], "anchor": x["anchor"], "text": x["text"], "notes": x["notes"],
@@ -1575,6 +1578,7 @@ class Site:
             data["annexes"] = [{"num": x.num, "header": x.header, "title": x.title, "blocks": [b.text for b in x.blocks], "history": x.history,
                                 "status": "not checked", "consolidation_valid_from": ann_from, "consolidation_valid_to": ann_to} for x in annex_list]
         data["act"]["notices"] = st.notices
+        data["act"] |= by_date
         data["act"]["preamble"] = act.main.preamble
         data["act"]["header_notes"] = act.header_notes
         data["source"]["model"] = origin["origin"]
@@ -1613,7 +1617,7 @@ class Site:
                 **({"kind": scope_act.get("kind", "Nutarimas"), "issuer": scope_act["issuer"]} if scope_act.get("issuer") else {}),
                 "consolidation_valid_from": act.version_from, "consolidation_valid_to": act.version_to,
                 "eu_implemented": len(eu_list), "fetched": fetched, "alias": self.base + f"/{alias}/",
-                "expires": st.expires, "unexplained": st.unexplained, "rewrites": [w for w, _ in act.rewrites], "restated": act.restated,
+                "expires": st.expires, **by_date, "unexplained": st.unexplained, "rewrites": [w for w, _ in act.rewrites], "restated": act.restated,
                 "labels": [x.label for x in arts], "pages": len(art_json), "api_chunks": api_chunks,
                 "origin": origin["origin"], "instead_of": origin.get("instead_of"), "pages_dir": str(self.out / base_path.strip("/")), "today_only": len(today_only),
                 "notices": st.notices, "tail_lines": sum(len(sg.tail) for sg in act.segments),

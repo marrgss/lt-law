@@ -15,6 +15,7 @@
 </div>
 </div>
 <div class="art-warn">
+{% if started %}<p class="aka">{{ started.note }}.</p>{% endif %}
 {% if register_lag and status.state == "current" and not stale %}{# the site-wide stale bar already says it; the date stays in the footer #}<div class="box box-unknown"><strong>Atviruose duomenyse naujausi teisės aktai paskelbti {{ register_lag }}.</strong> Pakeitimai, paskelbti vėliau ir jau įsigalioję, čia dar neįvertinti – tikrinkite <a href="{{ act.etar_url }}">{{ act.official_site }} ↗</a>.</div>{% endif %}
 {% if expires and status.state != "repealed" %}<div class="box box-unknown"><strong>Visas šis teisės aktas netenka galios {{ expires }}.</strong> Iki tol taikomas žemiau pateiktas tekstas.</div>{% endif %}
 {% if gone_from and status.state == "current" %}<div class="box box-unknown"><strong>Šis {{ act.u.nom }} galioja šiandien, bet naujoje akto redakcijoje, taikomoje nuo {{ gone_from }}, jo nebėra</strong> (jis panaikinamas arba pernumeruojamas). Tuo pačiu numeriu nuo {{ gone_from }} gali būti kitas {{ act.u.nom }} – tikrinkite <a href="{{ act.etar_url }}">{{ act.official_site }} ↗</a>.</div>{% endif %}
