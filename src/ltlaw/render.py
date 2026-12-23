@@ -459,6 +459,19 @@ def redirect_lines(rules: list[str], static_limit: int = STATIC_REDIRECTS) -> li
     return own + sorted(bare, key=len)[:max(0, static_limit - len(own))]
 
 
+RE_ENDED_BY = re.compile(r"^\w+ (?:netenka|neteko) galios \d{4}-\d{2}-\d{2}:.*?\bi\. k\. ([\w-]+)", re.S)
+
+
+def ended_by(header_notes: list[str], tar: str, by_tar: dict[str, list[dict]]) -> dict | None:
+    """The acts of this site that the act ending this one is or approves. Exact: the text's own note gives that act's
+    register code ("Įsakymas netenka galios 2027-01-01: … Įsakymas Nr. D1-129 …, i. k. 2026-11645 …"), which is their
+    pages' address. Seven acts on 2026-12-23 (five STRs → STR 2.02.12:2026; NTRĮ → its successor); a reader of an ended
+    act was sent to e-tar.lt though the act that took its place was here."""
+    code = next((m[1] for n in header_notes if (m := RE_ENDED_BY.search(n))), None)
+    found = by_tar.get(code or "") if code != tar else None
+    return {"word": found[0]["word"], "number": found[0]["number"], "acts": found} if found else None
+
+
 def cite_of(scope_act: dict) -> str:
     """What precedes an article number: the established abbreviation ("DK 52 str."), or for an act with none in use
     the genitive of its name ("Vyriausybės įstatymo 5 str."): abbreviations are never coined (D-026)."""
@@ -924,6 +937,7 @@ class Site:
         self.def_refs: list[dict] = []
         self.concepts: list[dict] = []  # defined terms, what they narrow, where they are used (definitions.concepts)  # sentences that say where an act's terms are defined (definitions.References)
         self.acts_meta: list[dict] = []  # number, adoption date, issuer, URL of every act in scope (links from decisions)
+        self.by_tar: dict[str, list[dict]] = {}  # register code -> the acts in scope with it (ended_by)
         self.redirects: list[str] = []
         self.acts_index: list[dict] = []
         self.nav_acts: dict[str, dict] = {}  # abbr -> the act's sidebar entry (see prepare())
@@ -962,6 +976,9 @@ class Site:
             self.acts_meta.append({"number": sa.get("number"), "adopted": sa.get("adopted"), "issuer": sa.get("issuer"),
                                    "url": f"{self.base}/{source.act_path(sa, row['tar_kodas'])}"})
             if not eurlex.is_eu(sa["dokumento_id"]):
+                self.by_tar.setdefault(row["tar_kodas"], []).append(  # `word`: the order that approves it; None: a law itself
+                    {"name": sa["name"], "url": f"{self.base}/{source.act_path(sa, row['tar_kodas'])}", "number": sa.get("number"),
+                     "word": ("įsakymas" if sa.get("kind") == "Įsakymas" else "nutarimas") if sa.get("adopted") else None})
                 pages[sa["abbr"]] = {"tar": row["tar_kodas"], "doc": sa["dokumento_id"], "title": row.get("pavadinimas") or "", "name": sa["name"], "number": sa.get("number"),
                                      "url": f"{self.base}/{source.act_path(sa, row['tar_kodas'])}",
                                      "adopted": (row.get("priimtas") or "")[:10] or None, "since": (row.get("isigalioja") or "")[:10] or None, "until": (row.get("negalioja") or "")[:10] or None}
@@ -1136,7 +1153,7 @@ class Site:
                 IMAGES[n] = f"{base_path.rstrip('/')}/img/{n}.{ext}"
         version = version_words(act.version_from, act.version_to)
         common = dict(act=info, act_url=self.base + base_path, version=version, version_from=act.version_from or "", fetched=fetched, eu=is_eu,
-                      started=st.started)
+                      started=st.started, ended_by=ended_by(act.header_notes, info.tar, self.by_tar) if st.expires else None)
         # an act that took effect by its own date, which the register's open data have not reached: the same fact for programs (additive)
         by_date = {"in_force_by_date": st.started} if st.started else {}
         arts = act.main.articles
@@ -1649,7 +1666,8 @@ class Site:
                 "act": {"abbr": info.abbr, "name": info.name, "number": info.number, "tar_kodas": info.tar,
                         "dokumento_id": info.doc, "consolidation_valid_from": act.version_from,
                         "consolidation_valid_to": act.version_to, "version_state_today": st.version_state,
-                        "repealed_from": st.expires},
+                        "repealed_from": st.expires,
+                        **({"ended_by": e} if st.expires and (e := ended_by(act.header_notes, info.tar, self.by_tar)) else {})},
                 "laws_in_force_not_in_text": st.missing,
                 "explain": DATA_EXPLAIN,
                 "articles": articles,

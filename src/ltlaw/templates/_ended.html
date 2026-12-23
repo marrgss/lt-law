@@ -1,0 +1,1 @@
+{% macro ending_act(e, past) %}{% if e %} Jį {{ 'panaikino' if past else 'panaikina' }} {% if e.word %}{{ e.word }} Nr. {{ e.number }}; tuo pačiu {{ 'įsakymu' if e.word == 'įsakymas' else 'nutarimu' }} patvirtinta: {% endif %}{% for a in e.acts %}<a href="{{ a.url }}">{{ a.name }}</a>{{ ', ' if not loop.last }}{% endfor %}.{% endif %}{% endmacro %}
