@@ -1,0 +1,7051 @@
+{
+ "seed": 20261224,
+ "batches": {
+  "2026-12-23": {
+   "written_on": "2026-12-23",
+   "writer": "Claude Opus",
+   "audit": {
+    "lines": 464,
+    "claims": 1026,
+    "errors": 18,
+    "wrong": 0,
+    "audited_on": "2026-12-23",
+    "note": "the second, blind check of the corrected lines; its findings were corrected. The first check (1,107 claims in 465 lines) found 2 wrong and 24 misleading lines",
+    "first": {
+     "lines": 465,
+     "claims": 1107,
+     "wrong": 2,
+     "misleading": 24
+    }
+   }
+  }
+ },
+ "pages": [
+  {
+   "act": "str-1-04-04-2017",
+   "label": "63",
+   "kind": "point",
+   "reads": 29,
+   "fingerprint": "a97293caa5a1",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei per valandą nuo susirinkimo pradžios neatvyksta nė vienas visuomenės atstovas, pirmininkas gali konstatuoti, kad supažindinimo procedūra atlikta",
+     "act": "str-1-04-04-2017",
+     "label": "64",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "ee86eb329895"
+    },
+    {
+     "when": "Jei teikėte pasiūlymų, projektuotojas atsako raštu ne vėliau kaip per 5 darbo dienas po viešo susirinkimo",
+     "act": "str-1-04-04-2017",
+     "label": "65",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "c629a9925290"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "str-1-04-04-2017",
+   "label": "42-1",
+   "kind": "point",
+   "reads": 28,
+   "fingerprint": "38aee7a0c354",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei pakeitėte statinio projekto sprendinius, pakeitimus prieš vykdant ar tęsiant statybos darbus būtina užregistruoti „Infostatyboje“",
+     "act": "statybos",
+     "label": "27",
+     "part": "d33-2",
+     "kind": "answer",
+     "fingerprint": "9af78aed6a36"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "ck",
+   "label": "6.609",
+   "kind": "article",
+   "reads": 27,
+   "fingerprint": "7d22d7312fb8",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei neterminuotą komercinėmis sąlygomis nuomojamo būsto sutartį nori nutraukti nuomotojas, nuomininką jis turi raštu įspėti prieš šešis mėnesius",
+     "act": "ck",
+     "label": "6.614",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "0e046cc46466"
+    },
+    {
+     "when": "Jei nuomininkas nuolat, ne mažiau kaip tris mėnesius (ar ilgiau, jei taip numato sutartis), nemoka nuompinigių, sutartis gali būti nutraukta, bet tik teismo tvarka",
+     "act": "ck",
+     "label": "6.611",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "5831964d8274",
+     "also": [
+      {
+       "act": "ck",
+       "label": "6.610",
+       "fingerprint": "c28e7572e219"
+      }
+     ]
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "ck",
+   "label": "6.607",
+   "kind": "article",
+   "reads": 23,
+   "fingerprint": "2285fa6d2c2c",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei sutartį nori nutraukti pats nuomininkas, jis turi nuomotoją raštu įspėti prieš mėnesį",
+     "act": "ck",
+     "label": "6.609",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "7d22d7312fb8"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "abi",
+   "label": "37",
+   "kind": "article",
+   "reads": 22,
+   "fingerprint": "13d2913e0cfa",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei bendrovė tampa nemoki: vadovas privalo nedelsdamas informuoti akcininkus ir inicijuoti nemokumo procesą",
+     "act": "jani",
+     "label": "6",
+     "part": "d2",
+     "kind": "answer",
+     "fingerprint": "d0e5465b3525"
+    },
+    {
+     "when": "Jei vadovas pareigų nevykdo ar vykdo netinkamai: pareiga atlyginti žalą juridiniam asmeniui visiškai, jei nenumatyta kitaip",
+     "act": "ck",
+     "label": "2.87",
+     "part": "d7",
+     "kind": "answer",
+     "fingerprint": "4ef15d23cee7"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "abi",
+   "label": "34",
+   "kind": "article",
+   "reads": 21,
+   "fingerprint": "32466067f1dc",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jeigu valdyba nesudaroma, jos funkcijas atlieka bendrovės vadovas, išskyrus Akcinių bendrovių įstatymo išimtis",
+     "act": "abi",
+     "label": "19",
+     "part": "d4",
+     "kind": "answer",
+     "fingerprint": "119b2ac70e4f"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "str-1-04-04-2017",
+   "label": "61",
+   "kind": "point",
+   "reads": 21,
+   "fingerprint": "438665f4c6c3",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei projektuojate vienbutį ar dvibutį pastatą arba nesudėtingąjį statinį, prašymo informuoti visuomenę teikti nereikalaujama",
+     "act": "str-1-04-04-2017",
+     "label": "60",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "91fed7c649e5"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "abi",
+   "label": "26",
+   "kind": "article",
+   "reads": 20,
+   "fingerprint": "bf498313cb02",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Susirinkimą inicijuoti gali ir akcininkai, turintys ne mažiau kaip 1/10 visų balsų, jeigu įstatai nenumato mažesnio skaičiaus",
+     "act": "abi",
+     "label": "23",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "8b2bc2066477"
+    },
+    {
+     "when": "Jei visos bendrovės akcijos priklauso vienam asmeniui, jo raštiški sprendimai prilyginami visuotinio akcininkų susirinkimo sprendimams",
+     "act": "abi",
+     "label": "29",
+     "part": "d7",
+     "kind": "answer",
+     "fingerprint": "7c2dc815f374"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "nekilnojamuju-daiktu-kadastro-duomenu-nustatymo-taisykles",
+   "label": "38",
+   "kind": "point",
+   "reads": 20,
+   "fingerprint": "40d04a8c3530",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei pateikėte pastabų raštu: matininkas jas išnagrinėja ir per 20 darbo dienų nuo gavimo priima sprendimą",
+     "act": "nekilnojamuju-daiktu-kadastro-duomenu-nustatymo-taisykles",
+     "label": "39",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "0f6532ec60ba"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "ck",
+   "label": "6.228-10",
+   "kind": "article",
+   "reads": 18,
+   "fingerprint": "dcaf19cf765f",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei atsisakėte sutarties, verslininkas sumokėtas sumas turi grąžinti ne vėliau kaip per 14 dienų nuo pranešimo gavimo, su išimtimis",
+     "act": "ck",
+     "label": "6.228-11",
+     "part": "d2",
+     "kind": "answer",
+     "fingerprint": "00b61d3ddbdb"
+    },
+    {
+     "when": "Prekę išsiųsti ar perduoti verslininkui reikia ne vėliau kaip per 14 dienų nuo pranešimo apie atsisakymą, su išimtimi",
+     "act": "ck",
+     "label": "6.228-11",
+     "part": "d5",
+     "kind": "answer",
+     "fingerprint": "00b61d3ddbdb"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "utpi",
+   "label": "33",
+   "kind": "article",
+   "reads": 17,
+   "fingerprint": "106d6414901d",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Užsieniečio prašymu leidimas gyventi gali būti išduodamas ar keičiamas skubos tvarka, tada terminai trumpinami per pusę, bet ne visais atvejais ji taikoma",
+     "act": "utpi",
+     "label": "34-1",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "4c43bc5dce47"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "utpi",
+   "label": "35",
+   "kind": "article",
+   "reads": 17,
+   "fingerprint": "9b337e3a2067",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Terminas skųsti sprendimą: per 14 dienų nuo jo įteikimo dienos",
+     "act": "utpi",
+     "label": "138",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "790fed3b27a3"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "abi",
+   "label": "28",
+   "kind": "article",
+   "reads": 16,
+   "fingerprint": "66bbf0fa92c6",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kad susirinkimas įvyktų, jame turi dalyvauti akcininkai, turintys daugiau kaip 1/2 visų balsų; pakartotiniam kvorumas netaikomas",
+     "act": "abi",
+     "label": "27",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "bf05b2395a25"
+    },
+    {
+     "when": "Terminas pareikšti ieškinį dėl bendrovės organų sprendimų negaliojimo: 30 dienų nuo dienos, kurią apie sprendimą sužinota arba turėta sužinoti",
+     "act": "abi",
+     "label": "19",
+     "part": "d10",
+     "kind": "answer",
+     "fingerprint": "119b2ac70e4f"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "str-1-04-04-2017",
+   "label": "42-2",
+   "kind": "point",
+   "reads": 16,
+   "fingerprint": "ec27c4101341",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei pakeitėte statinio projekto sprendinius, pakeitimus prieš vykdant ar tęsiant statybos darbus būtina užregistruoti „Infostatyboje“",
+     "act": "statybos",
+     "label": "27",
+     "part": "d33-2",
+     "kind": "answer",
+     "fingerprint": "9af78aed6a36"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "jani",
+   "label": "6",
+   "kind": "article",
+   "reads": 16,
+   "fingerprint": "d0e5465b3525",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei vadovas privalėjo inicijuoti nemokumo procesą, bet to nepadarė, teismas gali nuo 1 iki 5 metų apriboti jo teisę būti vadovu",
+     "act": "jani",
+     "label": "13",
+     "part": "d2",
+     "kind": "answer",
+     "fingerprint": "79c44df93310"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "vaiko-situacijos-vertinimo-tvarkos-aprasas",
+   "label": "28",
+   "kind": "point",
+   "reads": 16,
+   "fingerprint": "072ab66d240e",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jeigu yra 26 punkto rizikos veiksnys, o apsaugos veiksnių nenustatyta ar jų nepakanka, nustatomas vaiko apsaugos poreikis",
+     "act": "vaiko-situacijos-vertinimo-tvarkos-aprasas",
+     "label": "32",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "50b8dd976b9f"
+    },
+    {
+     "when": "Jeigu yra 25 punkto rizikos veiksnys, o apsaugos veiksnių nenustatyta ar jų nepakanka, nustatoma būtinybė vertinti pagalbos poreikį",
+     "act": "vaiko-situacijos-vertinimo-tvarkos-aprasas",
+     "label": "30",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "3699041b25fe"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "abi",
+   "label": "29",
+   "kind": "article",
+   "reads": 15,
+   "fingerprint": "7c2dc815f374",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Terminas pareikšti ieškinį dėl bendrovės organų sprendimų negaliojimo: 30 dienų nuo dienos, kurią apie sprendimą sužinota arba turėta sužinoti",
+     "act": "abi",
+     "label": "19",
+     "part": "d10",
+     "kind": "answer",
+     "fingerprint": "119b2ac70e4f"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "ck",
+   "label": "6.611",
+   "kind": "article",
+   "reads": 15,
+   "fingerprint": "5831964d8274",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Nuomotojo reikalavimu nutraukti būsto nuomos sutartį ir iškeldinti žmones galima tik teismo tvarka, išskyrus kodekso numatytą iškeldinimą pagal prokuroro sankciją",
+     "act": "ck",
+     "label": "6.610",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "c28e7572e219"
+    },
+    {
+     "when": "Jei neterminuotą komercinėmis sąlygomis nuomojamo būsto sutartį nori nutraukti nuomotojas, nuomininką jis turi raštu įspėti prieš šešis mėnesius",
+     "act": "ck",
+     "label": "6.614",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "0e046cc46466"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "str-2-04-01-2018",
+   "label": "106",
+   "kind": "point",
+   "reads": 15,
+   "fingerprint": "e5d67921e09e",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jeigu įstiklinimą saugo nuo jo nepriklausomi ekranai, atitinkantys nustatytus reikalavimus, 106 ir 109 punktų reikalavimai netaikomi",
+     "act": "str-2-04-01-2018",
+     "label": "110",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "d5beb95605df"
+    },
+    {
+     "when": "Jeigu prie stiklo žmonės gali prieiti iš abiejų pusių, 106 punkto reikalavimus turi atitikti abi pusės",
+     "act": "str-2-04-01-2018",
+     "label": "107",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "9629a83b5992"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "utpi",
+   "label": "36",
+   "kind": "article",
+   "reads": 14,
+   "fingerprint": "f8af51915733",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei leidimas laikinai gyventi išduotas dėl darbo, o apie darbo sutarties nutraukimą nepranešta per 10 darbo dienų, leidimas panaikinamas",
+     "act": "utpi",
+     "label": "50",
+     "part": "d1-p6",
+     "kind": "answer",
+     "fingerprint": "51cefa377dc9"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "dk",
+   "label": "144",
+   "kind": "article",
+   "reads": 14,
+   "fingerprint": "a576dd110782",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Dirbti viršvalandžius darbdavys gali nurodyti tik su darbuotojo rašytiniu sutikimu, išskyrus išimtinius atvejus",
+     "act": "dk",
+     "label": "119",
+     "part": "d2",
+     "kind": "answer",
+     "fingerprint": "51fcc4a00090"
+    },
+    {
+     "when": "Nakties laikas yra nuo 22 iki 6 valandos",
+     "act": "dk",
+     "label": "117",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "7831d2ba93f3"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "str-1-04-04-2017",
+   "label": "38",
+   "kind": "point",
+   "reads": 14,
+   "fingerprint": "826b25e95af4",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Projektą pasirašo projektuotojas ar jo įgaliotas asmuo, projekto vadovas, dalių vadovai, statinio architektai ir projekto rengėjai",
+     "act": "statybos",
+     "label": "24",
+     "part": "d19",
+     "kind": "answer",
+     "fingerprint": "09ba0a4a6937"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "abi",
+   "label": "35",
+   "kind": "article",
+   "reads": 13,
+   "fingerprint": "017f86a30c7a",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Terminas pareikšti ieškinį dėl bendrovės organų sprendimų negaliojimo: 30 dienų nuo dienos, kurią apie sprendimą sužinota arba turėta sužinoti",
+     "act": "abi",
+     "label": "19",
+     "part": "d10",
+     "kind": "answer",
+     "fingerprint": "119b2ac70e4f"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "utpi",
+   "label": "43",
+   "kind": "article",
+   "reads": 13,
+   "fingerprint": "0a48fe2bbd83",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei turite leidimą laikinai gyventi šeimos susijungimo pagrindu, turite teisę dirbti",
+     "act": "utpi",
+     "label": "58",
+     "part": "p1",
+     "kind": "answer",
+     "fingerprint": "1eafa75d85b0"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "str-1-04-04-2017",
+   "label": "69",
+   "kind": "point",
+   "reads": 13,
+   "fingerprint": "eed3b43e1d3e",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei statinys 69 punkte nenurodytas, projekto ekspertizė neprivaloma, bet kultūros paveldo statiniams ji atliekama ministrų nustatytais atvejais",
+     "act": "str-1-04-04-2017",
+     "label": "70",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "b330e17082d7"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "str-2-04-01-2018",
+   "label": "107",
+   "kind": "point",
+   "reads": 13,
+   "fingerprint": "9629a83b5992",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jeigu įstiklinimą saugo nuo jo nepriklausomi ekranai, atitinkantys nustatytus reikalavimus, 106 ir 109 punktų reikalavimai netaikomi",
+     "act": "str-2-04-01-2018",
+     "label": "110",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "d5beb95605df"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "jani",
+   "label": "63",
+   "kind": "article",
+   "reads": 13,
+   "fingerprint": "0849d1aad711",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Reikalavimai dėl neįvykdytų prievolių iš bankroto metu vykdytos ūkinės komercinės veiklos tenkinami pirmąja eile",
+     "act": "jani",
+     "label": "94",
+     "part": "d2",
+     "kind": "answer",
+     "fingerprint": "932b78c09a2b"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "jani",
+   "label": "94",
+   "kind": "article",
+   "reads": 13,
+   "fingerprint": "932b78c09a2b",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei esate darbuotojas: su darbo santykiais susiję reikalavimai tenkinami Garantijų darbuotojams įstatymo nustatyta tvarka",
+     "act": "jani",
+     "label": "95",
+     "part": "d2",
+     "kind": "answer",
+     "fingerprint": "1fdd29f06470"
+    },
+    {
+     "when": "Kreditorių reikalavimai tenkinami iš turto, kuris lieka padengus bankroto proceso išlaidas",
+     "act": "jani",
+     "label": "93",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "825d450e7293"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "abi",
+   "label": "49",
+   "kind": "article",
+   "reads": 12,
+   "fingerprint": "ea3469b9e268",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Terminas, per kurį akcininkai gali pasinaudoti pirmumo teise įsigyti akcijų, negali būti trumpesnis kaip 14 dienų",
+     "act": "abi",
+     "label": "57",
+     "part": "d3",
+     "kind": "answer",
+     "fingerprint": "cb65c0ac50f5"
+    },
+    {
+     "when": "Sprendimui padidinti įstatinį kapitalą reikia ne mažesnės kaip 2/3 susirinkime dalyvaujančių akcininkų balsų daugumos",
+     "act": "abi",
+     "label": "28",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "66bbf0fa92c6"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "ck",
+   "label": "6.610",
+   "kind": "article",
+   "reads": 12,
+   "fingerprint": "c28e7572e219",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei nuomininkas ne mažiau kaip tris mėnesius (jeigu sutartis nenumato ilgesnio termino) nemoka nuompinigių, sutartis gali būti nutraukta",
+     "act": "ck",
+     "label": "6.611",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "5831964d8274"
+    },
+    {
+     "when": "Jei nuomos terminas baigėsi ir sutartis nepratęsta (6.607 straipsnis), nuomotojo reikalavimu nuomininkas turi išsikelti ir kita gyvenamoji patalpa jam nesuteikiama",
+     "act": "ck",
+     "label": "6.613",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "c939656d474c",
+     "also": [
+      {
+       "act": "ck",
+       "label": "6.607",
+       "fingerprint": "2285fa6d2c2c"
+      }
+     ]
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "atsiskaitymu-uz-prekes-ir-paslaugas-duomenu-fiksavimo-tvarkos-aprasas",
+   "label": "24",
+   "kind": "point",
+   "reads": 12,
+   "fingerprint": "8aee649964ff",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jeigu kasos aparatas nenaudojamas 23.14–23.24 papunkčių atvejais, dokumentas pateikiamas pareikalavus",
+     "act": "atsiskaitymu-uz-prekes-ir-paslaugas-duomenu-fiksavimo-tvarkos-aprasas",
+     "label": "25",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "a75e7b5e49e5"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "dk",
+   "label": "23",
+   "kind": "article",
+   "reads": 12,
+   "fingerprint": "b1bf40a07901",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jeigu dirba vidutiniškai 20 ir daugiau darbuotojų: darbo tarybos reikalavimu iki balandžio 1 dienos teikiama informacija apie įmonės veiklą ir padėtį",
+     "act": "dk",
+     "label": "205",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "004251c46bd3"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "jani",
+   "label": "17",
+   "kind": "article",
+   "reads": 12,
+   "fingerprint": "dd0e4e1a24c2",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Terminas teismui priimti nutartį dėl nemokumo bylos iškėlimo: ne vėliau kaip per 30 dienų nuo pareiškimo priėmimo dienos",
+     "act": "jani",
+     "label": "25",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "f43066bbc762"
+    },
+    {
+     "when": "Jei įmonės turto nepakanka bankroto išlaidoms, teismas pareiškėjui pasiūlo įmokėti sumą per ne ilgesnį kaip 14 dienų laikotarpį",
+     "act": "jani",
+     "label": "23",
+     "part": "d2",
+     "kind": "answer",
+     "fingerprint": "21dcc78e1e69"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "jani",
+   "label": "47",
+   "kind": "article",
+   "reads": 12,
+   "fingerprint": "2f9b504c0c3b",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei šaukiamas pakartotinis susirinkimas, pranešama likus ne mažiau kaip 7 dienoms iki jo",
+     "act": "jani",
+     "label": "50",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "d0734b1f43d8"
+    },
+    {
+     "when": "Terminas skųsti kreditorių susirinkimo sprendimą: per 14 dienų nuo dienos, kurią apie jį sužinota arba turėta sužinoti; kas gali skųsti",
+     "act": "jani",
+     "label": "55",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "c2f26c57b38b"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "nekilnojamuju-daiktu-kadastro-duomenu-nustatymo-taisykles",
+   "label": "203",
+   "kind": "point",
+   "reads": 12,
+   "fingerprint": "de2119f60a2f",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Atvirų verandų, terasų, atvirų lodžijų ir atvirų balkonų plotai neskaičiuojami",
+     "act": "nekilnojamuju-daiktu-kadastro-duomenu-nustatymo-taisykles",
+     "label": "215",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "b994e0168126"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "ck",
+   "label": "6.338",
+   "kind": "article",
+   "reads": 11,
+   "fingerprint": "3c258e0ce52f",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei prekę pirkote kaip vartotojas: pardavėjas atsako už neatitiktį, paaiškėjusią ne vėliau kaip per dvejus metus nuo prekės pristatymo",
+     "act": "ck",
+     "label": "6.364",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "a4af145eaaad"
+    },
+    {
+     "when": "Apie prekės neatitiktį vartotojas privalo pranešti pardavėjui ne vėliau kaip per du mėnesius nuo jos aptikimo dienos",
+     "act": "ck",
+     "label": "6.364-1",
+     "part": "d9",
+     "kind": "answer",
+     "fingerprint": "dd346057344f"
+    },
+    {
+     "when": "Ieškinio senaties terminas reikalavimams dėl prekių trūkumų: dveji metai",
+     "act": "ck",
+     "label": "1.125",
+     "part": "d8",
+     "kind": "answer",
+     "fingerprint": "54ceb4abfc60"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "ck",
+   "label": "6.583",
+   "kind": "article",
+   "reads": 11,
+   "fingerprint": "d92f3ecb2754",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei nuomininkas nuolat, ne mažiau kaip tris mėnesius (ar ilgiau, jei taip numato sutartis), nemoka nuompinigių, sutartis gali būti nutraukta, bet tik teismo tvarka",
+     "act": "ck",
+     "label": "6.611",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "5831964d8274",
+     "also": [
+      {
+       "act": "ck",
+       "label": "6.610",
+       "fingerprint": "c28e7572e219"
+      }
+     ]
+    },
+    {
+     "when": "Jei būstas nuomojamas komercinėmis sąlygomis, mokestis už vandenį, energiją ir komunalines paslaugas nustatomas šalių susitarimu",
+     "act": "ck",
+     "label": "6.584",
+     "part": "d3",
+     "kind": "answer",
+     "fingerprint": "1fe5b95efcfa"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "dk",
+   "label": "146",
+   "kind": "article",
+   "reads": 11,
+   "fingerprint": "5ed743130032",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei atleidus vėluojama atsiskaityti ne dėl darbuotojo kaltės, darbdavys privalo mokėti netesybas; kaip skaičiuojamas jų dydis",
+     "act": "dk",
+     "label": "147",
+     "part": "d2",
+     "kind": "answer",
+     "fingerprint": "c932a17cd5ab"
+    },
+    {
+     "when": "Jei tebedirbate, o užmokestis dėl darbdavio kaltės vėluoja, už kiekvieną uždelstą kalendorinę dieną mokami delspinigiai",
+     "act": "dk",
+     "label": "147",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "c932a17cd5ab"
+    },
+    {
+     "when": "Terminas kreiptis į darbo ginčų komisiją dėl pažeistų teisių: trys mėnesiai nuo tada, kai sužinota ar turėta sužinoti, su išimtimis",
+     "act": "dk",
+     "label": "220",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "591c77af7231"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "jani",
+   "label": "86",
+   "kind": "article",
+   "reads": 11,
+   "fingerprint": "9e92b64f397b",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei turtas greitai praranda vertę, 86 straipsnis ir pardavimo iš varžytynių reikalavimas netaikomi",
+     "act": "jani",
+     "label": "89",
+     "part": "d7",
+     "kind": "answer",
+     "fingerprint": "1d6b2bc2e4a1"
+    },
+    {
+     "when": "Kuris turtas turi būti parduodamas iš varžytynių: nekilnojamasis ir kitas, kurio pradinė kaina ne mažesnė už 10 minimaliųjų mėnesinių algų",
+     "act": "jani",
+     "label": "90",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "865a682a7914"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "jani",
+   "label": "98",
+   "kind": "article",
+   "reads": 11,
+   "fingerprint": "4e6ee4a9b560",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jeigu už įkeistą turtą gauta mažiau negu užtikrintų reikalavimų suma, likę įkaito turėtojo reikalavimai tenkinami pagal 94 straipsnį",
+     "act": "jani",
+     "label": "96",
+     "part": "d3",
+     "kind": "answer",
+     "fingerprint": "e2fffeb631cf"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "abti",
+   "label": "134",
+   "kind": "article",
+   "reads": 10,
+   "fingerprint": "103b6d5fcea3",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Terminas paduoti apeliacinį skundą: per 30 kalendorinių dienų nuo sprendimo paskelbimo",
+     "act": "abti",
+     "label": "132",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "aeed0047262f"
+    },
+    {
+     "when": "Žyminis mokestis už apeliacinį skundą dėl teismo sprendimo: 15 eurų, viską teikiant ir gaunant tik elektroniniu būdu – 75 procentai; dalis skundų neapmokestinama (36 straipsnis)",
+     "act": "abti",
+     "label": "35",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "cc1162212789"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "utpi",
+   "label": "46",
+   "kind": "article",
+   "reads": 10,
+   "fingerprint": "667ddfb28451",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei baigėte studijas Lietuvoje ir ieškosite darbo: per metus nuo kvalifikacijos įgijimo gali būti išduotas leidimas laikinai gyventi 12 mėnesių",
+     "act": "utpi",
+     "label": "49-4",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "0ce6d3dc717d"
+    },
+    {
+     "when": "Jei leidimas išduodamas ar keičiamas ketinančiam studijuoti ar mokytis: kiekvienam būste gyvenamąją vietą deklaruojančiam asmeniui turi tekti ne mažiau kaip 4 kv. metrai",
+     "act": "utpi",
+     "label": "26",
+     "part": "d3-1",
+     "kind": "answer",
+     "fingerprint": "322eae6cfaa9"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "tiesiogines-valstybines-visuomenes-sveikatos-saugos-kontroles-reglamentas",
+   "label": "43-2",
+   "kind": "point",
+   "reads": 10,
+   "fingerprint": "38d1770f2f9a",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Ar apie operatyvųjį patikrinimą įspėjama iš anksto: apie datą objektas neinformuojamas, su išimtimi dėl matavimų",
+     "act": "tiesiogines-valstybines-visuomenes-sveikatos-saugos-kontroles-reglamentas",
+     "label": "43-1",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "e4b22076876f"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "str-2-04-01-2018",
+   "label": "109",
+   "kind": "point",
+   "reads": 10,
+   "fingerprint": "99fa1036f905",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jeigu įstiklinimą saugo nuo jo nepriklausomi ekranai, atitinkantys nustatytus reikalavimus, 106 ir 109 punktų reikalavimai netaikomi",
+     "act": "str-2-04-01-2018",
+     "label": "110",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "d5beb95605df"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "jani",
+   "label": "28",
+   "kind": "article",
+   "reads": 10,
+   "fingerprint": "5e5f85ae0f78",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei įmonė jums skolinga: reikalavimai nemokumo administratoriui pateikiami per 30 dienų nuo nutarties iškelti bylą paskelbimo dienos",
+     "act": "jani",
+     "label": "41",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "736ae1f068bd"
+    },
+    {
+     "when": "Jei iškelta bankroto byla: laikoma, kad visų įmonės prievolių įvykdymo terminai yra suėję, su išimtimis",
+     "act": "jani",
+     "label": "61",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "c9b7df0efff8"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "jani",
+   "label": "51",
+   "kind": "article",
+   "reads": 10,
+   "fingerprint": "21d6309f4448",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Terminas skųsti kreditorių susirinkimo sprendimą: per 14 dienų nuo dienos, kurią apie jį sužinota arba turėta sužinoti; kas gali skųsti",
+     "act": "jani",
+     "label": "55",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "c2f26c57b38b"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "jani",
+   "label": "57",
+   "kind": "article",
+   "reads": 10,
+   "fingerprint": "9a2b1c8e9392",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei vadovas neperduoda administratoriui turto ar dokumentų, teismas gali nuo 1 iki 5 metų apriboti jo teisę būti vadovu",
+     "act": "jani",
+     "label": "13",
+     "part": "d2",
+     "kind": "answer",
+     "fingerprint": "79c44df93310"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "str-2-03-01-2019",
+   "label": "57",
+   "kind": "point",
+   "reads": 10,
+   "fingerprint": "cdd18b4156fb",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei aukšto patalpų plotas 100 m2 ar mažesnis, įrengiamas ne mažiau kaip vienas bendras C tipo tualetas arba atskiri vyrams ir moterims",
+     "act": "str-2-03-01-2019",
+     "label": "58",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "2ebe9d600aea"
+    },
+    {
+     "when": "Jei pastatas gydymo paskirties: A tipo tualetai įrengiami kiekviename aukšte, išskyrus veterinarijos gydyklas",
+     "act": "str-2-03-01-2019",
+     "label": "55",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "c4f9e030e8b9"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "lietuvos-zemes-ukio-ir-kaimo-pletros-2023–2027-metu-strateginio-plano-intervencines-priemones-labai-smulkiu-ukiu-pletra-igyvendinimo-taisykles",
+   "label": "17",
+   "kind": "point",
+   "reads": 10,
+   "fingerprint": "0a8df81c2124",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Didžiausia paramos suma projektui: iki 25 000 Eur, o kai jį įgyvendina keli ūkio subjektai, pagal jų skaičių iki 50 000–100 000 Eur",
+     "act": "lietuvos-zemes-ukio-ir-kaimo-pletros-2023–2027-metu-strateginio-plano-intervencines-priemones-labai-smulkiu-ukiu-pletra-igyvendinimo-taisykles",
+     "label": "24",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "7225b1f8aa27"
+    },
+    {
+     "when": "Jei ūkį valdo juridinis asmuo, paraiškos su partneriu jis teikti negali ir partneriu būti negali",
+     "act": "lietuvos-zemes-ukio-ir-kaimo-pletros-2023–2027-metu-strateginio-plano-intervencines-priemones-labai-smulkiu-ukiu-pletra-igyvendinimo-taisykles",
+     "label": "18",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "b15991bd9891"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "abi",
+   "label": "39",
+   "kind": "article",
+   "reads": 9,
+   "fingerprint": "898a62fcc0f5",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei privalomasis rezervas mažesnis kaip 1/10 įstatinio kapitalo, atskaitymai į jį privalomi: ne mažiau kaip 1/20 grynojo metų pelno",
+     "act": "abi",
+     "label": "59",
+     "part": "d5",
+     "kind": "answer",
+     "fingerprint": "88f3186f28a8"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "abi",
+   "label": "57",
+   "kind": "article",
+   "reads": 9,
+   "fingerprint": "cb65c0ac50f5",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Atšaukti pirmumo teisę visiems akcininkams susirinkimas gali ne mažesne kaip 3/4 dalyvaujančių ir turinčių balsavimo teisę akcininkų balsų dauguma",
+     "act": "abi",
+     "label": "28",
+     "part": "d2",
+     "kind": "answer",
+     "fingerprint": "66bbf0fa92c6"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "ck",
+   "label": "6.249",
+   "kind": "article",
+   "reads": 9,
+   "fingerprint": "a3db231d7927",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Ieškinio senaties terminas reikalavimams dėl padarytos žalos atlyginimo: treji metai",
+     "act": "ck",
+     "label": "1.125",
+     "part": "d9",
+     "kind": "answer",
+     "fingerprint": "54ceb4abfc60"
+    },
+    {
+     "when": "Kada atlyginama neturtinė žala: visada, kai ji padaryta dėl nusikaltimo, asmens sveikatai ar dėl gyvybės atėmimo, ir kitais įstatymų nustatytais atvejais",
+     "act": "ck",
+     "label": "6.250",
+     "part": "d2",
+     "kind": "answer",
+     "fingerprint": "390a71a0bd12"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "utpi",
+   "label": "138",
+   "kind": "article",
+   "reads": 9,
+   "fingerprint": "790fed3b27a3",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Terminas skųsti teismo sprendimą dėl skundo: per 14 dienų nuo jo paskelbimo dienos",
+     "act": "utpi",
+     "label": "140",
+     "part": "d4",
+     "kind": "answer",
+     "fingerprint": "4401c82a6af2"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "dalyvumo-lygio-nustatymo-kriteriju-ir-tvarkos-aprasas",
+   "label": "27",
+   "kind": "point",
+   "reads": 9,
+   "fingerprint": "0dc602648c5f",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jeigu galutinis balas yra 39–54, dalyvumo lygis procentais nenustatomas",
+     "act": "dalyvumo-lygio-nustatymo-kriteriju-ir-tvarkos-aprasas",
+     "label": "27-1",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "436f478cd613"
+    },
+    {
+     "when": "Jei nesutinkate su Agentūros teritorinio skyriaus sprendimu, jį galima skųsti Agentūros direktoriui per vieną mėnesį nuo dienos, kurią sprendimą gavote",
+     "act": "dalyvumo-lygio-nustatymo-kriteriju-ir-tvarkos-aprasas",
+     "label": "55",
+     "part": "p55.1",
+     "kind": "answer",
+     "fingerprint": "cf223dee7819"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "jani",
+   "label": "19",
+   "kind": "article",
+   "reads": 9,
+   "fingerprint": "36416ab4dcf4",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Terminas teismui priimti nutartį dėl nemokumo bylos iškėlimo: ne vėliau kaip per 30 dienų nuo pareiškimo priėmimo dienos",
+     "act": "jani",
+     "label": "25",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "f43066bbc762"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "jani",
+   "label": "75",
+   "kind": "article",
+   "reads": 9,
+   "fingerprint": "68a85c49a840",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei bankrotas vykdomas supaprastinta tvarka, kreditorių susirinkimo klausimus, tarp jų sąmatos, sprendžia teismas",
+     "act": "jani",
+     "label": "68",
+     "part": "d3",
+     "kind": "answer",
+     "fingerprint": "b933bca7e5c6"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "str-2-03-01-2019",
+   "label": "56",
+   "kind": "point",
+   "reads": 9,
+   "fingerprint": "96077d7b4c8a",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei aukšto patalpų plotas didesnis nei 1 000 m2, kiekviename tokiame aukšte įrengiamas ne mažiau kaip vienas A tipo tualetas",
+     "act": "str-2-03-01-2019",
+     "label": "54",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "9fc6bfddc261"
+    },
+    {
+     "when": "Jei pastatas gydymo paskirties: A tipo tualetai įrengiami kiekviename aukšte, išskyrus veterinarijos gydyklas",
+     "act": "str-2-03-01-2019",
+     "label": "55",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "c4f9e030e8b9"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "vaiko-situacijos-vertinimo-tvarkos-aprasas",
+   "label": "30",
+   "kind": "point",
+   "reads": 9,
+   "fingerprint": "3699041b25fe",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Nustačius būtinybę vertinti pagalbos vaikui ar šeimai poreikį, atvejo vadybininko paskyrimas inicijuojamas nedelsiant, ne vėliau nei kitą darbo dieną",
+     "act": "vaiko-situacijos-vertinimo-tvarkos-aprasas",
+     "label": "31",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "39b07610d871"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "nekilnojamuju-daiktu-kadastro-duomenu-nustatymo-taisykles",
+   "label": "30-1",
+   "kind": "point",
+   "reads": 9,
+   "fingerprint": "5a6eaca142b4",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Bendrų riboženklių koordinačių skirtumas miestuose neturi būti didesnis kaip 0,1 m, kitose teritorijose – ne daugiau kaip 0,3 m",
+     "act": "nekilnojamuju-daiktu-kadastro-duomenu-nustatymo-taisykles",
+     "label": "41",
+     "part": "p41.2",
+     "kind": "answer",
+     "fingerprint": "48cb065f526f"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "ck",
+   "label": "6.217",
+   "kind": "article",
+   "reads": 8,
+   "fingerprint": "dbe57460559b",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Apie nutraukimą kitai šaliai privaloma pranešti per sutartyje nustatytą terminą, o jeigu jo nėra, – prieš 30 dienų",
+     "act": "ck",
+     "label": "6.218",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "b78fc4aa0af5"
+    },
+    {
+     "when": "Jei esate paslaugų klientas, sutartį galite nutraukti ir jau pradėjus ją vykdyti, sumokėję už suteiktas paslaugas ir kitas protingas išlaidas",
+     "act": "ck",
+     "label": "6.721",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "8bb3e19ea708"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "ck",
+   "label": "6.258",
+   "kind": "article",
+   "reads": 8,
+   "fingerprint": "9cd7329138ff",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Ieškinio senaties terminas ieškiniams dėl baudos ar delspinigių išieškojimo: šeši mėnesiai",
+     "act": "ck",
+     "label": "1.125",
+     "part": "d5",
+     "kind": "answer",
+     "fingerprint": "54ceb4abfc60"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "ck",
+   "label": "6.720",
+   "kind": "article",
+   "reads": 8,
+   "fingerprint": "e1d672c8b5a8",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei klientas nutraukia paslaugų sutartį: jis moka kainos dalį, proporcingą suteiktoms paslaugoms, ir atlygina kitas protingas išlaidas",
+     "act": "ck",
+     "label": "6.721",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "8bb3e19ea708"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+   "label": "18",
+   "kind": "point",
+   "reads": 28,
+   "fingerprint": "dfe581f73a67",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei pradėjote dirbti kitoje darbovietėje, atestuotis galite ne anksčiau kaip po vienerių metų",
+     "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+     "label": "39",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "523bcba7b421"
+    },
+    {
+     "when": "Jei jau atestavotės ir siekiate aukštesnės kategorijos: galima ne anksčiau kaip po dvejų metų nuo paskutinės atestacijos",
+     "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+     "label": "38",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "c06d293fa56a"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "cpk",
+   "label": "510",
+   "kind": "article",
+   "reads": 22,
+   "fingerprint": "c00f28d699cd",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Terminas skųsti antstolio veiksmą: 20 dienų nuo tada, kai apie jį sužinojote ar turėjote sužinoti, bet ne vėliau kaip 90 dienų nuo veiksmo",
+     "act": "cpk",
+     "label": "512",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "eccd657da94e"
+    },
+    {
+     "when": "Jei nesutinkate su teismo nutartimi dėl antstolio veiksmų, dėl jos gali būti duodamas atskirasis skundas",
+     "act": "cpk",
+     "label": "513",
+     "part": "d2",
+     "kind": "answer",
+     "fingerprint": "93277a8df175"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "cpk",
+   "label": "142",
+   "kind": "article",
+   "reads": 18,
+   "fingerprint": "b2e1d7faef46",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei jau priimtas sprendimas už akių, prašyti jį peržiūrėti galima per 20 dienų nuo jo priėmimo",
+     "act": "cpk",
+     "label": "287",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "9c57f0f3d9a9"
+    },
+    {
+     "when": "Jei byla dėl viešojo pirkimo, atsiliepimui nustatomas ne ilgesnis kaip 7 dienų terminas, išimtiniais atvejais jis gali būti pratęstas iki 14 dienų",
+     "act": "cpk",
+     "label": "423-5",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "2000e05cbdff"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "bendruju-reikalavimu-valstybes-ir-savivaldybiu-instituciju-ir-istaigu-interneto-svetainems-ir-mobiliosioms-programoms-aprasas",
+   "label": "13",
+   "kind": "point",
+   "reads": 18,
+   "fingerprint": "10f319463a4b",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei įstaiga teikia asmenims viešąsias paslaugas, 13.2 papunkčio („Teisinė informacija“) reikalavimai jai netaikomi",
+     "act": "bendruju-reikalavimu-valstybes-ir-savivaldybiu-instituciju-ir-istaigu-interneto-svetainems-ir-mobiliosioms-programoms-aprasas",
+     "label": "3",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "2d8628ca7616"
+    },
+    {
+     "when": "Jei įstaiga kurio nors 13 punkto skyriaus ar srities informacijos teikti neprivalo ar negali, ji turi tai ten nurodyti ir paaiškinti kodėl",
+     "act": "bendruju-reikalavimu-valstybes-ir-savivaldybiu-instituciju-ir-istaigu-interneto-svetainems-ir-mobiliosioms-programoms-aprasas",
+     "label": "14",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "3ce25d4858d9"
+    },
+    {
+     "when": "Kaip dažnai atnaujinti informaciją: pagal keitimosi periodiškumą, bet ne rečiau kaip kas 3 mėnesius",
+     "act": "bendruju-reikalavimu-valstybes-ir-savivaldybiu-instituciju-ir-istaigu-interneto-svetainems-ir-mobiliosioms-programoms-aprasas",
+     "label": "15",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "57fc89aaf8b0"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+   "label": "15",
+   "kind": "point",
+   "reads": 18,
+   "fingerprint": "5a5f2fe3a696",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei baigėte edukologijos ar su dalyku susijusią magistrantūrą arba turite dalyko mokslo laipsnį, 15.1 ir 15.2 punktų kursų nereikia",
+     "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+     "label": "16",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "f2c52b973d03"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+   "label": "41",
+   "kind": "point",
+   "reads": 18,
+   "fingerprint": "12531fb4d5e8",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei atestuojatės pakartotinai, vertinama veikla nuo paskutinės atestacijos, bet ne daugiau kaip trejų paskutinių metų",
+     "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+     "label": "42",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "177ed7e64a46"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "cpk",
+   "label": "73",
+   "kind": "article",
+   "reads": 17,
+   "fingerprint": "5745fd1270a5",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei paskutinė termino diena yra ne darbo ar oficialios šventės diena, terminas baigiasi po jos einančią darbo dieną",
+     "act": "cpk",
+     "label": "74",
+     "part": "d5",
+     "kind": "answer",
+     "fingerprint": "fa0f47af01ca"
+    },
+    {
+     "when": "Jei terminą praleidote dėl priežasčių, kurias teismas pripažįsta svarbiomis, jis gali būti atnaujinamas",
+     "act": "cpk",
+     "label": "78",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "12d4af53ebb3"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "cpk",
+   "label": "147",
+   "kind": "article",
+   "reads": 16,
+   "fingerprint": "6d717502b274",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Ką reikia pagrįsti: ieškinio reikalavimą ir tai, kad be šių priemonių sprendimą įvykdyti gali būti sunkiau ar nebeįmanoma",
+     "act": "cpk",
+     "label": "144",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "378e07da221d"
+    },
+    {
+     "when": "Žyminis mokestis už prašymą: 50 eurų, dėl arbitražo ar užsienio teismo bylos – 100 eurų (indeksuojama, 82 str.), išskyrus Civilinio kodekso šeimos bylų priemones",
+     "act": "cpk",
+     "label": "80",
+     "part": "d5",
+     "kind": "answer",
+     "fingerprint": "b20fc2f52edc",
+     "also": [
+      {
+       "act": "cpk",
+       "label": "82",
+       "fingerprint": "cb8dca666109"
+      }
+     ]
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+   "label": "8",
+   "kind": "point",
+   "reads": 16,
+   "fingerprint": "363092b69a3d",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei buvote nutraukę pedagoginę veiklą ar nemokėte to dalyko ne daugiau kaip dvejus metus, darbo stažas sumuojamas",
+     "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+     "label": "13",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "b5af00957957"
+    },
+    {
+     "when": "Jei buvote vaiko priežiūros atostogose: jų laikas į dalyko mokymo (pareigybės) darbo stažą neįskaičiuojamas",
+     "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+     "label": "14",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "2683ad079650"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "vpi",
+   "label": "103",
+   "kind": "article",
+   "reads": 15,
+   "fingerprint": "cd825bd7b48e",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Terminas ginčyti sprendimą: pretenzija per 10 dienų (supaprastinto pirkimo – per 5 darbo dienas) nuo pranešimo apie sprendimą išsiuntimo",
+     "act": "vpi",
+     "label": "102",
+     "part": "d1-p1",
+     "kind": "answer",
+     "fingerprint": "01783d2fa855"
+    },
+    {
+     "when": "Jei perkančioji organizacija pretenzijos laiku neišnagrinėjo, į teismą galima kreiptis per 15 dienų nuo dienos, kurią ji turėjo pranešti apie sprendimą",
+     "act": "vpi",
+     "label": "102",
+     "part": "d2",
+     "kind": "answer",
+     "fingerprint": "01783d2fa855"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "hn-47-1-2026",
+   "label": "14",
+   "kind": "point",
+   "reads": 15,
+   "fingerprint": "29e915b078da",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei įstaiga teikia ne visas paslaugas: rengiami tie aprašai, kurie aktualūs pagal jos teikiamas paslaugas",
+     "act": "hn-47-1-2026",
+     "label": "15",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "016004d065ff"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "cpk",
+   "label": "175-1",
+   "kind": "article",
+   "reads": 14,
+   "fingerprint": "9fa214eb3ae0",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei dokumentus teikiate ir pageidaujate gauti tik elektroniniu būdu, mokama 75 procentai žyminio mokesčio, bet ne mažiau kaip 5 eurai (indeksuojama, 82 str.)",
+     "act": "cpk",
+     "label": "80",
+     "part": "d7",
+     "kind": "answer",
+     "fingerprint": "b20fc2f52edc",
+     "also": [
+      {
+       "act": "cpk",
+       "label": "82",
+       "fingerprint": "cb8dca666109"
+      }
+     ]
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "ambulatoriniu-slaugos-paslaugu-namuose-teikimo-reikalavimu-ir-siu-paslaugu-apmokejimo-tvarkos-aprasas",
+   "label": "22",
+   "kind": "point",
+   "reads": 14,
+   "fingerprint": "62b7d2a0a48a",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei reikia ir kito komandos specialisto, jis apsilanko per 1–5 dienas nuo slaugytojo informacijos gavimo",
+     "act": "ambulatoriniu-slaugos-paslaugu-namuose-teikimo-reikalavimu-ir-siu-paslaugu-apmokejimo-tvarkos-aprasas",
+     "label": "23",
+     "part": "p23.4",
+     "kind": "answer",
+     "fingerprint": "f83292bfd18f"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "vpi",
+   "label": "89",
+   "kind": "article",
+   "reads": 13,
+   "fingerprint": "2d30e113bfdc",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei sutartis pakeista pažeidžiant šį straipsnį, perkančioji organizacija gali ją vienašališkai nutraukti",
+     "act": "vpi",
+     "label": "90",
+     "part": "d1-p1",
+     "kind": "answer",
+     "fingerprint": "204bd8a9afc4"
+    },
+    {
+     "when": "Jei tarptautinio pirkimo sutartis pakeista pagal 1 dalies 2 ar 3 punktą: apie tai skelbiama ne vėliau kaip per 3 darbo dienas nuo pakeitimo",
+     "act": "vpi",
+     "label": "33",
+     "part": "d4",
+     "kind": "answer",
+     "fingerprint": "a9490443e6b1"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "cpk",
+   "label": "314",
+   "kind": "article",
+   "reads": 13,
+   "fingerprint": "7d2846521dae",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei apeliaciniame skunde prašote priimti naujus įrodymus, jame reikia nurodyti motyvus, kodėl būtina juos pateikti",
+     "act": "cpk",
+     "label": "306",
+     "part": "d1-p4",
+     "kind": "answer",
+     "fingerprint": "f3dee9c5caf6"
+    },
+    {
+     "when": "Jei norite kelti naują reikalavimą: apeliaciniame skunde negalima, išskyrus neatsiejamai susijusius su pareikštu ieškiniu, pavyzdžiui, palūkanas ar delspinigius",
+     "act": "cpk",
+     "label": "312",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "e94e2bdfc8f2"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "cpk",
+   "label": "83",
+   "kind": "article",
+   "reads": 13,
+   "fingerprint": "bb01716f5b9f",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei atleidimas jums netaikomas, o sumokėti sunku: teismas, atsižvelgdamas į turtinę padėtį, mokėjimą gali atidėti iki sprendimo (nutarties) priėmimo",
+     "act": "cpk",
+     "label": "84",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "ec9f94e1d6f6"
+    },
+    {
+     "when": "Jei esate atsakovas, o ieškovas nuo išlaidų atleistas: jos išieškomos iš jūsų proporcingai patenkintai ieškinio daliai",
+     "act": "cpk",
+     "label": "96",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "7ff9bf1dae34"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "cpk",
+   "label": "98",
+   "kind": "article",
+   "reads": 13,
+   "fingerprint": "25808452ef1c",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei ieškinys patenkintas tik iš dalies, išlaidos priteisiamos ir ieškovui, ir atsakovui – proporcingai patenkintai ir atmestai daliai",
+     "act": "cpk",
+     "label": "93",
+     "part": "d2",
+     "kind": "answer",
+     "fingerprint": "570d96980217"
+    },
+    {
+     "when": "Jei sudarote taikos sutartį ir joje nenumatote, kaip pasidalyti išlaidas, teismas jų nepaskirsto",
+     "act": "cpk",
+     "label": "94",
+     "part": "d2",
+     "kind": "answer",
+     "fingerprint": "bf3f23876190"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+   "label": "28",
+   "kind": "point",
+   "reads": 13,
+   "fingerprint": "a5bc46e59551",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei nesutinkate su komisijos nutarimu, apeliaciją galite pateikti per 14 kalendorinių dienų nuo jo priėmimo",
+     "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+     "label": "88",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "a472daf18d79"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+   "label": "43",
+   "kind": "point",
+   "reads": 13,
+   "fingerprint": "87e9bc920960",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei siekiate metodininko kategorijos, praktinę veiklą vertina trijų vertintojų grupė",
+     "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+     "label": "44",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "a9423b8a91d0"
+    },
+    {
+     "when": "Jei siekiate eksperto kategorijos, vienas iš trijų vertintojų yra Nacionalinės švietimo agentūros deleguotas ekspertas",
+     "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+     "label": "45",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "f48db3355899"
+    },
+    {
+     "when": "Jei nesutinkate su savo praktinės veiklos įvertinimu, iki komisijos posėdžio galite pateikti argumentuotą prašymą jį peržiūrėti",
+     "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+     "label": "81",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "3b12ba400195"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "str-2-01-02-2016",
+   "label": "41",
+   "kind": "point",
+   "reads": 13,
+   "fingerprint": "38c4a7a897bb",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kiek laiko tinka matavimas: nuo jo iki energinio naudingumo sertifikato išdavimo gali praeiti ne daugiau nei 1 metai",
+     "act": "str-2-01-02-2016",
+     "label": "39",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "354f7553776a"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "str-2-01-02-2016",
+   "label": "65",
+   "kind": "point",
+   "reads": 13,
+   "fingerprint": "f40b9dccd384",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Surinkus duomenis: sertifikuoti galima tik užsakovui patvirtinus eksperto surinktus pastato būklės duomenis",
+     "act": "str-2-01-02-2016",
+     "label": "67",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "0054d2903cd9"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "cpk",
+   "label": "74",
+   "kind": "article",
+   "reads": 12,
+   "fingerprint": "fa0f47af01ca",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei dokumentą išsiuntėte elektroniniu būdu iki paskutinės termino dienos 24 val., terminas nelaikomas praleistu",
+     "act": "cpk",
+     "label": "175-1",
+     "part": "d8",
+     "kind": "answer",
+     "fingerprint": "9fa214eb3ae0"
+    },
+    {
+     "when": "Nuo kada skaičiuoti: termino, skaičiuojamo dienomis, savaitėmis ar mėnesiais, eiga prasideda rytojaus dieną po datos ar įvykio",
+     "act": "cpk",
+     "label": "73",
+     "part": "d3",
+     "kind": "answer",
+     "fingerprint": "5745fd1270a5"
+    },
+    {
+     "when": "Jei terminą praleidote dėl priežasčių, kurias teismas pripažįsta svarbiomis, jis gali būti atnaujinamas",
+     "act": "cpk",
+     "label": "78",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "12d4af53ebb3"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+   "label": "13",
+   "kind": "point",
+   "reads": 12,
+   "fingerprint": "b5af00957957",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei buvote vaiko priežiūros atostogose: jų laikas į dalyko mokymo (pareigybės) darbo stažą neįskaičiuojamas",
+     "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+     "label": "14",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "2683ad079650"
+    },
+    {
+     "when": "Jei turėdami kategoriją nutraukėte pedagoginę veiklą, kategorija galioja penkerius metus nuo nutraukimo dienos",
+     "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+     "label": "96",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "bfa1b42e32b5"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "vaiku-maitinimo-organizavimo-tvarkos-aprasas",
+   "label": "50",
+   "kind": "point",
+   "reads": 12,
+   "fingerprint": "76ad278cf1d5",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kuriam laikotarpiui sudaromi valgiaraščiai: mokyklose – ne mažiau kaip 15 darbo dienų, stovyklose – ne mažiau kaip 5 kalendorinių dienų",
+     "act": "vaiku-maitinimo-organizavimo-tvarkos-aprasas",
+     "label": "47",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "6a40e25bff64"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "str-2-01-02-2016",
+   "label": "15",
+   "kind": "point",
+   "reads": 12,
+   "fingerprint": "5e46df8080c6",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei prašymas leisti statyti naują pastatą pateiktas po 2021 m. sausio 1 d., jo energinio naudingumo klasė turi būti ne žemesnė kaip A++",
+     "act": "str-2-01-02-2016",
+     "label": "21",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "078deeb3cfe1"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "nkpai",
+   "label": "16",
+   "kind": "article",
+   "reads": 11,
+   "fingerprint": "f21e37032c64",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kas sprendžia dėl teisinės apsaugos suteikimo: Kultūros paveldo departamento direktorius arba savivaldybės meras ar jo įgaliotas administracijos direktorius",
+     "act": "nkpai",
+     "label": "14",
+     "part": "d10",
+     "kind": "answer",
+     "fingerprint": "9583587a8e7b"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "statybos",
+   "label": "27-1",
+   "kind": "article",
+   "reads": 11,
+   "fingerprint": "8c24db56089e",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Terminas patikrinti projektinius pasiūlymus: 20 darbo dienų statant ar rekonstruojant ypatingąjį statinį, kitais atvejais – 10",
+     "act": "statybos",
+     "label": "27",
+     "part": "d12",
+     "kind": "answer",
+     "fingerprint": "9af78aed6a36"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "vpi",
+   "label": "17",
+   "kind": "article",
+   "reads": 11,
+   "fingerprint": "d268ab237cf6",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei pažeisti 1 dalies principai ir padėties ištaisyti negalima, perkančioji organizacija privalo nutraukti pirkimo procedūras",
+     "act": "vpi",
+     "label": "29",
+     "part": "d3",
+     "kind": "answer",
+     "fingerprint": "368792029bff"
+    },
+    {
+     "when": "Jei tiekėjas pažeidė 2 dalies 2 punkto įpareigojimus, jį galima pašalinti, kol nuo pažeidimo nepraėjo vieni metai",
+     "act": "vpi",
+     "label": "46",
+     "part": "d6-p1",
+     "kind": "answer",
+     "fingerprint": "81b5a70f609e"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "vpi",
+   "label": "25",
+   "kind": "article",
+   "reads": 11,
+   "fingerprint": "3bce60a642d1",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Mažos vertės pirkimo riba: prekės ar paslaugos – mažiau kaip 70 000 Eur, darbai – mažiau kaip 174 000 Eur be PVM",
+     "act": "vpi",
+     "label": "4",
+     "part": "d3",
+     "kind": "answer",
+     "fingerprint": "65b5481906b3"
+    },
+    {
+     "when": "Jei numatoma mažos vertės pirkimo sutarties vertė neviršija 15 000 Eur be PVM, apie pirkimą gali būti neskelbiama",
+     "act": "vpi",
+     "label": "31",
+     "part": "d3-p4",
+     "kind": "answer",
+     "fingerprint": "092e6a3132c2"
+    },
+    {
+     "when": "Jei sutartį norima sudaryti žodžiu: tai galima tik tada, kai supaprastinto pirkimo sutarties vertė neviršija 15 000 Eur be PVM",
+     "act": "vpi",
+     "label": "86",
+     "part": "d7",
+     "kind": "answer",
+     "fingerprint": "98372a3c3751"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "bendruju-reikalavimu-valstybes-ir-savivaldybiu-instituciju-ir-istaigu-interneto-svetainems-ir-mobiliosioms-programoms-aprasas",
+   "label": "46",
+   "kind": "point",
+   "reads": 11,
+   "fingerprint": "817d536b8050",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kada paraišką atnaujinti: ne rečiau kaip kartą per metus arba atlikus esminius svetainės ar programos turinio pakeitimus",
+     "act": "bendruju-reikalavimu-valstybes-ir-savivaldybiu-instituciju-ir-istaigu-interneto-svetainems-ir-mobiliosioms-programoms-aprasas",
+     "label": "47",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "e7e0c548079f"
+    },
+    {
+     "when": "Kas paraiškoje privaloma: kaip kreiptis į įstaigą dėl neatitikties ir kam galima skųsti jos veiksmą ar neveikimą",
+     "act": "bendruju-reikalavimu-valstybes-ir-savivaldybiu-instituciju-ir-istaigu-interneto-svetainems-ir-mobiliosioms-programoms-aprasas",
+     "label": "49",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "801579ece21b"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "ambulatoriniu-slaugos-paslaugu-namuose-teikimo-reikalavimu-ir-siu-paslaugu-apmokejimo-tvarkos-aprasas",
+   "label": "23",
+   "kind": "point",
+   "reads": 11,
+   "fingerprint": "f83292bfd18f",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kiek slaugos namuose paslaugų per metus apmoka sveikatos draudimo fondas: ne daugiau kaip 52, 156 arba 365, jei poreikis mažas, vidutinis ar didelis",
+     "act": "ambulatoriniu-slaugos-paslaugu-namuose-teikimo-reikalavimu-ir-siu-paslaugu-apmokejimo-tvarkos-aprasas",
+     "label": "40",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "9c8aa04b0872"
+    },
+    {
+     "when": "Kada būklė vertinama iš naujo: ne rečiau kaip kartą per metus arba atsiradus pokyčių, dėl kurių turi būti keičiamas planas",
+     "act": "ambulatoriniu-slaugos-paslaugu-namuose-teikimo-reikalavimu-ir-siu-paslaugu-apmokejimo-tvarkos-aprasas",
+     "label": "25",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "676a37ee7dd3"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+   "label": "44",
+   "kind": "point",
+   "reads": 11,
+   "fingerprint": "a9423b8a91d0",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei nesutinkate su savo praktinės veiklos įvertinimu, iki komisijos posėdžio galite pateikti argumentuotą prašymą jį peržiūrėti",
+     "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+     "label": "81",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "3b12ba400195"
+    },
+    {
+     "when": "Jei siekiate eksperto kategorijos, vienas iš trijų vertintojų yra Nacionalinės švietimo agentūros deleguotas ekspertas",
+     "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+     "label": "45",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "f48db3355899"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "statybos",
+   "label": "42",
+   "kind": "article",
+   "reads": 10,
+   "fingerprint": "95b56a253c5e",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei statoma ūkio būdu, statybos darbų drausti neprivaloma, bet statytojo civilinę atsakomybę – privaloma, išskyrus 11 dalyje nurodytus atvejus",
+     "act": "statybos",
+     "label": "46",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "0bbdec1d0bf5"
+    },
+    {
+     "when": "Mažiausia privalomojo civilinės atsakomybės draudimo suma statybos darbams – 43 400 eurų vienam draudžiamajam įvykiui",
+     "act": "statybos",
+     "label": "46",
+     "part": "d5",
+     "kind": "answer",
+     "fingerprint": "0bbdec1d0bf5"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "cpk",
+   "label": "439",
+   "kind": "article",
+   "reads": 10,
+   "fingerprint": "2bc96e5f62aa",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei prieštaravimų per nustatytą terminą nepareikšite, teismo įsakymas įsiteisės, o apeliacine ar kasacine tvarka jis neskundžiamas",
+     "act": "cpk",
+     "label": "436",
+     "part": "d7",
+     "kind": "answer",
+     "fingerprint": "e575f9c1e275"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "cpk",
+   "label": "85",
+   "kind": "article",
+   "reads": 10,
+   "fingerprint": "0acd419d89f1",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kiek žyminio mokesčio mokama nuo ieškinio sumos: pavyzdžiui, iki 30 000 eurų – 3 procentai, bet ne mažiau kaip 20 eurų (indeksuojama, 82 str.)",
+     "act": "cpk",
+     "label": "80",
+     "part": "d1-p1",
+     "kind": "answer",
+     "fingerprint": "b20fc2f52edc",
+     "also": [
+      {
+       "act": "cpk",
+       "label": "82",
+       "fingerprint": "cb8dca666109"
+      }
+     ]
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "ambulatoriniu-slaugos-paslaugu-namuose-teikimo-reikalavimu-ir-siu-paslaugu-apmokejimo-tvarkos-aprasas",
+   "label": "41",
+   "kind": "point",
+   "reads": 10,
+   "fingerprint": "c5f6d695114d",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei darbo krūvis kitoks nei vienas etatas, didžiausias paslaugų skaičius priklauso nuo tą darbo dieną dirbtų valandų",
+     "act": "ambulatoriniu-slaugos-paslaugu-namuose-teikimo-reikalavimu-ir-siu-paslaugu-apmokejimo-tvarkos-aprasas",
+     "label": "42",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "a2295b949bd7"
+    },
+    {
+     "when": "Jei 1 etatu teikiama ir ambulatorinė paliatyvioji pagalba, bendras abiejų paslaugų skaičius per darbo dieną negali viršyti 10",
+     "act": "ambulatoriniu-slaugos-paslaugu-namuose-teikimo-reikalavimu-ir-siu-paslaugu-apmokejimo-tvarkos-aprasas",
+     "label": "43",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "b890d90312a8"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+   "label": "21",
+   "kind": "point",
+   "reads": 10,
+   "fingerprint": "f0dbfd29e1d2",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei nesutinkate su savo praktinės veiklos įvertinimu, iki komisijos posėdžio galite pateikti argumentuotą prašymą jį peržiūrėti",
+     "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+     "label": "81",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "3b12ba400195"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+   "label": "38",
+   "kind": "point",
+   "reads": 10,
+   "fingerprint": "c06d293fa56a",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei pradėjote dirbti kitoje darbovietėje, atestuotis galite ne anksčiau kaip po vienerių metų",
+     "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+     "label": "39",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "523bcba7b421"
+    },
+    {
+     "when": "Jei grįžote po vaiko priežiūros atostogų, trukusių ilgiau nei dvejus metus, atestuotis galite ne anksčiau kaip po vienerių metų",
+     "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+     "label": "40",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "d91c715ca8a3"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+   "label": "9",
+   "kind": "point",
+   "reads": 10,
+   "fingerprint": "5af27b818212",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei buvote nutraukę pedagoginę veiklą ar nemokėte to dalyko ne daugiau kaip dvejus metus, darbo stažas sumuojamas",
+     "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+     "label": "13",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "b5af00957957"
+    },
+    {
+     "when": "Jei buvote vaiko priežiūros atostogose: jų laikas į dalyko mokymo (pareigybės) darbo stažą neįskaičiuojamas",
+     "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+     "label": "14",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "2683ad079650"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "valstybei-ar-savivaldybei-nuosavybes-teise-priklausanciu-viesosios-istaigos-dalininko-teisiu-pardavimo-vieso-aukciono-budu-tvarkos-aprasas",
+   "label": "4",
+   "kind": "point",
+   "reads": 10,
+   "fingerprint": "52415154b137",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei laimėsite aukcioną, atsiskaityti reikia per 10 kalendorinių dienų nuo pranešimo su duomenimis mokėjimo pavedimui gavimo",
+     "act": "valstybei-ar-savivaldybei-nuosavybes-teise-priklausanciu-viesosios-istaigos-dalininko-teisiu-pardavimo-vieso-aukciono-budu-tvarkos-aprasas",
+     "label": "24",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "bc1f9d2a731c"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "str-2-01-02-2016",
+   "label": "69",
+   "kind": "point",
+   "reads": 10,
+   "fingerprint": "3986411107a7",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kiek galioja pastato energinio naudingumo sertifikatas: ne ilgiau kaip 10 metų",
+     "act": "statybos",
+     "label": "51",
+     "part": "d5",
+     "kind": "answer",
+     "fingerprint": "48724dad9fef"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "str-1-05-01-2017",
+   "label": "68",
+   "kind": "point",
+   "reads": 10,
+   "fingerprint": "b86fe7ae0fa7",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei bent vienas komisijos nario atstovas nusprendžia akto neišduoti, aktas neišduodamas",
+     "act": "str-1-05-01-2017",
+     "label": "71",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "a93a75fb34b7"
+    },
+    {
+     "when": "Kiek trunka komisijos darbas: ne ilgiau kaip 10 darbo dienų nuo jo pradžios, išskyrus atvejus, kai procedūros sustabdomos",
+     "act": "str-1-05-01-2017",
+     "label": "67",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "e2297bfb7ee4"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "bendruju-reikalavimu-valstybes-ir-savivaldybiu-instituciju-ir-istaigu-interneto-svetainems-ir-mobiliosioms-programoms-aprasas",
+   "label": "22",
+   "kind": "point",
+   "reads": 9,
+   "fingerprint": "4a1247165845",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kaip dažnai atnaujinti informaciją, kuriai čia nenustatytas atskiras terminas: pagal keitimosi periodiškumą, bet ne rečiau kaip kas 3 mėnesius",
+     "act": "bendruju-reikalavimu-valstybes-ir-savivaldybiu-instituciju-ir-istaigu-interneto-svetainems-ir-mobiliosioms-programoms-aprasas",
+     "label": "15",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "57fc89aaf8b0"
+    },
+    {
+     "when": "Jei įstaiga neatlieka ūkio subjektų veiklos priežiūros, srities „Ūkio subjektų priežiūra“ (13.5.8) reikalavimai jai netaikomi",
+     "act": "bendruju-reikalavimu-valstybes-ir-savivaldybiu-instituciju-ir-istaigu-interneto-svetainems-ir-mobiliosioms-programoms-aprasas",
+     "label": "3",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "2d8628ca7616"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "bendruju-reikalavimu-valstybes-ir-savivaldybiu-instituciju-ir-istaigu-interneto-svetainems-ir-mobiliosioms-programoms-aprasas",
+   "label": "3",
+   "kind": "point",
+   "reads": 9,
+   "fingerprint": "2d8628ca7616",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei 13 punktas įstaigai taikomas, bet kurios nors srities informacijos ji teikti neprivalo ar negali, ji turi tai ten nurodyti ir paaiškinti kodėl",
+     "act": "bendruju-reikalavimu-valstybes-ir-savivaldybiu-instituciju-ir-istaigu-interneto-svetainems-ir-mobiliosioms-programoms-aprasas",
+     "label": "14",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "3ce25d4858d9"
+    },
+    {
+     "when": "Jei valstybinė ar savivaldybės mokykla savo svetainės neturi, turinį apie programas, priėmimą, mokamas paslaugas ir pan. ji teikia savivaldybei, kad ši jį paskelbtų",
+     "act": "bendruju-reikalavimu-valstybes-ir-savivaldybiu-instituciju-ir-istaigu-interneto-svetainems-ir-mobiliosioms-programoms-aprasas",
+     "label": "44",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "d4aaa7c6ac7a"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "ambulatoriniu-slaugos-paslaugu-namuose-teikimo-reikalavimu-ir-siu-paslaugu-apmokejimo-tvarkos-aprasas",
+   "label": "11",
+   "kind": "point",
+   "reads": 9,
+   "fingerprint": "99fc496adfee",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Iš ko mokama 11 punkto specialistams: jų darbo užmokestis mokamas projekto „Ilgalaikės priežiūros paslaugų plėtra“ lėšomis",
+     "act": "ambulatoriniu-slaugos-paslaugu-namuose-teikimo-reikalavimu-ir-siu-paslaugu-apmokejimo-tvarkos-aprasas",
+     "label": "38-1",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "806bb7cc282c"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "ambulatoriniu-slaugos-paslaugu-namuose-teikimo-reikalavimu-ir-siu-paslaugu-apmokejimo-tvarkos-aprasas",
+   "label": "21",
+   "kind": "point",
+   "reads": 9,
+   "fingerprint": "c3781e7bef66",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Per kiek laiko ateina slaugytojas: per 1–5 dienas nuo paslaugų paskyrimo, o jei jas teikia kita įstaiga – nuo dienos, kai ji informuojama apie siuntimą",
+     "act": "ambulatoriniu-slaugos-paslaugu-namuose-teikimo-reikalavimu-ir-siu-paslaugu-apmokejimo-tvarkos-aprasas",
+     "label": "22",
+     "part": "p22.1",
+     "kind": "answer",
+     "fingerprint": "62b7d2a0a48a"
+    },
+    {
+     "when": "Jei žmogui teikiamos paliatyviosios pagalbos paslaugos, slaugos namuose paslaugos negali būti teikiamos",
+     "act": "ambulatoriniu-slaugos-paslaugu-namuose-teikimo-reikalavimu-ir-siu-paslaugu-apmokejimo-tvarkos-aprasas",
+     "label": "19",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "f16e68f310b0"
+    },
+    {
+     "when": "Kas nustato slaugos namuose poreikį: ne tik šeimos gydytojas, bet ir, pavyzdžiui, stacionare gydantis gydytojas ar slaugytojas",
+     "act": "ambulatoriniu-slaugos-paslaugu-namuose-teikimo-reikalavimu-ir-siu-paslaugu-apmokejimo-tvarkos-aprasas",
+     "label": "20",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "651a23c5a1d4"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "ambulatoriniu-slaugos-paslaugu-namuose-teikimo-reikalavimu-ir-siu-paslaugu-apmokejimo-tvarkos-aprasas",
+   "label": "8",
+   "kind": "point",
+   "reads": 9,
+   "fingerprint": "19ff762985d4",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei globos įstaigoje gyvena mažiau nei 25 asmenys ir ji neturi slaugos licencijos, gali būti teikiamos visos aprašo paslaugos",
+     "act": "ambulatoriniu-slaugos-paslaugu-namuose-teikimo-reikalavimu-ir-siu-paslaugu-apmokejimo-tvarkos-aprasas",
+     "label": "9",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "8d2a72824a5b"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+   "label": "54",
+   "kind": "point",
+   "reads": 9,
+   "fingerprint": "c0540d743e94",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kiek kategorija galioja: kol komisija nustato, kad veikla neatitinka jos reikalavimų, ir kol mokytojas nėra peratestuotas",
+     "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+     "label": "64",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "8c0081f72123"
+    },
+    {
+     "when": "Jei turėdami kategoriją nutraukėte pedagoginę veiklą, kategorija galioja penkerius metus nuo nutraukimo dienos",
+     "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+     "label": "96",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "bfa1b42e32b5"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "nkpai",
+   "label": "26",
+   "kind": "article",
+   "reads": 8,
+   "fingerprint": "9c14bca59865",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei įsigyjant objektas nebuvo registruotas Kultūros vertybių registre, valdytojas turi teisę gauti vienkartinę kompensaciją už veiklos apribojimus",
+     "act": "nkpai",
+     "label": "47",
+     "part": "d6",
+     "kind": "answer",
+     "fingerprint": "217a118b2684"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "vpi",
+   "label": "58",
+   "kind": "article",
+   "reads": 8,
+   "fingerprint": "c839415b6d74",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Terminas ginčyti sprendimą: pretenzija per 10 dienų (supaprastinto pirkimo – per 5 darbo dienas) nuo pranešimo apie sprendimą išsiuntimo",
+     "act": "vpi",
+     "label": "102",
+     "part": "d1-p1",
+     "kind": "answer",
+     "fingerprint": "01783d2fa855"
+    },
+    {
+     "when": "Jei norite ginčyti sprendimą teisme iki sutarties sudarymo, pirmiausia turite pateikti pretenziją perkančiajai organizacijai",
+     "act": "vpi",
+     "label": "101",
+     "part": "d3",
+     "kind": "answer",
+     "fingerprint": "1c4465f2e2d1"
+    },
+    {
+     "when": "Jei pirkimas mažos vertės, iš šio straipsnio taikoma 1 dalis",
+     "act": "vpi",
+     "label": "25",
+     "part": "d2",
+     "kind": "answer",
+     "fingerprint": "3bce60a642d1"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "cpk",
+   "label": "115",
+   "kind": "article",
+   "reads": 8,
+   "fingerprint": "72cee8147192",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei nespėjote per nustatytą terminą pašalinti trūkumų: praleistas terminas gali būti atnaujinamas, kai priežastis teismas pripažįsta svarbiomis",
+     "act": "cpk",
+     "label": "78",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "12d4af53ebb3"
+    },
+    {
+     "when": "Terminas atskirajam skundui: 7 dienos nuo nutarties priėmimo, o jei ji priimta rašytinio proceso tvarka – nuo jos patvirtintos kopijos įteikimo",
+     "act": "cpk",
+     "label": "335",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "8a99f2a6b07a"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "cpk",
+   "label": "42",
+   "kind": "article",
+   "reads": 8,
+   "fingerprint": "85d0fb3c5378",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Iki kada galima keisti ieškinio dalyką ar pagrindą: iki nutarties skirti bylą nagrinėti teismo posėdyje, vėliau – tik kai kuriais atvejais",
+     "act": "cpk",
+     "label": "141",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "7d87a871da3b"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "cpk",
+   "label": "438",
+   "kind": "article",
+   "reads": 8,
+   "fingerprint": "ded62816e7b7",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei gavote pranešimą apie teismo įsakymą ir nesutinkate: prieštaravimus reikia pateikti raštu per 20 dienų nuo jo įteikimo",
+     "act": "cpk",
+     "label": "439",
+     "part": "d2",
+     "kind": "answer",
+     "fingerprint": "2bc96e5f62aa"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "cpk",
+   "label": "513",
+   "kind": "article",
+   "reads": 8,
+   "fingerprint": "93277a8df175",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Terminas atskirajam skundui: 7 dienos nuo nutarties priėmimo, o jei ji priimta rašytinio proceso tvarka – nuo jos patvirtintos kopijos įteikimo",
+     "act": "cpk",
+     "label": "335",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "8a99f2a6b07a"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "cpk",
+   "label": "613",
+   "kind": "article",
+   "reads": 8,
+   "fingerprint": "23ae7c991e6e",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Terminas skųsti antstolio veiksmą: 20 dienų nuo tada, kai apie jį sužinojote ar turėjote sužinoti, bet ne vėliau kaip 90 dienų nuo veiksmo",
+     "act": "cpk",
+     "label": "512",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "eccd657da94e"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "cpk",
+   "label": "646",
+   "kind": "article",
+   "reads": 8,
+   "fingerprint": "09c30895543c",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Iki kada pateikti vykdyti: vykdomąjį raštą – per 5 metus nuo sprendimo įsiteisėjimo, o dėl grąžinimo į darbą – per vieną mėnesį nuo sprendimo priėmimo",
+     "act": "cpk",
+     "label": "606",
+     "part": "d2",
+     "kind": "answer",
+     "fingerprint": "18108d513406"
+    },
+    {
+     "when": "Jei terminą pateikti vykdomąjį raštą vykdyti praleidote dėl priežasčių, kurias antstolis pripažįsta svarbiomis, jis gali terminą atnaujinti",
+     "act": "cpk",
+     "label": "608",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "465c0e9d80df"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "bendruju-reikalavimu-valstybes-ir-savivaldybiu-instituciju-ir-istaigu-interneto-svetainems-ir-mobiliosioms-programoms-aprasas",
+   "label": "12",
+   "kind": "point",
+   "reads": 8,
+   "fingerprint": "5200d5f5a277",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei informacija skelbiama ir užsienio kalba, visos svetainės versijos turi būti atnaujinamos vienu metu",
+     "act": "bendruju-reikalavimu-valstybes-ir-savivaldybiu-instituciju-ir-istaigu-interneto-svetainems-ir-mobiliosioms-programoms-aprasas",
+     "label": "15",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "57fc89aaf8b0"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  },
+  {
+   "act": "statybos",
+   "label": "27",
+   "kind": "article",
+   "reads": 69,
+   "fingerprint": "9af78aed6a36",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei leidimą jau turite: apie statybos pradžią dar privaloma pranešti, išskyrus 1 dalies 6 ir 6¹ punktuose nurodytus atvejus",
+     "act": "statybos",
+     "label": "27-2",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "facdecaf3ded"
+    },
+    {
+     "when": "Jei nežinote, ar jūsų statinys nesudėtingasis: kokio aukščio ir ploto pastatas juo laikomas",
+     "act": "statybos",
+     "label": "2",
+     "part": "d30",
+     "kind": "leads",
+     "fingerprint": "172b7fc9ddf2"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-1"
+  },
+  {
+   "act": "statybos",
+   "label": "24",
+   "kind": "article",
+   "reads": 52,
+   "fingerprint": "09ba0a4a6937",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kada statinio projekto ekspertizė privaloma",
+     "act": "statybos",
+     "label": "34",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "a297ad082eaa"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-1"
+  },
+  {
+   "act": "utpi",
+   "label": "53",
+   "kind": "article",
+   "reads": 42,
+   "fingerprint": "efc1755f72c8",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei turint leidimą nuolat gyventi ilgai gyvenama kitoje valstybėje: kada leidimas panaikinamas",
+     "act": "utpi",
+     "label": "54",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "ba8fa7134622"
+    },
+    {
+     "when": "Terminas išnagrinėti prašymą išduoti leidimą nuolat gyventi: ne vėliau kaip per 3 mėnesius nuo jo pateikimo dienos",
+     "act": "utpi",
+     "label": "33",
+     "part": "d1-p4",
+     "kind": "answer",
+     "fingerprint": "106d6414901d"
+    },
+    {
+     "when": "Kokiais dokumentais patvirtinami leidimo nuolat gyventi išdavimo pagrindai (pabėgėlio statuso pagrindui dokumentai čia nenurodyti)",
+     "act": "lietuvos-respublikos-ilgalaikio-gyventojo-leidimo-gyventi-europos-sajungoje-isdavimo-tvarkos-aprasas",
+     "label": "16",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "1903cc999499"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-2"
+  },
+  {
+   "act": "statybos",
+   "label": "27-2",
+   "kind": "article",
+   "reads": 29,
+   "fingerprint": "facdecaf3ded",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei statinys ypatingasis ar neypatingasis ir statyba neužbaigta: per 3 metus nuo pranešimo jis turi būti įregistruotas Nekilnojamojo turto registre",
+     "act": "statybos",
+     "label": "39",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "e0b9a9aa0965"
+    },
+    {
+     "when": "Kada statybą leidžiančio dokumento nereikia, bet pranešti apie statybos pradžią privaloma",
+     "act": "statybos",
+     "label": "27",
+     "part": "d1-1",
+     "kind": "leads",
+     "fingerprint": "9af78aed6a36"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-2"
+  },
+  {
+   "act": "cpk",
+   "label": "80",
+   "kind": "article",
+   "reads": 27,
+   "fingerprint": "b20fc2f52edc",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei norite sužinoti, ar nereikia mokėti: kas atleidžiamas nuo žyminio mokesčio bylose, kurias nagrinėja teismai",
+     "act": "cpk",
+     "label": "83",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "bb01716f5b9f"
+    },
+    {
+     "when": "Jei nežinote, nuo kokios sumos skaičiuoti: kaip nustatoma ieškinio suma",
+     "act": "cpk",
+     "label": "85",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "0acd419d89f1"
+    },
+    {
+     "when": "Jei nurodytas mokestis yra eurais, o ne procentais, teismai jį indeksuoja, kai ketvirčio vartojimo kainų indeksas didesnis negu 110",
+     "act": "cpk",
+     "label": "82",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "cb8dca666109"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-3"
+  },
+  {
+   "act": "utpi",
+   "label": "26",
+   "kind": "article",
+   "reads": 25,
+   "fingerprint": "322eae6cfaa9",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei leidimą atsisakyta išduoti ar pakeisti: atsisakymo pagrindai ir kada prašymą galima teikti iš naujo",
+     "act": "utpi",
+     "label": "35",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "9b337e3a2067"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-3"
+  },
+  {
+   "act": "nkpai",
+   "label": "34",
+   "kind": "article",
+   "reads": 23,
+   "fingerprint": "ee91f567d9b7",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kas turi teisę vadovauti tvarkybos darbams ir juos atlikti",
+     "act": "nkpai",
+     "label": "35",
+     "part": "d4",
+     "kind": "leads",
+     "fingerprint": "7c3d95a64d30"
+    },
+    {
+     "when": "Jei tvarkomas privatus valstybės saugomas objektas: kada kompensuojama iki 80 procentų tvarkybos darbų išlaidų",
+     "act": "nkpai",
+     "label": "47",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "217a118b2684"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-4"
+  },
+  {
+   "act": "utpi",
+   "label": "44",
+   "kind": "article",
+   "reads": 23,
+   "fingerprint": "81d970d9102a",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei prašote Europos Sąjungos mėlynosios kortelės ir Lietuvoje esate teisėtai: kada galima pradėti dirbti, kol prašymas dar nagrinėjamas",
+     "act": "utpi",
+     "label": "44-1",
+     "part": "d2",
+     "kind": "leads",
+     "fingerprint": "15d918095c3d"
+    },
+    {
+     "when": "Per kiek laiko išnagrinėjamas prašymas išduoti ar pakeisti leidimą gyventi",
+     "act": "utpi",
+     "label": "33",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "106d6414901d"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-4"
+  },
+  {
+   "act": "statybos",
+   "label": "2",
+   "kind": "article",
+   "reads": 22,
+   "fingerprint": "172b7fc9ddf2",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kokiems statiniams ir darbams reikia statybą leidžiančio dokumento",
+     "act": "statybos",
+     "label": "27",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "9af78aed6a36"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-5"
+  },
+  {
+   "act": "statybos",
+   "label": "28",
+   "kind": "article",
+   "reads": 21,
+   "fingerprint": "15eab85e11f3",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei reikia statybos užbaigimo akto: kokius dokumentus pateikti su prašymu",
+     "act": "str-1-05-01-2017",
+     "label": "61",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "a526e055284d"
+    },
+    {
+     "when": "Jei teikiate tvirtinti deklaraciją apie statybos užbaigimą: kokių dokumentų reikia",
+     "act": "str-1-05-01-2017",
+     "label": "93",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "b772fd4e5b58"
+    },
+    {
+     "when": "Kiek trunka statybos užbaigimo komisijos darbas: ne ilgiau kaip 10 darbo dienų nuo jo pradžios, išskyrus atvejus, kai procedūros sustabdomos",
+     "act": "str-1-05-01-2017",
+     "label": "67",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "e2297bfb7ee4"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-5"
+  },
+  {
+   "act": "utpi",
+   "label": "50",
+   "kind": "article",
+   "reads": 21,
+   "fingerprint": "51cefa377dc9",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Terminas skųsti sprendimą: per 14 dienų nuo jo įteikimo dienos",
+     "act": "utpi",
+     "label": "138",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "790fed3b27a3"
+    },
+    {
+     "when": "Jei sprendimas panaikinti leidimą apskųstas: kada jo vykdymas sustabdomas ir kada ne",
+     "act": "utpi",
+     "label": "138",
+     "part": "d3",
+     "kind": "leads",
+     "fingerprint": "790fed3b27a3"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-6"
+  },
+  {
+   "act": "cpk",
+   "label": "111",
+   "kind": "article",
+   "reads": 20,
+   "fingerprint": "1d055a91efae",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei rašote ieškinį: ką jame reikia nurodyti be bendrųjų reikalavimų",
+     "act": "cpk",
+     "label": "135",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "0b016ae18d42"
+    },
+    {
+     "when": "Jei teismas rado trūkumų, jiems pašalinti nustato terminą, ne trumpesnį kaip 7 dienos",
+     "act": "cpk",
+     "label": "115",
+     "part": "d2",
+     "kind": "answer",
+     "fingerprint": "72cee8147192"
+    },
+    {
+     "when": "Jei dokumentą pateikiate elektroniniu būdu, tapatybę patvirtinę Teismų įstatyme nustatytais būdais, jis atitinka reikalavimą būti pasirašytas",
+     "act": "cpk",
+     "label": "175-1",
+     "part": "d6",
+     "kind": "answer",
+     "fingerprint": "9fa214eb3ae0"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-6"
+  },
+  {
+   "act": "cpk",
+   "label": "512",
+   "kind": "article",
+   "reads": 20,
+   "fingerprint": "eccd657da94e",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kam paduoti skundą dėl antstolio procesinių veiksmų: jis pateikiamas antstoliui",
+     "act": "cpk",
+     "label": "510",
+     "part": "d2",
+     "kind": "answer",
+     "fingerprint": "c00f28d699cd"
+    },
+    {
+     "when": "Jei terminą skųsti antstolio veiksmus praleidote: kas ir kaip sprendžia, ar jį atnaujinti",
+     "act": "cpk",
+     "label": "510",
+     "part": "d5",
+     "kind": "leads",
+     "fingerprint": "c00f28d699cd"
+    },
+    {
+     "when": "Kam paduoti skundą dėl notaro veiksmų: notaro darbo vietos apylinkės teismui",
+     "act": "cpk",
+     "label": "511",
+     "part": "d2",
+     "kind": "answer",
+     "fingerprint": "9ad335db047e"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-7"
+  },
+  {
+   "act": "utpi",
+   "label": "28",
+   "kind": "article",
+   "reads": 20,
+   "fingerprint": "2cc8e5f2b362",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Prašymas pakeisti leidimą laikinai gyventi teikiamas ne anksčiau kaip prieš 6 mėnesius ir likus ne mažiau kaip 1 darbo dienai iki jo galiojimo pabaigos, su išimtimi",
+     "act": "leidimu-laikinai-gyventi-lietuvos-respublikoje-uzsienieciams-isdavimo-tvarkos-aprasas",
+     "label": "17",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "9b1ce6927366"
+    },
+    {
+     "when": "Per kiek laiko išnagrinėjamas prašymas išduoti ar pakeisti leidimą gyventi",
+     "act": "utpi",
+     "label": "33",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "106d6414901d"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-7"
+  },
+  {
+   "act": "vpi",
+   "label": "55",
+   "kind": "article",
+   "reads": 20,
+   "fingerprint": "07b6beb040ef",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei kaina atrodo neįprastai maža: kada ji tokia laikoma ir kada pasiūlymą privaloma atmesti",
+     "act": "vpi",
+     "label": "57",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "5995fc297100"
+    },
+    {
+     "when": "Kokios dar sąlygos turi būti tenkinamos, kad pasiūlymas būtų nustatytas laimėjusiu",
+     "act": "vpi",
+     "label": "45",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "b2fd9e1d3592"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-8"
+  },
+  {
+   "act": "cpk",
+   "label": "95",
+   "kind": "article",
+   "reads": 19,
+   "fingerprint": "7de375c61793",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei manote, kad ieškiniu siekiama nutildyti jus dėl dalyvavimo viešojo intereso klausimais: prašymas ankstyvai atmesti akivaizdžiai nepagrįstą ieškinį",
+     "act": "cpk",
+     "label": "95-1",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "be60de68f00d"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-8"
+  },
+  {
+   "act": "eri",
+   "label": "73",
+   "kind": "article",
+   "reads": 19,
+   "fingerprint": "dd22e9bdf394",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kiek laiko gali būti saugomi abonento srauto duomenys: ne ilgiau kaip 6 mėnesius nuo ryšio datos, su išimtimis",
+     "act": "eri",
+     "label": "78",
+     "part": "d3",
+     "kind": "answer",
+     "fingerprint": "0fb6421ef73a"
+    },
+    {
+     "when": "Kam ir kada ryšių paslaugų teikėjai privalo pateikti informaciją nusikalstamoms veikoms tirti",
+     "act": "eri",
+     "label": "96",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "44e1bcbc9013"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-9"
+  },
+  {
+   "act": "utpi",
+   "label": "40",
+   "kind": "article",
+   "reads": 19,
+   "fingerprint": "2f888da87ed5",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Per kiek laiko išnagrinėjamas prašymas išduoti ar pakeisti leidimą gyventi",
+     "act": "utpi",
+     "label": "33",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "106d6414901d"
+    },
+    {
+     "when": "Prašymas pakeisti leidimą pateikiamas likus ne mažiau kaip 1 darbo dienai iki jo galiojimo pabaigos, bet ne anksčiau kaip prieš 6 mėnesius, su išimtimi",
+     "act": "leidimu-laikinai-gyventi-lietuvos-respublikoje-uzsienieciams-isdavimo-tvarkos-aprasas",
+     "label": "17",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "9b1ce6927366"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-9"
+  },
+  {
+   "act": "vpi",
+   "label": "86",
+   "kind": "article",
+   "reads": 19,
+   "fingerprint": "98372a3c3751",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei pirkimas mažos vertės, iš šio straipsnio taikomos 5, 6, 7 ir 9 dalys",
+     "act": "vpi",
+     "label": "25",
+     "part": "d2",
+     "kind": "answer",
+     "fingerprint": "3bce60a642d1"
+    },
+    {
+     "when": "Jei gauta pretenzija: kada anksčiausiai galima sudaryti sutartį",
+     "act": "vpi",
+     "label": "103",
+     "part": "d2",
+     "kind": "leads",
+     "fingerprint": "cd825bd7b48e"
+    },
+    {
+     "when": "Jei sutartį reikia keisti: kada tai galima be naujos pirkimo procedūros",
+     "act": "vpi",
+     "label": "89",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "2d30e113bfdc"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-10"
+  },
+  {
+   "act": "statybos",
+   "label": "34",
+   "kind": "article",
+   "reads": 18,
+   "fingerprint": "a297ad082eaa",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kokių dar statinių projektų ekspertizė privaloma, nurodyta statybos techniniame reglamente",
+     "act": "str-1-04-04-2017",
+     "label": "69",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "eed3b43e1d3e"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-10"
+  },
+  {
+   "act": "tpi",
+   "label": "37",
+   "kind": "article",
+   "reads": 18,
+   "fingerprint": "ebbb58acef74",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei ketinate vėliau skųsti patvirtintą dokumentą teismui: paprastai tam reikia dalyvauti viešinime ir dar iki patvirtinimo skųstis planavimo priežiūros institucijai",
+     "act": "tpi",
+     "label": "49",
+     "part": "d4",
+     "kind": "leads",
+     "fingerprint": "d8b06ee42774"
+    },
+    {
+     "when": "Kiek laiko skiriama susipažinti su parengtu teritorijų planavimo dokumentu",
+     "act": "tpi",
+     "label": "35",
+     "part": "d2",
+     "kind": "leads",
+     "fingerprint": "f4c933d70fcd"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-11"
+  },
+  {
+   "act": "abi",
+   "label": "27",
+   "kind": "article",
+   "reads": 17,
+   "fingerprint": "bf05b2395a25",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kuriems sprendimams reikia ne mažesnės kaip 2/3 balsų daugumos",
+     "act": "abi",
+     "label": "28",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "66bbf0fa92c6"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-11"
+  },
+  {
+   "act": "statybos",
+   "label": "51",
+   "kind": "article",
+   "reads": 17,
+   "fingerprint": "48724dad9fef",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei prašymas leisti statyti naują pastatą pateiktas po 2021 m. sausio 1 d., jo energinio naudingumo klasė turi būti ne žemesnė kaip A++",
+     "act": "str-2-01-02-2016",
+     "label": "21",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "078deeb3cfe1"
+    },
+    {
+     "when": "Jei pastatą atnaujinate už daugiau kaip 25 procentus jo vertės: kokią energinio naudingumo klasę jis turi pasiekti",
+     "act": "str-2-01-02-2016",
+     "label": "22",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "2f3ef0fb4510"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-12"
+  },
+  {
+   "act": "jani",
+   "label": "41",
+   "kind": "article",
+   "reads": 16,
+   "fingerprint": "736ae1f068bd",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Neginčijamus kreditorių reikalavimus teismas patvirtina ne vėliau kaip per 20 dienų nuo jų gavimo dienos",
+     "act": "jani",
+     "label": "42",
+     "part": "d2",
+     "kind": "answer",
+     "fingerprint": "518eddc8da72"
+    },
+    {
+     "when": "Kokia eile tenkinami kreditorių reikalavimai bankroto atveju",
+     "act": "jani",
+     "label": "94",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "932b78c09a2b"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-12"
+  },
+  {
+   "act": "vpi",
+   "label": "45",
+   "kind": "article",
+   "reads": 16,
+   "fingerprint": "b2fd9e1d3592",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei jūsų pasiūlymas atmestas: ką perkančioji organizacija, gavusi raštu pateiktą prašymą, turi pateikti per 15 dienų",
+     "act": "vpi",
+     "label": "58",
+     "part": "d2",
+     "kind": "leads",
+     "fingerprint": "c839415b6d74"
+    },
+    {
+     "when": "Terminas ginčyti sprendimą: pretenzija per 10 dienų (supaprastinto pirkimo – per 5 darbo dienas) nuo pranešimo apie sprendimą išsiuntimo",
+     "act": "vpi",
+     "label": "102",
+     "part": "d1-p1",
+     "kind": "answer",
+     "fingerprint": "01783d2fa855"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-13"
+  },
+  {
+   "act": "cpk",
+   "label": "431",
+   "kind": "article",
+   "reads": 15,
+   "fingerprint": "10e77912b2cb",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei gavote pranešimą apie teismo įsakymą ir nesutinkate: prieštaravimus reikia pateikti raštu per 20 dienų nuo jo įteikimo",
+     "act": "cpk",
+     "label": "439",
+     "part": "d2",
+     "kind": "answer",
+     "fingerprint": "2bc96e5f62aa"
+    },
+    {
+     "when": "Žyminis mokestis už teismo įsakymą: ketvirtadalis sumos, mokėtinos už ieškinį, bet ne mažiau kaip 10 eurų (suma eurais indeksuojama, 82 str.)",
+     "act": "cpk",
+     "label": "434",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "f6f3088793ec",
+     "also": [
+      {
+       "act": "cpk",
+       "label": "82",
+       "fingerprint": "cb8dca666109"
+      }
+     ]
+    },
+    {
+     "when": "Jei rašote pareiškimą dėl teismo įsakymo: ką jame reikia nurodyti",
+     "act": "cpk",
+     "label": "433",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "acdf073b4c70"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-13"
+  },
+  {
+   "act": "statybos",
+   "label": "37",
+   "kind": "article",
+   "reads": 15,
+   "fingerprint": "db4f0f7b0649",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Terminas susipažinti su projektiniais pasiūlymais: ne mažiau kaip 10 darbo dienų nuo pranešimo paskelbimo savivaldybės interneto svetainėje",
+     "act": "str-1-04-04-2017",
+     "label": "61",
+     "part": "p61.6",
+     "kind": "answer",
+     "fingerprint": "438665f4c6c3"
+    },
+    {
+     "when": "Jei leidimas jau išduotas: kas gali kreiptis į teismą dėl jo panaikinimo",
+     "act": "statybos",
+     "label": "27",
+     "part": "d24",
+     "kind": "leads",
+     "fingerprint": "9af78aed6a36"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-14"
+  },
+  {
+   "act": "statybos",
+   "label": "47",
+   "kind": "article",
+   "reads": 15,
+   "fingerprint": "acf57b85459f",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei naudojate vieno ar dviejų butų gyvenamąjį namą ar nesudėtingąjį statinį, techninio prižiūrėtojo galite neskirti",
+     "act": "statybos",
+     "label": "48",
+     "part": "d2",
+     "kind": "answer",
+     "fingerprint": "02cb5fa5bf62"
+    },
+    {
+     "when": "Jei juridinis asmuo naudoja statinį ne pagal paskirtį: kokia bauda",
+     "act": "statybos",
+     "label": "59",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "00f82858820f"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-14"
+  },
+  {
+   "act": "cpk",
+   "label": "82",
+   "kind": "article",
+   "reads": 14,
+   "fingerprint": "cb8dca666109",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei ieškote pačių dydžių: kiek žyminio mokesčio mokama už ieškinį ar pareiškimą",
+     "act": "cpk",
+     "label": "80",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "b20fc2f52edc"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-15"
+  },
+  {
+   "act": "cpk",
+   "label": "93",
+   "kind": "article",
+   "reads": 13,
+   "fingerprint": "570d96980217",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei prašote priteisti advokato išlaidas: prašymą ir jų dydžio įrodymus reikia pateikti iki bylos išnagrinėjimo iš esmės pabaigos",
+     "act": "cpk",
+     "label": "98",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "25808452ef1c"
+    },
+    {
+     "when": "Jei byla baigiama be sprendimo dėl ginčo esmės: pagal ką teismas paskirsto išlaidas",
+     "act": "cpk",
+     "label": "94",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "bf3f23876190"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-15"
+  },
+  {
+   "act": "dk",
+   "label": "148",
+   "kind": "article",
+   "reads": 13,
+   "fingerprint": "4bee5b4bb8e8",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei norite sužinoti, kiek vidutiniškai uždirba kiti: kada darbo taryba ar profesinė sąjunga gali gauti nuasmenintus duomenis",
+     "act": "dk",
+     "label": "23",
+     "part": "d2",
+     "kind": "leads",
+     "fingerprint": "b1bf40a07901"
+    },
+    {
+     "when": "Darbo skelbime darbdavys privalo nurodyti siūlomo bazinio užmokesčio dydį ir (arba) intervalą, išskyrus įstatymų numatytus atvejus",
+     "act": "dk",
+     "label": "25",
+     "part": "d6",
+     "kind": "answer",
+     "fingerprint": "79b1768bb07b"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-16"
+  },
+  {
+   "act": "nkpai",
+   "label": "10",
+   "kind": "article",
+   "reads": 13,
+   "fingerprint": "be8df19cceab",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei vertybė vietinio reikšmingumo ar savivaldybės paskelbta saugoma: ką atlieka savivaldybė",
+     "act": "nkpai",
+     "label": "12",
+     "part": "d5",
+     "kind": "leads",
+     "fingerprint": "dc2ed9d97193"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-16"
+  },
+  {
+   "act": "nkpai",
+   "label": "35",
+   "kind": "article",
+   "reads": 13,
+   "fingerprint": "7c3d95a64d30",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei planuojate archeologinius tyrimus: kokius reikalavimus reikia įvykdyti jų leidimui gauti",
+     "act": "nkpai",
+     "label": "32",
+     "part": "d3",
+     "kind": "leads",
+     "fingerprint": "6e3202271420"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-17"
+  },
+  {
+   "act": "atgti",
+   "label": "39",
+   "kind": "article",
+   "reads": 12,
+   "fingerprint": "77f237fca2a7",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kokia sutarties forma: raštu, tačiau sutartims dėl kūrinių skelbimo periodiniuose leidiniuose rašytinė forma neprivaloma",
+     "act": "atgti",
+     "label": "42",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "a5b4eba9ef51"
+    },
+    {
+     "when": "Kokios sąlygos turi būti autorinėje sutartyje",
+     "act": "atgti",
+     "label": "40",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "60a8faadbf3f"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-17"
+  },
+  {
+   "act": "ck",
+   "label": "6.364-3",
+   "kind": "article",
+   "reads": 12,
+   "fingerprint": "6bbebc876a81",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei prekė nepataisyta ar nepakeista arba trūkumas esminis: kada galima reikalauti mažinti kainą ar nutraukti sutartį",
+     "act": "ck",
+     "label": "6.364-1",
+     "part": "d5",
+     "kind": "leads",
+     "fingerprint": "dd346057344f"
+    },
+    {
+     "when": "Jeigu trūkumas nedidelis, vartotojas neturi teisės nutraukti sutarties; kad jis nedidelis, turi įrodyti pardavėjas",
+     "act": "ck",
+     "label": "6.364-1",
+     "part": "d6",
+     "kind": "answer",
+     "fingerprint": "dd346057344f"
+    },
+    {
+     "when": "Apie prekės neatitiktį vartotojas privalo pranešti pardavėjui ne vėliau kaip per du mėnesius nuo jos aptikimo dienos",
+     "act": "ck",
+     "label": "6.364-1",
+     "part": "d9",
+     "kind": "answer",
+     "fingerprint": "dd346057344f"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-18"
+  },
+  {
+   "act": "cpk",
+   "label": "123",
+   "kind": "article",
+   "reads": 12,
+   "fingerprint": "d0a1ae775d19",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei dokumentas įteiktas elektroniniu būdu, įteikimo diena laikoma po išsiuntimo dienos einanti darbo diena",
+     "act": "cpk",
+     "label": "175-1",
+     "part": "d10",
+     "kind": "answer",
+     "fingerprint": "9fa214eb3ae0"
+    },
+    {
+     "when": "Jei atsisakysite priimti dokumentą ar pasirašyti, tai prilyginama įteikimui, išskyrus įteikimą pagal 117 straipsnio 2 dalį",
+     "act": "cpk",
+     "label": "124",
+     "part": "d2",
+     "kind": "answer",
+     "fingerprint": "b14d4c0ea038"
+    },
+    {
+     "when": "Jei adresato gyvenamoji ir darbo vietos nežinomos: kada teismas gali įteikti viešu paskelbimu",
+     "act": "cpk",
+     "label": "130",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "314841fb74ce"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-18"
+  },
+  {
+   "act": "cpk",
+   "label": "433",
+   "kind": "article",
+   "reads": 12,
+   "fingerprint": "acdf073b4c70",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei abejojate, ar jūsų reikalavimas tinka šiai tvarkai: kada pareiškimas dėl teismo įsakymo nenagrinėjamas",
+     "act": "cpk",
+     "label": "431",
+     "part": "d2",
+     "kind": "leads",
+     "fingerprint": "10e77912b2cb"
+    },
+    {
+     "when": "Žyminis mokestis už teismo įsakymą: ketvirtadalis sumos, mokėtinos už ieškinį, bet ne mažiau kaip 10 eurų (suma eurais indeksuojama, 82 str.)",
+     "act": "cpk",
+     "label": "434",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "f6f3088793ec",
+     "also": [
+      {
+       "act": "cpk",
+       "label": "82",
+       "fingerprint": "cb8dca666109"
+      }
+     ]
+    },
+    {
+     "when": "Jei skolininkas pareikš prieštaravimus, ieškinį turėsite teisę pareikšti per 14 dienų nuo teismo pranešimo įteikimo",
+     "act": "cpk",
+     "label": "439",
+     "part": "d3",
+     "kind": "answer",
+     "fingerprint": "2bc96e5f62aa"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-19"
+  },
+  {
+   "act": "dri",
+   "label": "98",
+   "kind": "article",
+   "reads": 12,
+   "fingerprint": "00a870cf86e7",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Ieškinio senaties terminas iš draudimo santykių atsirandantiems reikalavimams: vieneri metai",
+     "act": "ck",
+     "label": "1.125",
+     "part": "d7",
+     "kind": "answer",
+     "fingerprint": "54ceb4abfc60"
+    },
+    {
+     "when": "Jei apie įvykį draudikui nepranešėte laiku: kada jis gali atsisakyti mokėti išmoką ar ją sumažinti ir kada ne",
+     "act": "ck",
+     "label": "6.1012",
+     "part": "d2",
+     "kind": "leads",
+     "fingerprint": "ae2b2627e960"
+    },
+    {
+     "when": "Jei esate vartotojas ir ginčijatės su draudiku: ginčai nagrinėjami Lietuvos banko įstatymo nustatyta tvarka",
+     "act": "dri",
+     "label": "102",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "404c2af0c758"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-19"
+  },
+  {
+   "act": "jani",
+   "label": "16",
+   "kind": "article",
+   "reads": 12,
+   "fingerprint": "c94649b29a19",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Terminas prievolei įvykdyti ar susitarti, kurį kreditorius nurodo pranešime įmonei: ne trumpesnis kaip 15 ir ne ilgesnis kaip 30 dienų",
+     "act": "jani",
+     "label": "9",
+     "part": "d3",
+     "kind": "answer",
+     "fingerprint": "bb5d8b76e2d8"
+    },
+    {
+     "when": "Ką nurodyti pareiškime dėl nemokumo bylos iškėlimo ir ką prie jo pridėti",
+     "act": "jani",
+     "label": "17",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "dd0e4e1a24c2"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-20"
+  },
+  {
+   "act": "statybos",
+   "label": "14",
+   "kind": "article",
+   "reads": 12,
+   "fingerprint": "2982c7394687",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei statote ūkio būdu, turite ir rangovo pareigas, tačiau fizinis asmuo neprivalo paskirti statybos vadovo",
+     "act": "statybos",
+     "label": "18",
+     "part": "d9",
+     "kind": "answer",
+     "fingerprint": "1462e887172d"
+    },
+    {
+     "when": "Kada statybos techninė priežiūra privaloma",
+     "act": "statybos",
+     "label": "35",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "fcfa7d70cdea"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-20"
+  },
+  {
+   "act": "statybos",
+   "label": "18",
+   "kind": "article",
+   "reads": 12,
+   "fingerprint": "1462e887172d",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kiek metų rangovas atsako už defektus: garantiniai terminai",
+     "act": "ck",
+     "label": "6.698",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "996c29002d3a"
+    },
+    {
+     "when": "Jei statomas nesudėtingasis statinys, statybos darbų ir civilinės atsakomybės draudimu draustis nebūtina",
+     "act": "statybos",
+     "label": "42",
+     "part": "d11",
+     "kind": "answer",
+     "fingerprint": "95b56a253c5e"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-21"
+  },
+  {
+   "act": "vpi",
+   "label": "29",
+   "kind": "article",
+   "reads": 12,
+   "fingerprint": "368792029bff",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei procedūros pasibaigė: kurių pirkimų ataskaitą ir kada reikia pateikti Viešųjų pirkimų tarnybai",
+     "act": "vpi",
+     "label": "96",
+     "part": "d2-p1",
+     "kind": "leads",
+     "fingerprint": "f69a67a10215"
+    },
+    {
+     "when": "Terminas ginčyti sprendimą: pretenzija per 10 dienų (supaprastinto pirkimo – per 5 darbo dienas) nuo pranešimo apie sprendimą išsiuntimo",
+     "act": "vpi",
+     "label": "102",
+     "part": "d1-p1",
+     "kind": "answer",
+     "fingerprint": "01783d2fa855"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-21"
+  },
+  {
+   "act": "vpi",
+   "label": "47",
+   "kind": "article",
+   "reads": 12,
+   "fingerprint": "cee4a1947249",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei pirkimas mažos vertės, iš šio straipsnio taikoma 9 dalis",
+     "act": "vpi",
+     "label": "25",
+     "part": "d2",
+     "kind": "answer",
+     "fingerprint": "3bce60a642d1"
+    },
+    {
+     "when": "Jei jums trūksta pajėgumų, galite remtis kitų ūkio subjektų pajėgumais",
+     "act": "vpi",
+     "label": "49",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "cc11bfe1505a"
+    },
+    {
+     "when": "Kokių dokumentų gali būti reikalaujama techniniam ir profesiniam pajėgumui patvirtinti",
+     "act": "vpi",
+     "label": "51",
+     "part": "d7",
+     "kind": "leads",
+     "fingerprint": "c5ed3116c281"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-22"
+  },
+  {
+   "act": "abi",
+   "label": "52",
+   "kind": "article",
+   "reads": 11,
+   "fingerprint": "3e1a55b8f845",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Pakeisti įstatai registrui paprastai teikiami ne anksčiau kaip po 2 mėnesių nuo registro tvarkytojo paskelbimo apie sprendimą mažinti kapitalą; kreditorių teisės",
+     "act": "abi",
+     "label": "53",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "e0cdbcaa2b4c"
+    },
+    {
+     "when": "Jei nuosavas kapitalas tapo mažesnis kaip 1/2 įstatinio: per kiek laiko privaloma sušaukti susirinkimą ir ištaisyti padėtį",
+     "act": "abi",
+     "label": "38",
+     "part": "d3",
+     "kind": "leads",
+     "fingerprint": "21c32a2c6a8c"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-22"
+  },
+  {
+   "act": "abi",
+   "label": "53",
+   "kind": "article",
+   "reads": 11,
+   "fingerprint": "e0cdbcaa2b4c",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei kapitalas mažinamas siekiant akcininkams išmokėti lėšų: kada pinigai gali būti išmokami ir per kiek laiko",
+     "act": "abi",
+     "label": "52",
+     "part": "d8",
+     "kind": "leads",
+     "fingerprint": "3e1a55b8f845"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-23"
+  },
+  {
+   "act": "dk",
+   "label": "140",
+   "kind": "article",
+   "reads": 11,
+   "fingerprint": "e47fa22890af",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jeigu dirba vidutiniškai 20 ir daugiau darbuotojų: kada dėl apmokėjimo sistemos privaloma konsultuotis su darbo taryba",
+     "act": "dk",
+     "label": "206",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "af0f72ad927b"
+    },
+    {
+     "when": "Darbo skelbime darbdavys privalo nurodyti siūlomo bazinio užmokesčio dydį ir (arba) intervalą, išskyrus įstatymų numatytus atvejus",
+     "act": "dk",
+     "label": "25",
+     "part": "d6",
+     "kind": "answer",
+     "fingerprint": "79b1768bb07b"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-23"
+  },
+  {
+   "act": "jani",
+   "label": "8",
+   "kind": "article",
+   "reads": 11,
+   "fingerprint": "45bb31d24a55",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei bankroto procesą norima vykdyti ne teismo tvarka: kokios sąlygos ir kiek kreditorių turi pritarti",
+     "act": "jani",
+     "label": "11",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "f15fa2897b81"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-24"
+  },
+  {
+   "act": "abi",
+   "label": "45",
+   "kind": "article",
+   "reads": 10,
+   "fingerprint": "7f6d05102d01",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei bendrovė steigiama: pradinis įnašas mokamas pinigais, o akcijos apmokamos per ne ilgesnį kaip 12 mėnesių terminą",
+     "act": "abi",
+     "label": "8",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "03912061e67f"
+    },
+    {
+     "when": "Jei kapitalas didinamas nepiniginiu įnašu: kada jo įvertinimo reikalavimų gali būti nesilaikoma",
+     "act": "abi",
+     "label": "45-1",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "ec84c8eec030"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-24"
+  },
+  {
+   "act": "bpk",
+   "label": "168",
+   "kind": "article",
+   "reads": 10,
+   "fingerprint": "b7f6856c47f8",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei skundžiate atsisakymą pradėti tyrimą: skundas išnagrinėjamas per dešimt dienų nuo jo ir jam išnagrinėti reikiamos medžiagos gavimo",
+     "act": "bpk",
+     "label": "64",
+     "part": "d2",
+     "kind": "answer",
+     "fingerprint": "8742cd71dcc9"
+    },
+    {
+     "when": "Dėl kokių aplinkybių baudžiamasis procesas negali būti pradedamas",
+     "act": "bpk",
+     "label": "3",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "3a4f5806b14c"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-25"
+  },
+  {
+   "act": "ck",
+   "label": "6.364-2",
+   "kind": "article",
+   "reads": 10,
+   "fingerprint": "d5f13d946b3d",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei prekė nepataisyta ar nepakeista arba trūkumas esminis: kada galima reikalauti mažinti kainą ar nutraukti sutartį",
+     "act": "ck",
+     "label": "6.364-1",
+     "part": "d5",
+     "kind": "leads",
+     "fingerprint": "dd346057344f"
+    },
+    {
+     "when": "Jeigu prekė taisoma, pardavėjo atsakomybės už ją laikotarpis pratęsiamas vieną kartą vieniems metams",
+     "act": "ck",
+     "label": "6.364",
+     "part": "d3",
+     "kind": "answer",
+     "fingerprint": "a4af145eaaad"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-25"
+  },
+  {
+   "act": "cpk",
+   "label": "179",
+   "kind": "article",
+   "reads": 10,
+   "fingerprint": "3ef675fb20d2",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei įrodymo nepateiksite pirmosios instancijos teismui: apeliacinis teismas naujų įrodymų, kuriuos buvo galima pateikti, nepriima, išskyrus du atvejus",
+     "act": "cpk",
+     "label": "314",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "7d2846521dae"
+    },
+    {
+     "when": "Jei įrodymą turi kitas asmuo: ką nurodyti prašant teismą jį išreikalauti",
+     "act": "cpk",
+     "label": "199",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "210b259a99cb"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-26"
+  },
+  {
+   "act": "cpk",
+   "label": "689",
+   "kind": "article",
+   "reads": 10,
+   "fingerprint": "7da4c75312da",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei lėšos sąskaitoje yra išmokos: iš kurių sumų išieškoti negalima, pavyzdžiui, iš vaiko priežiūros išmokos ar išmokų vaikams",
+     "act": "cpk",
+     "label": "739",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "67accaeafc2b"
+    },
+    {
+     "when": "Terminas skųsti antstolio veiksmą: 20 dienų nuo tada, kai apie jį sužinojote ar turėjote sužinoti, bet ne vėliau kaip 90 dienų nuo veiksmo",
+     "act": "cpk",
+     "label": "512",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "eccd657da94e"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-26"
+  },
+  {
+   "act": "jani",
+   "label": "12",
+   "kind": "article",
+   "reads": 10,
+   "fingerprint": "a0e664f44ae3",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei bankroto procesą norima vykdyti ne teismo tvarka: kokios sąlygos ir kiek kreditorių turi pritarti",
+     "act": "jani",
+     "label": "11",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "f15fa2897b81"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-27"
+  },
+  {
+   "act": "jani",
+   "label": "73",
+   "kind": "article",
+   "reads": 10,
+   "fingerprint": "0319cd1b3d55",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Bankroto proceso administravimo išlaidų sąmatą tvirtina ir keičia kreditorių susirinkimas",
+     "act": "jani",
+     "label": "75",
+     "part": "d2",
+     "kind": "answer",
+     "fingerprint": "68a85c49a840"
+    },
+    {
+     "when": "Iš ko susideda nemokumo administratoriaus atlygis ir kas nustato jo dydį",
+     "act": "jani",
+     "label": "77",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "cc45739b3535"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-27"
+  },
+  {
+   "act": "statybos",
+   "label": "3",
+   "kind": "article",
+   "reads": 10,
+   "fingerprint": "02ad87a9be0e",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei sklypas priklauso keliems bendraturčiams: ar statybos leidimui reikia jų sutikimo",
+     "act": "statybos",
+     "label": "27",
+     "part": "d5-p4",
+     "kind": "leads",
+     "fingerprint": "9af78aed6a36"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-28"
+  },
+  {
+   "act": "atgti",
+   "label": "40",
+   "kind": "article",
+   "reads": 9,
+   "fingerprint": "60a8faadbf3f",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei sutartas atlygis neproporcingai mažas, palyginti su vėlesnėmis pajamomis: kada autorius gali reikalauti papildomo atlyginimo ir kam ši teisė netaikoma",
+     "act": "atgti",
+     "label": "40-2",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "a02c02d1fb04"
+    },
+    {
+     "when": "Jei perdavėte teises, o kūrinys nenaudojamas: kada galite nutraukti sutartį",
+     "act": "atgti",
+     "label": "40-3",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "c379491c1490"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-28"
+  },
+  {
+   "act": "ck",
+   "label": "6.189",
+   "kind": "article",
+   "reads": 9,
+   "fingerprint": "d3ade7b84d9c",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jeigu įvykdyti sutartį iš esmės pabrango dėl nenumatytų aplinkybių: kada galima prašyti ją pakeisti ar kreiptis į teismą",
+     "act": "ck",
+     "label": "6.204",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "ceea6e18bedf"
+    },
+    {
+     "when": "Jei kita šalis sutarties nevykdo ar vykdo netinkamai: kada sutartį galima nutraukti",
+     "act": "ck",
+     "label": "6.217",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "dbe57460559b"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-29"
+  },
+  {
+   "act": "ck",
+   "label": "6.218",
+   "kind": "article",
+   "reads": 9,
+   "fingerprint": "b78fc4aa0af5",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Ką galima susigrąžinti nutraukus sutartį",
+     "act": "ck",
+     "label": "6.222",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "2e3ae4030b01"
+    },
+    {
+     "when": "Jei nutraukiate paslaugų sutartį kaip klientas: ką privalote sumokėti paslaugų teikėjui",
+     "act": "ck",
+     "label": "6.721",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "8bb3e19ea708"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-29"
+  },
+  {
+   "act": "ck",
+   "label": "6.580",
+   "kind": "article",
+   "reads": 9,
+   "fingerprint": "0d0d27421157",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kada gyvenamosios patalpos nuomos sutartis turi būti sudaryta raštu ir kada gali būti sudaroma žodžiu",
+     "act": "ck",
+     "label": "6.579",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "f5e78cddcab7"
+    },
+    {
+     "when": "Nuomotojas neturi teisės reikalauti nuomos mokesčio iš anksto, išskyrus mokestį už pirmąjį nuomos mėnesį",
+     "act": "ck",
+     "label": "6.583",
+     "part": "d5",
+     "kind": "answer",
+     "fingerprint": "d92f3ecb2754"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-30"
+  },
+  {
+   "act": "ck",
+   "label": "6.721",
+   "kind": "article",
+   "reads": 9,
+   "fingerprint": "8bb3e19ea708",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei esate vartotojas ir sutartį sudarėte nuotoliniu būdu ar ne prekybos patalpose: teisė jos atsisakyti per 14 dienų ir išimtys",
+     "act": "ck",
+     "label": "6.228-10",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "dcaf19cf765f"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-30"
+  },
+  {
+   "act": "cpk",
+   "label": "178",
+   "kind": "article",
+   "reads": 9,
+   "fingerprint": "57ac1edbfb9a",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei aplinkybė visiems žinoma, šalių pripažinta ar jau nustatyta teismo: ko įrodinėti nereikia",
+     "act": "cpk",
+     "label": "182",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "823b40c9ada6"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-31"
+  },
+  {
+   "act": "cpk",
+   "label": "736",
+   "kind": "article",
+   "reads": 9,
+   "fingerprint": "5f5e556a0709",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Nuo kokios sumos skaičiuojama: nuo priskaičiuotos sumos, iš jos atskaičius mokesčius (privalomąsias įmokas)",
+     "act": "cpk",
+     "label": "735",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "1da86fd72a8c"
+    },
+    {
+     "when": "Jei nurašomos išmokos, o ne atlyginimas: iš kurių sumų išieškoti negalima, pavyzdžiui, iš vaiko priežiūros išmokos ar išmokų vaikams",
+     "act": "cpk",
+     "label": "739",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "67accaeafc2b"
+    },
+    {
+     "when": "Jei nedirbote 6 mėnesius ir pradėjote dirbti: kada antstolis jūsų rašytiniu prašymu privalo sustabdyti išieškojimą iš darbo užmokesčio",
+     "act": "cpk",
+     "label": "626",
+     "part": "d4",
+     "kind": "leads",
+     "fingerprint": "8877dd9afc45"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-31"
+  },
+  {
+   "act": "jani",
+   "label": "66",
+   "kind": "article",
+   "reads": 9,
+   "fingerprint": "42c4a3f8ecff",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kada teismas atstatydina administratorių, taip pat kai to motyvuotai prašo kreditoriai, turintys daugiau kaip 1/2 teismo patvirtintų reikalavimų sumos",
+     "act": "jani",
+     "label": "39",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "dae80255db2e"
+    },
+    {
+     "when": "Jei įmonė ne bankrutuoja, o restruktūrizuojama: administratoriaus funkcijos",
+     "act": "jani",
+     "label": "103",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "d97634888d43"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-32"
+  },
+  {
+   "act": "nkpai",
+   "label": "31",
+   "kind": "article",
+   "reads": 9,
+   "fingerprint": "f3048f458c0c",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kas turi teisę atlikti archeologinius ir taikomuosius tyrimus",
+     "act": "nkpai",
+     "label": "35",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "7c3d95a64d30"
+    },
+    {
+     "when": "Jei reikia archeologinių tyrimų leidimo: kokius reikalavimus įvykdyti",
+     "act": "nkpai",
+     "label": "32",
+     "part": "d3",
+     "kind": "leads",
+     "fingerprint": "6e3202271420"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-32"
+  },
+  {
+   "act": "teritoriju-planavimo-ir-statybos-valstybines-prieziuros-istatymas",
+   "label": "14",
+   "kind": "article",
+   "reads": 9,
+   "fingerprint": "8fbb70384505",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei statinys pastatytas ar statomas savavališkai, juo naudotis, jį parduoti, padovanoti ar išnuomoti draudžiama",
+     "act": "ck",
+     "label": "4.103",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "f3bacfbb4e3d"
+    },
+    {
+     "when": "Kokios baudos numatytos už savavališką naujo statinio statybą",
+     "act": "ank",
+     "label": "351",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "a5252201f6bb"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-33"
+  },
+  {
+   "act": "vpi",
+   "label": "102",
+   "kind": "article",
+   "reads": 9,
+   "fingerprint": "01783d2fa855",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei sutartis dar nesudaryta ir norite ginčyti sprendimą teisme, pirmiausia turite pateikti pretenziją perkančiajai organizacijai",
+     "act": "vpi",
+     "label": "101",
+     "part": "d3",
+     "kind": "answer",
+     "fingerprint": "1c4465f2e2d1"
+    },
+    {
+     "when": "Per kiek laiko turi būti atsakyta į pretenziją: ne vėliau kaip per 6 darbo dienas nuo jos gavimo",
+     "act": "vpi",
+     "label": "103",
+     "part": "d3",
+     "kind": "answer",
+     "fingerprint": "cd825bd7b48e"
+    },
+    {
+     "when": "Jei prašote pateikti laimėjusį pasiūlymą, 1 dalies terminas pratęsiamas: kaip jis skaičiuojamas",
+     "act": "vpi",
+     "label": "58",
+     "part": "d3",
+     "kind": "leads",
+     "fingerprint": "c839415b6d74"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-33"
+  },
+  {
+   "act": "vpi",
+   "label": "37",
+   "kind": "article",
+   "reads": 9,
+   "fingerprint": "9c1ec94b73c9",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei pirkimas mažos vertės, iš šio straipsnio taikoma 9 dalis",
+     "act": "vpi",
+     "label": "25",
+     "part": "d2",
+     "kind": "answer",
+     "fingerprint": "3bce60a642d1"
+    },
+    {
+     "when": "Jei reikia įrodyti, kad prekė ar paslauga atitinka specifikaciją: kokių dokumentų gali būti reikalaujama",
+     "act": "vpi",
+     "label": "39",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "5343e13faf09"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-34"
+  },
+  {
+   "act": "vpi",
+   "label": "5",
+   "kind": "article",
+   "reads": 9,
+   "fingerprint": "edfd7d350cec",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Ką apskaičiuota vertė reiškia: mažos vertės pirkimas – prekės ar paslaugos už mažiau kaip 70 000 Eur, darbai – už mažiau kaip 174 000 Eur be PVM",
+     "act": "vpi",
+     "label": "4",
+     "part": "d3",
+     "kind": "answer",
+     "fingerprint": "65b5481906b3"
+    },
+    {
+     "when": "Nuo kokios vertės pirkimas laikomas tarptautiniu",
+     "act": "vpi",
+     "label": "4",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "65b5481906b3"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-34"
+  },
+  {
+   "act": "vpi",
+   "label": "51",
+   "kind": "article",
+   "reads": 9,
+   "fingerprint": "c5ed3116c281",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei pirkimas supaprastintas ir tiekėjas pateikė Europos bendrąjį viešųjų pirkimų dokumentą, pažymų dėl pašalinimo galima reikalauti tik turint pagrįstų abejonių",
+     "act": "vpi",
+     "label": "25",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "3bce60a642d1"
+    },
+    {
+     "when": "Kada iš tiekėjo šių dokumentų nereikalaujama",
+     "act": "vpi",
+     "label": "50",
+     "part": "d7",
+     "kind": "leads",
+     "fingerprint": "0e7ce686cb03"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-35"
+  },
+  {
+   "act": "vpi",
+   "label": "87",
+   "kind": "article",
+   "reads": 9,
+   "fingerprint": "37f8f26fbb87",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei sutartį prireiks keisti: kada tai galima be naujos pirkimo procedūros",
+     "act": "vpi",
+     "label": "89",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "2d30e113bfdc"
+    },
+    {
+     "when": "Kiek laiko gali trukti sutartis: nustatomas ne ilgesnis kaip 3 metų laikotarpis, išskyrus pagrįstus atvejus",
+     "act": "vpi",
+     "label": "86",
+     "part": "d5",
+     "kind": "answer",
+     "fingerprint": "98372a3c3751"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-35"
+  },
+  {
+   "act": "abi",
+   "label": "20",
+   "kind": "article",
+   "reads": 8,
+   "fingerprint": "4f82ebd14492",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kuriems sprendimams reikia ne mažesnės kaip 2/3 balsų daugumos",
+     "act": "abi",
+     "label": "28",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "66bbf0fa92c6"
+    },
+    {
+     "when": "Jei visos bendrovės akcijos priklauso vienam asmeniui, jo raštiški sprendimai prilyginami visuotinio akcininkų susirinkimo sprendimams",
+     "act": "abi",
+     "label": "29",
+     "part": "d7",
+     "kind": "answer",
+     "fingerprint": "7c2dc815f374"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-36"
+  },
+  {
+   "act": "abi",
+   "label": "47",
+   "kind": "article",
+   "reads": 8,
+   "fingerprint": "2fd63f9d5291",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei parduodate uždarosios bendrovės akcijas: kada pirkimo–pardavimo sutartis turi būti notarinė",
+     "act": "ck",
+     "label": "1.74",
+     "part": "d1-p3",
+     "kind": "leads",
+     "fingerprint": "2bca7e2193fd"
+    },
+    {
+     "when": "Nevisiškai apmokėtų akcijų akcininkas neturi teisės perleisti kitiems asmenims",
+     "act": "abi",
+     "label": "46",
+     "part": "d7",
+     "kind": "answer",
+     "fingerprint": "d332497dd07c"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-36"
+  },
+  {
+   "act": "atgti",
+   "label": "15",
+   "kind": "article",
+   "reads": 8,
+   "fingerprint": "41ebc3be39b0",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei kūrinį sukūrė darbuotojas, atlikdamas darbo funkcijas: kam ir kiek laiko priklauso turtinės teisės",
+     "act": "atgti",
+     "label": "9",
+     "part": "d2",
+     "kind": "leads",
+     "fingerprint": "2f4f3f7fc824"
+    },
+    {
+     "when": "Kiek galioja turtinės teisės: visą autoriaus gyvenimą ir 70 metų po jo mirties, o bendraautorių, anoniminių, audiovizualinių kūrinių ir dainų – pagal 35 straipsnį",
+     "act": "atgti",
+     "label": "34",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "f623f10aeccf",
+     "also": [
+      {
+       "act": "atgti",
+       "label": "35",
+       "fingerprint": "f59b59de5b02"
+      }
+     ]
+    },
+    {
+     "when": "Jei atgaminate kūrinį tik asmeniniam naudojimui: kada autoriaus leidimo nereikia",
+     "act": "atgti",
+     "label": "20",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "70f5360b4d1c"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-37"
+  },
+  {
+   "act": "ck",
+   "label": "6.401",
+   "kind": "article",
+   "reads": 8,
+   "fingerprint": "8cf7f575f930",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Rangovas ir projektuotojas už pastato defektus atsako, jeigu jie nustatyti per 5, 10 ar 20 metų: kada kuris terminas",
+     "act": "ck",
+     "label": "6.698",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "996c29002d3a"
+    },
+    {
+     "when": "Jei būstą pirkote iš vystytojo: kada jis atsako už rangovo garantinių prievolių neįvykdymą",
+     "act": "statybos",
+     "label": "41",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "641309ec47e5"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-37"
+  },
+  {
+   "act": "cpk",
+   "label": "145",
+   "kind": "article",
+   "reads": 8,
+   "fingerprint": "fde7afda9187",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei esate atsakovas: teismas gali šių priemonių netaikyti, jeigu reikalaujamą sumą sumokate į teismo sąskaitą arba už jus laiduojama",
+     "act": "cpk",
+     "label": "148",
+     "part": "d2",
+     "kind": "answer",
+     "fingerprint": "52aa2dd5b72a"
+    },
+    {
+     "when": "Kada priemonės gali būti taikomos: ką turi pagrįsti jų prašantis asmuo",
+     "act": "cpk",
+     "label": "144",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "378e07da221d"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-38"
+  },
+  {
+   "act": "cpk",
+   "label": "434",
+   "kind": "article",
+   "reads": 8,
+   "fingerprint": "f6f3088793ec",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kiek mokama už ieškinį: iki 30 000 eurų – 3 procentai; už teismo įsakymą – ketvirtadalis to, bet ne mažiau kaip 10 eurų (indeksuojama, 82 str.)",
+     "act": "cpk",
+     "label": "80",
+     "part": "d1-p1",
+     "kind": "answer",
+     "fingerprint": "b20fc2f52edc",
+     "also": [
+      {
+       "act": "cpk",
+       "label": "82",
+       "fingerprint": "cb8dca666109"
+      }
+     ]
+    },
+    {
+     "when": "Jei norite sužinoti, ar nereikia mokėti: kas atleidžiamas nuo žyminio mokesčio bylose, kurias nagrinėja teismai",
+     "act": "cpk",
+     "label": "83",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "bb01716f5b9f"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-38"
+  },
+  {
+   "act": "cpk",
+   "label": "629",
+   "kind": "article",
+   "reads": 8,
+   "fingerprint": "f64a1d5e5e06",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei skolininkas neturi iš ko sumokėti: kada vykdomasis dokumentas grąžinamas išieškotojui",
+     "act": "cpk",
+     "label": "631",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "ee7039e4c32f"
+    },
+    {
+     "when": "Jei vykdomasis dokumentas grąžintas išieškotojui, per įstatymų nustatytą terminą jį galima pateikti vykdyti iš naujo",
+     "act": "cpk",
+     "label": "631",
+     "part": "d3",
+     "kind": "answer",
+     "fingerprint": "ee7039e4c32f"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-39"
+  },
+  {
+   "act": "statybos",
+   "label": "16",
+   "kind": "article",
+   "reads": 8,
+   "fingerprint": "e71ae187a792",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kokia mažiausia projektuotojo civilinės atsakomybės draudimo suma",
+     "act": "statybos",
+     "label": "43",
+     "part": "d5",
+     "kind": "leads",
+     "fingerprint": "61568a055822"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-39"
+  },
+  {
+   "act": "statybos",
+   "label": "36",
+   "kind": "article",
+   "reads": 8,
+   "fingerprint": "1f9506a50b96",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei statant pažeidžiami projekto sprendiniai: kas turi teisę sustabdyti statybą",
+     "act": "statybos",
+     "label": "38",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "584cd128803f"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-40"
+  },
+  {
+   "act": "statybos",
+   "label": "41",
+   "kind": "article",
+   "reads": 8,
+   "fingerprint": "641309ec47e5",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei defektas paaiškėjo per garantinį terminą, pretenziją rangovui privaloma pareikšti per protingą terminą nuo jo nustatymo",
+     "act": "ck",
+     "label": "6.697",
+     "part": "d5",
+     "kind": "answer",
+     "fingerprint": "3ee393e20a5b"
+    },
+    {
+     "when": "Kiek metų rangovas atsako už defektus: garantiniai terminai",
+     "act": "ck",
+     "label": "6.698",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "996c29002d3a"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-40"
+  },
+  {
+   "act": "vpi",
+   "label": "46",
+   "kind": "article",
+   "reads": 8,
+   "fingerprint": "81b5a70f609e",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kaip tiekėjas įrodo, kad pašalinimo pagrindų nėra: kokį dokumentą perkančioji organizacija priima kaip pakankamą",
+     "act": "vpi",
+     "label": "51",
+     "part": "d2",
+     "kind": "leads",
+     "fingerprint": "c5ed3116c281"
+    },
+    {
+     "when": "Jei pirkimas supaprastintas ir tiekėjas pateikė Europos bendrąjį viešųjų pirkimų dokumentą, pažymų dėl pašalinimo galima reikalauti tik turint pagrįstų abejonių",
+     "act": "vpi",
+     "label": "25",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "3bce60a642d1"
+    }
+   ],
+   "arm": "held",
+   "pair": "article-41"
+  },
+  {
+   "act": "zi",
+   "label": "9",
+   "kind": "article",
+   "reads": 8,
+   "fingerprint": "cf08d76a0d36",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei sklypas priklauso ne valstybei, o savivaldybei, sprendimą jį išnuomoti priima savivaldybės taryba",
+     "act": "zi",
+     "label": "18",
+     "part": "d1",
+     "kind": "answer",
+     "fingerprint": "080e38c7c3ae"
+    },
+    {
+     "when": "Jei norite valstybinės žemės sklypą pirkti: kada jis parduodamas be aukciono",
+     "act": "zi",
+     "label": "11",
+     "part": "d5",
+     "kind": "leads",
+     "fingerprint": "c98370e597a3"
+    },
+    {
+     "when": "Jei sklypą nuomojate be aukciono savo statiniams ir norite statyti naujus: kaip ši galimybė įrašoma į sutartį",
+     "act": "zi",
+     "label": "10",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "6e7e515d92f4"
+    }
+   ],
+   "arm": "shown",
+   "pair": "article-41"
+  },
+  {
+   "act": "str-1-04-04-2017",
+   "label": "42",
+   "kind": "point",
+   "reads": 30,
+   "fingerprint": "4618ece04ac7",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei po leidimo keičiami esminiai projekto sprendiniai: kokiomis sąlygomis naujo leidimo nereikia, pavyzdžiui, pastato vietą sklype keičiant iki 2 m",
+     "act": "statybos",
+     "label": "27",
+     "part": "d33",
+     "kind": "leads",
+     "fingerprint": "9af78aed6a36"
+    },
+    {
+     "when": "Jei pastato išorės matmenys ar vieta sklype keičiami iki 0,2 m: kokiomis sąlygomis naujos laidos projekto rengti neprivaloma",
+     "act": "str-1-04-04-2017",
+     "label": "42-1",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "38aee7a0c354"
+    }
+   ],
+   "arm": "held",
+   "pair": "point-1"
+  },
+  {
+   "act": "str-1-04-04-2017",
+   "label": "43-1",
+   "kind": "point",
+   "reads": 29,
+   "fingerprint": "ad30e3679479",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei pastato išorės matmenys ar vieta sklype keičiami iki 0,2 m: kokiomis sąlygomis naujos laidos projekto rengti neprivaloma",
+     "act": "str-1-04-04-2017",
+     "label": "42-1",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "38aee7a0c354"
+    },
+    {
+     "when": "Jei keičiate inžinerinį statinį, pavyzdžiui, tinklų ilgį iki 5 procentų: kokiomis sąlygomis naujos laidos projekto rengti neprivaloma",
+     "act": "str-1-04-04-2017",
+     "label": "42-2",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "ec27c4101341"
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-1"
+  },
+  {
+   "act": "str-1-04-04-2017",
+   "label": "43",
+   "kind": "point",
+   "reads": 28,
+   "fingerprint": "30369e385514",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei po leidimo keičiami esminiai projekto sprendiniai: kokiomis sąlygomis naujo leidimo nereikia, pavyzdžiui, pastato vietą sklype keičiant iki 2 m",
+     "act": "statybos",
+     "label": "27",
+     "part": "d33",
+     "kind": "leads",
+     "fingerprint": "9af78aed6a36"
+    },
+    {
+     "when": "Kurie statinio projekto sprendiniai yra esminiai: statinio vieta sklype, paskirtis, išvaizda, laikančiosios konstrukcijos, išorės matmenys ir kiti",
+     "act": "statybos",
+     "label": "2",
+     "part": "d11",
+     "kind": "answer",
+     "fingerprint": "172b7fc9ddf2"
+    }
+   ],
+   "arm": "held",
+   "pair": "point-2"
+  },
+  {
+   "act": "str-2-01-02-2016",
+   "label": "14",
+   "kind": "point",
+   "reads": 28,
+   "fingerprint": "7b3ddc5ccf52",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei prašymas leisti statyti naują pastatą pateiktas po 2021 m. sausio 1 d., jo energinio naudingumo klasė turi būti ne žemesnė kaip A++",
+     "act": "str-2-01-02-2016",
+     "label": "21",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "078deeb3cfe1"
+    },
+    {
+     "when": "Kokias rodiklių C1 ir C2 vertes turi atitikti kiekvienos klasės pastatas",
+     "act": "str-2-01-02-2016",
+     "label": "15",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "5e46df8080c6"
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-2"
+  },
+  {
+   "act": "str-2-01-02-2016",
+   "label": "39",
+   "kind": "point",
+   "reads": 28,
+   "fingerprint": "354f7553776a",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kokios oro apykaitos vertės negali būti viršytos",
+     "act": "str-2-01-02-2016",
+     "label": "38",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "a174b4d8c0dd"
+    },
+    {
+     "when": "Kas gali matuoti sandarumą: bandymams pagal LST EN ISO 9972:2015 akredituotos laboratorijos",
+     "act": "str-2-01-02-2016",
+     "label": "41",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "38c4a7a897bb"
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-3"
+  },
+  {
+   "act": "dalyvumo-lygio-nustatymo-kriteriju-ir-tvarkos-aprasas",
+   "label": "24",
+   "kind": "point",
+   "reads": 21,
+   "fingerprint": "30d1106150ba",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kiek procentų dalyvumo atitinka galutinis balas, tai yra bazinio dalyvumo ir Klausimyno balų suma",
+     "act": "dalyvumo-lygio-nustatymo-kriteriju-ir-tvarkos-aprasas",
+     "label": "27",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "0dc602648c5f"
+    },
+    {
+     "when": "Prie bazinio dalyvumo balų pridedami užpildyto Klausimyno balai",
+     "act": "dalyvumo-lygio-nustatymo-kriteriju-ir-tvarkos-aprasas",
+     "label": "25",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "7b170d8e589b"
+    }
+   ],
+   "arm": "held",
+   "pair": "point-3"
+  },
+  {
+   "act": "str-1-04-04-2017",
+   "label": "48",
+   "kind": "point",
+   "reads": 21,
+   "fingerprint": "c17c2bf3082b",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei pastato išorės matmenys ar vieta sklype keičiami iki 0,2 m: kokiomis sąlygomis naujos laidos projekto rengti neprivaloma",
+     "act": "str-1-04-04-2017",
+     "label": "42-1",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "38aee7a0c354"
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-4"
+  },
+  {
+   "act": "str-2-01-02-2016",
+   "label": "38",
+   "kind": "point",
+   "reads": 21,
+   "fingerprint": "a174b4d8c0dd",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei pastatas A, A+ ar A++ klasės, jo sandarumas turi būti išmatuotas, išskyrus Reglamento 2 priede numatytus atvejus",
+     "act": "str-2-01-02-2016",
+     "label": "39",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "354f7553776a"
+    },
+    {
+     "when": "Jei pastatas C ar B klasės: kada sandarumą galima apskaičiuoti",
+     "act": "str-2-01-02-2016",
+     "label": "40",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "7d7b80388ab5"
+    }
+   ],
+   "arm": "held",
+   "pair": "point-4"
+  },
+  {
+   "act": "nekilnojamuju-daiktu-kadastro-duomenu-nustatymo-taisykles",
+   "label": "131",
+   "kind": "point",
+   "reads": 20,
+   "fingerprint": "8a5a0920dbcb",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kaip apskaičiuojamas pastato, patalpos (buto) baigtumas: sudėtinių dalių formulė ir kokie dydžiai lemia viso pastato baigtumą",
+     "act": "nekilnojamuju-daiktu-kadastro-duomenu-nustatymo-taisykles",
+     "label": "130",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "10222bdb063d"
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-5"
+  },
+  {
+   "act": "str-1-04-04-2017",
+   "label": "43-2",
+   "kind": "point",
+   "reads": 20,
+   "fingerprint": "ddba28777b58",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei statinys atnaujinamas ar remontuojamas ir iš esmės keičiama jo išvaizda: kada reikia statybą leidžiančio dokumento",
+     "act": "statybos",
+     "label": "27",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "9af78aed6a36"
+    }
+   ],
+   "arm": "held",
+   "pair": "point-5"
+  },
+  {
+   "act": "str-2-01-02-2016",
+   "label": "32",
+   "kind": "point",
+   "reads": 20,
+   "fingerprint": "079d6fc1913d",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei atitvara ar jos dalis blogesnių šiluminių savybių: kada taip projektuoti leidžiama",
+     "act": "str-2-01-02-2016",
+     "label": "33",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "852a62d1a5a1"
+    },
+    {
+     "when": "Jei remontuodami šiltinate atitvaras ar keičiate langus, duris: kokios klasės reikalavimus jos turi atitikti",
+     "act": "str-2-01-02-2016",
+     "label": "23",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "155bf1fb0acd"
+    }
+   ],
+   "arm": "held",
+   "pair": "point-6"
+  },
+  {
+   "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+   "label": "42",
+   "kind": "point",
+   "reads": 18,
+   "fingerprint": "177ed7e64a46",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei jau atestavotės ir siekiate aukštesnės kategorijos: galima ne anksčiau kaip po dvejų metų nuo paskutinės atestacijos",
+     "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+     "label": "38",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "c06d293fa56a"
+    },
+    {
+     "when": "Jei atestuojatės pirmą kartą: vertinamos veiklos trukmė priklauso nuo siekiamos kategorijos",
+     "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+     "label": "41",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "12531fb4d5e8"
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-6"
+  },
+  {
+   "act": "str-1-04-04-2017",
+   "label": "60",
+   "kind": "point",
+   "reads": 17,
+   "fingerprint": "91fed7c649e5",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kokius dokumentus statytojas pateikia su prašymu informuoti visuomenę",
+     "act": "str-1-04-04-2017",
+     "label": "61-2",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "1c62305d2014"
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-7"
+  },
+  {
+   "act": "str-1-05-01-2017",
+   "label": "61",
+   "kind": "point",
+   "reads": 17,
+   "fingerprint": "a526e055284d",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kada privaloma pateikti rangovo garantinio laikotarpio prievolių įvykdymo dokumentą",
+     "act": "str-1-05-01-2017",
+     "label": "116-1",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "6d4ce7feac77"
+    },
+    {
+     "when": "Kiek trunka komisijos darbas: ne ilgiau kaip 10 darbo dienų nuo jo pradžios, išskyrus atvejus, kai procedūros sustabdomos",
+     "act": "str-1-05-01-2017",
+     "label": "67",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "e2297bfb7ee4"
+    }
+   ],
+   "arm": "held",
+   "pair": "point-7"
+  },
+  {
+   "act": "str-1-05-01-2017",
+   "label": "93",
+   "kind": "point",
+   "reads": 17,
+   "fingerprint": "b772fd4e5b58",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei teikiate deklaraciją, kuri netvirtinama: kokius dokumentus pridėti",
+     "act": "str-1-05-01-2017",
+     "label": "102",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "4c3c9c6db248"
+    },
+    {
+     "when": "Kada privaloma pateikti rangovo garantinio laikotarpio prievolių įvykdymo dokumentą",
+     "act": "str-1-05-01-2017",
+     "label": "116-1",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "6d4ce7feac77"
+    }
+   ],
+   "arm": "held",
+   "pair": "point-8"
+  },
+  {
+   "act": "motoriniu-transporto-priemoniu-vairuotojo-pazymejimu-isdavimo-taisykles",
+   "label": "10",
+   "kind": "point",
+   "reads": 16,
+   "fingerprint": "4d3102b29618",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei keičiate ne ES ar EEE valstybėje išduotą pažymėjimą: kokius dokumentus pateikti kartu su juo",
+     "act": "motoriniu-transporto-priemoniu-vairuotojo-pazymejimu-isdavimo-taisykles",
+     "label": "41",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "56ccbcbe49eb"
+    },
+    {
+     "when": "Per kiek laiko išduodamas vairuotojo pažymėjimas",
+     "act": "motoriniu-transporto-priemoniu-vairuotojo-pazymejimu-isdavimo-taisykles",
+     "label": "25",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "0e1189f7c988"
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-8"
+  },
+  {
+   "act": "motoriniu-transporto-priemoniu-vairuotojo-pazymejimu-isdavimo-taisykles",
+   "label": "30",
+   "kind": "point",
+   "reads": 16,
+   "fingerprint": "4df9428d3e90",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kokios nesumokėtos baudos už KET pažeidimus tikrinamos",
+     "act": "motoriniu-transporto-priemoniu-vairuotojo-pazymejimu-isdavimo-taisykles",
+     "label": "17",
+     "part": "p17.4.3",
+     "kind": "leads",
+     "fingerprint": "f3444d4db305"
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-9"
+  },
+  {
+   "act": "str-2-03-01-2019",
+   "label": "21",
+   "kind": "point",
+   "reads": 16,
+   "fingerprint": "52e56990d50d",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei nuožulna įrengiama paveldo objekte, saugomoje teritorijoje ar esamame statinyje: kada leidžiamas didesnis nuolydis",
+     "act": "str-2-03-01-2019",
+     "label": "22",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "c894f4fa74c5"
+    }
+   ],
+   "arm": "held",
+   "pair": "point-9"
+  },
+  {
+   "act": "str-2-04-01-2018",
+   "label": "47",
+   "kind": "point",
+   "reads": 15,
+   "fingerprint": "275eb189b506",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei stogas šlaitinis: vandens nuvedimo ir sniego gaudytuvų reikalavimai",
+     "act": "str-2-04-01-2018",
+     "label": "73",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "4a462a160063"
+    },
+    {
+     "when": "Vandens nuvedimo sistema privaloma ant stogų, kurių karnizai aukščiau kaip 6 m nuo žemės paviršiaus",
+     "act": "str-2-04-01-2018",
+     "label": "33",
+     "part": "p33.5",
+     "kind": "answer",
+     "fingerprint": "2110935af1ec"
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-10"
+  },
+  {
+   "act": "vaiku-maitinimo-organizavimo-tvarkos-aprasas",
+   "label": "19",
+   "kind": "point",
+   "reads": 15,
+   "fingerprint": "c8ddaf9686e7",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei vaikai maitinami poilsio stovykloje: draudžiamų produktų sąrašas stovykloms",
+     "act": "vaiku-maitinimo-organizavimo-tvarkos-aprasas",
+     "label": "20",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "17b8071f896b"
+    },
+    {
+     "when": "Jei vaikai maitinami socialinės globos namuose: draudžiamų produktų sąrašas globos namams",
+     "act": "vaiku-maitinimo-organizavimo-tvarkos-aprasas",
+     "label": "21",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "93fe54742917"
+    }
+   ],
+   "arm": "held",
+   "pair": "point-10"
+  },
+  {
+   "act": "pagrindines-zemes-naudojimo-paskirties-ir-budo-nustatymo,-keitimo-tvarkos-ir-salygu-aprasas",
+   "label": "5",
+   "kind": "point",
+   "reads": 14,
+   "fingerprint": "36e7d0ccd846",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Per kiek laiko priimamas sprendimas: per 20 darbo dienų nuo prašymo pateikimo",
+     "act": "pagrindines-zemes-naudojimo-paskirties-ir-budo-nustatymo,-keitimo-tvarkos-ir-salygu-aprasas",
+     "label": "8",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "178ee2cb8c46"
+    },
+    {
+     "when": "Kada prašymas pakeisti paskirtį ar būdą netenkinamas",
+     "act": "pagrindines-zemes-naudojimo-paskirties-ir-budo-nustatymo,-keitimo-tvarkos-ir-salygu-aprasas",
+     "label": "10-1",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "0a2a4c747fb6"
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-11"
+  },
+  {
+   "act": "str-1-04-04-2017",
+   "label": "7",
+   "kind": "point",
+   "reads": 14,
+   "fingerprint": "0f661ec1e9f6",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei rengiant projektą keitėsi teisės aktai: kurios dienos reikalavimus projektas turi atitikti",
+     "act": "statybos",
+     "label": "24",
+     "part": "d24",
+     "kind": "leads",
+     "fingerprint": "09ba0a4a6937"
+    }
+   ],
+   "arm": "held",
+   "pair": "point-11"
+  },
+  {
+   "act": "nekilnojamuju-daiktu-kadastro-duomenu-nustatymo-taisykles",
+   "label": "129",
+   "kind": "point",
+   "reads": 13,
+   "fingerprint": "f7ff667d632a",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jeigu visos konstrukcijos pastatytos ir inžinerinės sistemos įrengtos pagal projektą, baigtumas yra 100 procentų",
+     "act": "nekilnojamuju-daiktu-kadastro-duomenu-nustatymo-taisykles",
+     "label": "128",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "af21d0a68a8b"
+    },
+    {
+     "when": "Jei pastatyta tik dalis pastato, pavyzdžiui, tik rūsys: kaip apskaičiuojamas baigtumas",
+     "act": "nekilnojamuju-daiktu-kadastro-duomenu-nustatymo-taisykles",
+     "label": "132",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "259608b5a699"
+    }
+   ],
+   "arm": "held",
+   "pair": "point-12"
+  },
+  {
+   "act": "dalyvumo-lygio-nustatymo-kriteriju-ir-tvarkos-aprasas",
+   "label": "18",
+   "kind": "point",
+   "reads": 12,
+   "fingerprint": "b24844cffda4",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kada Klausimynas asmens dalyvumo lygiui nustatyti nepildomas",
+     "act": "dalyvumo-lygio-nustatymo-kriteriju-ir-tvarkos-aprasas",
+     "label": "22",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "23aa2107c7da"
+    },
+    {
+     "when": "Terminas įvertinti ir priimti sprendimą: 20 darbo dienų nuo reikalingų dokumentų gavimo, o turinčiam nedarbingumo pažymėjimą – 3 darbo dienos (51 punktas)",
+     "act": "dalyvumo-lygio-nustatymo-kriteriju-ir-tvarkos-aprasas",
+     "label": "49",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "d198d5b983f2",
+     "also": [
+      {
+       "act": "dalyvumo-lygio-nustatymo-kriteriju-ir-tvarkos-aprasas",
+       "label": "51",
+       "fingerprint": "c5086a00b8be"
+      }
+     ]
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-12"
+  },
+  {
+   "act": "motoriniu-transporto-priemoniu-vairuotojo-pazymejimu-isdavimo-taisykles",
+   "label": "9",
+   "kind": "point",
+   "reads": 12,
+   "fingerprint": "fb9c247edcab",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei gyvenamoji vieta Lietuvoje nebuvo deklaruota bent 185 dienas per metus: kokiais dokumentais įrodyti gyvenimą ar ryšius su Lietuva",
+     "act": "motoriniu-transporto-priemoniu-vairuotojo-pazymejimu-isdavimo-taisykles",
+     "label": "10",
+     "part": "p10.4",
+     "kind": "leads",
+     "fingerprint": "4d3102b29618"
+    }
+   ],
+   "arm": "held",
+   "pair": "point-13"
+  },
+  {
+   "act": "nekilnojamuju-daiktu-kadastro-duomenu-nustatymo-taisykles",
+   "label": "39",
+   "kind": "point",
+   "reads": 12,
+   "fingerprint": "0f6532ec60ba",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei sklypo ribų paženklinimo–parodymo akto kopiją gavote paštu ar el. paštu: per kiek laiko galima pateikti pastabų",
+     "act": "nekilnojamuju-daiktu-kadastro-duomenu-nustatymo-taisykles",
+     "label": "38",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "40d04a8c3530"
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-13"
+  },
+  {
+   "act": "str-1-05-01-2017",
+   "label": "94",
+   "kind": "point",
+   "reads": 12,
+   "fingerprint": "46bae3d1a215",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kokiais atvejais deklaracija apie statybos užbaigimą negali būti surašoma ir tvirtinama",
+     "act": "statybos",
+     "label": "28",
+     "part": "d8",
+     "kind": "leads",
+     "fingerprint": "15eab85e11f3"
+    },
+    {
+     "when": "Jei pagrįstai įtariama, kad statybos leidimas išduotas neteisėtai, deklaracijos tvirtinimas sustabdomas",
+     "act": "str-1-05-01-2017",
+     "label": "96",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "b2a428d2ebc6"
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-14"
+  },
+  {
+   "act": "bendruju-reikalavimu-valstybes-ir-savivaldybiu-instituciju-ir-istaigu-interneto-svetainems-ir-mobiliosioms-programoms-aprasas",
+   "label": "16",
+   "kind": "point",
+   "reads": 11,
+   "fingerprint": "10c1212ea52c",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei duomenų skelbti negalima dėl nacionalinio saugumo, gynybos ar užsienio politikos interesų: ką vadovas gali neskelbti ar trumpinti",
+     "act": "bendruju-reikalavimu-valstybes-ir-savivaldybiu-instituciju-ir-istaigu-interneto-svetainems-ir-mobiliosioms-programoms-aprasas",
+     "label": "17",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "25055486f9f5"
+    },
+    {
+     "when": "Kaip sudaromas skelbiamas darbuotojo el. pašto adresas: vardas.pavardė@įstaigos svetainės adresas, be lietuviškų raidžių",
+     "act": "bendruju-reikalavimu-valstybes-ir-savivaldybiu-instituciju-ir-istaigu-interneto-svetainems-ir-mobiliosioms-programoms-aprasas",
+     "label": "18",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "6ddc67f9e9bc"
+    }
+   ],
+   "arm": "held",
+   "pair": "point-14"
+  },
+  {
+   "act": "bendruju-reikalavimu-valstybes-ir-savivaldybiu-instituciju-ir-istaigu-interneto-svetainems-ir-mobiliosioms-programoms-aprasas",
+   "label": "47",
+   "kind": "point",
+   "reads": 11,
+   "fingerprint": "e7e0c548079f",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kuriam svetainės turiniui 36 punkto prieinamumo reikalavimas netaikomas: pavyzdžiui, iki 2020 m. rugsėjo 23 d. paskelbtiems įrašams",
+     "act": "bendruju-reikalavimu-valstybes-ir-savivaldybiu-instituciju-ir-istaigu-interneto-svetainems-ir-mobiliosioms-programoms-aprasas",
+     "label": "43",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "7d84ab1af558"
+    },
+    {
+     "when": "Jei prieinamumo reikalavimai įstaigai sudarytų neproporcingą naštą: kas gali jų nesilaikyti",
+     "act": "bendruju-reikalavimu-valstybes-ir-savivaldybiu-instituciju-ir-istaigu-interneto-svetainems-ir-mobiliosioms-programoms-aprasas",
+     "label": "41",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "6ff45a35437a"
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-15"
+  },
+  {
+   "act": "dalyvumo-lygio-nustatymo-kriteriju-ir-tvarkos-aprasas",
+   "label": "45",
+   "kind": "point",
+   "reads": 11,
+   "fingerprint": "68ea57776977",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kada dalyvumo lygis nustatomas neterminuotai",
+     "act": "dalyvumo-lygio-nustatymo-kriteriju-ir-tvarkos-aprasas",
+     "label": "44",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "34460cd53cde"
+    },
+    {
+     "when": "Jei vertinimas pakartotinis: nuo kurios dienos prasideda dalyvumo lygio terminas",
+     "act": "dalyvumo-lygio-nustatymo-kriteriju-ir-tvarkos-aprasas",
+     "label": "47",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "839c8a83ab12"
+    }
+   ],
+   "arm": "held",
+   "pair": "point-15"
+  },
+  {
+   "act": "lietuvos-respublikos-ilgalaikio-gyventojo-leidimo-gyventi-europos-sajungoje-isdavimo-tvarkos-aprasas",
+   "label": "16",
+   "kind": "point",
+   "reads": 11,
+   "fingerprint": "1903cc999499",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kokio ilgio išvykimai nenutraukia gyvenimo Lietuvoje laikotarpio ir kam nereikia laikyti kalbos ir Konstitucijos egzaminų",
+     "act": "utpi",
+     "label": "53",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "efc1755f72c8"
+    },
+    {
+     "when": "Užpildžius prašymą per MIGRIS, į Migracijos departamentą reikia atvykti per 4 mėnesius, teisėtai esant Lietuvoje; kai kuriems asmenims terminas trumpesnis (8 punktas)",
+     "act": "lietuvos-respublikos-ilgalaikio-gyventojo-leidimo-gyventi-europos-sajungoje-isdavimo-tvarkos-aprasas",
+     "label": "7",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "abbeaa609610",
+     "also": [
+      {
+       "act": "lietuvos-respublikos-ilgalaikio-gyventojo-leidimo-gyventi-europos-sajungoje-isdavimo-tvarkos-aprasas",
+       "label": "8",
+       "fingerprint": "d2e34aa641d7"
+      }
+     ]
+    }
+   ],
+   "arm": "held",
+   "pair": "point-16"
+  },
+  {
+   "act": "lietuvos-respublikos-ilgalaikio-gyventojo-leidimo-gyventi-europos-sajungoje-isdavimo-tvarkos-aprasas",
+   "label": "21",
+   "kind": "point",
+   "reads": 11,
+   "fingerprint": "8fec0239a819",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei buvote išvykę: kokio ilgio išvykimas nenutraukia nepertraukiamo gyvenimo laikotarpio",
+     "act": "utpi",
+     "label": "53",
+     "part": "d10",
+     "kind": "leads",
+     "fingerprint": "efc1755f72c8"
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-16"
+  },
+  {
+   "act": "megeju-zvejybos-vidaus-vandenyse-taisykles",
+   "label": "7",
+   "kind": "point",
+   "reads": 11,
+   "fingerprint": "e76999529c57",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kurias žuvis ir kada gaudyti draudžiama, pavyzdžiui, lydekas – nuo vasario 1 iki balandžio 30 dienos",
+     "act": "megeju-zvejybos-vidaus-vandenyse-taisykles",
+     "label": "11",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "e106f4deef78"
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-17"
+  },
+  {
+   "act": "nekilnojamuju-daiktu-kadastro-duomenu-nustatymo-taisykles",
+   "label": "30",
+   "kind": "point",
+   "reads": 11,
+   "fingerprint": "6a453696b6fa",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kada žemės sklypo ribos parodomos ar paženklinamos nedalyvaujant kviestiniams asmenims",
+     "act": "nekilnojamuju-daiktu-kadastro-duomenu-nustatymo-taisykles",
+     "label": "30-1",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "5a6eaca142b4"
+    },
+    {
+     "when": "Jeigu pakviestas kaimynas nurodytu laiku neatvyksta, darbai atliekami jam nedalyvaujant",
+     "act": "nekilnojamuju-daiktu-kadastro-duomenu-nustatymo-taisykles",
+     "label": "34",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "3c1e80175851"
+    }
+   ],
+   "arm": "held",
+   "pair": "point-17"
+  },
+  {
+   "act": "privalomo-ikimokyklinio-ugdymo-nustatymo-ir-skyrimo-tvarkos-aprasas",
+   "label": "9",
+   "kind": "point",
+   "reads": 11,
+   "fingerprint": "aa7e66b3815d",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kada pradedamas skirtas ugdymas: per 5 darbo dienas nuo mero sprendimo, o jei negalima dėl objektyvių priežasčių – ne vėliau kaip per 20",
+     "act": "privalomo-ikimokyklinio-ugdymo-nustatymo-ir-skyrimo-tvarkos-aprasas",
+     "label": "11",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "9e9bd76f1246"
+    },
+    {
+     "when": "Jei ugdymas paskirtas: ką privalo užtikrinti vaiko tėvai (globėjai)",
+     "act": "privalomo-ikimokyklinio-ugdymo-nustatymo-ir-skyrimo-tvarkos-aprasas",
+     "label": "13",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "f64b5e412a19"
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-18"
+  },
+  {
+   "act": "str-2-03-01-2019",
+   "label": "14",
+   "kind": "point",
+   "reads": 11,
+   "fingerprint": "350ca457742d",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei įrengiamos dvi gretimos neįgaliųjų vietos, 1 500 mm pločio išlipimo aikštelė gali būti bendra",
+     "act": "str-2-03-01-2019",
+     "label": "15",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "ec3eb898ea51"
+    },
+    {
+     "when": "Kiek neįgaliųjų vietų privaloma automobilių saugykloje ir kiek iš jų A tipo; gydymo paskirties pastatams taikomas 17 punktas",
+     "act": "str-2-03-01-2019",
+     "label": "16",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "6b44cab569cf",
+     "also": [
+      {
+       "act": "str-2-03-01-2019",
+       "label": "17",
+       "fingerprint": "17f70811a491"
+      }
+     ]
+    }
+   ],
+   "arm": "held",
+   "pair": "point-18"
+  },
+  {
+   "act": "str-2-03-01-2019",
+   "label": "54",
+   "kind": "point",
+   "reads": 11,
+   "fingerprint": "9fc6bfddc261",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei aukšto patalpų plotas didesnis nei 200 m2 ir ne didesnis kaip 1 000 m2: kiek ir kokio tipo tualetų reikia",
+     "act": "str-2-03-01-2019",
+     "label": "56",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "96077d7b4c8a"
+    },
+    {
+     "when": "Jei pastatas gydymo paskirties: A tipo tualetai įrengiami kiekviename aukšte, išskyrus veterinarijos gydyklas",
+     "act": "str-2-03-01-2019",
+     "label": "55",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "c4f9e030e8b9"
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-19"
+  },
+  {
+   "act": "str-2-07-02-2024",
+   "label": "152",
+   "kind": "point",
+   "reads": 11,
+   "fingerprint": "f0d0500658a4",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei priedanga numatoma požeminėje automobilių stovėjimo aikštelėje: kas įskaičiuojama į jos plotą",
+     "act": "str-2-07-02-2024",
+     "label": "154",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "f478c29870dc"
+    }
+   ],
+   "arm": "held",
+   "pair": "point-19"
+  },
+  {
+   "act": "vaiku-maitinimo-organizavimo-tvarkos-aprasas",
+   "label": "46",
+   "kind": "point",
+   "reads": 11,
+   "fingerprint": "05d286e7384b",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kas gali sudaryti valgiaraščius: kokios kvalifikacijos reikia",
+     "act": "vaiku-maitinimo-organizavimo-tvarkos-aprasas",
+     "label": "50",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "76ad278cf1d5"
+    }
+   ],
+   "arm": "held",
+   "pair": "point-20"
+  },
+  {
+   "act": "bendruju-reikalavimu-valstybes-ir-savivaldybiu-instituciju-ir-istaigu-interneto-svetainems-ir-mobiliosioms-programoms-aprasas",
+   "label": "44",
+   "kind": "point",
+   "reads": 10,
+   "fingerprint": "d4aaa7c6ac7a",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei svetainė yra valstybinės ar savivaldybės ikimokyklinio ugdymo įstaigos: kuriam jos turiniui 36 punkto reikalavimai taikomi",
+     "act": "bendruju-reikalavimu-valstybes-ir-savivaldybiu-instituciju-ir-istaigu-interneto-svetainems-ir-mobiliosioms-programoms-aprasas",
+     "label": "45",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "749251ce20ad"
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-20"
+  },
+  {
+   "act": "dalyvumo-lygio-nustatymo-kriteriju-ir-tvarkos-aprasas",
+   "label": "25",
+   "kind": "point",
+   "reads": 10,
+   "fingerprint": "7b170d8e589b",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kiek procentų dalyvumo atitinka gauta balų suma",
+     "act": "dalyvumo-lygio-nustatymo-kriteriju-ir-tvarkos-aprasas",
+     "label": "27",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "0dc602648c5f"
+    },
+    {
+     "when": "Jeigu galutinis balas yra 39–54, dalyvumo lygis procentais nenustatomas",
+     "act": "dalyvumo-lygio-nustatymo-kriteriju-ir-tvarkos-aprasas",
+     "label": "27-1",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "436f478cd613"
+    }
+   ],
+   "arm": "held",
+   "pair": "point-21"
+  },
+  {
+   "act": "dienpinigiai",
+   "label": "3",
+   "kind": "point",
+   "reads": 10,
+   "fingerprint": "8a5a8acb3232",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei komandiruotės pirma ar paskutinė diena trunka trumpiau negu 4 valandas, už ją mokama 20 procentų nustatyto dienpinigių dydžio",
+     "act": "dienpinigiai",
+     "label": "2-1",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "89f3c7d2828b"
+    },
+    {
+     "when": "Jei komandiruotė Lietuvoje, dienpinigiai mokami, jeigu ji trunka ilgiau negu 1 dieną",
+     "act": "dienpinigiai",
+     "label": "2-2",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "9b2e8107a7bb"
+    },
+    {
+     "when": "Jei darbdavys nori mokėti mažiau už maksimalius dydžius: kada tai galima ir kokia žemiausia riba",
+     "act": "dienpinigiai",
+     "label": "2",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "726cf1501be7"
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-21"
+  },
+  {
+   "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+   "label": "49",
+   "kind": "point",
+   "reads": 10,
+   "fingerprint": "5585e9326e27",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei atestacijos komisija nesutinka kreiptis dėl vertintojų paskyrimo: į kurią apeliacinę komisiją mokytojas gali kreiptis",
+     "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+     "label": "85",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "aafb25b1efb0"
+    },
+    {
+     "when": "Jei atestuojamas katalikų tikybos mokytojas, komisijos pirmininkas papildomai kreipiasi į Lietuvos katechetikos centrą",
+     "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+     "label": "50",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "5590b46f240d"
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-22"
+  },
+  {
+   "act": "nekilnojamuju-daiktu-kadastro-duomenu-nustatymo-taisykles",
+   "label": "163",
+   "kind": "point",
+   "reads": 10,
+   "fingerprint": "da664d7e3f76",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kaip skaičiuojamas antžeminės dalies tūris ir kas į jį neįskaičiuojama",
+     "act": "nekilnojamuju-daiktu-kadastro-duomenu-nustatymo-taisykles",
+     "label": "164",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "3b7997ae5745"
+    },
+    {
+     "when": "Jei yra rūsys: kaip skaičiuojamas požeminės dalies tūris",
+     "act": "nekilnojamuju-daiktu-kadastro-duomenu-nustatymo-taisykles",
+     "label": "165",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "cd06eeae53c3"
+    }
+   ],
+   "arm": "held",
+   "pair": "point-22"
+  },
+  {
+   "act": "nekilnojamuju-daiktu-kadastro-duomenu-nustatymo-taisykles",
+   "label": "205",
+   "kind": "point",
+   "reads": 10,
+   "fingerprint": "65dcd85e5bc9",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei patalpa ar niša žemesnė kaip 1,6 m: kurie plotai į pastato vidaus plotą neįskaičiuojami",
+     "act": "nekilnojamuju-daiktu-kadastro-duomenu-nustatymo-taisykles",
+     "label": "203",
+     "part": "p203.2",
+     "kind": "leads",
+     "fingerprint": "de2119f60a2f"
+    },
+    {
+     "when": "Atvirų verandų, terasų, atvirų lodžijų ir atvirų balkonų plotai neskaičiuojami",
+     "act": "nekilnojamuju-daiktu-kadastro-duomenu-nustatymo-taisykles",
+     "label": "215",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "b994e0168126"
+    }
+   ],
+   "arm": "held",
+   "pair": "point-23"
+  },
+  {
+   "act": "receptu-rasymo-ir-vaistiniu-preparatu,-medicinos-priemoniu-ir-kompensuojamuju-medicinos-pagalbos-priemoniu-isdavimo-(pardavimo)-vaistinese-0ff168",
+   "label": "10",
+   "kind": "point",
+   "reads": 10,
+   "fingerprint": "c8c12d285748",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kiek galioja popierinis ir elektroninis receptas",
+     "act": "receptu-rasymo-ir-vaistiniu-preparatu,-medicinos-priemoniu-ir-kompensuojamuju-medicinos-pagalbos-priemoniu-isdavimo-(pardavimo)-vaistinese-0ff168",
+     "label": "17",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "a697a300c541"
+    },
+    {
+     "when": "Jei receptas rašomas popieriuje: kokios formos blankas naudojamas",
+     "act": "receptu-rasymo-ir-vaistiniu-preparatu,-medicinos-priemoniu-ir-kompensuojamuju-medicinos-pagalbos-priemoniu-isdavimo-(pardavimo)-vaistinese-0ff168",
+     "label": "11",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "210b2becccd6"
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-23"
+  },
+  {
+   "act": "str-2-01-02-2016",
+   "label": "64",
+   "kind": "point",
+   "reads": 10,
+   "fingerprint": "1e317cd21b5c",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kada pastato energinio naudingumo sertifikavimas privalomas",
+     "act": "statybos",
+     "label": "51",
+     "part": "d3",
+     "kind": "leads",
+     "fingerprint": "48724dad9fef"
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-24"
+  },
+  {
+   "act": "veiklos-elektros-energetikos-sektoriuje-leidimu-isdavimo-taisykles",
+   "label": "4",
+   "kind": "point",
+   "reads": 10,
+   "fingerprint": "efbb9208c651",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei turite du ar daugiau ketinimų protokolų ar leidimų: kada gali būti išduodamas bendras leidimas",
+     "act": "veiklos-elektros-energetikos-sektoriuje-leidimu-isdavimo-taisykles",
+     "label": "32-1",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "2f98e9abfb7c"
+    },
+    {
+     "when": "Kada leidimas gaminti elektros energiją nereikalingas",
+     "act": "eei",
+     "label": "16",
+     "part": "d10",
+     "kind": "leads",
+     "fingerprint": "d0ecd3a8357e"
+    }
+   ],
+   "arm": "held",
+   "pair": "point-24"
+  },
+  {
+   "act": "bendruju-reikalavimu-valstybes-ir-savivaldybiu-instituciju-ir-istaigu-interneto-svetainems-ir-mobiliosioms-programoms-aprasas",
+   "label": "14",
+   "kind": "point",
+   "reads": 9,
+   "fingerprint": "3ce25d4858d9",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kurioms įstaigoms netaikomi 13 punkto reikalavimai ar jų dalis: pavyzdžiui, žvalgybos institucijoms, viešąsias paslaugas teikiančioms",
+     "act": "bendruju-reikalavimu-valstybes-ir-savivaldybiu-instituciju-ir-istaigu-interneto-svetainems-ir-mobiliosioms-programoms-aprasas",
+     "label": "3",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "2d8628ca7616"
+    }
+   ],
+   "arm": "held",
+   "pair": "point-25"
+  },
+  {
+   "act": "elektros-liniju-ir-instaliacijos-irengimo-taisykles",
+   "label": "174",
+   "kind": "point",
+   "reads": 9,
+   "fingerprint": "43816b815096",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei kabelis kerta ne įvažiavimą į kiemą, o kelią ar geležinkelį: kaip jį kloti",
+     "act": "elektros-liniju-ir-instaliacijos-irengimo-taisykles",
+     "label": "173",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "69742c7ceb74"
+    },
+    {
+     "when": "Kokiame gylyje žemėje klojamas kabelis",
+     "act": "elektros-liniju-ir-instaliacijos-irengimo-taisykles",
+     "label": "159",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "812a50445bf7"
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-25"
+  },
+  {
+   "act": "hn-15-2021",
+   "label": "31",
+   "kind": "point",
+   "reads": 9,
+   "fingerprint": "5ff2a52b681e",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei pagamintas maistas atvėsintas: kokioje temperatūroje ir kiek valandų jį galima laikyti",
+     "act": "hn-15-2021",
+     "label": "32",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "22985bca9d7d"
+    }
+   ],
+   "arm": "held",
+   "pair": "point-26"
+  },
+  {
+   "act": "hn-47-1-2026",
+   "label": "130",
+   "kind": "point",
+   "reads": 9,
+   "fingerprint": "872a48c04272",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei paviršiai per procedūras teršiami krauju ar liečiami rankomis, jie valomi ir dezinfekuojami po kiekvienos procedūros arba dengiami kaskart keičiamais dangalais",
+     "act": "hn-47-1-2026",
+     "label": "129",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "77b7775c3b5b"
+    },
+    {
+     "when": "Kokia tvarka valomos ir dezinfekuojamos patalpos",
+     "act": "hn-47-1-2026",
+     "label": "131",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "4ab10d4d9f20"
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-26"
+  },
+  {
+   "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+   "label": "62",
+   "kind": "point",
+   "reads": 9,
+   "fingerprint": "5420590271f2",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei mokote kelių skirtingų dalykų ir nė vienas 62 punkto atvejis netinka, atestuojama iš kiekvieno dalyko atskirai",
+     "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+     "label": "55",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "3453f30c8488"
+    },
+    {
+     "when": "Jei pradinių klasių mokytojas moko lietuvių valstybinės ar užsienio kalbos: kada turima kategorija neįskaitoma",
+     "act": "mokytoju-ir-pagalbos-mokiniui-specialistu-(isskyrus-psichologus)-atestacijos-nuostatai",
+     "label": "63",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "c95e7226c842"
+    }
+   ],
+   "arm": "held",
+   "pair": "point-27"
+  },
+  {
+   "act": "motoriniu-transporto-priemoniu-vairuotojo-pazymejimu-isdavimo-taisykles",
+   "label": "28",
+   "kind": "point",
+   "reads": 9,
+   "fingerprint": "aa80be93b1c6",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei dar turite galiojantį ankstesnį pažymėjimą: kada naujasis paskelbiamas galiojančiu",
+     "act": "motoriniu-transporto-priemoniu-vairuotojo-pazymejimu-isdavimo-taisykles",
+     "label": "30",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "4df9428d3e90"
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-27"
+  },
+  {
+   "act": "nekilnojamuju-daiktu-kadastro-duomenu-nustatymo-taisykles",
+   "label": "209",
+   "kind": "point",
+   "reads": 9,
+   "fingerprint": "e907d8ca73d6",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei patalpa ar niša žemesnė kaip 1,6 m: kurie plotai į pastato vidaus plotą neįskaičiuojami",
+     "act": "nekilnojamuju-daiktu-kadastro-duomenu-nustatymo-taisykles",
+     "label": "203",
+     "part": "p203.2",
+     "kind": "leads",
+     "fingerprint": "de2119f60a2f"
+    }
+   ],
+   "arm": "held",
+   "pair": "point-28"
+  },
+  {
+   "act": "str-1-04-04-2017",
+   "label": "11",
+   "kind": "point",
+   "reads": 9,
+   "fingerprint": "e207f8631935",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kuris projektas rengiamas jūsų darbams: statybos, rekonstravimo, kapitalinio remonto, supaprastintas, aprašas ar kitas",
+     "act": "statybos",
+     "label": "24",
+     "part": "d1",
+     "kind": "leads",
+     "fingerprint": "09ba0a4a6937"
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-28"
+  },
+  {
+   "act": "str-2-01-02-2016",
+   "label": "23",
+   "kind": "point",
+   "reads": 9,
+   "fingerprint": "155bf1fb0acd",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei atnaujinimo kaina viršija 25 procentus pastato vertės: kokie reikalavimai visam pastatui",
+     "act": "str-2-01-02-2016",
+     "label": "22",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "2f3ef0fb4510"
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-29"
+  },
+  {
+   "act": "str-2-01-02-2016",
+   "label": "30",
+   "kind": "point",
+   "reads": 9,
+   "fingerprint": "f313977a62d0",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kaip nustatomos ilginių šiluminių tiltelių šilumos perdavimo koeficientų vertės",
+     "act": "str-2-01-02-2016",
+     "label": "31",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "add51b8183e4"
+    }
+   ],
+   "arm": "held",
+   "pair": "point-29"
+  },
+  {
+   "act": "str-2-03-01-2019",
+   "label": "53",
+   "kind": "point",
+   "reads": 9,
+   "fingerprint": "36ac44d35ca7",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei visuomeninės paskirties statinio aukšto plotas didesnis nei 200 m2 ir ne didesnis kaip 1 000 m2: kiek ir kokio tipo tualetų reikia",
+     "act": "str-2-03-01-2019",
+     "label": "56",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "96077d7b4c8a"
+    },
+    {
+     "when": "Jei visuomeninės paskirties statinio aukšto plotas didesnis nei 100 m2 ir ne didesnis kaip 200 m2: B tipo tualetų reikalavimas",
+     "act": "str-2-03-01-2019",
+     "label": "57",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "cdd18b4156fb"
+    },
+    {
+     "when": "Jei visuomeninės paskirties statinio aukšto patalpų plotas 100 m2 ar mažesnis, įrengiamas ne mažiau kaip vienas bendras C tipo tualetas arba atskiri vyrams ir moterims",
+     "act": "str-2-03-01-2019",
+     "label": "58",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "2ebe9d600aea"
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-30"
+  },
+  {
+   "act": "str-2-03-01-2019",
+   "label": "7",
+   "kind": "point",
+   "reads": 9,
+   "fingerprint": "6ae4b0151308",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kiek neįgaliųjų vietų privaloma automobilių saugykloje ir kiek iš jų A tipo; gydymo paskirties pastatams taikomas 17 punktas",
+     "act": "str-2-03-01-2019",
+     "label": "16",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "6b44cab569cf",
+     "also": [
+      {
+       "act": "str-2-03-01-2019",
+       "label": "17",
+       "fingerprint": "17f70811a491"
+      }
+     ]
+    },
+    {
+     "when": "Kokių matmenų turi būti A ir B tipo neįgaliųjų automobilių stovėjimo vieta",
+     "act": "str-2-03-01-2019",
+     "label": "14",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "350ca457742d"
+    }
+   ],
+   "arm": "held",
+   "pair": "point-30"
+  },
+  {
+   "act": "str-2-04-01-2018",
+   "label": "33",
+   "kind": "point",
+   "reads": 9,
+   "fingerprint": "2110935af1ec",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei stogas šlaitinis: vandens nuvedimo ir sniego gaudytuvų reikalavimai",
+     "act": "str-2-04-01-2018",
+     "label": "73",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "4a462a160063"
+    },
+    {
+     "when": "Jei stogas plokščias ir neeksploatuojamas: įlajų skaičiaus, atstumų ir nuolydžių reikalavimai",
+     "act": "str-2-04-01-2018",
+     "label": "47",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "275eb189b506"
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-31"
+  },
+  {
+   "act": "str-2-06-04-2014",
+   "label": "107-3",
+   "kind": "point",
+   "reads": 9,
+   "fingerprint": "a055a992896c",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei saugykla yra gyvenamojo pastato ir joje daugiau kaip 3 vietos: kiek vietų paruošti elektromobiliams įkrauti",
+     "act": "str-2-06-04-2014",
+     "label": "107-2",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "970964bc46e7"
+    },
+    {
+     "when": "Jei saugykla yra negyvenamojo pastato ir joje daugiau kaip 5 vietos: kiek įkrovimo prieigų ir kabelių privaloma",
+     "act": "str-2-06-04-2014",
+     "label": "107-1",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "692881b2bffd"
+    }
+   ],
+   "arm": "held",
+   "pair": "point-31"
+  },
+  {
+   "act": "str-2-06-04-2014",
+   "label": "33",
+   "kind": "point",
+   "reads": 9,
+   "fingerprint": "5484911468f4",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei reljefas sudėtingas: kada išilginis gatvės nuolydis gali būti 2 % didesnis negu lentelėje",
+     "act": "str-2-06-04-2014",
+     "label": "33-4",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "416ef069096e"
+    },
+    {
+     "when": "Vienos eismo juostos gatvėje ar pravažiavime juostos plotis – 3,50 m, siaurose vietose – 3,00 m",
+     "act": "str-2-06-04-2014",
+     "label": "33-1",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "998f9dcc841f"
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-32"
+  },
+  {
+   "act": "str-2-07-01-2003",
+   "label": "245",
+   "kind": "point",
+   "reads": 9,
+   "fingerprint": "61728e126c38",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kiek stovo vėdinamoji dalis iškeliama virš stogo ir koks atstumas iki langų, durų ir balkonų",
+     "act": "str-2-07-01-2003",
+     "label": "246",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "900711450f93"
+    }
+   ],
+   "arm": "held",
+   "pair": "point-32"
+  },
+  {
+   "act": "str-2-07-02-2024",
+   "label": "151",
+   "kind": "point",
+   "reads": 9,
+   "fingerprint": "d3638c34140d",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Kiek žmonių turi tilpti: ne mažiau nei 60 proc. didžiausio pastate vienu metu galinčių būti gyventojų, darbuotojų skaičiaus",
+     "act": "str-2-07-02-2024",
+     "label": "152",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "f0d0500658a4"
+    },
+    {
+     "when": "Jei priedanga numatoma požeminėje automobilių stovėjimo aikštelėje: kas įskaičiuojama į jos plotą",
+     "act": "str-2-07-02-2024",
+     "label": "154",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "f478c29870dc"
+    }
+   ],
+   "arm": "held",
+   "pair": "point-33"
+  },
+  {
+   "act": "vaiko-situacijos-vertinimo-tvarkos-aprasas",
+   "label": "26",
+   "kind": "point",
+   "reads": 9,
+   "fingerprint": "ab0dc518b18a",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei nustatytas bent vienas rizikos veiksnys vaikui: kada dėl jo nustatomas vaiko apsaugos poreikis, o kada jį atsveria apsaugos veiksniai",
+     "act": "vaiko-situacijos-vertinimo-tvarkos-aprasas",
+     "label": "32",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "50b8dd976b9f"
+    },
+    {
+     "when": "Kada vaikas gali būti paimtas iš tėvų ar kitų atstovų pagal įstatymą",
+     "act": "vaiko-situacijos-vertinimo-tvarkos-aprasas",
+     "label": "36",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "9dc0068f357f"
+    },
+    {
+     "when": "Tėvai ar kiti vaiko atstovai pagal įstatymą turi teisę skųsti veiksmus ir sprendimus, priimtus vertinant vaiko situaciją",
+     "act": "vaiko-situacijos-vertinimo-tvarkos-aprasas",
+     "label": "44",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "97c75c18f6fc"
+    }
+   ],
+   "arm": "shown",
+   "pair": "point-33"
+  },
+  {
+   "act": "atsiskaitymu-uz-prekes-ir-paslaugas-duomenu-fiksavimo-tvarkos-aprasas",
+   "label": "23",
+   "kind": "point",
+   "reads": 8,
+   "fingerprint": "0a8da97aec92",
+   "batch": "2026-12-23",
+   "lines": [
+    {
+     "when": "Jei 23.15–23.18 ar 23.23 papunkčių atvejais prekiaujate alkoholiu, tabaku ar degalais, kasos aparatas privalomas",
+     "act": "atsiskaitymu-uz-prekes-ir-paslaugas-duomenu-fiksavimo-tvarkos-aprasas",
+     "label": "28",
+     "part": "",
+     "kind": "answer",
+     "fingerprint": "7009682a017a"
+    },
+    {
+     "when": "Jei kasos aparato nenaudojate 23.1–23.13 papunkčių atvejais: kokį dokumentą pateikti pirkėjui",
+     "act": "atsiskaitymu-uz-prekes-ir-paslaugas-duomenu-fiksavimo-tvarkos-aprasas",
+     "label": "24",
+     "part": "",
+     "kind": "leads",
+     "fingerprint": "8aee649964ff"
+    }
+   ],
+   "arm": "shown",
+   "pair": null
+  }
+ ]
+}

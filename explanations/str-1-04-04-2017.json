@@ -175,7 +175,7 @@
   },
   "42-1": {
    "summary": "Šis punktas nurodo, kada pastatams neprivaloma rengti naujos laidos projekto ar projekto sprendinių dokumento (punktas). Pirmuoju atveju turi būti nepažeisti norminiai atstumai iki sklypo ribų arba gauti gretimų sklypų savininkų ar valdytojų rašytiniai sutikimai, taip pat nepažeisti atstumai iki kitų statinių arba gauti tų statinių savininkų ar valdytojų rašytiniai sutikimai (42¹.1 p.). Šiuo atveju kalbama apie pastatų išorės matmenų pakeitimą iki 0,2 m ir pastatų vietos sklype (teritorijoje) pakeitimą iki 0,2 m (42¹.1 p.). Antrasis atvejis – koreguojami kiti trečiųjų asmenų teisių ir pagrįstų interesų nepažeidžiantys nukrypimai, kai statybos darbams, būtiniems tame pačiame užbaigtame pastate šiems nukrypimams ištaisyti, nereikėtų nei statybą leidžiančio dokumento, nei projekto (42¹.2 p.).",
-   "fingerprint": "2aced86344bf",
+   "fingerprint": "38aee7a0c354",
    "batch": "q-2026-12-22b-1",
    "text": [
     [
@@ -229,7 +229,7 @@
   },
   "43-1": {
    "summary": "Šis punktas taikomas, kai statybą leidžiantis dokumentas jau išduotas, o statinio projekto sprendiniai keičiami, išskyrus 42¹ ir 42² punktuose nurodytus atvejus (punktas). Tada turi būti rengiamas naujos laidos projekto sprendinių dokumentas arba keli tokie dokumentai (punktas). Reikalavimas neapima projektinių pasiūlymų, pagal kuriuos gautas statybą leidžiantis dokumentas (punktas). Naujos laidos dokumentai turi būti užregistruoti informacinėje sistemoje „Infostatyba“ kartu su pranešimu apie statybos pradžią (punktas). Kokie atvejai nurodyti 42¹ ir 42² punktuose, vien iš šio punkto suprasti negalima (—).",
-   "fingerprint": "86ce0cece8f1",
+   "fingerprint": "ad30e3679479",
    "batch": "q-2026-12-22b-2",
    "text": [
     [
@@ -406,7 +406,7 @@
   },
   "43-2": {
    "summary": "Kai statybos metu keičiami projektiniai sprendiniai, esminiu statinio išvaizdos keitimu laikomas projektiniuose pasiūlymuose nenumatytas fasadų dangos įrengimas, taip pat juose nenumatytas fasadų ar šlaitinio stogo dangos keitimas (keičiant spalvą ir (ar) dangos tipą) ar dažymas (keičiant spalvą) (43².1 p.). Kitas sąrašas taikomas ypatingojo ar neypatingojo statinio remontui konservacinės apsaugos prioriteto ar kompleksinėje saugomoje teritorijoje, kultūros paveldo objekto teritorijoje ar kultūros paveldo vietovėje (43².2 p.). Tokio remonto metu esminiu keitimu laikomas balkonų ir lodžijų įstiklinimas, fasado elementų ar šlaitinio stogo stoglangių įrengimas arba keitimas (keičiant spalvą, matmenis, suskaidymą), 0,2 m² ir didesnio ploto esamų angų fasade užtaisymas, fasadų dangos įrengimas, fasadų ar šlaitinio stogo dangos keitimas (keičiant spalvą ir (ar) dangos tipą) ar dažymas (keičiant spalvą) (43².2.1–43².2.5 p.). Tai ir didesnės kaip 0,01 m³ tūrio įrangos, inžinerinių sistemų ar konstrukcijų tvirtinimas ant fasado ar šlaitinio stogo, o ant plokščiojo stogo – iškylančių daugiau kaip 1 m virš jo parapeto (43².2.6 p.). Tokio remonto atveju esminis yra ir Kultūros vertybių registre nurodytų kultūros paveldo statinio vertingųjų savybių keitimas (43².2.7 p.). Kokios pasekmės kyla, kai keitimas laikomas esminiu, vien iš šio punkto suprasti negalima (—).",
-   "fingerprint": "c0d0fb6cd88a",
+   "fingerprint": "ddba28777b58",
    "batch": "q-2026-12-22c",
    "text": [
     [
@@ -483,7 +483,7 @@
   },
   "42-2": {
    "summary": "Punktas nurodo, kada pakeitus inžinerinio statinio sprendinius neprivaloma rengti naujos projekto ar projekto sprendinių dokumento laidos (punktas). Pirmuoju atveju turi būti nepažeisti norminiai atstumai nuo statinių iki žemės sklypo ribų ar gauti besiribojančių sklypų savininkų ar valdytojų rašytiniai sutikimai arba nepažeisti norminiai atstumai iki kitų statinių ar gauti tų statinių savininkų ar valdytojų rašytiniai sutikimai (42².1 p.). Kartu ribojamas pats pakeitimas: inžinerinių tinklų ir susisiekimo komunikacijų ilgis gali keistis iki 5 procentų, o inžinerinio statinio vieta žemės sklype (teritorijoje) – iki 0,2 m (42².1.1, 42².1.4 p.). Hidrotechnikos statinių ar jų dalių, skirtų vandens lygiui reguliuoti ir (ar) pertekliniam vandens debitui praleisti arba apsaugai nuo potvynių, aukštis gali keistis iki 0,02 m, o kiti išorės matmenys – iki 0,2 m (42².1.2 p.). Kitų, 42².1.1 ir 42².1.2 papunkčiuose nenurodytų, inžinerinių statinių ar jų dalių išorės matmenys gali keistis iki 0,2 m (42².1.3 p.). Antrasis atvejis – koreguojami kiti nukrypimai, nepažeidžiantys trečiųjų asmenų teisių ir pagrįstų interesų, kai darbams, būtiniems šiems nukrypimams ištaisyti tame pačiame užbaigtame inžineriniame statinyje, nereikia nei statybą leidžiančio dokumento, nei projekto (42².2 p.).",
-   "fingerprint": "de12471cd667",
+   "fingerprint": "ec27c4101341",
    "batch": "q-2026-12-22d",
    "text": [
     [

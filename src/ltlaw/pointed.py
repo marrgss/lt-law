@@ -36,6 +36,12 @@ HEADS = {"aprašas": "aprašo", "taisyklės": "taisyklių", "reglamentas": "regl
 RE_ALIAS = re.compile(r"\(toliau\s*(?:vadinam\w*\s*)?[–-]\s*([^)–]{4,60})\)", re.I)
 
 
+def genitives(name: str) -> tuple[str, ...]:
+    """The words by which a document of this name calls itself before a point's number ("aprašo")."""
+    heads = {**HEADS, "normos": "normų", "gairės": "gairių", "standartas": "standarto"}
+    return tuple(g for h, g in heads.items() if re.search(rf"\b{h}\b", name.lower()))
+
+
 def own_names(name: str, first_texts: list[str]) -> re.Pattern | None:
     """How this document's points name it, before a point's number: its alias ("Aprašo", "Tvarkos aprašo") given in its
     first points, and "šio aprašo"; for the head word its name has. No alias when those points give the word to two

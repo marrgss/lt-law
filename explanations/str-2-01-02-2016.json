@@ -86,7 +86,7 @@
   },
   "14": {
    "summary": "Energinio naudingumo klasė nuo E iki A++ pastatui ar jo daliai priskiriama, jei atitinkami visi tai klasei 1 lentelėje išvardyti reikalavimai (punktas). E ir D klasėms tikrinama energijos vartojimo efektyvumo rodiklio C1 vertė ir atitvarų skaičiuojamieji savitieji šilumos nuostoliai (1.1–1.2, 2.1–2.2 p.). Nuo C klasės reikalavimai taikomi ir sandarumui bei pirminės energijos sąnaudoms (3.3–3.4, 4.3, 4.5, 5.5, 5.7, 6.5, 6.7, 7.5, 7.9 p.). Nuo B klasės papildomai tikrinama rodiklio C2 vertė ir šiluminės energijos sąnaudos šildyti, o nuo A klasės – ir pertvarų bei tarpaukštinių perdenginių šiluminės savybės (4.1, 4.4, 5.1, 5.4, 5.6, 6.1, 6.4, 6.6, 7.1, 7.4, 7.6 p.). Pastatuose suvartojamas suminis atsinaujinančios pirminės energijos kiekis turi sudaryti ne mažiau kaip 25 % (C klasė), 30 % (B), 35 % (A) arba 40 % (A+) pastatui šildyti suvartojamos neatsinaujinančios pirminės energijos kiekio, o A++ klasės pastate atsinaujinančių išteklių energija turi sudaryti didžiąją sunaudojamos energijos dalį (3.5, 4.6, 5.8, 6.8, 7.8 p.). Jei įrengta mechaninio vėdinimo su rekuperacija sistema, rekuperatoriaus naudingumo koeficientas turi būti ne mažesnis už 0,65 (A), 0,75 (A+) arba 0,80 (A++), o A+ ir A++ klasių pastatų atskirų srautų rekuperatoriams, kuriuos galima įrengti pastate (jo dalyje), kurio mikroklimatui ir oro kokybei keliami specialūs higienos reikalavimai, – ne mažesnis kaip 0,68 (5.3, 6.3, 7.3 p.). Ribojamas ir rekuperatoriaus ventiliatorių elektros energijos naudojimas, tačiau šie rekuperacijos reikalavimai netaikomi sandėliavimo, garažų, gamybos ir pramonės paskirties pastatams (5.3, 6.3, 7.3 p.).",
-   "fingerprint": "f0d720084b30",
+   "fingerprint": "7b3ddc5ccf52",
    "batch": "q-2026-12-22b-2",
    "text": [
     [
@@ -360,7 +360,7 @@
   },
   "32": {
    "summary": "Punkte pateiktos rodiklių vertės, pagal kurias skaičiuojami E, D, C, B, A, A+ ir A++ energinio naudingumo klasių pastatų (jų dalių) norminiai savitieji šilumos nuostoliai: 2 lentelė skirta D ir E, 3 – C ir B, 4 – A, 5 – A+, 6 – A++ klasei, o 7 – ilginiams šilumos tilteliams C, B, A, A+ ir A++ klasių pastatuose (punktas). Pavyzdžiui, gyvenamųjų pastatų sienų šilumos perdavimo koeficientas yra 0,20 W/(m²·K) C klasei, 0,18 – B, 0,15 – A, 0,13 – A+ ir 0,11 – A++ klasei (punktas). C ir B klasių gyvenamųjų pastatų langams, stoglangiams, švieslangiams ir kitoms skaidrioms atitvaroms nurodyta atitinkamai 1,6 ir 1,4, tačiau jeigu suminis jų plotas didesnis už 25 % pastato sienų ploto, visų jų vertė turi būti 1,3 W/(m²·K) (punktas). C ir B klasių viešosios paskirties pastatams 1,3 vertė taikoma, kai suminis šių atitvarų plotas didesnis už 35 % pastato sienų ploto, bet šis reikalavimas netaikomas prekybos paskirties pastatų pirmo aukšto langams (punktas). Prie dalies negyvenamųjų pastatų verčių nurodytas daugiklis k1 – temperatūros pataisa pramonės, paslaugų, transporto ir specialiosios paskirties pastatų atitvaroms; ji priklauso nuo vidaus temperatūros šildymo sezono metu, imamos iš pastato projekto, o nesant duomenų – iš Reglamento 2 priedo 2.4 lentelės (punktas).",
-   "fingerprint": "7c51776ad87d",
+   "fingerprint": "079d6fc1913d",
    "batch": "q-2026-12-22c",
    "text": [
     [

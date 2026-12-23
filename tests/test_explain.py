@@ -109,7 +109,7 @@ def test_an_explanation_attaches_to_the_text_as_printed():
         a = Article(num=None, title="", blocks=blocks)
         published = {"title": None, "blocks": [{"kind": b.kind, "anchor": b.anchor, "text": display_text(b)} for b in blocks]}
         assert printed_fingerprint(a) == q.fp(published)
-        assert (printed_fingerprint(a) == fingerprint(a)) == (blocks[0].num == "3")  # the raw one differs for 42¹
+        assert printed_fingerprint(a) == fingerprint(a)  # 42¹ and 421 are one text: raised digits hide nothing (D-104)
 
 
 def test_an_explanation_is_hidden_when_a_wording_dated_in_the_text_starts_to_apply():

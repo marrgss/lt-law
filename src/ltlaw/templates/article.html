@@ -103,11 +103,12 @@ Tikrinkite <a href="{{ act.etar_url }}">{{ act.official_site }} ↗</a>.</div>
 {% else %}<h2 id="nuo">Nuo {{ future.applies_from }} bus taip</h2>{% endif %}
 {% if future.same_text %}<p class="aka">Akto redakcijoje, taikomoje nuo {{ future.applies_from }} ({{ act.consolidation }} {{ version }}), šio {{ act.u.gen }} žodžiai tokie patys kaip dabar.</p>
 {% else %}<p class="aka">Jau priimtas, bet dar neįsigaliojęs tekstas ({{ act.consolidation }} {{ version }}){% if future.changes_on != future.applies_from %}; pirmieji pakeitimai įsigalioja {{ future.changes_on }}{% endif %}.</p>{% endif %}
-{% if future.repealed or future.same_text %}{% elif future.blocks %}<div class="law future">{% for b in future.blocks %}<p class="{{ b.kind }}">{{ b.text }}</p>{% endfor %}</div>
-{% else %}<p class="aka">{{ act.u.nom | capitalize }} ilgas – rodomos tik besikeičiančios dalys (žr. „Kas keičiasi“). Visą tekstą rasite <a href="{{ act.etar_url }}">{{ act.official_site }} ↗</a>.</p>{% endif %}
-{% if not (future.other_article or future.repealed or future.same_text) %}<details{% if not future.blocks %} open{% endif %}><summary>Kas keičiasi ({{ future.changes | length }})</summary>
-<div class="law diff">{% for c in future.changes %}<p><span class="aka">{{ c.kind }}:</span> {{ c.html | safe }}</p>{% endfor %}</div>
-</details>{% endif %}
+{% if future.text %}
+<p class="aka">{% if future.text.whole %}Visas būsimas tekstas{% else %}Keičiasi tik šios vietos ({{ future.text.n }}); visų kitų šio {{ act.u.gen }} vietų žodžiai lieka tokie patys kaip aukščiau pateiktame dabartiniame tekste{% endif %}.{% if future.text.marks %} Laužtiniuose skliaustuose po „buvo“ – žodžiai, kurių nebelieka.{% endif %}</p>
+{% if future.title_new %}<p class="aka">Keičiasi ir pavadinimas: „{{ future.title_new }}“{% if future.title_was %} (dabar – „{{ future.title_was }}“){% endif %}.</p>{% endif %}
+<div class="law future diff">{% for x in future.text.paras %}<p class="{{ x.kind }}">{% if x.what and (x.place or x.what == "nebelieka" or not future.text.whole) %}<span class="aka">{{ x.place }}{% if x.place %} – {{ x.what }}{% else %}{{ x.what | capitalize }}{% endif %}{% if x.anchor and x.what != "naujas tekstas" %} (<a href="#{{ x.anchor }}">dabar</a>){% endif %}:</span> {% endif %}{{ x.html | safe }}</p>{% endfor %}</div>
+{% elif future.other_article %}<div class="law future">{% for b in future.blocks %}<p class="{{ b.kind }}">{{ b.text }}</p>{% endfor %}</div>
+{% endif %}
 {% endif %}
 
 {% if pointed %}

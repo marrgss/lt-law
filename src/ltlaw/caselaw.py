@@ -11,7 +11,9 @@ A citation is found by
     something else there).
 An abbreviation names an older act before the date its present act replaced it (OLD_BEFORE: the Labour Code of 2002
 until 2017-06-30; the administrative procedure law, renumbered in its new wording of 2016-07-01): such citations are
-dropped, not linked to today's article. Spike 2026-12-20 (200 rulings): precision 60/60, 96% resolved.
+dropped, not linked to today's article. The same for every act that got a whole new wording: its numbers mean today's
+provisions only from that day (`numbers_from`; 5.4% of 500,056 citations, 2026-12-23: a 2016 ruling on VTĮ 15 is about
+another article 15). A case begun before that day may still cite the old numbers after it: not told apart. Spike 2026-12-20 (200 rulings): precision 60/60, 96% resolved.
 """
 from __future__ import annotations
 
@@ -23,7 +25,17 @@ SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹"
 NUM = rf"(\d+(?:\.\d+)?(?:[{SUP}]+|\(\d{{1,2}}\))?)"
 TAIL = rf" {NUM} straipsn\w*(?: {NUM} dal\w*)?(?: {NUM} punkt\w*)?"
 MARKER = re.compile(r"redakcij", re.I)
+NEW_WORDING = re.compile(r"nauja redakcija – nuo (\d{4}-\d\d-\d\d)")
 LETTER = "A-Za-zĄČĘĖĮŠŲŪŽąčęėįšųūž"
+
+
+def numbers_from(since: dict | None) -> str | None:
+    """The day from which an act's numbers mean today's provisions: its last whole new wording, else its start (the
+    site's `act.in_force_since`, D-099: {"from", "text"}). None: not known."""
+    if not since:
+        return None
+    m = NEW_WORDING.search(since.get("text") or "")
+    return m.group(1) if m else since.get("from")
 
 
 def trie_pattern(words: list[str]) -> str:
@@ -53,7 +65,7 @@ def label(num: str) -> str:
 
 
 class Extractor:
-    """`acts`: the site's acts ({"key", "abbr", "genitive", …}); EU acts are left out by the caller."""
+    """`acts`: the site's acts ({"key", "abbr", "genitive", "numbers_from", …}); EU acts are left out by the caller."""
 
     def __init__(self, acts: list[dict]):
         self.by_gen = {}
@@ -96,7 +108,7 @@ class Extractor:
                               "alias" if m.group(1) in aliases else "abbr"))
         out, seen = [], set()
         for pos, a, art, part, point, how in sorted(found, key=lambda x: x[0]):
-            if a.get("abbr") in OLD_BEFORE and date < OLD_BEFORE[a["abbr"]]:
+            if date < max(a.get("numbers_from") or "", OLD_BEFORE.get(a.get("abbr"), "")):
                 continue
             k = (a["key"], label(art), part, point)
             if k in seen:

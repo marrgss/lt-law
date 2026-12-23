@@ -27,7 +27,7 @@ from typing import Callable
 from ltlaw import currency, eurlex, source
 
 LISTS = ("sitemap", "redirects", "search_items", "search_stems", "search_roots", "search_acts", "upcoming", "refs",
-         "def_refs", "def_rows", "concepts", "soft_warnings")
+         "def_refs", "def_rows", "concepts", "soft_warnings", "sign_facts")
 CARRIED = set(LISTS) | {"aliases", "alias_of", "eu_implemented_by", "ledger_today", "sources_today", "lastmod",
                         "terms_total", "act_index", "eu_act"}  # what a record carries, or per-act scratch
 _GONE = "\0gone"  # a lastmod key the act removed (a rollback of a page it wrote)

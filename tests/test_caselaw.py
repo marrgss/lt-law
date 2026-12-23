@@ -1,5 +1,5 @@
 """Court practice citations (caselaw.py, VISION §4)."""
-from ltlaw.caselaw import Extractor, label
+from ltlaw.caselaw import Extractor, label, numbers_from
 
 ACTS = [{"key": "dk", "abbr": "DK", "genitive": "darbo kodekso"},
         {"key": "cpk", "abbr": "CPK", "genitive": "civilinio proceso kodekso"},
@@ -44,3 +44,12 @@ def test_block_counts_and_flags_by_dates_only():
     assert (b["n"], b["lat"], b["lvat"], b["before_last_change"]) == (3, 2, 1, 1)
     assert [(r["id"], r["before_change"]) for r in b["shown"]] == [("1", False), ("0", True)]  # selection rulings not listed
     assert block([], []) is None and block(rs[:1], [])["before_last_change"] == 0
+
+
+def test_a_whole_new_wording_renumbers_the_act():
+    since = {"from": "1999-07-30", "text": "Įstatymas galioja nuo 1999-07-30, nauja redakcija – nuo 2024-01-01"}
+    assert numbers_from(since) == "2024-01-01" and numbers_from({"from": "2017-07-01", "text": "Kodeksas galioja nuo 2017-07-01"}) == "2017-07-01"
+    assert numbers_from(None) is None
+    x = Extractor([{"key": "vti", "abbr": "VTĮ", "genitive": "valstybės tarnybos įstatymo", "numbers_from": numbers_from(since)}])
+    t = "Lietuvos Respublikos valstybės tarnybos įstatymo 15 straipsnio 1 dalies"
+    assert x.cites(t, "2016-11-03") == [] and keys(x.cites(t, "2024-05-01")) == [("vti", "15", "1", None, "name")]

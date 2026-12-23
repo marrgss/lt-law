@@ -1,16 +1,16 @@
 # Rules the site follows
 
-Each rule as it is in force today (2026-12-22), and the reason you need to judge it. Code comments cite rules by number (`D-010`), so the entries are in number order; the table below finds them by topic. A replaced rule keeps its number and names what replaced it. Two numbers are not in use here: D-063 (an experiment that is not part of the site) and D-082 (never used).
+Each rule as it is in force today (2026-12-23), and the reason you need to judge it. Code comments cite rules by number (`D-010`), so the entries are in number order; the table below finds them by topic. A replaced rule keeps its number and names what replaced it. Two numbers are not in use here: D-063 (an experiment that is not part of the site) and D-082 (never used).
 
 | Topic | Rules |
 |---|---|
-| **What the site promises its readers** | [D-002](#d-002) the text is never changed · [D-005](#d-005) no keys, no registration · [D-007](#d-007), [D-080](#d-080) machine-written text · [D-010](#d-010) uncertain means flagged · [D-024](#d-024) the quality bar · [D-031](#d-031) no tracking · [D-061](#d-061) nothing between the reader and the text · [D-086](#d-086) support · [D-088](#d-088) what "no known errors" covers · [D-090](#d-090) when an explanation counts as checked · [D-092](#d-092) e-tar · [D-093](#d-093), [D-099](#d-099) links in the law's own words |
+| **What the site promises its readers** | [D-002](#d-002) the text is never changed · [D-005](#d-005) no keys, no registration · [D-007](#d-007), [D-080](#d-080), [D-102](#d-102) machine-written text · [D-010](#d-010) uncertain means flagged · [D-024](#d-024) the quality bar · [D-031](#d-031) no tracking · [D-061](#d-061) nothing between the reader and the text · [D-086](#d-086) support · [D-088](#d-088) what "no known errors" covers · [D-090](#d-090) when an explanation counts as checked · [D-092](#d-092) e-tar · [D-093](#d-093), [D-099](#d-099) links in the law's own words |
 | Which text applies today | [D-009](#d-009), [D-010](#d-010), [D-011](#d-011), [D-016](#d-016), [D-020](#d-020), [D-023](#d-023), [D-026](#d-026), [D-057](#d-057), [D-058](#d-058), [D-067](#d-067), [D-074](#d-074), [D-097](#d-097) |
 | Which acts are here | [D-003](#d-003), [D-008](#d-008), [D-013](#d-013), [D-015](#d-015), [D-033](#d-033), [D-034](#d-034), [D-038](#d-038), [D-042](#d-042), [D-046](#d-046), [D-048](#d-048), [D-060](#d-060), [D-071](#d-071), [D-072](#d-072), [D-073](#d-073), [D-074](#d-074), [D-076](#d-076) |
-| Rules made of points, annexes | [D-025](#d-025), [D-027](#d-027), [D-033](#d-033), [D-043](#d-043), [D-052](#d-052), [D-053](#d-053), [D-069](#d-069) |
+| Rules made of points, annexes | [D-025](#d-025), [D-027](#d-027), [D-033](#d-033), [D-043](#d-043), [D-052](#d-052), [D-053](#d-053), [D-069](#d-069), [D-103](#d-103), [D-104](#d-104) |
 | EU law | [D-014](#d-014), [D-037](#d-037), [D-047](#d-047), [D-096](#d-096) |
-| Past and coming versions | [D-029](#d-029), [D-030](#d-030), [D-040](#d-040), [D-078](#d-078), [D-085](#d-085) |
-| Search, links, assistants | [D-001](#d-001), [D-028](#d-028), [D-035](#d-035), [D-036](#d-036), [D-044](#d-044), [D-049](#d-049), [D-067](#d-067), [D-068](#d-068), [D-075](#d-075), [D-093](#d-093), [D-098](#d-098), [D-101](#d-101) |
+| Past and coming versions | [D-029](#d-029), [D-030](#d-030), [D-040](#d-040), [D-078](#d-078), [D-085](#d-085), [D-105](#d-105) |
+| Search, links, assistants | [D-001](#d-001), [D-028](#d-028), [D-035](#d-035), [D-036](#d-036), [D-044](#d-044), [D-049](#d-049), [D-067](#d-067), [D-068](#d-068), [D-075](#d-075), [D-093](#d-093), [D-098](#d-098), [D-101](#d-101), [D-102](#d-102) |
 | Explanations | [D-007](#d-007), [D-080](#d-080), [D-083](#d-083), [D-087](#d-087), [D-089](#d-089), [D-090](#d-090) |
 | Votes, other projects' findings | [D-054](#d-054), [D-059](#d-059), [D-077](#d-077), [D-081](#d-081) |
 | Sources and how they are used | [D-004](#d-004), [D-019](#d-019), [D-039](#d-039), [D-041](#d-041), [D-056](#d-056), [D-084](#d-084), [D-092](#d-092) |
@@ -38,7 +38,7 @@ Each rule as it is in force today (2026-12-22), and the reason you need to judge
 **Production never depends on a personal computer.** The nightly work runs in GitHub Actions. A personal computer is used only for one-off preparation and experiments.
 
 ### D-007
-**No text written by a language model on the pages, except in the labelled explanation block of D-080.** The reasons were liability and the quality of model output in Lithuanian legal language. Models may help offline (D-068). Sentences filled in from computed facts, with fixed wording, are not model-written.
+**No text written by a language model on the pages, except in the labelled blocks of D-080 (explanations) and D-102 (signposts).** The reasons were liability and the quality of model output in Lithuanian legal language. Models may help offline (D-068). Sentences filled in from computed facts, with fixed wording, are not model-written.
 
 ### D-008
 **Examples use the Labour Code (DK) and the Civil Code (CK)**, the codes people ask about most. The project is independent and personal.
@@ -278,7 +278,7 @@ Replaced by D-079: a build at least every third day, now every night. The site's
 **The site is built every night, in the public repository**, from its `main`. The run logs are public, and every published change passes D-055's scan.
 
 ### D-080
-**Machine-written explanations are allowed in one place: a separate, labelled block below the official text** (amends D-007). An explanation written once from everything the page holds, and checked, serves many readers better than one improvised for each.
+**Machine-written explanations are allowed in one place: a separate, labelled block below the official text** (amends D-007; signposts have their own block, D-102). An explanation written once from everything the page holds, and checked, serves many readers better than one improvised for each.
 - The official text is never changed or mixed with anything.
 - "DI / AI – sugeneruota" is visible at the top of the block, not only on hover. A line says how and when it was written, which version of the article it explains and its review status; the JSON and MCP answers carry the same flags.
 - It is written only from what the page holds, and every sentence links to its basis. Links and rulings are chosen by the computed layer, not by the model.
@@ -351,3 +351,15 @@ Replaced by D-092 on the day it was written. It allowed slow, hand-started readi
 
 ### D-101
 **A whole question can be typed into the search.** "Kas gresia už vairavimą neturint teisių?" has words that no single article holds together, so questions and long phrases are ranked by relevance: rare words weigh more, and long texts don't win by length. For some everyday words the law's own are searched too ("alga": "darbo užmokestis"), from a list we keep by hand ([scope/everyday.yaml](../scope/everyday.yaml)); the answer names them. References ("DK 52") and short terms are searched as before. People and programs get the same order. The search ranks, it doesn't judge: for many questions the right article is not among the first, so check that a text answers the question, and try the law's own words if none does. One request can bring the first results' texts as well (`read`).
+
+### D-102
+**A signpost says who should read on, and why.** A bare link shows a path, not a reason to take it. On some of the most-read pages a labelled block, "Kada skaityti dar", has up to three lines that name the reader's situation and the provision to open next; where the answer is short, such as a deadline, the line gives it. A language model wrote the lines from the texts of both provisions. Every claim was checked twice, the second time by a checker who saw only the corrected lines, and what was found was corrected; the numbers are on the about page. They fall just short of D-090's bar, so a line is a pointer, not an answer. It is shown only while every provision it rests on has the same text and is in force. The API and MCP answers don't carry signposts. Whether they help is being tested: on pairs of pages drawn by lot, one page of each pair doesn't show its lines ([signposts/](../signposts)).
+
+### D-103
+**A point that lost its raised digit and its dot in the source is a point of its own again**, when the numbers around it, or the amendment note after its text, prove it. Otherwise it stays where the source has it.
+
+### D-104
+**A reference shows its raised digit when only one reading exists.** The source prints point 66⁹ as "669"; the page prints 66⁹ if the act has that point and no point 669. The digits are characters, not markup, so copied text keeps them. The words themselves don't change (D-002).
+
+### D-105
+**A coming text is printed once.** Whole, when it is short or mostly new; otherwise only the paragraphs that change, with the words that go in brackets ("per [buvo: 5] 10 darbo dienų"), and a line saying that everything else stays as it is above. The JSON has the whole coming text.

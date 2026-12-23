@@ -35,9 +35,11 @@ from .currency import ActStatus, Laws, _article_repealed, _pretty, apply_registe
 from .today import _suvestine_valid_on, _with_header, find_today, find_today_only, mark_new
 from .validate import dropped_lines
 from .xref import Linker, Others, raised
-from . import eurlex, moved, pointed, starts, transposition
-from . import api, caselaw, definitions, explain, feeds, fulltext, questions, seimas, thirdparty
+from . import eurlex, moved, newwording, pointed, starts, transposition
+from . import api, caselaw, definitions, explain, feeds, fulltext, questions, seimas, signposts, thirdparty
 from .parse import Act, Article, Block, Note, parse
+from .points import RE_UNDOTTED
+from .raising import Raiser, canonical, up
 from . import source
 
 ETAR_ACT = "https://www.e-tar.lt/portal/lt/legalAct/{}/asr"
@@ -562,7 +564,10 @@ SUP = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
 
 def display_text(b: Block) -> str:
     """The text with its own flattened superscript number shown as such: '161. …' → '16¹. …' when the
-    anchor says the part is 16¹ (the anchor is decoded by the parser; the text keeps the source form)."""
+    anchor says the part is 16¹ (the anchor is decoded by the parser; the text keeps the source form). The numbers in its
+    references too, once raise_texts has read the act."""
+    if b.shown:
+        return b.shown
     t = b.text
     if b.anchor and (m := __import__("re").search(r"(\d+)-(\d+)$", b.anchor)):
         n, k = m.groups()
@@ -574,9 +579,34 @@ def display_text(b: Block) -> str:
         flat = b.num.replace("-", "")
         if t.startswith(flat) and t[len(flat):len(flat) + 1] in (".", ")"):
             t = re.sub(r"-(\d+)", lambda m: m.group(1).translate(SUP), b.num) + t[len(flat):]
+        elif b.kind == "part":  # a point without its closing dot (points.RE_UNDOTTED): "162.1 Kai" → "162.¹ Kai", "522 Statytoju" → "52² Statytoju"
+            n, _, k = b.num.partition("-")
+            if m := re.match(rf"{n}\.?{k}(?=\.? )", t):
+                t = m[0][:-len(k)] + k.translate(SUP) + t[m.end():]
     if not EU_ACT and (t.rstrip().endswith(("pagal šią formulę:", "pagal formulę:", "apskaičiuojamas taip:")) or EQUATION_ONLY.fullmatch(t.strip())):
         t += " " + FORMULA_MARK
     return t
+
+
+def raise_texts(raiser: Raiser, now: list[Article], stored: list[Article]) -> None:
+    """`shown` of every block: the raised digits of its references (raising.py, D-104), once for the page, the JSON, the
+    list of changes and the fingerprint. `now`: today's articles; `stored`: the other wordings, whose paragraphs equal to
+    today's are printed as today's (a part added only later may allow only one of the two readings)."""
+    same: dict[tuple[str, str], str] = {}
+    for first, group in ((True, now), (False, stored)):
+        for a in group:
+            anchors = {b.anchor for b in a.blocks if b.anchor}
+            for b in a.blocks:
+                if not first and (t := same.get((a.label, b.text))):
+                    b.shown = t
+                    continue
+                b.shown = ""
+                t = display_text(b)
+                if b.num and (n := canonical(a.label, b.num)) != b.num and t.startswith(b.num):  # "421.1." under 42¹
+                    t = up(n) + t[len(b.num):]
+                b.shown = raiser.text(t, a.label, anchors, b.anchor)
+                if first:
+                    same.setdefault((a.label, b.text), b.shown)
 
 
 def _unique_anchors(blocks: list[dict]) -> list[dict]:
@@ -739,10 +769,9 @@ def _word_diff(a: str, b: str) -> str:
 
 
 def printed_fingerprint(a: Article) -> str:
-    """The fingerprint of an article's text as the site prints it (42¹, where the data have 421): the one an
-    explanation carries, since its writer gets the text from the published JSON (bin/explain_queue.py)."""
-    from .ledger import fingerprint
-    return fingerprint(SimpleNamespace(title=a.title or "", blocks=[SimpleNamespace(text=display_text(b), kind=b.kind) for b in a.blocks]))
+    """The fingerprint an explanation carries: of the article's text as the site prints it, since its writer gets the text
+    from the published JSON (bin/explain_queue.py)."""
+    return explain.text_fingerprint(a.title, [(b.kind, display_text(b)) for b in a.blocks])
 
 
 def _changes(today: list[Block], future: list[Block]) -> list[dict]:
@@ -791,6 +820,13 @@ def _today_source(tt) -> str:
             + (" (atvirų duomenų suvestinių archyvas)" if tt.origin == "Suvestine" else " (mūsų archyvas)"))
 
 
+def _after_number(b: Block) -> str:
+    """The text without its own number: "52. Text", also a point's odd ones ("162.1 Kai …", "12.* Bendruoju …")."""
+    if b.num and (m := RE_UNDOTTED.match(b.text)):
+        return m.group(4)
+    return re.sub(r"^\d+(?:-\d+|[⁰¹²³⁴-⁹]+)?\.\s*", "", display_text(b))  # as the page prints it (D-104): "669.1." is 66⁹.1
+
+
 def list_title(a: Article) -> str:
     """The title in lists (contents, navigation, search): a point has none, so its first words."""
     if a.title:
@@ -801,7 +837,7 @@ def list_title(a: Article) -> str:
     for b in a.blocks:
         if b.kind not in ("part", "para", "point", "sub") or not b.text:
             continue
-        t = re.sub(r"^\d+(-\d+)?\.\s*", "", b.text) if not first else b.text
+        t = _after_number(b) if not first else display_text(b)
         first = f"{first} {t}".strip()
         if not first.endswith(":") or len(first) > 160:
             break
@@ -825,7 +861,7 @@ def _description(a: Article, lead: str = "") -> str:
     for b in a.blocks:
         if b.kind not in ("part", "para", "point", "sub") or not b.text:
             continue
-        t = re.sub(r"^\d+(-\d+)?\.\s*", "", b.text) if not first else b.text
+        t = _after_number(b) if not first else display_text(b)
         first = f"{first} {t}".strip()
         if not first.endswith(":") or len(first) > 160:
             break
@@ -974,6 +1010,9 @@ class Site:
         self.nav_areas: list[dict] = []
         self.search_items: list[list] = []  # [act index, label, title, url, pretty, label] (/search-index.json: url as a path)
         self.search_stems: list[set] = []   # the words of each item's page, for full-text search (fulltext.py)
+        self.signs = signposts.load()  # who should read on, and why (signposts.py)
+        self.sign_ends = signposts.wanted(self.signs)
+        self.sign_facts: list[tuple] = []  # ((act, label), the text and state today) of both ends of every signpost
         self.search_roots: list[str] = []   # how often each item says each word, for questions (questions.py)
         self.search_acts: list[list] = []   # [abbr, name]
         self.act_index = -1
@@ -1084,12 +1123,12 @@ class Site:
         """State before building one act, so a rejected build can be undone (bin/nightly.py)."""
         return {"sitemap": len(self.sitemap), "redirects": len(self.redirects), "items": len(self.search_items),
                 "acts": len(self.search_acts), "aliases": dict(self.aliases), "alias_of": dict(self.alias_of),
-                "upcoming": len(self.upcoming), "refs": len(self.refs), "lastmod": self.lastmod.track()}
+                "upcoming": len(self.upcoming), "refs": len(self.refs), "signs": len(self.sign_facts), "lastmod": self.lastmod.track()}
 
     def rollback(self, cp: dict, act_dir: pathlib.Path | None) -> None:
         del self.sitemap[cp["sitemap"]:], self.redirects[cp["redirects"]:]
         del self.search_items[cp["items"]:], self.search_acts[cp["acts"]:], self.upcoming[cp["upcoming"]:]
-        del self.search_stems[cp["items"]:], self.search_roots[cp["items"]:], self.refs[cp["refs"]:]
+        del self.search_stems[cp["items"]:], self.search_roots[cp["items"]:], self.refs[cp["refs"]:], self.sign_facts[cp["signs"]:]
         self.aliases, self.alias_of = cp["aliases"], cp["alias_of"]
         self.lastmod.undo(cp["lastmod"])
         if act_dir and act_dir.exists():
@@ -1206,6 +1245,14 @@ class Site:
         link.anchors.update({a.label: {b.anchor for b in (today_map[a.label].article if a.label in today_map
                                                            else a.variant_on(self.day)).blocks if b.anchor} for a in arts})
         today_only = [] if is_eu else find_today_only(act, scope_act["dokumento_id"], scope_act, self.laws, self.day)
+        if not is_eu:  # the raised digits of references, before anything is printed or compared
+            stored = [v for a in arts for v in (a, *a.variants, *a.duplicates)]
+            now_texts = [today_map[a.label].article if a.label in today_map else a.variant_on(self.day) for a in arts] + [x.article for x in today_only]
+            own = pointed.own_names(scope_act["name"], [b.text for a in arts[:3] for b in a.blocks]) if link.points else None
+            raise_texts(Raiser(link, pointed.genitives(scope_act["name"]), own,
+                               {canonical(x.label, b.num) for x in [*stored, *now_texts] for b in x.blocks if b.num and "." in b.num}
+                               if link.points else set()),
+                        now_texts, [v for v in stored if not any(v is x for x in now_texts)])
         if register_bad or not_yet:
             today_map, today_only = {}, []
         elif not is_eu:
@@ -1314,6 +1361,11 @@ class Site:
                           # the coming consolidation has the same words (131 of 947 on 2026-12-22): not announced as a change
                           "same_text": not (ch or other_article or future_repeal),
                           "moved": moved_to(tt.article) if other_article else None}
+                if ch and not (other_article or future_repeal):  # printed once: whole, or what changes (D-105)
+                    future["text"] = newwording.coming(tt.article.blocks, stored_shown.blocks, display_text)
+                    old_t, new_t = (sc(x.title or "").strip() for x in (tt.article, stored_shown))
+                    if new_t and " ".join(old_t.split()).lower() != " ".join(new_t.split()).lower():
+                        future["title_new"], future["title_was"] = new_t, old_t
             if tt:
                 today_src = _today_source(tt)
             # the stored text's other wordings; not when today's text is a new wording (B47): the stored one is then
@@ -1435,6 +1487,9 @@ class Site:
                                           "url": self.base + url[a.label] + (f"#{d['anchor']}" if d["anchor"] else "")})
             self.search_stems.append(fulltext.stems(" ".join([shown.title or ""] + [b.text for b in shown.blocks])))
             self.search_roots.append(questions.counts(list_title(shown), [b.text for b in shown.blocks]))
+            if (act_key, a.label) in self.sign_ends:
+                self.sign_facts.append(((act_key, a.label), {"url": self.base + url[a.label], "cite": f"{info.cite} {a.num.pretty()} {u['short']}",
+                                                             "fingerprint": printed_fingerprint(shown), "state": shown_state}))
             crumbs_ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Atviri teisės aktai", "item": self.base + "/"},
                 {"@type": "ListItem", "position": 2, "name": info.name, "item": self.base + base_path},
@@ -1476,6 +1531,9 @@ class Site:
             x_state = st_x.state
             led[x.article.label] = (x_state, fingerprint(x.article))
             srcs["today"][x.article.label] = x.version_from
+            if (act_key, x.article.label) in self.sign_ends:
+                self.sign_facts.append(((act_key, x.article.label), {"url": self.base + path_u, "cite": f"{info.cite} {pretty} {u['short']}",
+                                                                     "fingerprint": printed_fingerprint(x.article), "state": x_state}))
             lbl = self.label(x_state, st_x.applies_from)
             # its end: the stored future version's start, or its own known change (one value everywhere)
             x_changes = min([d for d in (act.version_from if act.version_from > self.day else None,
@@ -1908,6 +1966,25 @@ class Site:
                    '<p class="aka">Nustatyta pagal taisykles iš teisės aktų tekstų (ne teisinė išvada). Tikrinkite e-tar.lt.</p></div>')
             p.write_text(page[:at + 6] + box + page[at + 6:])
 
+    def _signposts(self) -> None:
+        """The checked lines that say who should read on (signposts.py), above the text: once every act is built, since a
+        line depends on the text and state of both its ends."""
+        facts, shown, gone = dict(self.sign_facts), 0, 0
+        for x in self.signs:
+            lines = signposts.standing(x, facts)
+            gone += len(x["lines"]) - len(lines)
+            if x["arm"] != "shown" or not lines:
+                continue
+            p = self.out / facts[x["act"], x["label"]]["url"][len(self.base):].strip("/") / "index.html"
+            page = p.read_text()
+            assert self.CHK_MARK in page, f"no place for signposts on {p}"
+            p.write_text(page.replace(self.CHK_MARK, signposts.html(lines) + self.CHK_MARK, 1))
+            shown += 1
+        if self.signs:
+            print(f"signposts: on {shown} pages; {gone} lines rest (a text or a state changed)")
+            if unseen := sorted(self.sign_ends - facts.keys()):  # no page reported its text: gone from the site, or a page path that forgot to
+                print(f"signposts: no text seen for {len(unseen)} provisions: {unseen[:5]}")
+
     def _static_rel(self, incoming: dict[str, dict]) -> list[str]:
         """What cites an article, in its page's HTML (D-067): assistants read pages without running scripts, so the list
         app.js loaded on opening (D-049) never reached them, nor the rule that implements an article or the provision
@@ -2108,7 +2185,7 @@ class Site:
         self.page("about.html", "/apie/", page_title="Kaip veikia ši svetainė – šaltiniai, tikrinimas, ribojimai", jsonld=None,
                   description="Iš kur paimtas tekstas, kaip nustatoma, ar jis galioja šiandien, ir kaip tikrinama.",
                   validation=v, sums=sums, fetched=checked, ledger=self.ledger_totals, nav=self.nav("about"),
-                  explained=[{**e, "act": names.get(e["act"], e["act"])} for e in explain.summary()], ex_records={w: r | {"second": (s := explain.published_records().get(w)), "passed": explain.passes(s)}
+                  signs=signposts.audit(), explained=[{**e, "act": names.get(e["act"], e["act"])} for e in explain.summary()], ex_records={w: r | {"second": (s := explain.published_records().get(w)), "passed": explain.passes(s)}
                               for w, r in explain.records().items()})
         index = {"name": "Atviri teisės aktai", "unofficial": True, "contact": CONTACT,
                  "notice": "Unofficial text. Official publication only in the Register of Legal Acts (e-tar.lt).",
@@ -2197,6 +2274,7 @@ class Site:
         self.write("/api/v1/everyday.json", json.dumps(questions.everyday(SCOPE_DIR / "everyday.yaml"), ensure_ascii=False, separators=(",", ":")))
         qi = questions.write(self.out, self.search_roots, [self.search_acts[it[0]][1] for it in self.search_items])
         print(f"question index: {qi['roots']} roots, {qi['bytes'] / 1e6:.1f} MB in {qi['files']} files")
+        self._signposts()
         self.soft_warnings += self._static_rel(incoming)
         self._static_obs(obs, acts)
         # a research recipe any agent can load (an Agent Skill; the MCP server's prompt says the same, D-036)

@@ -21,7 +21,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from ltlaw.caselaw import Extractor  # noqa: E402
+from ltlaw.caselaw import Extractor, numbers_from  # noqa: E402
 
 
 def court_of(inst: str) -> str | None:
@@ -35,10 +35,14 @@ def court_of(inst: str) -> str | None:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--texts", type=pathlib.Path, default=ROOT / "out/caselaw/texts.jsonl")
-    ap.add_argument("--acts", type=pathlib.Path, required=True, help="the site's acts list (api/v1/acts.json)")
+    ap.add_argument("--acts", type=pathlib.Path, required=True, help="a build's acts list (<out>/api/v1/acts.json, its data.json files beside it)")
     ap.add_argument("--out", type=pathlib.Path, default=ROOT / "data/state/caselaw.jsonl")
     a = ap.parse_args()
     acts = [x for x in json.loads(a.acts.read_text())["acts"] if "/es/" not in x["url"]]
+    site = a.acts.resolve().parents[2]
+    for x in acts:  # from which day its numbers mean today's provisions
+        data = json.loads((site / x["url"].split("/", 3)[3] / "data.json").read_text())
+        x["numbers_from"] = numbers_from(data["act"].get("in_force_since"))
     X = Extractor(acts)
     n = kept = 0
     seen = set()

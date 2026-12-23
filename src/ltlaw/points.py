@@ -207,6 +207,44 @@ def doc_matches(title: str, selector: str) -> bool:
     return n >= min(60, len(s)) and t[:n] == s[:n]
 
 
+# the number of a point whose closing dot is missing or odd: "162.1 Kai …" (162.¹), "522 Statytoju …" (52²), "32 Grūdų …";
+# "22.1. Gėrimų …" (22.¹.) looks like a sub-point
+RE_UNDOTTED = re.compile(r"^(\d+)(?:\.(\d{1,2})(\.)?|\s?\.\*?)?\s+([A-ZĄČĘĖĮŠŲŪŽ].*)$")
+
+
+def _undotted_point(lines: list[str], i: int, prev, art) -> str | None:
+    """The number ("162-1") of the point line i opens without the usual "N. ", else None (the line stays text of `art`).
+    The open data lose raised digits, and some raised numbers have no dot after them or one before: "162.1 Kai 0,4–10 kV …"
+    after 162.10 is point 162¹, not a second 162.1; until 2026-12-23 it was read as text of point 162 (28 points, D-103).
+    Only what the text proves: the next number in turn, and either its own first sub-point follows ("291.1." under "29.1")
+    or the first note after its text says a whole point was added there ("Papildyta punktu"). A sub-point typed without its
+    dot ("4.16 Vidutinė …" after 4.15, "6.1 Biokuro …" after "6. …:") stays what it was."""
+    from .parse import _heading
+    m = RE_UNDOTTED.match(lines[i])
+    if not m or prev is None or art is not prev or not prev.blocks:
+        return None
+    n, base = prev.num, m.group(1)
+    if m.group(2) is None and base == str(n.base + 1):  # "12.* Bendruoju atveju …:" / "12.1. kambario;" (STR 2.02.09)
+        return base if i + 1 < len(lines) and lines[i + 1].startswith(f"{base}.1. ") else None
+    k = str(n.sup + 1)  # the next raised number: 52² after 52¹
+    if (m.group(2) != k or base != str(n.base)) if m.group(2) else base != f"{n.base}{k}":
+        return None
+    if m.group(2):  # could be a sub-point: is it the next one, or does a list open right above it?
+        subs = [b.num for b in prev.blocks if b.kind == "point"]
+        before = next((b.text for b in reversed(prev.blocks) if b.kind != "editorial"), "").rstrip()
+        if before.endswith((":", ";", ",")) or ((subs or m.group(3)) and f"{n.base}.{k}" not in subs):
+            return None  # (with its dot, "22.1. Gėrimų …": only when 22 has its own 22.1 already)
+    flat = f"{n.base}{k}"
+    for l in lines[i + 1:i + 200]:
+        if l.startswith((f"{flat}.1. ", f"{n.base}.{k}1. ")):
+            return f"{n.base}-{k}"
+        if l.lower().startswith("papildyta punktu"):
+            return f"{n.base}-{k}"
+        if RE_PT.match(l) or RE_SUBPT.match(l) or _heading(l) or RE_PANNEX.match(l) or l.startswith(("Papildyta", "Papunkč")):
+            return None  # (its own "Punkto pakeitimai" may stand before its sub-points: 8¹ of order V-997)
+    return None
+
+
 def parse_points(text: str, document: str | None = None):
     from .parse import (MONTHS, REF, RE_HEAD, RE_VERSION, Act, Annex, Article, Block, Heading, Note, Ref, Segment, _heading,
                         _annex_num, _lines, _parse_amendment_list, _titleish)
@@ -527,8 +565,9 @@ def parse_points(text: str, document: str | None = None):
             m = md  # "52.Tarybos nutarimai …", no space, right after point 51 (SSTT): point 52
         else:
             m = RE_PT.match(l)
-        if m:
-            token, rest = m.groups()
+        undotted = None if m or seg is None or not seg.articles else _undotted_point(lines, i, seg.articles[-1], art)
+        if m or undotted:
+            token, rest = m.groups() if m else (undotted, RE_UNDOTTED.match(l).group(4))
             prev = next((x for x in reversed(seg.articles) if id(x) not in stray), None)
             if prev is not None and art is not None and any(c == prev.num for c in candidates(token)) \
                     and re.match(rf"{re.escape(token)}\.\d+\.", rest):

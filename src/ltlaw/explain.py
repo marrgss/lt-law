@@ -2,7 +2,7 @@
 
 Source: explanations/<act key>.json (tracked; written and audited offline, never at build time):
   {"method": {...}, "batches": {"<id>": {"written_on", "writer", "audit": {"claims", "errors", "audited_on"}}},
-   "articles": {"<label>": {"summary": "<Lithuanian text>", "fingerprint": "<ledger.fingerprint of the article as
+   "articles": {"<label>": {"summary": "<Lithuanian text>", "fingerprint": "<text_fingerprint of the article as
    explained>", "batch": "<id>"}}}
 An explanation is shown only while the article's text is the one it explains (same fingerprint): a changed article
 loses its block until it is rewritten and audited again (never silently replaced). Never for an article that is
@@ -101,6 +101,19 @@ def overtaken(a: dict, written_on: str | None, day: str) -> bool:
     2027-01-01:", Statybos įst. 27), and that date came after the explanation was written: the text is the same, but
     another wording of it applies now, so the explanation is stale."""
     return any((written_on or "") < d <= day for _, t in a.get("text") or [] for d in _DATED.findall(t))
+
+
+def flat(t: str) -> str:
+    """Raised digits as the open data print them: 42¹ -> 421."""
+    return t.translate(_SUP)
+
+
+def text_fingerprint(title: str | None, blocks: list[tuple[str | None, str]]) -> str:
+    """Of an article's text as the site prints it, (kind, text) a block, its raised digits flat: how much of "42¹" the site
+    can print raised changes with our rules (D-104), not with the law, so it hides no explanation."""
+    from types import SimpleNamespace
+    from .ledger import fingerprint
+    return fingerprint(SimpleNamespace(title=flat(title or ""), blocks=[SimpleNamespace(kind=k, text=flat(t)) for k, t in blocks]))
 
 
 def for_article(doc: dict | None, label: str, fingerprint: str, shown_state: str, recs: dict[str, dict] | None = None,

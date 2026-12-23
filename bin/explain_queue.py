@@ -26,15 +26,13 @@ import json
 import pathlib
 import re
 import sys
-import types
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import unquote, urlsplit
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from ltlaw.explain import overtaken  # noqa: E402
-from ltlaw.ledger import fingerprint  # noqa: E402
+from ltlaw.explain import flat, overtaken, text_fingerprint  # noqa: E402
 
 SITE = "https://atviri-teises-aktai.lt"
 EXPL = ROOT / "explanations"
@@ -51,8 +49,7 @@ def get(url: str) -> dict:
 
 
 def fp(a: dict) -> str:
-    o = types.SimpleNamespace(title=a["title"] or "", blocks=[types.SimpleNamespace(text=b["text"], kind=b.get("kind")) for b in a["blocks"]])
-    return fingerprint(o)
+    return text_fingerprint(a["title"], [(b.get("kind"), b["text"]) for b in a["blocks"]])
 
 
 def law_blocks(a: dict) -> list[list[str]]:
@@ -74,7 +71,8 @@ def amended(a: dict) -> int:
 
 
 def diff(old: list[list[str]], new: list[list[str]]) -> list[str]:
-    o = [f"[{k}] {t}" for k, t in old]
+    now = {(k, flat(t)): t for k, t in new}
+    o = [f"[{k}] {now.get((k, flat(t)), t)}" for k, t in old]  # only its raised digits differ: the same text
     n = [f"[{k}] {t}" for k, t in new]
     return [l for l in difflib.unified_diff(o, n, "buvo", "dabar", lineterm="", n=0) if not l.startswith(("---", "+++", "@@"))]
 

@@ -183,7 +183,8 @@ class Linker:
                 tok = explicit(m.group(1))
                 top = self.label(tok.split(".")[0])
                 if top:
-                    sub = "#p" + tok if "." in tok and "p" + tok in self.anchors.get(top, set()) else ""
+                    # the anchor of a sub-point has the data's form: "42².6" is #p422.6
+                    sub = next(("#" + x for x in ("p" + tok, "p" + tok.replace("-", "")) if x in self.anchors.get(top, set())), "") if "." in tok else ""
                     spans.append((m.start(), m.end(), f"{self.base}{self.seg}/{top}/{sub}"))
         if self.eu:
             for m in RE_EU_SELF.finditer(text):

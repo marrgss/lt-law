@@ -65,6 +65,7 @@ class Block:
     text: str
     notes: list[Note] = field(default_factory=list)
     anchor: str = ""     # id within the article page: d3-1, d3-1-p2, ...
+    shown: str = ""      # as the site prints it, raised digits in place (render.raise_texts); empty: only its own number
 
 
 @dataclass
