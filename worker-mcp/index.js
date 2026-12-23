@@ -976,9 +976,10 @@ export async function related(env, { act, article, n, part, limit }) {
   const roleCounts = {};
   for (const { x } of tagged) roleCounts[x.role] = (roleCounts[x.role] || 0) + 1;
   const obs = ((await getJSON(env, "/api/v1/observations.json", { keep: true })) || {})[a.key];
+  const eu = label ? {} : euFacts(await getJSON(env, new URL(a.url).pathname + "articles.json"));  // the act as a whole
   return {
     ...envelope(m), act: { key: a.key, cite: a.cite, name: a.name }, article: label || undefined, part: part || undefined,
-    observations: obs && obs.length ? obs : undefined,
+    observations: obs && obs.length ? obs : undefined, ...eu,
     check_next: check_next.length ? check_next : undefined, roles: Object.keys(roleCounts).length ? roleCounts : undefined,
     implementing_acts: cut(basis), cites: cut(mine.cites), cited_by_other_acts: cut(other), cited_by_same_act: cut(same),
     cited_by_regulator_decisions: cut(decisions),
@@ -1124,6 +1125,15 @@ export async function listActs(env, { query, limit, offset } = {}) {
       : { key: a.key, cite: a.cite, name: a.name, unit: a.unit, articles: a.n, url: a.url, official_url: a.official_url, counts: a.counts })) };
 }
 
+// EU directives (src/ltlaw/transposition.py): by when one had to be transposed and what Lithuania reported to the Commission;
+// for a Lithuanian act, the directives of its annex. In the act's articles.json, additive; nothing for the other acts.
+const EU_NOTE = "From EUR-Lex. deadlines: the directive's transposition deadlines (all of them when it has several; which provisions each covers is in the " +
+  "directive); Lithuania has been a member since 2004-05-01, an earlier deadline was not one for it. reported: the acts Lithuania reported to the " +
+  "Commission as transposing it (in_force_from: when it entered into force; other_dates: some of its provisions). An empty list says only that " +
+  "this source has none on the day it was checked, not that the directive has not been transposed.";
+const euFacts = (idx) => (idx && (idx.transposition || idx.eu_directives)
+  ? { transposition: idx.transposition, eu_directives: idx.eu_directives, eu_note: EU_NOTE } : {});
+
 export async function getActContents(env, { act, offset, limit }) {
   const a = await findAct(env, act);
   if (!a) return { error: `unknown act "${act}"; see list_acts` };
@@ -1133,6 +1143,7 @@ export async function getActContents(env, { act, offset, limit }) {
   const obs = ((await getJSON(env, "/api/v1/observations.json", { keep: true })) || {})[a.key];
   return { ...envelope(await meta(env)), act: { key: a.key, cite: a.cite, name: a.name, url: a.url, official_url: a.official_url },
            observations: obs && obs.length ? obs : undefined,
+           ...(off ? {} : euFacts(idx)),
            total: arts.length, offset: off, next_offset: off + lim < arts.length ? off + lim : undefined,
            // `label` (what get_article takes) only where it differs from the number, `label_valid_until` only when set: a
            // 300-article act's list was a third repeats (12-16)
@@ -1465,7 +1476,7 @@ const TOOLS = [
       "a part's, a whole act's): the acts adopted under it (implementing_acts: " +
       "their preamble names it as legal basis), the articles it cites, and the articles of other acts, of the same act and the " +
       "energy regulator's (VERT) decisions that cite it. E.g. which rules and decisions apply an article of a law. Each item has " +
-      "its status and URL; read them with get_articles.",
+      "its status and URL; read them with get_articles. Without `article`, also the EU directives: transposition deadlines, acts reported to the Commission.",
     inputSchema: { type: "object", properties: {
       act: { type: "string", description: "Act key, abbreviation, TAR code or name" },
       article: { type: "string", description: "Article or point number; omit for references to the act as a whole" },
@@ -1479,7 +1490,8 @@ const TOOLS = [
       limit: { type: "number", description: "Acts per page, at most 200 (default 50)" },
       offset: { type: "number", description: "Skip this many (from `more`)" } } } },
   { name: "get_act_contents", run: getActContents,
-    description: "The articles of one act in order (number, title, chapter, status), paged, and its annexes (read one with get_article: \"6 priedas\").",
+    description: "The articles of one act in order (number, title, chapter, status), paged, and its annexes (read one with get_article: \"6 priedas\"). " +
+      "For an EU directive also its transposition deadlines and the acts Lithuania reported as transposing it; for a Lithuanian act, the same for the directives it implements.",
     inputSchema: { type: "object", properties: {
       act: { type: "string", description: "Act key, abbreviation, TAR code or name: \"DK\", \"CK\", \"2016-23709\", \"darbo kodeksas\"" },
       offset: { type: "integer", default: 0, description: "Skip this many entries of the contents (from the answer's next_offset)" },

@@ -38,6 +38,14 @@
 <div class="art-body">
 {% if preamble %}<h2 id="preambule">Preambulė</h2><div class="law">{% for l in preamble %}<p class="para">{{ l }}</p>{% endfor %}</div>{% endif %}
 {% if implemented_by %}<p><strong>Lietuvos teisės aktai, kurie {{ "ją perkelia" if act.number.startswith("Direktyva") else "jį įgyvendina" }}</strong> (pagal jų priedus): {% for x in implemented_by %}<a href="{{ x.url }}">{{ x.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
+{% if transposed %}
+<h2 id="perkelimas">Perkėlimas į Lietuvos teisę</h2>
+{% if transposed.deadlines %}<p><strong>{{ "Perkėlimo terminas" if transposed.deadlines | length == 1 else "Perkėlimo terminai (šaltinyje jų " ~ transposed.deadlines | length ~ ")" }}:</strong> {{ transposed.deadlines | deadline_words }}{% if transposed.undated_deadline %}{{ eu_undated }}{% endif %}.{% if transposed.deadlines | length > 1 %} Kuris kurioms nuostatoms taikomas, nurodyta pačioje direktyvoje.{% endif %}</p>{% endif %}
+{% if transposed.reported_total %}<p><strong>Lietuvos Komisijai pranešti perkėlimo aktai ({{ transposed.reported_total }}):</strong></p>
+<ul class="toc">{% for x in transposed.reported_by_lithuania[:eu_shown] %}<li>{% if x.act %}<a href="{{ x.url }}">{{ x.name | short_title }}</a>, Nr. {{ x.number }}{% if x.edition_from %}, redakcija nuo {{ x.edition_from }}{% elif x.in_force_from %}, {{ x | when(day) }}{% endif %}{% elif x.amends %}<a href="{{ x.amends[0].url }}">{{ x.amends[0].name | short_title }}</a>{% if x.amends | length > 1 %} ir kt.{% endif %}: pakeitimas Nr. {{ x.number }}{% if x.in_force_from %}, {{ x | when(day) }}{% endif %}{% else %}{% if x.official_url %}<a href="{{ x.official_url }}">{{ x.title | short_title }}</a>{% else %}{{ x.title | short_title }}{% endif %}{% if x.in_force_from %}, {{ x | when(day) }}{% endif %}{% endif %}</li>{% endfor %}</ul>
+{% elif transposed.note %}<p>{{ transposed.note }} (tikrinta {{ transposed.checked }}).</p>{% endif %}
+<p class="aka">{% if transposed.reported_total > eu_shown %}Rodoma {{ eu_shown }} iš {{ transposed.reported_total }}, visi – <a href="{{ act_url }}data.json">JSON</a>. {% endif %}Šaltinis – <a href="{{ transposed.source }}">EUR-Lex</a>{% if transposed.reported_total %}, tikrinta {{ transposed.checked }}; įsigaliojimo datos – iš registro ir aktų{% endif %}.</p>
+{% endif %}
 
 {% if parts %}
 <ul class="toc">{% for p in parts %}<li><a href="{{ p.url }}">{{ p.label }}</a> – {{ p.title }} <span class="aka">({{ p.n }} {{ act.u.short }})</span></li>{% endfor %}</ul>
@@ -54,8 +62,8 @@
 
 {% if eu_list %}
 <h2 id="es">Įgyvendinami Europos Sąjungos teisės aktai ({{ eu_list | length }})</h2>
-<p class="aka">Pagal šio akto priedą. Nuorodos veda į EUR-Lex (lietuvių kalba).</p>
-<ul class="toc">{% for e in eu_list %}<li>{% if e.url %}<a href="{{ e.url }}"><strong>{{ e.short }}</strong></a> · {% endif %}<span class="aka">{{ e.entry }}</span></li>{% endfor %}</ul>
+<p class="aka">Pagal šio akto priedą. Nuorodos veda į EUR-Lex (lietuvių kalba).{% if eu_checked %} Direktyvų perkėlimo terminai (nuo Lietuvos narystės ES, 2004-05-01) ir Komisijai pranešti aktai – EUR-Lex duomenys, tikrinti {{ eu_checked }}.{% endif %}</p>
+<ul class="toc">{% for e in eu_list %}<li>{% if e.url %}<a href="{{ e.url }}"><strong>{{ e.short }}</strong></a> · {% endif %}<span class="aka">{{ e.entry }}</span>{% set t = e.transposition %}{% if t %}{% set own = t.deadlines | for_lt %}{% if own %} · <strong>perkėlimo termina{{ "s" if own | length == 1 else "i" }} – {{ own | join(", ") }}</strong>{% if t.undated_deadline %}{{ eu_undated }}{% endif %}{% endif %}{% if t.note %} · {{ t.note }} (tikrinta {{ t.checked }}){% endif %}{% for x in t.reported_here[:3] %}{{ " · Komisijai pranešta: " if loop.first else "; " }}{% if x.act %}šis aktas{% else %}Nr. {{ x.number }}{% if x.in_force_from %} ({{ x | when(day) }}){% endif %}{% endif %}{% endfor %}{% if t.reported_here | length > 3 %} ir dar {{ t.reported_here | length - 3 }}{% endif %}{% for x in t.added_by %} · į priedą įrašė {{ x.kind }} Nr. {{ x.number }}{% if x.in_force_from %} ({{ x | when(day) }}){% endif %}{% endfor %}{% endif %}</li>{% endfor %}</ul>
 {% endif %}
 
 {% if approval and act.u.nom == "punktas" %}

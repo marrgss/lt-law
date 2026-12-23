@@ -209,3 +209,62 @@ def test_a_later_part_of_an_older_law_already_named_in_the_text_gives_a_notice()
     stored = version("2026-07-01", "2026-12-31", A1, note("Straipsnio dalies pakeitimai", when="2025-05-01"), A2)
     s = assess(parse(stored), CODE, laws((*two[:2], text, two[3], "2025-06-01")), DAY).articles["1"]
     assert (s.state, s.future_change) == ("current", (ON, "XV-9", True))
+
+
+# XV-1002 of 2026 (KVCSĮ), its entry article word for word but for the act's name and shorter quoted wordings
+STAGES = """1 straipsnis. 2 straipsnio pakeitimas
+Pakeisti 2 straipsnį.
+2 straipsnis. Įstatymo papildymas 161 straipsniu
+Papildyti Įstatymą 161 straipsniu:
+„161 straipsnis. Jungtinės komandos
+1. Jungtinės komandos atlieka paieškos, gelbėjimo ir neatidėliotinus darbus.“
+3 straipsnis. Įstatymo papildymas 311 straipsniu
+Papildyti Įstatymą 311 straipsniu:
+„311 straipsnis. Pasirengimas gyventojų evakavimui
+3. Savivaldybėse turi būti pasirengta priimti ne mažiau kaip 25 procentus gyventojų.“
+4 straipsnis. Įstatymo įsigaliojimas ir įgyvendinimas
+1. Šis įstatymas, išskyrus šio straipsnio 2 dalį, įsigalioja 2027 m. sausio 1 d.
+2. Lietuvos Respublikos Vyriausybė ar jos įgaliota institucija iki 2026 m. gruodžio 31 d. priima šio įstatymo įgyvendinamuosius teisės aktus.
+3. 2028 m. sausio 1 d. įsigalioja tokia šio įstatymo 3 straipsnyje išdėstyto Lietuvos Respublikos bandomojo kodekso 311 straipsnio 3 dalies redakcija:
+„3. Savivaldybėse turi būti pasirengta priimti tokį evakuojamų gyventojų skaičių, kuris yra ne mažesnis kaip 30 procentų tos savivaldybės nuolatinių gyventojų skaičiaus.“
+4. 2029 m. sausio 1 d. įsigalioja tokia šio įstatymo 3 straipsnyje išdėstyto Bandomojo kodekso 311 straipsnio 3 dalies redakcija:
+„3. Savivaldybėse turi būti pasirengta priimti tokį evakuojamų gyventojų skaičių, kuris yra ne mažesnis kaip 35 procentai tos savivaldybės nuolatinių gyventojų skaičiaus.“
+5. 2030 m. sausio 1 d. įsigalioja tokia šio įstatymo 3 straipsnyje išdėstyto Bandomojo kodekso 311 straipsnio 3 dalies redakcija:
+„3. Savivaldybėse turi būti pasirengta priimti tokį evakuojamų gyventojų skaičių, kuris yra ne mažesnis kaip 40 procentų tos savivaldybės nuolatinių gyventojų skaičiaus.“
+Skelbiu šį Lietuvos Respublikos Seimo priimtą įstatymą.
+"""
+STAGES_TITLE = "Lietuvos Respublikos bandomojo kodekso 2 straipsnio pakeitimo ir Kodekso papildymo 16-1 ir 31-1 straipsniais įstatymas"
+LAST = "2030-01-01"
+
+
+def staged(text: str = STAGES):
+    return "XV-9", STAGES_TITLE, text, "2026-06-01", ON
+
+
+def test_later_wordings_of_one_article_date_only_that_article(monkeypatch):
+    """KVCSĮ 16¹ was listed under 2030-01-01: only 31¹ part 3 has wordings from 2028, 2029 and 2030 (XV-1002)."""
+    x = laws(staged())
+    w = x.get("XV-9")
+    assert not w.unresolved and [w.dates_for(l) for l in ("2", "16-1")] == [{ON}, {ON}]
+    assert w.dates_for("31-1") == {ON, "2028-01-01", "2029-01-01", LAST}
+    changed, added = note("Straipsnio pakeitimai"), note("Papildyta straipsniu")
+    stored = version(LAST, None, A1, A2, changed, "161 straipsnis. Jungtinės komandos\nTekstas.\n", added,
+                     "311 straipsnis. Pasirengimas\n3. Ne mažesnis kaip 40 procentų.\n", note("Straipsnio dalies pakeitimai"), added)
+    for label, until in (("2", ON), ("16-1", ON), ("31-1", LAST)):
+        s = state(stored, None, x, CODE, monkeypatch, label)
+        assert (s.state, s.changes_on, s.applies_from) == ("pending", ON, until)
+    st = assess(parse(stored), CODE, x, ON)  # on the day itself
+    assert [st.articles[l].state for l in ("2", "16-1")] == ["current", "current"]
+    s = st.articles["31-1"]  # the text held is its last wording
+    assert (s.state, s.changes_on, s.applies_from) == ("pending", "2028-01-01", LAST)
+
+
+@pytest.mark.parametrize("old,new", [
+    ("3 straipsnyje išdėstyto Bandomojo kodekso 311 straipsnio", "3 straipsnyje išdėstyto Bandomojo kodekso 32 straipsnio"),  # not what its article 3 changes
+    ("2029 m. sausio 1 d. įsigalioja tokia", "2029 m. sausio 1 d. arba vėliau, kai bus patvirtinta tvarka, įsigalioja tokia"),
+    ("išskyrus šio straipsnio 2 dalį", "išskyrus 3 straipsnį ir šio straipsnio 2 dalį"),  # when 31¹ itself starts isn't said
+    ("5. 2030 m. sausio 1 d. įsigalioja tokia šio įstatymo 3 straipsnyje išdėstyto", "5. 2030 m. sausio 1 d. įsigalioja tokia")])
+def test_a_later_wording_not_surely_tied_to_an_article_leaves_every_date_possible(old, new):
+    assert old in STAGES
+    w = laws(staged(STAGES.replace(old, new))).get("XV-9")
+    assert w.unresolved and w.dates_for("16-1") == w.all_dates >= {ON, "2029-01-01", LAST}

@@ -132,9 +132,11 @@ Tikrinkite <a href="{{ act.etar_url }}">{{ act.official_site }} ↗</a>.</div>
 <ul>{% for f in findings %}<li><strong>{{ f.provision }}</strong> · {{ f.class_name }}: {{ f.explanation }}<br><span class="aka">Projekto žyma: {{ f.tier_name }} · mūsų patikra: {{ f.our_check }} · <a href="{{ f.source_url }}">visi radiniai</a></span></li>{% endfor %}</ul>
 </section>
 {% endif %}
+{% macro eu_due(e) %}{% if e.transposition_deadlines %} (perkėlimo termina{{ "s" if e.transposition_deadlines | length == 1 else "i" }} – {{ e.transposition_deadlines | join(", ") }}{% if e.undated_deadline %}{{ eu_undated }}{% endif %}){% endif %}{% endmacro %}
 {% if eu_mentioned or eu_count %}
 <div class="notes es-notes" id="es-aktai">
-{% if eu_mentioned %}Šiame {{ act.u.loc }} minimi ES teisės aktai: {% for e in eu_mentioned %}<a href="{{ e.url }}">{{ e.short }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.<br>{% endif %}
+{% if eu_mentioned %}Šiame {{ act.u.loc }} minimi ES teisės aktai: {% for e in eu_mentioned %}<a href="{{ e.url }}">{{ e.short }}</a>{{ eu_due(e) }}{% if not loop.last %}, {% endif %}{% endfor %}.<br>{% endif %}
+{% if eu_annex %}Šį {{ act.u.acc }} {{ "įrašęs" if eu_annex.relation == "added" else "pakeitęs" }} {{ eu_annex.kind }} {{ eu_annex.law }} į {{ act.tag or "šio akto" }} priedą įtraukė {% for e in eu_annex.directives[:eu_annexed] %}<a href="{{ e.url }}">{{ e.short | replace("Direktyva", "Direktyvą") }}</a>{{ eu_due(e) }}{% if not loop.last %}, {% endif %}{% endfor %}{% if eu_annex.directives | length > eu_annexed %} ir dar {{ eu_annex.directives | length - eu_annexed }}{% endif %}.<br>{% endif %}
 {% if eu_count %}{{ act.tag or act.name }} įgyvendina {{ eu_count | acts_count("ES ") }} (<a href="{{ eu_link }}">sąrašas</a>).{% endif %}
 </div>
 {% endif %}

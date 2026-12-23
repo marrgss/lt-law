@@ -91,6 +91,7 @@ Checks:
   - `/index.json`, `/llms.txt`, `/search-index.json`, `/status.json`;
   - `sitemap.xml` with `lastmod` from content changes.
 - EU law: the act's own annex of implemented EU acts and EU acts named in an article, as CELEX numbers linked to EUR-Lex (D-014).
+- EU directives (D-096, `transposition.py`): the transposition deadlines and the acts Lithuania reported to the Commission, on the directive's page and in the list of an act that implements it; on an article, the directives that the act which added or last changed it put into the annex; the same in `data.json`, `articles.json` and the agents' `get_act_contents` and `related`.
 - `noindex` and `robots.txt: Disallow` unless the build is `--indexable` (D-012).
 - JavaScript (`/app.js`) only adds search, a remembered sidebar, "copy citation" and a stale-page warning (D-017).
 
@@ -147,6 +148,7 @@ Running it yourself: [OPERATIONS.md](OPERATIONS.md).
 | Amending acts' texts | `data/amending/` |
 | Older official versions (Suvestine) | `data/suvestine/`, `data/dokumentas/<id>/suvestine.json` |
 | The regulator's decisions | `data/state/decisions.jsonl`, `data/decisions/` |
+| EU directives' deadlines and reported acts, re-read weekly | `data/state/eu_transposition.json` |
 | The ledger of labels | `data/state/ledger.json` |
 | Past versions since 2020 (dated pages and answers) | an R2 bucket in the EU, written by `bin/export_history.py` and `upload_history.py` |
 | Validation results | `validation/`, in git |
@@ -186,7 +188,7 @@ A second part next to the acts: how the Seimas voted, from the Chancellery's ope
 
 ## 9. Repository map
 ```
-src/ltlaw/      source, parse, points, numbers, currency, today, decisions, eu, eurlex (EUR-Lex), xref, definitions,
+src/ltlaw/      source, parse, points, numbers, currency, today, decisions, eu, eurlex (EUR-Lex), transposition, xref, definitions,
                 fulltext, ledger, feeds, render, api (the static API), scopecheck (a new act's name and document),
                 validate, etar (validation only)
 src/ltlaw/templates/   Jinja2 pages and app.js

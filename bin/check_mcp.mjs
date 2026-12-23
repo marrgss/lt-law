@@ -118,6 +118,10 @@ check("a resolution's document (average pay 5)", r.label === "5" && /Vidutinio d
 r = await call("get_article", { act: "XYZ", article: "1" });
 check("unknown act: an error, not a crash", Boolean(r.error), r);
 
+r = await call("get_act_contents", { act: "DK", limit: 1 });  // the EU source may never have answered: then nothing is said
+check("get_act_contents: the EU directives' deadlines, when known, with the source's day and the caution",
+  !r.eu_directives || (r.eu_directives.checked && /not that the directive has not been transposed/.test(r.eu_note)
+    && r.eu_directives.list.every((x) => /^3\d{4}L\d{4}$/.test(x.celex) && "reported_total" in x)), r.eu_directives);
 r = await call("search_law", { query: "DK 52" });
 check("search 'DK 52' → that article", r.results.length === 1 && r.results[0].label === "52" && r.results[0].cite === "DK", r);
 r = await call("search_law", { query: "kasmetinės atostogos", act: "DK" });

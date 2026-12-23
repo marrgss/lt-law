@@ -35,7 +35,7 @@ from .currency import ActStatus, Laws, _article_repealed, _pretty, apply_registe
 from .today import _suvestine_valid_on, _with_header, find_today, find_today_only, mark_new
 from .validate import dropped_lines
 from .xref import Linker, Others
-from . import eurlex
+from . import eurlex, transposition
 from . import api, caselaw, definitions, explain, feeds, fulltext, seimas, thirdparty
 from .parse import Act, Article, Block, Note, parse
 from . import source
@@ -297,6 +297,26 @@ def vote_text(v: dict | None):
 
 env.filters["vote"] = vote_text
 env.filters["ucfirst"] = lambda t: (t[:1].upper() + t[1:]) if t else t  # keeps "XV-659" (capitalize would not)
+
+
+env.filters["when"] = transposition.when
+env.filters["deadline_words"] = transposition.deadline_words
+env.filters["for_lt"] = lambda deadlines: transposition.deadlines_for_lt({"deadlines": deadlines})
+env.filters["short_title"] = lambda t: _short_title(t)
+env.globals["eu_shown"] = transposition.SHOWN
+env.globals["eu_undated"] = transposition.UNDATED
+env.globals["eu_annexed"] = transposition.ANNEXED
+
+
+def _short_title(title: str) -> str:
+    """A reported act's title as a list item: without "Lietuvos Respublikos", at most about 110 characters."""
+    t = re.sub(r"\bLietuvos Respublikos (?=\w)", "", title or "", flags=re.I)
+    return _clip(t[:1].upper() + t[1:], 110)
+
+
+def law_key(ref, meta: dict) -> str:
+    """A note's amending act as the metadata is keyed: a law by its number, a resolution or an order with its date."""
+    return ref.nr if ref.nr in meta else f"{ref.nr}/{ref.adopted}"
 
 
 def acts_count(n: int, prefix: str = "") -> str:
@@ -923,10 +943,12 @@ class Site:
         lm = source.STATE / "lastmod.json"   # url -> [content hash, date it last changed]
         self.lastmod: dict[str, list[str]] = UndoDict(json.loads(lm.read_text()) if lm.exists() else {})
 
-    def prepare(self, scope_acts: list[dict]) -> None:
-        """Read each act's TAR code first: links between acts, and the sidebar's entry for each."""
+    def prepare(self, scope_acts: list[dict], refresh=None) -> None:
+        """Read each act's TAR code first: links between acts, and the sidebar's entry for each. `refresh` is called with
+        the directives these acts are, implement or mention, before what is stored about them is read (transposition)."""
         import yaml
         targets = []
+        pages, listed, mentioned = {}, [], []
         abbrs = {sa["abbr"] for sa in scope_acts}
         self.nav_areas = [{"name": g["name"], "url": f"{self.base}/sritis/{g['slug']}/", "slug": g["slug"]}
                           for g in (yaml.safe_load(AREAS.read_text())["areas"] if AREAS.exists() else [])
@@ -939,14 +961,26 @@ class Site:
                                          "url": f"{self.base}/{source.act_path(sa, row['tar_kodas'])}"}
             self.acts_meta.append({"number": sa.get("number"), "adopted": sa.get("adopted"), "issuer": sa.get("issuer"),
                                    "url": f"{self.base}/{source.act_path(sa, row['tar_kodas'])}"})
+            if not eurlex.is_eu(sa["dokumento_id"]):
+                pages[sa["abbr"]] = {"tar": row["tar_kodas"], "doc": sa["dokumento_id"], "title": row.get("pavadinimas") or "", "name": sa["name"], "number": sa.get("number"),
+                                     "url": f"{self.base}/{source.act_path(sa, row['tar_kodas'])}",
+                                     "adopted": (row.get("priimtas") or "")[:10] or None, "since": (row.get("isigalioja") or "")[:10] or None, "until": (row.get("negalioja") or "")[:10] or None}
             try:  # article numbers of every act, for links from other acts (xref.Others)
-                labels = {x.label for x in parse(source.act_text(sa["dokumento_id"])[0], sa.get("document")).main.articles}
+                act = parse(source.act_text(sa["dokumento_id"])[0], sa.get("document"))
             except Exception:  # noqa: BLE001  the act's own build reports problems
                 continue
+            labels = {x.label for x in act.main.articles}
+            if sa["abbr"] in pages:
+                listed += [x.ref.celex for x in eu.implemented(act) if x.ref]
+                mentioned += [r.celex for x in act.main.articles for r in eu.mentioned(x)]
             targets.append({"genitive": sa.get("genitive"), "url": f"{self.base}/{source.act_path(sa, row['tar_kodas'])}",
                             "seg": "p" if sa.get("unit") == "punktas" else "str", "labels": labels,
                             **({"eu_names": eurlex.cited_names(sa)} if eurlex.is_eu(sa["dokumento_id"]) else {})})
         self.others = Others(targets)
+        directives = [c for c in dict.fromkeys([*self.eu_on_site, *listed, *mentioned]) if transposition.is_directive(c)]
+        if refresh:
+            refresh(directives)
+        self.transposition = transposition.Transposition(transposition.load(), scope_acts, pages, self.laws, self.day)
         # every act by its name, for "sąvokos suprantamos taip, kaip jos apibrėžtos … įstatyme" (feedback P10)
         self.references = definitions.References([
             {"genitive": sa.get("genitive"), "act": act_key_of(sa), "name": sa["name"],
@@ -976,7 +1010,8 @@ class Site:
                                             register_lag=wm if lag is not None and lag > REGISTER_LAG_DAYS else None, **ctx)
         self.write(path, html)
         # sitemap lastmod = the day the page last changed, ignoring dates that move every day
-        h = hashlib.sha1(html.replace(self.day, "").replace(fetched or "\0", "").replace(wm or "\0", "").encode()).hexdigest()[:16]
+        eu_read = ctx.get("eu_checked") or (ctx.get("transposed") or {}).get("checked")  # re-read weekly (transposition)
+        h = hashlib.sha1(html.replace(self.day, "").replace(fetched or "\0", "").replace(wm or "\0", "").replace(eu_read or "\0", "").encode()).hexdigest()[:16]
         old = self.lastmod.get(path)
         if not old or old[0] != h:
             self.lastmod[path] = [h, self.day]
@@ -1127,6 +1162,13 @@ class Site:
                     "url": self.eu_on_site.get(x.ref.celex, x.ref.url) if x.ref else None, "kind": x.ref.kind if x.ref else None,
                     "entry": x.entry}
                    for x in eu_impl]
+        for x, item in zip(eu_impl, eu_list):  # by when a directive had to be transposed, and what was reported (additive)
+            if x.ref and (t := self.transposition.in_act(x.ref.celex, info.abbr, [law_key(r, meta) for r in x.added_by])):
+                item["transposition"] = t
+        # the act that added or last changed an article, when it also put a directive into the annex (D-096)
+        annexed = {} if is_eu else self.transposition.annexed(info.abbr, [(x.ref.celex, [law_key(r, meta) for r in x.added_by]) for x in eu_impl if x.ref])
+        annexing = self.transposition.by_article(annexed, [today_map[a.label].article if a.label in today_map else a.variant_on(self.day) for a in arts])
+        eu_names = {x["celex"]: x for x in eu_list}
         eu_link = self.base + base_path + "#es"
         for x in eu_list:  # which Lithuanian acts transpose an EU act: shown on that act's page (D-037)
             if x["celex"]:
@@ -1244,7 +1286,10 @@ class Site:
                                       "title": list_title(shown), "on": changes_on, "state_now": shown_state,
                                       "change": coming.kind(changes_on, shown_state, expires=st.expires, repeal_on=repeal_on,
                                                             future=future, future_change=fchange)})
-            eu_here = [{"short": r.short, "url": self.eu_on_site.get(r.celex, r.url), "celex": r.celex} for r in eu.mentioned(shown)]
+            eu_here = [{"short": r.short, "url": self.eu_on_site.get(r.celex, r.url), "celex": r.celex,
+                        **({} if is_eu else transposition.deadline_fields(self.transposition.rows.get(r.celex)))}
+                       for r in eu.mentioned(shown)]
+            annex_fact = self.transposition.article_fact(annexing[a.label], annexed, eu_names) if a.label in annexing and shown_state != "repealed" else None
             found_here = thirdparty.for_article(third, a.label, third_labels, third_gone, self.third_source) if third else []
             terms_here = [{"term": t.term, "url": self.base + url[t.label] + "#" + t.anchor, "definition": t.definition,
                            "short": _clip(t.definition, 280)}
@@ -1292,7 +1337,7 @@ class Site:
                            "same_text": future["same_text"]} if future else None,
                 "other_versions": [{"valid_from": v.valid_from, "valid_to": v.valid_to, "blocks": [b.text for b in v.blocks]}
                                    for v in others],
-                "eu_mentioned": eu_here,
+                "eu_mentioned": eu_here, **({"eu_added_to_annex": annex_fact} if annex_fact else {}),
                 "defined_terms": [{k: v for k, v in t.items() if k != "short"} for t in terms_here],
                 "third_party_findings": found_here,
                 "explanation": ({"ai_generated": True, "summary": ex["summary"], "written_on": ex["written_on"],
@@ -1320,7 +1365,7 @@ class Site:
                       practice=caselaw.block(cited.get(a.label, []), [fx["last"]["adopted"]] if fx else []),
                       etar_doc=ETAR_DOC,
                       explanation=explain.for_article(explained, a.label, printed_fingerprint(shown), shown_state, ex_records, self.day),
-                      eu_mentioned=eu_here, defined_terms=terms_here, refs_here=refs_here,
+                      eu_mentioned=eu_here, eu_annex=annex_fact, defined_terms=terms_here, refs_here=refs_here,
                       findings=[f for f in found_here if f["tier"] == "patikrinta"], third_source=self.third_source, jsonld=ld_json(ld), expires=st.expires,
                       art={"pretty": a.num.pretty(), "title": shown.title, "label": a.label}, status=s, status_label=label,
                       today_src=today_src if tt else None, future=future,
@@ -1457,11 +1502,13 @@ class Site:
             for line in pre:
                 if re.search(r"vadovaudam|įgyvendindam|atsižvelgdam", line, re.I):
                     self.refs += [(root + "#pagrindas", url) for *_, url in self.others.find(line) if not url.startswith(root)]
+        transposed = self.transposition.directive(info.tar) if is_eu else None
+        common["eu_checked"] = min((x["transposition"]["checked"] for x in eu_list if x.get("transposition")), default=None)
         if len(page_list) == 1:
             self.page("act.html", base_path, page_title=f"{info.name}{info.paren} – aktuali redakcija {u['ins_pl']}", jsonld=None,
                       description=act_description(info, u),
                       part_title=None, parts=None, toc=toc_items(arts), counts=counts, act_flags=flags, annexes=annexes, expires=st.expires,
-                      preamble=act.main.preamble, header_notes=act.header_notes, approval=self._approval(act), notices=st.notices, implemented_by=self.eu_implemented_by.get(info.tar) if is_eu else None, today_only=[{"url": self.base + f"{base_path}{u['seg']}/{x.article.label}/", "pretty": x.article.num.pretty(),
+                      preamble=act.main.preamble, header_notes=act.header_notes, approval=self._approval(act), notices=st.notices, implemented_by=self.eu_implemented_by.get(info.tar) if is_eu else None, transposed=transposed, today_only=[{"url": self.base + f"{base_path}{u['seg']}/{x.article.label}/", "pretty": x.article.num.pretty(),
                                                        "title": x.article.title} for x in today_only]
                       + [{"url": self.base + f"{base_path}{u['seg']}/{n['label']}/", "pretty": n["label"].replace("-", "^"),
                           "title": "(teksto dar nėra)"} for n in stubs], future_from=act.version_from,
@@ -1481,7 +1528,7 @@ class Site:
             self.page("act.html", base_path, page_title=f"{info.name}{info.paren} – aktuali redakcija {u['ins_pl']}", jsonld=None,
                       description=act_description(info, u),
                       part_title=None, parts=parts, toc=None, counts=counts, act_flags=flags, annexes=annexes, expires=st.expires,
-                      preamble=act.main.preamble, header_notes=act.header_notes, approval=self._approval(act), notices=st.notices, implemented_by=self.eu_implemented_by.get(info.tar) if is_eu else None, today_only=[{"url": self.base + f"{base_path}{u['seg']}/{x.article.label}/", "pretty": x.article.num.pretty(),
+                      preamble=act.main.preamble, header_notes=act.header_notes, approval=self._approval(act), notices=st.notices, implemented_by=self.eu_implemented_by.get(info.tar) if is_eu else None, transposed=transposed, today_only=[{"url": self.base + f"{base_path}{u['seg']}/{x.article.label}/", "pretty": x.article.num.pretty(),
                                                        "title": x.article.title} for x in today_only]
                       + [{"url": self.base + f"{base_path}{u['seg']}/{n['label']}/", "pretty": n["label"].replace("-", "^"),
                           "title": "(teksto dar nėra)"} for n in stubs], future_from=act.version_from,
@@ -1532,10 +1579,13 @@ class Site:
         data["act"]["header_notes"] = act.header_notes
         data["source"]["model"] = origin["origin"]
         data["eu_implemented"] = eu_list
+        if transposed:
+            data["transposition"] = transposed
         self.write(f"{base_path}data.json", json.dumps(data, ensure_ascii=False))
         # a small index for agents: every article with its status and URL, no text (CK's data.json is ~4 MB)
         self.write(f"{base_path}articles.json", json.dumps(
             {"unofficial": True, "act": data["act"], "status_day": self.day, "data_json": self.base + base_path + "data.json",
+             **transposition.for_index(eu_list, transposed),
              "articles": [{"label": x["label"], "pretty": x["pretty"], "title": x["title"] or None, "url": x["url"],
                            "path": [f"{h['num']} {h['kind']}" for h in x.get("path") or []],
                            "state": x["status"]["state"], "status_label": x["status"]["label"],

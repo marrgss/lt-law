@@ -5,10 +5,10 @@ Each rule as it is in force today (2026-12-22), and the reason you need to judge
 | Topic | Rules |
 |---|---|
 | **What the site promises its readers** | [D-002](#d-002) the text is never changed · [D-005](#d-005) no keys, no registration · [D-007](#d-007), [D-080](#d-080) machine-written text · [D-010](#d-010) uncertain means flagged · [D-024](#d-024) the quality bar · [D-031](#d-031) no tracking · [D-061](#d-061) nothing between the reader and the text · [D-086](#d-086) support · [D-088](#d-088) what "no known errors" covers · [D-090](#d-090) when an explanation counts as checked · [D-092](#d-092) e-tar · [D-093](#d-093) links in the law's own words |
-| Which text applies today | [D-009](#d-009), [D-010](#d-010), [D-011](#d-011), [D-016](#d-016), [D-020](#d-020), [D-023](#d-023), [D-026](#d-026), [D-057](#d-057), [D-058](#d-058), [D-067](#d-067), [D-074](#d-074) |
+| Which text applies today | [D-009](#d-009), [D-010](#d-010), [D-011](#d-011), [D-016](#d-016), [D-020](#d-020), [D-023](#d-023), [D-026](#d-026), [D-057](#d-057), [D-058](#d-058), [D-067](#d-067), [D-074](#d-074), [D-097](#d-097) |
 | Which acts are here | [D-003](#d-003), [D-008](#d-008), [D-013](#d-013), [D-015](#d-015), [D-033](#d-033), [D-034](#d-034), [D-038](#d-038), [D-042](#d-042), [D-046](#d-046), [D-048](#d-048), [D-060](#d-060), [D-071](#d-071), [D-072](#d-072), [D-073](#d-073), [D-074](#d-074), [D-076](#d-076) |
 | Rules made of points, annexes | [D-025](#d-025), [D-027](#d-027), [D-033](#d-033), [D-043](#d-043), [D-052](#d-052), [D-053](#d-053), [D-069](#d-069) |
-| EU law | [D-014](#d-014), [D-037](#d-037), [D-047](#d-047) |
+| EU law | [D-014](#d-014), [D-037](#d-037), [D-047](#d-047), [D-096](#d-096) |
 | Past and coming versions | [D-029](#d-029), [D-030](#d-030), [D-040](#d-040), [D-078](#d-078), [D-085](#d-085) |
 | Search, links, assistants | [D-001](#d-001), [D-028](#d-028), [D-035](#d-035), [D-036](#d-036), [D-044](#d-044), [D-049](#d-049), [D-067](#d-067), [D-068](#d-068), [D-075](#d-075), [D-093](#d-093) |
 | Explanations | [D-007](#d-007), [D-080](#d-080), [D-083](#d-083), [D-087](#d-087), [D-089](#d-089), [D-090](#d-090) |
@@ -333,3 +333,9 @@ Replaced by D-092 on the day it was written. It allowed slow, hand-started readi
 
 ### D-095
 **An article's page carries what belongs to that article.** Assistants read pages as text and pay for every word, so menus, long lists and repeated notices are kept to one link each. The label and its reason, the source and its dates, the link to the official text, the notice that ours is unofficial, and the error contact always stay.
+
+### D-096
+**A directive's deadline and the acts Lithuania reported are shown as the EU's own open data give them** (EUR-Lex's CELLAR), with the day they were read. Every deadline is shown when a directive has several; one from before Lithuania joined the EU (2004-05-01) says so. An act is linked by the register's code or document id, or, for a law, by its own Seimas number. An article whose newest change, or addition, was made by an act that also put directives into the annex names those directives and their deadlines; that is a fact about the amending act, not a claim that the article transposes them. We draw no conclusion about whether a directive has been transposed, in time or fully: where the source lists nothing, the page says only that this source has no reported acts.
+
+### D-097
+**A change is read from its own instructions, and a doubt covers only what the change can reach.** An act that a later act plainly repeals as a whole is shown as no longer in force from the stated day, even if the register has not been read since. An order that rewrites one chapter, or dates its items one by one, affects only those points. Where the text leaves a doubt, the warning stays.

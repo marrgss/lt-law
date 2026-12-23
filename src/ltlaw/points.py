@@ -14,6 +14,7 @@ Resolution numbers repeat every year, so references are keyed by number and adop
 """
 from __future__ import annotations
 
+import itertools
 import re
 
 from .numbers import Num, Sequence, candidates, from_roman, to_roman
@@ -221,6 +222,11 @@ def parse_points(text: str, document: str | None = None):
     for l in lines[:12]:
         if m := re.search(r"paskelbtas: TAR (\d{4}-\d{2}-\d{2})", l):
             published = m.group(1)
+    # "Nutarimas netenka galios 2027-01-01:" + the act that ends it (TAARN, No. 901), above the consolidation's line: the whole
+    # act's end, as for laws
+    ending = next((k for k, l in enumerate(lines[:6]) if re.match(r"(?:Nutarimas|Įsakymas|Teisės aktas) netenka galios \d{4}-\d{2}-\d{2}:", l)), None)
+    ended_by = [] if ending is None else list(itertools.takewhile(
+        lambda l: not re.match(r"Suvestinė redakcija|(?:Nutarimas|Įsakymas|Teisės aktas) paskelbtas|Nauja .*redakcija nuo", l), lines[ending:ending + 8]))
     amend: list[dict] = []
     for i in range(len(lines) - 1, -1, -1):
         if lines[i] == "Pakeitimai:":
@@ -635,7 +641,8 @@ def parse_points(text: str, document: str | None = None):
     act = Act(vfrom, vto, published, title, segments, amend)
     act.rewrites = rewrites
     act.restated = restated
-    act.header_notes = header_notes
+    act.header_notes = ([" ".join(ended_by)] if ended_by else []) + header_notes
+    act.expires = re.search(r"\d{4}-\d{2}-\d{2}", ended_by[0]).group(0) if ended_by else None
     act.documents = _document_titles(lines)
     act.unit = "punktas"  # (validate.dropped_lines, render)
     if main is None:

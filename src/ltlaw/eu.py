@@ -13,7 +13,7 @@ CELEX = 3 + year + type letter (L directive, R regulation, D decision, F framewo
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from .parse import Act, Article
 
@@ -80,6 +80,7 @@ def find(text: str) -> list[EuRef]:
 class Implemented:
     ref: EuRef | None  # None: an EU-related instrument without a standard CELEX (e.g. a 1995 convention)
     entry: str         # the annex entry text (title of the EU act as given)
+    added_by: list = field(default_factory=list)  # the acts (parse.Ref) the note under the entry says added it
 
 
 INSTRUMENT = re.compile(r"(direktyv|reglament|sprendim|rekomendacij|konvencij|susitarim|protokol|pozicij)\w*", re.I)
@@ -114,7 +115,7 @@ def implemented(act: Act) -> list[Implemented]:
             first = refs[0]  # the entry's own act; later refs are "with amendments made by ..."
             if first.celex not in seen:
                 seen.add(first.celex)
-                out.append(Implemented(first, entry))
+                out.append(Implemented(first, entry, [r for n in b.notes if n.label.lower().startswith("papildyta") for r in n.refs]))
     return out
 
 

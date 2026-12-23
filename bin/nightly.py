@@ -34,7 +34,7 @@ import time
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
 import yaml  # noqa: E402
 
-from ltlaw import currency, pool, source  # noqa: E402
+from ltlaw import currency, pool, source, transposition  # noqa: E402
 from ltlaw.currency import Laws  # noqa: E402
 from ltlaw import feeds  # noqa: E402
 from ltlaw.ledger import Ledger  # noqa: E402
@@ -323,7 +323,17 @@ def main() -> None:
         shutil.rmtree(a.out)
     site = Site(a.out, a.base_url, day, a.indexable, Laws(fetch=not a.no_fetch))
     site.ledger_totals = dict(led.totals)
-    site.prepare(scope)
+    # the directives' deadlines and reported acts (ltlaw.transposition): weekly, two minutes at most; failing, last week's stay
+    def eu_refresh(directives: list[str]) -> None:
+        try:
+            got = log["steps"]["eu_transposition"] = transposition.refresh(directives, day)
+        except Exception as e:  # noqa: BLE001  a disk or data error: the build goes on with what is stored
+            warnings.append(f"EU directives' deadlines not refreshed: {type(e).__name__}: {e}")
+            return
+        tick(f"EU directives: {got['read']} of {got['due']} due read")
+        if got["oldest"] and (dt.date.fromisoformat(day) - dt.date.fromisoformat(got["oldest"])).days > 30:
+            warnings.append(f"EU directives' deadlines and reported acts: some not read since {got['oldest']} ({got['error']})")
+    site.prepare(scope, None if a.no_fetch else eu_refresh)
     def one(act: dict) -> dict:
         """Build one act; on a failed check, from its previous snapshot (runs in a build worker, ltlaw.pool)."""
         t_act, net0, out = time.time(), list(source.NET), {"b": None, "warnings": [], "problems": [], "fallbacks": []}

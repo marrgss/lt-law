@@ -40,6 +40,16 @@ RE_CONDITION = re.compile(r"\bjeigu\b|\bjei\b|\barba praėjus\b|\bdieną,? kai\b
                           r"su sąlyga,? kad|ne anksčiau kaip")
 
 
+# a later wording of an article that one of the law's own articles sets out: "2028 m. sausio 1 d. įsigalioja tokia šio
+# įstatymo 22 straipsnyje išdėstyto … įstatymo 31¹ straipsnio 3 dalies redakcija: „…“" (KVCSĮ, XV-1002)
+RE_LATER_WORDING = re.compile(RE_DATE.pattern + r" įsigalioja tokia šio įstatymo (\d+) straipsn(?:yje|io \d+ (?:dalyje|punkte)) išdėstyt\w+ "
+                              r"[^„:;]{0,250}?(?<![\w.-])(\d+(?:-\d+)?) straipsnio[^„:;]{0,120}? redakcija(?!\w)")
+
+# a period counted from the year another provision starts, not an entry date: "Šio įstatymo 59 straipsnis taikomas kompensuojant
+# išlaidas nuo pirmųjų metų, kuriais įsigalioja Atliekų tvarkymo įstatymo 34³⁵ straipsnio 1 dalies nuostatos" (ATĮ, XV-444)
+RE_START_YEAR = re.compile(r"\bmetų, kuriais įsigalioja(?!\w)")
+
+
 def _clause(after: str) -> str:
     """The rest of one sentence after "įsigalioja": up to a full stop that isn't part of a date."""
     # a full stop then a capital ends the sentence, also after a date ("… 1 d. Vyriausybė iki …"), except
@@ -120,12 +130,16 @@ class AmendingLaw:
     final_of: str | None = None                                  # it changes only this amending law's entry/final articles
     redates: bool = False                                        # a resolution amending another amending resolution (its dates or wordings)
     redate_points: set[str] = field(default_factory=set)         # … its staged points, whose dates it may have moved
+    entry_only: set[str] = field(default_factory=set)            # the dates in it, for an order whose only new wordings are another order's entry sentences
     preamble_only: bool = False                                  # it changes only the resolution's preamble, not the approved rules
     item_lead: dict[int, list[str]] = field(default_factory=dict)  # own item -> its and its parents' openings, nearest first
     other_doc: bool = False                                      # (per document) it changes only other documents of the resolution
     new_points: dict[int, list[str]] = field(default_factory=dict)  # own item -> whole points it adds ("Papildyti 31 punktu")
     item_points: dict[str, list[str]] = field(default_factory=dict)    # a resolution's item label -> points it changes
     staged_item_points: dict[str, list[str]] = field(default_factory=dict)  # a staged item ("7") -> its points
+    chapters_after: dict[int, list[str]] = field(default_factory=dict)  # own item -> chapters it adds or renumbers, by their numbers after it
+    unread: list[str] = field(default_factory=list)  # a resolution's items whose change we could not tie to points or chapters
+    repeals: dict[tuple[str, str], tuple[int, str, str]] = field(default_factory=dict)  # (number, adopted) of a resolution or order it repeals as a whole -> own item, its kind, its title
 
     def dates_for(self, label: str) -> set[str]:
         """Every date on which this law changes target article `label`."""
@@ -149,6 +163,24 @@ class AmendingLaw:
             return None
         ds = self.own_dates.get(self.rewrite_own)
         return min(ds) if ds else self.default
+
+    def chapter_dates(self, path, held: bool = False) -> set[str]:
+        """The dates on which this act sets out anew, adds or ends a chapter or section that an article under `path` is in.
+        `held`: the text holds this act, so its chapters have the numbers the act itself gives them."""
+        return {x for o, chs in ({**self.chapters, **self.chapters_after} if held else self.chapters).items()
+                if any(_in_part(path, c) for c in chs) for x in (self.own_dates.get(o) or {self.default} - {None})}
+
+    def repeals_from(self, scope_act: dict) -> str | None:
+        """When this resolution or order ends `scope_act` as a whole; None unless the act (its kind, number, date and title)
+        and the day are certain."""
+        own, kind, title = next((v for (n, d), v in self.repeals.items() if d == str(scope_act["adopted"])
+                                 and n in source.number_forms(scope_act.get("number") or "")), (None, "", ""))
+        plain = lambda t: re.sub(r"[\W_]+", " ", t.lower()).strip()  # noqa: E731
+        if own is None or self.unresolved or self.conditional or self.redates or not (scope_act.get("kind") or "Nutarimas").lower().startswith(kind) \
+                or plain(scope_act["genitive"]) not in plain(title):
+            return None
+        ds = self.own_dates.get(own)
+        return (min(ds) if len(ds) == 1 else None) if ds else None if own in self.exceptions else self.default
 
     def conditional_for(self, label: str) -> bool:
         owns = [o for o, toks in self.targets.items() if any(_matches(t, label) for t in toks)]
@@ -224,6 +256,29 @@ def _quoted_spans(text: str) -> list[tuple[int, int]]:
             if depth == 0:
                 spans.append((start, m.end()))
     return spans
+
+
+RE_INSTRUCTION = re.compile(r"(?mi)^[ \t]*\d+(?:\.\d+)*\.\s*\.?\s*(?:Pakei(?:sti|čiu|čiame)|Papild(?:yti|au|ome)|Pripaž(?:inti|įstu|įstame)|"
+                            r"Nustat(?:yti|au|ome)|Buvus\w+|Laik(?:yti|au|ome)|Išdėst(?:yti|au|ome)|Išbrauk\w+|Įraš\w+|Panaikin\w+)(?!\w)")
+
+
+def _wording_spans(text: str) -> list[tuple[int, int]]:
+    """The new wordings an order quotes. A quote opened twice and closed once ("„III SKYRIUS … „20. … .“", D1-188) would
+    hold every later item to the end: then the next numbered instruction ends it."""
+    marks = [(m.start(), m.group()) for m in re.finditer(r"[„“]", text)]
+    if sum(1 if c == "„" else -1 for _, c in marks) <= 0:
+        return _quoted_spans(text)
+    spans, depth, start = [], 0, 0
+    for pos, c in sorted(marks + [(m.start(), "") for m in RE_INSTRUCTION.finditer(text)]):
+        if c == "„":
+            start, depth = (start if depth else pos), depth + 1
+        elif depth and (depth := depth - 1 if c else 0) == 0:
+            spans.append((start, pos + len(c)))
+    return spans
+
+
+RE_ENTRY_WORDING = re.compile(r"„((?:\d+(?:\.\d+)*\.\s*)?(?:Nustatyti|Nustatau|Nustatome)?,?\s*(?:kad\s+)?[Šš]i(?:s|o)\s+(?:įsakym|nutarim)\w+"
+                              r"[^„“;:]{0,200}?įsigalioja\s+\d{4}\s+m\.\s+\w+\s+\d{1,2}\s+d\.?)\s*[.;]?\s*“")
 
 
 def _in_part(path, part: str) -> bool:
@@ -335,9 +390,17 @@ def _with_subitems(labels: list[str], own_of: dict[str, int]) -> list[int]:
     return [own for lab, own in own_of.items() if any(lab == x or lab.startswith(x + ".") for x in labels)]
 
 
-_CHANGE = r"(?:Pakeisti|Pakeičiu)"  # a resolution's infinitive, a minister's order's first person
-_REPEAL = r"(?:Pripažinti|Pripažįstu) netekusi(?:u|ais) galios"
-_ADD = r"(?:Papildyti|Papildau)"
+_CHANGE = r"(?:Pakeisti|Pakeičiu|Pakeičiame)"  # a resolution's infinitive, a minister's order's first person, a joint order's plural
+_REPEAL = r"(?:Pripažinti|Pripažįstu|Pripažįstame) netekusi(?:u|ais) galios"
+_ADD = r"(?:Papildyti|Papildau|Papildome)"
+# another act ended as a whole: "Pripažinti netekusiu galios … 2002 m. kovo 5 d. nutarimą Nr. 314 „…“ su visais pakeitimais ir
+# papildymais." (No. 901/2026); not a part of it ("… nutarimo Nr. 314 2 punktą"), nor the rules it approves
+# ("… aprašą, patvirtintą … įsakymu Nr. 5"). In an order with no items the signature follows (1-292/2026)
+RE_ENDS_ACT = re.compile(RE_DATE.pattern + r" (nutarim|įsakym)ą Nr\. ([\w/-]+)(?:,? su visais (?:pakeitimais|papildymais)"
+                         r"(?: ir (?:pakeitimais|papildymais))?)?\s*(?:[.;]?\s*$|\.\s+(?=[^.;:]{0,120}$))")
+RE_ACT_TITLE = re.compile(RE_DATE.pattern + r"\s+(?:nutarim|įsakym)ą\s+Nr\.\s*([\w/-]+)\s*„(.{0,600})", re.S)
+# an item that changes no point: the preamble, or only the title of the act or of a chapter
+RE_NO_POINTS = re.compile(rf"\s*{_CHANGE} (?:preambulę|(?:[IVXLC]+\d* skyriaus )?pavadinimą) ir (?:ją|jį) (?:išdėstyti|išdėstau|išdėstome)\b")
 # whole points added: "Papildyti 31 punktu", "Papildau I skyrių 51 punktu", "Papildyti 31 ir 32 punktais"; not a part of a
 # point ("Papildyti 34.11 papunkčiu", "Papildyti 5 punktą …"), not a range
 RE_NEW_POINTS = re.compile(rf"\b{_ADD}\s(?:(?!punkt|papunk)[^;:]){{0,120}}?(?<![\d.–-])(\d+(?:(?:,\s*|\s+ir\s+)\d+)*)\s+punkt(?:u|ais)\b")
@@ -372,11 +435,19 @@ def parse_amending_resolution(key: str, text: str, meta_date: str | None, publis
     if m := re.search(r"(?m)^\s*PATVIRTINTA\b", text, re.I):
         text = text[:m.start()]
     plain, last = [], 0
-    for a, b in _quoted_spans(text):  # the new wording („…“) is not instructions
+    for a, b in _wording_spans(text):  # the new wording („…“) is not instructions
         plain += [text[last:a], " "]
         last = b
     body = re.sub(r"\s+", " ", "".join(plain) + text[last:])
-    marks = list(re.finditer(r"(?:^|(?<=\s))(\d+(?:\.\d+)*)\.\s+(?=[A-ZĄČĘĖĮŠŲŪŽa-ząčęėįšųūž])", body))
+    # "… įsakymą Nr. A1-698 … ir 2.1 papunktį išdėstau taip: „2.1. Šis įsakymas, išskyrus 2.2 papunktį, įsigalioja 2027 m.
+    # sausio 1 d.“" (A1-726/2026): as many such wordings as instructions, so no other change
+    wordings = [m.group(1) for a, b in _wording_spans(text) if (m := RE_ENTRY_WORDING.fullmatch(text[a:b]))]
+    if len(wordings) == len(re.findall(r"išdėst(?:yti|au|ome)\b", body)) \
+            and not re.search(rf"\b(?:{_ADD}|{_REPEAL})|\bpried|\bskyri|redakcij", body):
+        law.entry_only = {f"{y}-{MONTHS[m]:02d}-{int(dd):02d}" for w in wordings
+                          for y, m, dd in re.findall(r"(\d{4})\s+m\.\s+(\w+)\s+(\d{1,2})\s+d", w) if m in MONTHS}
+    # (also "1.3.52. .Pakeičiu 86 punktą" in D1-188, "1.22.. Pripažįstu", "1.15.Pakeičiu": else the item before takes the change)
+    marks = list(re.finditer(r"(?:^|(?<=\s))(\d+(?:\.\d+)*)\.(?:\s+(?=[A-ZĄČĘĖĮŠŲŪŽa-ząčęėįšųūž])|\s*\.?\s*(?=(?:Pakei|Papild|Pripaž)))", body))
     items = [(m.group(1), body[m.end(): marks[k + 1].start() if k + 1 < len(marks) else len(body)])
              for k, m in enumerate(marks)] or [("1", body)]
     own_of = {lab: k + 1 for k, (lab, _) in enumerate(items)}
@@ -399,6 +470,13 @@ def parse_amending_resolution(key: str, text: str, meta_date: str | None, publis
                 law.staged.setdefault(x.split(".")[0], set()).add(d)
                 law.staged_item_points.setdefault(lab.split(".")[0], []).append(x.split(".")[0])
         law.all_dates.add(d)
+    for lab, t in items:  # its own item, or one of a list ("1. Pripažinti netekusiais galios: 1.1. … nutarimą Nr. …")
+        lead = next((x for l, x in items if l == lab.rpartition(".")[0]), "")
+        t = re.sub(r"(?<!\w)\w(?: \w){7,}(?!\w)", lambda m: m.group(0).replace(" ", ""), t)  # "…, p r i p a ž į s t u" (4-469/2026)
+        repeal = re.search(rf"(?i:{_REPEAL})(?=[^;:]*$)", t) or re.match(rf"\s*{_REPEAL}[^:]*:\s*$", lead)
+        if repeal and (m := RE_ENDS_ACT.search(t)):
+            title = next((x.group(5) for x in RE_ACT_TITLE.finditer(text) if x.group(4) == m.group(5) and _date(x) == _date(m)), "")
+            law.repeals[m.group(5), _date(m)] = own_of[lab], m.group(4), title
     setting: set[str] = set()  # "Nustatyti, kad:" items
     renumbered: dict[str, str] = {}  # (D1-188/2026 for RŽNTKŽŠA: "III‒X laikau IV‒XI", then "Pakeičiu IV skyriaus antrąjį skirsnį": III/2)
     for lab, t in items:
@@ -409,16 +487,16 @@ def parse_amending_resolution(key: str, text: str, meta_date: str | None, publis
             continue  # an annex's own points ("1.26.1. Pakeisti 1 punktą" under "1.26. Pakeisti 1 priedą")
         # under "2. Nustatyti, kad:" every sub-item is a rule of its own, not a change: "2.2. darbuotojų … nepanaudotų
         # atostogų trukmė nustatoma vadovaujantis … 6 ir 8 punktų nuostatomis" names points it doesn't change (No. 744/2025)
-        if RE_VERB.search(t) or re.match(r"\s*(?:Nustatyti|Nustatau), kad", t) or any(lab.startswith(x + ".") for x in setting):
+        if RE_VERB.search(t) or re.match(r"\s*(?:Nustatyti|Nustatau|Nustatome), kad", t) or any(lab.startswith(x + ".") for x in setting):
             entry_text += "; " + t  # one item, one sentence ("2.1. šis nutarimas … įsigalioja D1. 2.2. šio nutarimo 1.12 …")
             law.entry_articles.add(own)
-            if re.match(r"\s*(?:Nustatyti|Nustatau), kad\s*:", t):
+            if re.match(r"\s*(?:Nustatyti|Nustatau|Nustatome), kad\s*:", t):
                 setting.add(lab)
             continue
         # (an order: "Pakeičiu … aprašą ir jį išdėstau nauja redakcija"; on an order approving several documents only
         # the scope's `document:` tells which one it rewrote: D1-434/2024 rewrote ARPŽPNPA's second document, B69)
         if re.search(rf"\b{_CHANGE}\b[^;]{{0,300}}?\b(?:nuostatus|taisykles|aprašą|tvarką|reglamentą|metodiką|nutarimą|įsakymą)\b[^;]{{0,400}}?"
-                     r"ir (?:juos|jas|jį|ją) (?:išdėstyti|išdėstau) nauja redakcija", t):  # one item: dates' full stops are inside
+                     r"ir (?:juos|jas|jį|ją) (?:išdėstyti|išdėstau|išdėstome) nauja redakcija", t):  # one item: dates' full stops are inside
             # "Pakeisti nurodytą nutarimą ir jį išdėstyti nauja redakcija (… aprašas nauja redakcija nedėstomas)": the
             # resolution's own wording, the approved document is not set out anew (No. 813/2026 for No. 916)
             if not re.search(r"nauja redakcija nedėstom", t):
@@ -445,6 +523,15 @@ def parse_amending_resolution(key: str, text: str, meta_date: str | None, publis
                               rf"|{_ADD}\s+([IVXLC]+\d*)\s+skyriumi)\b", t):  # or a chapter added ("Papildyti VIII1 skyriumi")
             ch = split_roman(mc.group(1) or mc.group(2))
             law.chapters.setdefault(own, []).append(renumbered.get(ch, ch))
+            if ch in renumbered:
+                law.chapters_after.setdefault(own, []).append(ch)
+        for mc in re.finditer(rf"\b{_ADD}\s+nauju\s+([IVXLC]+\d*)\s+skyriumi\b", t):  # its number may be another chapter's until then
+            law.chapters_after.setdefault(own, []).append(split_roman(mc.group(1)))
+        # the same after the act's name: "Pakeičiu … tvarkos aprašą, patvirtintą … įsakymu Nr. A1-397 „…“, ir VII skyrių
+        # išdėstau taip" (A1-698/2026 for MSPA)
+        if mc := re.search(rf"\b{_CHANGE}\b[^:;]*? ir ([IVXLC]+\d*) skyrių (?:išdėstyti|išdėstau|išdėstome)\b", t):
+            ch = split_roman(mc.group(1))
+            law.chapters.setdefault(own, []).append(renumbered.get(ch, ch))
         # a section ("Pripažinti netekusiu galios IV skyriaus septintąjį skirsnį", No. 660/2022; "Papildyti … šeštuoju skirsniu")
         for ms in re.finditer(rf"\b(?:{_CHANGE}|{_REPEAL}|{_ADD})\s+([IVXLC]+)\s+"
                               r"skyri(?:aus|ų)\s+((?:(?:dvidešimt|trisdešimt|keturiasdešimt) )?\w+?)(?:ąjį|uoju)\s+skirsn(?:į|iu)\b", t):
@@ -452,7 +539,12 @@ def parse_amending_resolution(key: str, text: str, meta_date: str | None, publis
                 continue  # "Papildyti III skyriaus trečiąjį skirsnį 71¹ punktu": the section is the place, not the change (B48)
             if (k := _ordinal(ms.group(2))) is not None:
                 law.chapters.setdefault(own, []).append(f"{renumbered.get(ms.group(1), ms.group(1))}/{k}")
-        renumbered |= _renumbered(t)
+                if ms.group(1) in renumbered:
+                    law.chapters_after.setdefault(own, []).append(f"{ms.group(1)}/{k}")
+        renumbered |= (moved := _renumbered(t))
+        if not moved and not any(own in x for x in (law.targets, law.chapters, law.chapters_after)) and own not in {o for o, *_ in law.repeals.values()} and not RE_NO_POINTS.match(t) \
+                and not (t.rstrip().endswith(":") and any(sub.startswith(lab + ".") for sub, _ in items)):
+            law.unread.append(lab)
     for seg in re.split(r";\s*|(?<=\.)\s+(?=[A-ZĄČĘĖĮŠŲŪŽ])|\s(?=\d+\.\d+\.\s)", entry_text):
         if not RE_VERB.search(seg):
             continue
@@ -516,7 +608,7 @@ def parse_amending(nr: str, text: str, meta_date: str | None, title: str = "", p
     heads = [h for h in heads if not quoted(h.start())]
     entry_body = ""
     for i, h in enumerate(heads):
-        own, ttl = int(h.group(1)), h.group(2) if h.group(2) is not None else h.group(3)
+        own, ttl = int(h.group(1)), " ".join((h.group(2) if h.group(2) is not None else h.group(3)).split())
         body = text[h.end(): heads[i + 1].start() if i + 1 < len(heads) else len(text)]
         if re.match(r"(šio )?((konstitucinio įstatymo|įstatymo|kodekso|nutarimo|įsakymo|statuto) )?(įsigalioj|baigiamosios|pereinamosios)", ttl.strip().lower()):
             entry_body += "\n" + body
@@ -593,11 +685,14 @@ def parse_amending(nr: str, text: str, meta_date: str | None, title: str = "", p
         for m in re.finditer(r"[Šš]io straipsnio \d+ dalyje nurodytą dieną[^.;]{0,200}?išdėstyto[^.;]{0,160}? (?:įstatymo|kodekso|statuto) (\d+(?:-\d+)?) straipsn", body):
             law.staged_cond.setdefault(m.group(1), None)
         law.all_dates |= {d for ds in law.staged.values() for d in ds}
-    for sent in re.split(r"(?<=\.)\s+(?=\d+\.\s|Šis|Šio)", body):
+    later: dict[int, set[str]] = {}  # own article -> dates of later wordings of the one article it changes
+    for sent in re.split(r"(?<=\.)\s+(?=\d+\.\s|Šis|Šio)|(?<=\.“)\s+(?=\d+\.\s)", body):  # also after a quoted wording: "… skaičiaus.“ 4. 2029 m. …"
         sent = re.sub(r"^\d+\.\s*", "", sent.strip())
         if law.rewrite_own is not None and "išdėstyto" in sent and not sent.startswith("Šis įstatymas"):
             continue  # a target article's staged date (law.staged above), not one of this law's own articles
         if not RE_VERB.search(sent):  # the verb, not the participle "įsigaliojantį"
+            continue
+        if not RE_DATE.search(sent) and not RE_VERB.search(RE_START_YEAR.sub(" ", sent)):
             continue
         after = RE_VERB.split(sent, 1)[1]
         dm = RE_DATE.search(after[:60])  # "įsigalioja 2027 m. rugsėjo 1 d." (not a later date in the sentence)
@@ -621,7 +716,12 @@ def parse_amending(nr: str, text: str, meta_date: str | None, title: str = "", p
                         continue  # "Kodekso 2-3 straipsnio": another act's numbers
                     (law.exceptions if m.group(2) in WHOLE_ENDINGS else law.partial).update(_own_nums(m.group(1)))
             continue
-        if not sent.startswith("Šio įstatymo"):
+        if (m := RE_LATER_WORDING.match(re.sub(r"^Nuo ", "", sent))) and \
+                [t.replace("-", "") for t in law.targets.get(int(m.group(4)), [])] == [m.group(5).replace("-", "")]:
+            later.setdefault(int(m.group(4)), set()).add(_date(m))
+            continue
+        # "Šio straipsnio 8 dalis ir šio įstatymo 5 straipsnis įsigalioja D" (XV-1066): its own closing part, then its article
+        if not re.match(r"(?:Šio straipsnio \d+(?:, \d+)*(?: ir \d+)? (?:dalis|dalys) ir šio|Šio) įstatymo", sent):
             law.unresolved = True  # e.g. "Kodekso 10 straipsnio 3 dalis ... įsigalioja": not mapped to own articles
             continue
         head = RE_VERB.split(sent, 1)[0]
@@ -640,6 +740,11 @@ def parse_amending(nr: str, text: str, meta_date: str | None, title: str = "", p
                     law.conditional.add(n)  # "įsigalioja tą dieną, kai ..." / "..., jeigu ..."
         if not found:
             law.unresolved = True
+    for n, ds in later.items():
+        if n in law.exceptions | law.partial and n not in law.own_dates:
+            law.unresolved = True  # when its first wording applies isn't said
+        law.own_dates.setdefault(n, set()).update(ds)
+        law.partial.add(n)
     undated = (law.exceptions | law.partial) - set(law.own_dates) - law.conditional
     if undated and published:
         # excepted from the general date but given no other: the statutory default applies
@@ -741,15 +846,18 @@ class Laws:
         """A resolution amending an amending resolution ("Dėl … 2024 m. kovo 27 d. nutarimo Nr. 210 „Dėl … 1999 m. kovo 9 d.
         nutarimo Nr. 260 … pakeitimo“ pakeitimo", No. 1067/2024): its items are that resolution's, often its staged dates.
         The points that resolution changes or stages are what it can affect; assess() flags them while it is recent."""
-        tl = " ".join(title.lower().split())
-        cited = [(f"{y}-{MONTHS[m]:02d}-{int(dd):02d}", n) for y, m, dd, n in
-                 re.findall(r"(\d{4}) m\. (\w+) (\d{1,2}) d\. (?:nutarimo|įsakymo) nr\. ([\w-]+(?:/[\w-]+)*)", tl) if m in MONTHS]
+        # (an order's lettered number is found, "A1-698", only when all it changes is that order's entry sentence: others
+        # change the rules too, "taisykles, išdėstytas nauja redakcija … įsakymu Nr. 3D-357: Pakeičiu 8 punktą", 3D-636/2025)
+        tl = " ".join((title if law.entry_only else title.lower()).split())
+        cited = [(f"{y}-{MONTHS[m.lower()]:02d}-{int(dd):02d}", n) for y, m, dd, n in
+                 re.findall(r"(\d{4}) m\. (\w+) (\d{1,2}) d\. (?:nutarimo|įsakymo) nr\. ([\w-]+(?:/[\w-]+)*)", tl, re.I)
+                 if m.lower() in MONTHS]
         if len(cited) < 2 or (cited[0][1], cited[0][0]) in source.POINT_ACTS:
             return
         x_key = f"{cited[0][1]}/{cited[0][0]}"
         x = self.get(x_key) if x_key != law.nr else None
-        if x is None:
-            return
+        if x is None or re.search(r"[^\W\d]", cited[0][1]) and not law.entry_only <= x.all_dates:
+            return  # (our copy of the order still has the old dates: V-746/2025 moves an item of V-1038/2023 to 2027-09-01)
         # its own targets are the amended resolution's item numbers ("Pakeisti 7 punktą" = item 7 of No. 210)
         items = sorted({t.split(".")[0] for ts in law.targets.values() for t in ts})
         # only its staged dates: an item named as a whole ("Pakeisti 1 punktą", holding all 58 changes of No. 393) says
@@ -1354,11 +1462,24 @@ def _coming_additions(cands: list, laws: Laws, labels: list[str], have: set[str]
     return sorted(out.values(), key=lambda n: n["from"])
 
 
+def _repealed_by(cands: list, scope_act: dict, S: str) -> tuple[str, str] | None:
+    """(day, act) of an adopted resolution or order that repeals this one as a whole after the text's start S: TAARN by
+    No. 901, MAPVRN by No. 429, PRPIT by A1-719, all from 2027-01-01. Without it the day turned them "Neaišku": an act in
+    force whose targets we could not read. Not if the repealing act is itself no longer in force or was amended later."""
+    if not scope_act.get("adopted"):
+        return None
+    amended = {law.of_law for law, _ in cands if law.redates}
+    found = [(w, law.nr) for law, d in cands if law.nr not in amended and d.get("galioj_busena") != "negalioja"
+             and (w := law.repeals_from(scope_act)) and w > S]
+    return min(found, default=None)
+
+
 def assess(act: Act, scope_act: dict, laws: Laws, day: str, seen: str | None = None) -> ActStatus:
     S, T = act.version_from or "0000-00-00", act.version_to
     state = "future" if S > day else ("past" if T and T < day else "current")
-    st = ActStatus(day, state, expires=act.expires)
-    if act.expires and act.expires <= day:  # the whole act is no longer in force
+    # (the scope's own date, read from the repealing act, goes before the header's: VTPPMMT, apply_register_state)
+    st = ActStatus(day, state, expires=None if scope_act.get("repealed") else act.expires)
+    if act.expires and act.expires <= day and not scope_act.get("repealed"):  # the whole act is no longer in force
         for a in act.main.articles:
             st.articles[a.label] = Status("repealed", [f"visas teisės aktas neteko galios {act.expires}"],
                                           applies_from=act.expires)
@@ -1367,6 +1488,15 @@ def assess(act: Act, scope_act: dict, laws: Laws, day: str, seen: str | None = N
     since = (dt.date.fromisoformat(anchor) - dt.timedelta(days=365)).isoformat() if act.version_from else "0000-00-00"
     later: list = []
     cands = _candidate_laws(act, scope_act, laws, day, seen, later)
+    if not act.expires and (ended := _repealed_by(cands + later, scope_act, S)):
+        st.expires, by = ended[0], _kind(ended[1], laws.meta.get(ended[1], {}).get("rusis"))
+        if ended[0] > day:  # the text's header does not say it yet
+            st.notices.append(f"Šis teisės aktas netenka galios {ended[0]}: jį pripažįsta netekusiu galios {by}")
+        else:
+            st.notices.append(f"Šis teisės aktas neteko galios {ended[0]}: jį pripažino netekusiu galios {by}")
+            st.articles = {a.label: Status("repealed", [f"visas teisės aktas neteko galios {ended[0]}"], applies_from=ended[0])
+                           for a in act.main.articles}
+            return st
     consolidated = {ref_key(x["nr"], x.get("adopted") or "") for x in act.amendments if x.get("nr")}
     if scope_act.get("document") and len(act.documents) > 1:  # one of several documents of a resolution (D-027)
         cands, later = ([(for_document(law, act.documents, scope_act["document"]), d) for law, d in x] for x in (cands, later))
@@ -1394,6 +1524,10 @@ def assess(act: Act, scope_act: dict, laws: Laws, day: str, seen: str | None = N
         # no article targets we can map (a structural change, or an older order known by its metadata only): the whole
         # act is uncertain, also where a note of the text names it: it took effect after this text's own start, so the
         # text can hold only an earlier part of it (B88: HN107's 2020 text names V-383, whose rest applies from 2022)
+        # (unless every item was read, and those that change anything set out chapters this text has: MSPA's VII by A1-698)
+        chs = [c for x in law.chapters.values() for c in x]
+        if not toks and chs and not (law.unread or law.chapters_after) and "/" in law.nr and all(any(_in_part(a.path, c) for a in act.main.articles) for c in chs):
+            continue
         if not toks:
             st.act_level_flags.append(f"{law.nr} (galioja nuo {ent}) dar neįtrauktas į tekstą")
         elif new:     # it adds (or renumbers) articles this text doesn't have yet
@@ -1505,7 +1639,9 @@ def assess(act: Act, scope_act: dict, laws: Laws, day: str, seen: str | None = N
                     continue
                 dates = {r.published or r.adopted}  # e.g. Constitutional Court rulings: from publication
             else:
-                dates = law.dates_for(a.label)
+                # with the dates its whole chapter is set out anew: D1-188 changes points 11 and 1–4 on 2026-10-20, chapter I
+                # again on 2027-01-01
+                dates = law.dates_for(a.label) | law.chapter_dates(a.path, held=True)
                 if r.nr not in own_nrs and not law.targets_article(a.label) and law.default:
                     # a chapter's note (the law changed the chapter, not this article by name): its staged
                     # dates for other named articles say nothing about this one. Use the general date and the
@@ -1513,13 +1649,14 @@ def assess(act: Act, scope_act: dict, laws: Laws, day: str, seen: str | None = N
                     dates = {law.default} | {d for o, ds in law.own_dates.items() if o not in law.targets for d in ds}
                     # a consolidation valid on `day` with no stage inside its range holds exactly the stages in force
                     # then, whichever this article's is (GKĮ 30, XV-1073: 2026-08-01 / 2027-01-01, text 08-01..12-31)
+                    if not law.unread and not law.unresolved and "/" in r.nr:  # an order read item by item: only a chapter this one is in
+                        dates = {law.default} | law.chapter_dates(a.path, held=True)
                     settled = T and S <= day <= T and all(x <= S or x > T for x in dates)
-                    # the newest consolidation, open-ended, from S holds the stages up to S and none after today (the
-                    # next stage gets a consolidation of its own): D1-188 for RŽNTKŽŠA, 2026-10-20 / 2027-01-01, text
-                    # from 2026-10-20. A stage between S and today is still unsettled
-                    settled = settled or (not T and S <= day and all(x <= S or x > day for x in dates))
-                    later_chapters += [(w, law.nr) for o, chs in law.chapters.items() if any(_in_part(a.path, c) for c in chs)
-                                       for w in law.own_dates.get(o) or {law.default} - {None} if w > day]
+                    # the newest consolidation, from S, holds the stages up to S and none after today (the next stage gets
+                    # a consolidation of its own): D1-188 for RŽNTKŽŠA, 2026-10-20 / 2027-01-01, text from 2026-10-20,
+                    # ended on 2026-12-08 by another order. A stage between S and today is still unsettled
+                    settled = settled or (S <= day and all(x <= S or x > day for x in dates))
+                    later_chapters += [(w, law.nr) for w in law.chapter_dates(a.path, held=True) if w > day]
                     if min(dates) <= day < max(dates) and not settled:
                         kind = _kind(r.nr, laws.meta.get(r.nr, {}).get("rusis")).split()[0]
                         reasons.append(f"{r.nr}: skyrių keitęs {kind} įsigalioja dalimis "
@@ -1557,8 +1694,7 @@ def assess(act: Act, scope_act: dict, laws: Laws, day: str, seen: str | None = N
                     reasons.append(f"{law.of_law}: įsigaliojimo datas keitė {law.nr}")
                 continue
             # a law article that replaces this article's whole chapter changes it too (TeisĮ VII skyrius, XIV-1570)
-            chap = {x for o, chs in law.chapters.items() for x in (law.own_dates.get(o) or {law.default} - {None})
-                    if any(_in_part(a.path, c) for c in chs)}
+            chap = law.chapter_dates(a.path)
             if law.nr in ref_nrs or not (law.targets_article(a.label) or chap):
                 continue
             if chap and not law.targets_article(a.label) and law.nr in {r.nr for h in a.path for n in h.notes for r in n.refs}:
@@ -1686,7 +1822,7 @@ def apply_register_state(st: ActStatus, row: dict, day: str, scope_act: dict | N
             if v.state in ("current", "pending"):
                 st.articles[k] = Status("pending", [f"visas teisės aktas įsigalioja {d0}"], changes_on=d0,
                                         applies_from=max(d0, v.applies_from or d0))
-    gone = (row.get("negalioja") or "")[:10]
+    gone, ended = (row.get("negalioja") or "")[:10], False
     if row.get("galioj_busena") == "galioja" and gone and day < gone < "9999" and not st.expires \
             and row.get("priemusi_inst") != "Europos Sąjunga":
         # in force, its end already set in the register: STR 2.02.02:2004 and five more STRs from 2027-01-01, repealed by
@@ -1694,7 +1830,13 @@ def apply_register_state(st: ActStatus, row: dict, day: str, scope_act: dict | N
         # Every page then says "netenka galios D", as for a header's "netenka galios" (EU acts: EUR-Lex's date may be
         # the last day in force, not the first one out)
         st.expires = gone
-    if register_bad and row.get("galioj_busena") == "negalioja" and gone and gone <= day:
+    if row.get("galioj_busena") == "galioja" and gone and gone <= day and not st.expires and row.get("priemusi_inst") != "Europos Sąjunga":
+        # our copy of the row, made before that day, already gave the end: it has come, though the register has not been
+        # read since or still says "galioja" (STR 2.02.11, 62 points "Galioja" on 2027-01-01). Not a past date in a row
+        # that says "galioja": that is often the repealing act's adoption (NTRĮ: 2026-06-25, in force to 2027-01-01)
+        seen = source.snapshots((scope_act or {}).get("dokumento_id") or "?")
+        register_bad = ended = bool(seen) and seen[-1].stem < gone
+    if register_bad and (ended or row.get("galioj_busena") == "negalioja") and gone and gone <= day:
         # repealed as a whole on a known day (REMITĮR: Regulation 1348/2014, repealed by 2026/256 from 2026-04-28):
         # every article is "Neteko galios D", as when the text itself says so, not "Neaišku"
         src = "EUR-Lex" if row.get("priemusi_inst") == "Europos Sąjunga" else "Teisės aktų registras"
