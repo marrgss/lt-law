@@ -75,7 +75,7 @@ async function getJSON(env, path, opts = {}) {
 // a request's own file cache, once (nested calls keep the outer one); the bindings (ASSETS, HISTORY) stay reachable
 const ownFiles = (env) => (env._files ? env : Object.assign(Object.create(env), { _files: new Map() }));
 
-async function loadJSON(env, path, { keep = false, text = false } = {}) {
+async function loadJSON(env, path, { keep = false, text = false, bytes = false } = {}) {
   const hit = memo.get(path);
   // (the static assets belong to the Worker's version: a new build is a new isolate, so nothing here grows old; parsing
   // them again every 10 minutes cost a search 20 ms)
@@ -91,7 +91,7 @@ async function loadJSON(env, path, { keep = false, text = false } = {}) {
     if (r.status === 404) return null;
     throw new Error(`site answered ${r.status} for ${path}`);
   }
-  const v = text ? await r.text() : await r.json();
+  const v = bytes ? new Uint8Array(await r.arrayBuffer()) : text ? await r.text() : await r.json();
   if (keep) memo.set(path, { t: Date.now(), v });
   return v;
 }
@@ -449,7 +449,7 @@ export async function checkStillValid(env, { act, article, n, part, date }) {
 }
 
 // --- tools -------------------------------------------------------------------------------------------
-export async function getArticle(env, { act, article, n, part, date, find, offset }) {
+export async function getArticle(env, { act, article, n, part, date, find, offset }, max, near) {
   article = article ?? n;  // REST used `n`, MCP `article`: both everywhere
   if (!act) return { error: "missing parameter `act` (key, abbreviation, TAR code or name; see list_acts)" };
   if (article === undefined || article === null || article === "") return { error: "missing parameter `article` (or `n`): an article or point number, e.g. \"52\"" };
@@ -470,7 +470,7 @@ export async function getArticle(env, { act, article, n, part, date, find, offse
                                     : `${a.cite} has no ${a.unit} ${label} in the current text`, act: a.key, url: a.url };
   const out = { act: { key: a.key, cite: a.cite, name: a.name, official_url: a.official_url }, ...art,
                 url: anchor ? art.url + "#" + anchor : art.url };
-  return part ? onePart(out, String(part)) : pageOfText(out, find, offset);
+  return part ? onePart(out, String(part)) : pageOfText(out, find, offset, max, near);
 }
 
 // An article (or point) as the site has it today, whole; a sub-point ("52.1"): its point, with the anchor p52.1
@@ -486,8 +486,9 @@ async function siteArticle(env, a, label) {
 // the blocks (table rows, paragraphs) holding these words, e.g. a substance's name or CAS number; otherwise from `offset`,
 // up to MAX_TEXT characters, saying how to go on. Shorter texts are untouched.
 const MAX_TEXT = 60000;
+const READ_TEXT = 12000;  // of each text that comes with a search (`read`): three laws' articles, not one annex of 60,000 (D-101)
 const blockText = (b) => (typeof b === "string" ? b : (b && b.text) || "");
-function pageOfText(out, find, offset) {
+function pageOfText(out, find, offset, max = MAX_TEXT, near) {
   const blocks = Array.isArray(out.text) ? out.text : [];
   if (find) {
     const words = fold(String(find)).split(/\s+/).filter(Boolean);
@@ -495,9 +496,13 @@ function pageOfText(out, find, offset) {
     return { ...out, text: hits.slice(0, 50), find: String(find), found: hits.length, blocks_total: blocks.length,
              note: hits.length > 50 ? `the first 50 of ${hits.length}: use more words` : hits.length ? undefined : `no block of this ${out.annex ? "annex" : "text"} holds all these words` };
   }
-  const from = Math.max(0, Math.floor(Number(offset) || 0));
-  let to = from, size = 0;
-  while (to < blocks.length && (to === from || size + blockText(blocks[to]).length <= MAX_TEXT)) size += blockText(blocks[to++]).length;
+  let from = Math.max(0, Math.floor(Number(offset) || 0)), to, size;
+  const fill = () => { to = from; size = 0;
+    while (to < blocks.length && (to === from || size + blockText(blocks[to]).length <= max)) size += blockText(blocks[to++]).length; };
+  fill();
+  // a long text read for one of its parts: from that part, when the first piece doesn't reach it
+  const at = near && to < blocks.length ? blocks.findIndex((b) => b && b.anchor === near) : -1;
+  if (at >= to) { from = at; fill(); }
   if (from === 0 && to >= blocks.length) return out;
   return { ...out, text: blocks.slice(from, to), blocks_total: blocks.length, offset: from,
            next_offset: to < blocks.length ? to : undefined,
@@ -612,9 +617,11 @@ export async function searchLaw(env, args) {
   // time at a Cloudflare location takes 250-430 ms whatever its size, 60 ms after (2026-11-11), so a search costs its
   // rounds of reads, not its bytes. A word that turns out to name an act ("darbo kodeksas") reads one in vain.
   const alts = String(args.query || "").split("|").map((x) => x.trim()).filter(Boolean).slice(0, 3);
-  const pre = [...new Set(fold(String(args.query || "").slice(0, 300)).split(/[^a-z]+/).filter((w) => w.length >= 4).slice(0, 12)
+  // (a question reads other files, below: asksQuestion)
+  const pre = [...new Set(fold(alts.filter((x) => !asksQuestion(x)).join(" ").slice(0, 300)).split(/[^a-z]+/).filter((w) => w.length >= 4).slice(0, 12)
     .map((w) => w.slice(0, 2)))];
   for (const p of [meta(env), register(env), getJSON(env, "/api/v1/cited.json", { keep: true }), getJSON(env, "/api/v1/topics.json", { keep: true }),
+    ...(alts.some(asksQuestion) ? [everyday(env)] : []),
     ...pre.flatMap((k) => ["/paieska/t/", "/paieska/k/", "/api/v1/titles/"].map((d) => getText(env, `${d}${k}.json`))),
     // (the definitions' files only for a term of at most 5 words: definedIn)
     meta(env).then((m) => Promise.all((alts.length < 2 ? [String(args.query || "")] : alts).map(termWords).filter(Boolean)
@@ -644,7 +651,7 @@ export async function searchLaw(env, args) {
 async function topicFirst(env, args) {
   if (args.act) return [];
   const words = fold(String(args.query || "")).split(/[^a-z0-9]+/).filter(Boolean);
-  if (!words.length || words.length > 12) return [];
+  if (!words.length || words.length > 24) return [];
   try {
     const { topics } = (await getJSON(env, "/api/v1/topics.json", { keep: true }).catch(() => null)) || {};
     let best = null, size = 0;
@@ -669,7 +676,7 @@ export async function searchAndRead(env, args) {
   const n = Math.max(0, Math.min(Number(args.read) || 0, 5));
   if (!n || res.error || !(res.results || []).length) return res;
   const texts = await Promise.all(res.results.slice(0, n).map(async (x) => {
-    const r = await getArticle(env, { act: x.act, article: x.label });
+    const r = await getArticle(env, { act: x.act, article: x.label }, READ_TEXT, x.part);
     const { unofficial, notice, status_day, data_checked, open_data_newest_publication, ...rest } = r;  // said once, above
     return rest;
   }));
@@ -702,18 +709,128 @@ const asAbbr = (tok) => /\p{Lu}/u.test(String(tok).slice(1));  // "TurĮ", "KAĮ
 const FILLER = new Set(["daryti", "padaryti", "galima", "galiu", "galime", "reikia", "noriu", "norime", "turiu", "turime",
   "kokia", "kokie", "kokios", "koks", "kokiu", "kada", "kaip", "kodel", "kiek", "budu", "reiketi", "privalau", "galeciau"]);
 
+// --- questions in everyday words (D-101) ---------------------------------------------------------------
+// "Ar darbdavys gali sumažinti man algą?": no article has all the words, and each word is in thousands. Such a query is
+// answered by relevance (BM25: how rare a word is, how often an article says it for its length, its title and its
+// act's name too), from weights computed at the build (questions.py), with the law's words for the everyday ones next to it.
+// The rule: (1) a query that asks (a question mark, a question word) and has two or more words of its own; (2) one of four
+// or more words when fewer than ten articles have them all, or of three when none has (searchOne: a fixed number, not
+// `limit`, so that people and programs get one order). The rest ("DK 52", "kasmetinės atostogos", a term) as before.
+// (the words that ask wherever they stand; those that do so at the start only: "elektros ar dujų" is "or", "asmuo, kuris" no question)
+const ASKS = new Set(["kiek", "kada", "kodel", "koks", "kokia", "kokie", "kokios", "kokio", "kokiu", "kokius", "kokiam", "kokiai", "kokias"]);
+const ASKS_FIRST = new Set(["ar", "kaip", "kur", "kas", "ka", "kam", "kuo", "kuris", "kuri", "kurie", "kurios", "kuria", "kuriuo"]);
+const QUESTION = 800;  // characters: people tell their situation first and ask at the end, so a question isn't cut at 300
+const everyday = (env) => getJSON(env, "/api/v1/everyday.json", { keep: true });
+export function asksQuestion(query) {
+  const all = fold(String(query || "").slice(0, QUESTION)).match(/[a-z]+/g) || [];
+  return (/\?\s*$/.test(query) || all.some((w, i) => ASKS.has(w) || (i < (w === "ar" ? 1 : 2) && ASKS_FIRST.has(w))))
+    && all.filter((w) => w.length >= 4 && !FILLER.has(w) && !NAME_STOP.has(w) && !WORD_LIKE.has(w)).length >= 2;
+}
+
+export function rootOf(e, w) {  // as questions.root, by the build's own list of endings
+  const ends = e._ends ||= new Set(e.endings), longest = e._longest ||= Math.max(...e.endings.map((x) => x.length));
+  for (let n = Math.min(longest, w.length - 3); n > 0; n--) if (ends.has(w.slice(-n))) { w = w.slice(0, -n); break; }
+  w = w.slice(0, 6);
+  return (w.length >= 5 && /[tc]$/.test(w)) || w.endsWith("dz") ? w.slice(0, -1) : w;
+}
+
+// what a question is searched by: its own words' roots (weight 1), the law's words for them (half), and those as written
+export function questionWords(e, words) {
+  const skip = e._skip ||= new Set(e.skip);
+  const own = new Map(), law = new Map(), said = [];
+  for (const w of words) if (w.length >= 3 && !skip.has(w) && own.size < 32 && !own.has(rootOf(e, w))) own.set(rootOf(e, w), w);
+  const all = new Set(words.flatMap((w) => (skip.has(w) ? ["=" + w] : ["=" + w, rootOf(e, w)])));
+  for (const [when, words_] of e.words) {
+    if (!when.some((p) => p.every((x) => all.has(x)))) continue;
+    let more = false;
+    for (const w of fold(words_).match(/[a-z]{4,}/g) || []) {
+      const x = rootOf(e, w);
+      if (!skip.has(w) && !own.has(x) && !law.has(x) && law.size < 16) { law.set(x, w); more = true; }
+    }
+    if (more) said.push(words_);
+  }
+  return { own, law, said };
+}
+
+// a word's articles and weights in its file (questions.py: a line of JSON, then the bytes), each given to `each`
+export function weightsIn(file, word, each) {
+  const end = file.indexOf(10), h = file._head ||= JSON.parse(new TextDecoder().decode(file.subarray(0, end)));
+  if (!Object.hasOwn(h, word)) return 0;
+  const [n, unit, from] = h[word];
+  const start = end + 1 + from;
+  let at = start, id = 0, w = start;
+  for (let k = 0; k < n; w++) if (file[w] < 128) k++;  // the weights follow the last distance
+  for (let k = 0; k < n; k++) {
+    let b = file[at++], d = b & 127;
+    for (let shift = 7; b > 127; shift += 7) { b = file[at++]; d |= (b & 127) << shift; }
+    id += d;
+    each(id, file[w + k] * unit);
+  }
+  return n;
+}
+
+async function answerQuestion(env, { m, reg, query, words, only, limit, snip }) {
+  const e = await everyday(env);
+  const { own, law, said } = questionWords(e, words);
+  if (!own.size) return null;
+  const used = [...own.keys(), ...law.keys()];
+  const [files, defined] = await Promise.all([Promise.all(used.map((x) => getJSON(env, `${m.questions.path}${fnv1a(x) % m.questions.files}.bin`, { bytes: true }))),
+    definedIn(env, query, only)]);
+  const score = new Float32Array(m.items), has = new Uint32Array(m.items), known = [];
+  used.forEach((x, k) => {
+    if (!files[k]) return;
+    const bit = k < own.size ? 1 << k : 0, by = bit ? 1 : 0.5;
+    const n = weightsIn(files[k], x, (i, w) => { score[i] += w * by; has[i] |= bit; });
+    if (bit && n < m.questions.best) known.push([bit, own.get(x)]);  // (a common word's list is cut: who lacks it isn't known)
+  });
+  const [from, to] = only ? m.item_ranges[only.key] || [0, -1] : [0, m.items - 1];
+  const top = [];  // the best `limit`, best first
+  for (let i = from; i <= to; i++) {
+    const s = score[i];
+    if (!s || (top.length === limit && s <= score[top[limit - 1]])) continue;
+    let k = top.length === limit ? limit - 1 : top.length;
+    for (; k > 0 && score[top[k - 1]] < s; k--) top[k] = top[k - 1];
+    top[k] = i;
+  }
+  if (!top.length) return null;
+  const per = m.items_per_file, blocks = [...new Set(top.map((i) => Math.floor(i / per)))], items = new Map();
+  await Promise.all(blocks.map(async (b) => {
+    const text = await getText(env, `/api/v1/items/${b}.json`), want = top.filter((i) => Math.floor(i / per) === b).sort((x, y) => x - y);
+    if (text) itemsAt(text, Math.min(per, m.items - b * per), want.map((i) => i - b * per)).forEach((it, k) => { if (it) items.set(want[k], it); });
+  }));
+  const ids = top.filter((i) => items.has(i)), actOf = (i) => m.item_acts[items.get(i)[0]];
+  const show = [...own.values(), ...law.values()].filter((w) => w.length >= 4).slice(0, 20);
+  const snips = snip ? await snippets(env, ids.slice(0, 10).map((i) => [reg.byKey(actOf(i)), items.get(i)[1], show])) : [];
+  return {
+    ...envelope(m),
+    results: ids.map((i, j) => {
+      const it = items.get(i), a = reg.byKey(actOf(i)) || {}, lacks = known.filter(([bit]) => !(has[i] & bit)).map(([, w]) => w);
+      const inTitle = new Set((fold(it[2] || "").match(/[a-z]{3,}/g) || []).map((w) => rootOf(e, w)));
+      return { act: a.key, cite: a.cite, act_name: a.name, number: it[4], label: it[1], title: it[2], url: it[3], status_label: it[5],
+               title_match: [...own.keys()].filter((x) => inTitle.has(x)).length, ...(lacks.length ? { lacks_words: lacks } : {}),
+               ...(snip ? snips[j] || {} : { _words: show }) };
+    }),
+    hint: "Read as a question: ranked by relevance, not every result has all the words (lacks_words)."
+      + (/\b(the|what|how|which|when|does|who|where|can|law)\b/i.test(query) ? " The texts are in Lithuanian: ask in Lithuanian, or these results mean little." : "")
+      + (said.length ? ` Also searched in the law's words: ${said.slice(0, 8).join("; ")}.` : "")
+      + " Check the text; for an exact search use a few of the law's own words, or name the act.",
+    defined_in: defined,
+  };
+}
+
 async function searchOne(env, { query, act, limit }, snip = true, guess = true) {
   const m = await meta(env);
   const reg = await register(env);
   limit = Math.max(1, Math.min(Number(limit) || 10, 30));
   // a long query costs CPU (10 ms a request on the free plan) and means nothing: the first 300 characters
-  let q = String(query || "").slice(0, 300).replace(/(\d)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (x, d, s) => d + "-" + [...s].map((c) => SUP.indexOf(c)).join(""));
+  const asks = Boolean(m.questions) && asksQuestion(query);
+  let q = String(query || "").slice(0, asks ? QUESTION : 300).replace(/(\d)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (x, d, s) => d + "-" + [...s].map((c) => SUP.indexOf(c)).join(""));
   let words = fold(q).replace(/\bstr\.?(?=\s|$)|\bstraipsni\w*|\bp\.(?=\s|$)|\bpunkt\w*|\barticles?\b|\bart\.?(?=\s|$)/g, " ").split(/[\s,;]+/).filter(Boolean)
-    .slice(0, 12);  // the act-name matching below is quadratic in the words: 12 is plenty for a question
+    .slice(0, asks ? 100 : 12);  // the act-name matching below is quadratic in the words
   // "dk52", "ck6.228": an act's short name run into the number
   words = words.flatMap((w) => { const g = /^([a-z]{2,10})(\d[\d.-]*)$/.exec(w); return g && reg.get(g[1]) ? [g[1], g[2]] : [w]; });
   // an act named in the query ("DK 52", "darbo kodeksas atostogos") or given as `act`
-  let only = act ? await findAct(env, act) : null;
+  let only = act ? await findAct(env, act) : null, after = -1;  // after: where the act's name stood among the words
   if (act && !only) return { error: `unknown act "${act}"; see list_acts` };
   // an EU act by its number, in any form: "Reglamento (ES) 2016/679 6 straipsnis", "2019/944 15", "direktyvos 2003/88 7"
   if (!only && (only = euNumbered(reg, words.join(" ")))) words = words.filter((w) => !EU_NUMBER.test(w) && !EU_WORDS.test(w));
@@ -722,8 +839,10 @@ async function searchOne(env, { query, act, limit }, snip = true, guess = true) 
     for (let n = Math.min(words.length, 8); n >= 1 && !only; n--) {
       for (let i = 0; i + n <= words.length && !only; i++) {
         if (n === 1 && WORD_LIKE.has(words[i]) && !written.has(words[i])) continue;
-        const a = findActQuiet(reg, words.slice(i, i + n).join(" "));
-        if (a) { only = a; words = words.slice(0, i).concat(words.slice(i + n)); }
+        // (in a question the name stands in any case: "pagal darbo kodeksą", "darbo kodekse")
+        const name = words.slice(i, i + n).join(" ");
+        const a = findActQuiet(reg, asks ? name.replace(/\b(kodeks|istatym)(?:a|e|ui|u)$/, "$1as") : name);
+        if (a) { only = a; after = i; words = words.slice(0, i).concat(words.slice(i + n)); }
       }
     }
   }
@@ -737,7 +856,7 @@ async function searchOne(env, { query, act, limit }, snip = true, guess = true) 
   let guessed = false;
   // the words of an act's name that name it: of 4+ letters, neither in most acts' names nor a question's
   const own = (a) => fold(a.name || "").split(/[^a-z]+/).filter((x) => x.length >= 4 && !generic.has(stemOf(x)) && !NAME_STOP.has(x));
-  if (!only && guess) {
+  if (!only && guess && !asks) {
     const qs = words.filter((w) => /^[a-z]{4,}$/.test(w) && !NAME_STOP.has(w)).map(stemOf).filter((s) => !generic.has(s));
     const hits = new Map();  // act -> the query's stems its name holds (the acts holding none can't be the guess)
     for (const s of qs) for (const i of nameActs(reg, s)) hits.has(i) ? hits.get(i).push(s) : hits.set(i, [s]);
@@ -803,9 +922,16 @@ async function searchOne(env, { query, act, limit }, snip = true, guess = true) 
   }
   const annexAsked = words.some((w) => /^pried/.test(w));  // "MPTMRT 6 priedas", "MID V priedas": that annex
   const num = words.find((w) => /^\d/.test(w)) || (annexAsked ? (words.find((w) => /^[ivxlc]+$/.test(w)) || "").toUpperCase() || undefined : undefined);
-  if (only && num) {  // a reference: that article
+  // in a question a number is a reference only next to the act's name or with "straipsnis", "punktas": "ar pagal darbo
+  // kodeksą vaikas gali dirbti nuo 16 metų" doesn't ask for DK 16
+  const refers = !asks || annexAsked || words[after] === num || /\d\S*\s*(?:str\b|straipsn|p\.|punkt|art)/.test(fold(q));
+  if (only && num && refers) {  // a reference: that article
     const r = await getArticle(env, { act: only.key, article: annexAsked ? num + " priedas" : num });
     if (!r.error) return { ...envelope(m), results: [summary(r)] };
+  }
+  if (asks) {
+    const r = await answerQuestion(env, { m, reg, query, words: words.join(" ").match(/[a-z]+/g) || [], only, limit, snip });
+    if (r) return r;
   }
   const common = new Set((m.fulltext && m.fulltext.common) || []);
   if (words.some((w) => /^[a-z]{4,}$/.test(w) && !FILLER.has(w))) words = words.filter((w) => !FILLER.has(w));
@@ -856,6 +982,10 @@ async function searchOne(env, { query, act, limit }, snip = true, guess = true) 
   // Fewer than 3 with every word (one article of a fee methodology happens to have all five, far apart): those first,
   // then the ones with all but one, rather than the one alone.
   const full = ids.filter(inRange);
+  if (!guessed && m.questions && (terms.length >= 4 ? full.length < 10 : terms.length === 3 && !full.length)) {
+    const r = await answerQuestion(env, { m, reg, query, words: words.join(" ").match(/[a-z]+/g) || [], only, limit, snip });
+    if (r) return r;
+  }
   const wider = !guessed && ((terms.length >= 3 && full.length < limit) || (terms.length === 2 && !full.length));
   if (wider) {
     // inside one named act, also those lacking up to half the words (after the closer ones): a situation described in
@@ -1574,8 +1704,9 @@ const API_INDEX = {
   mcp: { url: "/mcp", transport: "Streamable HTTP, JSON-RPC 2.0, no key",
          tools: ["search_law", "get_article", "get_articles", "related", "find_definition", "list_acts", "get_act_contents", "upcoming_changes",
                  "what_changed", "check_still_valid", "search_votes", "get_vote", "mp_votes"] },
+  start: "Have a question? One request: /api/search?q=<the question in Lithuanian, as people ask it>&read=3&limit=5 returns the best articles with their texts and labels.",
   rest: {
-    "/api/search": "q (required), act, limit (≤30), read (0-5: the first results' texts too)",
+    "/api/search": "q (required: a whole question, a reference \"DK 52\", or words; in Lithuanian), act, limit (≤30), read (0-5: the first results' texts in the same answer, each up to 12,000 characters)",
     "/api/article": "act (key, abbreviation, TAR code or name), article (or n), part (optional: \"107\" or \"d107\"), date (optional YYYY-MM-DD), find (optional: only the paragraphs and table rows with these words), offset (a long text comes in pieces)",
     "/api/definition": "term (required), act (optional): where a term is defined, in every act",
     "/api/articles": "ref (repeatable, up to 20: \"DK 52\", \"EEĮ 2 str. 15 d.\") or refs (separated by ;), date (optional)",
@@ -1596,19 +1727,21 @@ const API_INDEX = {
 const TOOLS = [
   { name: "search_law", run: searchAndRead,
     description: "Find articles of Lithuanian codes, laws and Government-approved rules (unofficial mirror of e-tar.lt). " +
-      "Use a reference (\"DK 52\", \"CK 6.228¹\", \"KET 52\", \"GDPR 17\", \"2019/944 15\", \"Energetikos įstatymo 15 straipsnis\") or Lithuanian " +
-      "words (\"kasmetinės atostogos\", also everyday ones: \"alimentai\"). Returns articles with their URL, whether their text applies " +
+      "Use a whole question in Lithuanian (\"Kas gresia už vairavimą neturint teisių?\": ranked by relevance), a reference (\"DK 52\", " +
+      "\"CK 6.228¹\", \"KET 52\", \"GDPR 17\", \"2019/944 15\", \"Energetikos įstatymo 15 straipsnis\") or a few of the law's words " +
+      "(\"kasmetinės atostogos\"). With `read`: 3 the first results' texts come in the same answer. Returns articles with their URL, whether their text applies " +
       "today, and for the first 10 the part where the words are (`part`, `snippet`); `suggested`: chosen for these everyday words, not from the text. " +
       "Annexes are searched too (label \"priedas-6\"): lists, forms and tables that the articles refer to.",
     inputSchema: { type: "object", properties: {
-      query: { type: "string", description: "A reference or Lithuanian words (4+ letters each; all must occur; when fewer than 3 " +
-        "articles have them all, then also those with all but one (`lacks_word`) and, for 4+ words or inside a named act, those " +
-        "lacking up to half the words (`lacks_words`), after the closer ones). Up to 3 " +
+      query: { type: "string", description: "In Lithuanian: a question as people ask it, a reference, or words. Two or three words must " +
+        "all occur (or all but one: `lacks_word`); a question, or a longer phrase that few articles hold whole, is ranked by relevance: " +
+        "rare words weigh more, the law's words for everyday ones are searched too, `lacks_words` says what a result lacks. Up to 3 " +
         "alternative wordings separated by \"|\" are searched together: \"telefono numeris | ryšio duomenys\"" },
       act: { type: "string", description: "Optional: limit to one act (key, abbreviation or name, e.g. \"DK\")" },
       limit: { type: "integer", minimum: 1, maximum: 30, default: 10, description: "How many results, 1 to 30 (default 10)" },
-      read: { type: "integer", minimum: 0, maximum: 5, default: 0, description: "Optional: also return the full text of the first " +
-        "1-5 results (`texts`, each as get_article gives it), saving a get_articles call when you will read them anyway" } },
+      read: { type: "integer", minimum: 0, maximum: 5, default: 0, description: "Recommended for a question, 3: also return the " +
+        "texts of the first 1-5 results (`texts`, each as get_article gives it, up to 12,000 characters; `next_offset` says where a longer one goes on), " +
+        "instead of a second call to read them" } },
       required: ["query"] } },
   { name: "get_article", run: getArticle,
     description: "The text of one article (or point) as published by the Seimas Chancellery, unchanged, with its status today " +
@@ -1754,7 +1887,8 @@ async function rpc(env, msg) {
                      serverInfo: SERVER,
                      instructions: "Unofficial article-by-article text of Lithuanian law with a status label per article. Always pass on the " +
                        "label and the e-tar.lt link; a label other than \"Galioja šiandien\" means: check the official text. " +
-                       "To research a question: search_law with two or three Lithuanian wordings; find_definition for the key terms " +
+                       "Start with one call: search_law with the question in Lithuanian and read: 3 (the articles found, with their texts); if a text answers it, that is enough. " +
+                       "To research further: search_law with two or three wordings in the law's own words; find_definition for the key terms " +
                        "(meanings differ between acts); read the hits with one get_articles call; related on the key articles for the " +
                        "acts adopted under them (implementing_acts) and the rules, laws and regulator decisions that apply or rely on them; get_act_contents for the neighbouring articles of the " +
                        "same chapter, which an answer often needs though the text does not cite them. The prompt research_lithuanian_law has the full recipe. " +

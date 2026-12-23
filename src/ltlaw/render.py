@@ -36,7 +36,7 @@ from .today import _suvestine_valid_on, _with_header, find_today, find_today_onl
 from .validate import dropped_lines
 from .xref import Linker, Others, raised
 from . import eurlex, moved, pointed, starts, transposition
-from . import api, caselaw, definitions, explain, feeds, fulltext, seimas, thirdparty
+from . import api, caselaw, definitions, explain, feeds, fulltext, questions, seimas, thirdparty
 from .parse import Act, Article, Block, Note, parse
 from . import source
 
@@ -974,6 +974,7 @@ class Site:
         self.nav_areas: list[dict] = []
         self.search_items: list[list] = []  # [act index, label, title, url, pretty, label] (/search-index.json: url as a path)
         self.search_stems: list[set] = []   # the words of each item's page, for full-text search (fulltext.py)
+        self.search_roots: list[str] = []   # how often each item says each word, for questions (questions.py)
         self.search_acts: list[list] = []   # [abbr, name]
         self.act_index = -1
         self.aliases: dict[str, str] = {}
@@ -1088,7 +1089,7 @@ class Site:
     def rollback(self, cp: dict, act_dir: pathlib.Path | None) -> None:
         del self.sitemap[cp["sitemap"]:], self.redirects[cp["redirects"]:]
         del self.search_items[cp["items"]:], self.search_acts[cp["acts"]:], self.upcoming[cp["upcoming"]:]
-        del self.search_stems[cp["items"]:], self.refs[cp["refs"]:]
+        del self.search_stems[cp["items"]:], self.search_roots[cp["items"]:], self.refs[cp["refs"]:]
         self.aliases, self.alias_of = cp["aliases"], cp["alias_of"]
         self.lastmod.undo(cp["lastmod"])
         if act_dir and act_dir.exists():
@@ -1433,6 +1434,7 @@ class Site:
                                           "number": a.num.pretty(), "status": label,
                                           "url": self.base + url[a.label] + (f"#{d['anchor']}" if d["anchor"] else "")})
             self.search_stems.append(fulltext.stems(" ".join([shown.title or ""] + [b.text for b in shown.blocks])))
+            self.search_roots.append(questions.counts(list_title(shown), [b.text for b in shown.blocks]))
             crumbs_ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Atviri teisės aktai", "item": self.base + "/"},
                 {"@type": "ListItem", "position": 2, "name": info.name, "item": self.base + base_path},
@@ -1488,6 +1490,7 @@ class Site:
                     ld["temporalCoverage"] = f"../{_day_before(x_changes)}"
             self.search_items.append([self.act_index, x.article.label, list_title(x.article), self.base + path_u, pretty, lbl])
             self.search_stems.append(fulltext.stems(" ".join([x.article.title or ""] + [b.text for b in x.article.blocks])))
+            self.search_roots.append(questions.counts(list_title(x.article), [b.text for b in x.article.blocks]))
             self.upcoming.append({"url": self.base + path_u, "act": info.abbr, "article": pretty, "title": list_title(x.article), "on": x_changes, "state_now": x_state,
                                   "change": "act_ends" if st.expires == x_changes else coming.kind(x_changes, x_state, future_change=st_x.future_change)
                                   if st_x.changes_on == x_changes else "repealed"}) if x_changes and x_state == "current" else None
@@ -1525,6 +1528,7 @@ class Site:
             st_x = type(next(iter(st.articles.values())))("unknown", [why])
             self.search_items.append([self.act_index, n["label"], "(teksto dar nėra)", self.base + path_u, pretty, self.label("unknown", None)])
             self.search_stems.append(set())
+            self.search_roots.append("")
             self.page("article.html", path_u, page_title=f"{info.cite} {pretty} {u['nom']} | {info.name}",
                       description=f"{info.cite} {pretty} {u['nom']}: tekstas dar neparengtas atviruose duomenyse.", source_note="",
                       cite=None, nav=self.nav("article", info.abbr, contents=self.base + base_path), eu_count=0, eu_link=eu_link,
@@ -1653,6 +1657,7 @@ class Site:
                                "cite": f"{info.cite} {ax['label']} ({info.full_title}" + (f", redakcija nuo {ann_from}" if ann_from else "") + ")."})
             self.search_items.append([self.act_index, alabel, x.title or x.header, self.base + a_path, ax["label"], ANNEX_LABEL])
             self.search_stems.append(fulltext.stems(" ".join([x.title or ""] + [b.text for b in x.blocks])))
+            self.search_roots.append(questions.counts(x.title or x.header, [b.text for b in x.blocks]))
 
         data = self._json(info, act, st, row, fetched, art_json)
         if annex_list is not act.main.annexes:  # today's consolidation's annexes, as the pages show them
@@ -2146,7 +2151,7 @@ class Site:
                                              "consolidation_valid_from", "consolidation_valid_to", "eu_implemented", "fetched",
                                              "expires")} | short_names(a, acts) for a in acts]}
         self.write("index.json", json.dumps(index, ensure_ascii=False, indent=1))
-        assert len(self.search_stems) == len(self.search_items), "full-text index out of step with the search items"
+        assert len(self.search_stems) == len(self.search_roots) == len(self.search_items), "full-text index out of step with the search items"
         self.fulltext = fulltext.write(self.out, self.search_stems)
         # URLs without the host (the page is on the same site): ~4 MiB of the file, which the host caps at 25 MiB
         # (2026-12-15: 3,080 acts reached it); in memory, and in the API files, they stay whole
@@ -2183,10 +2188,15 @@ class Site:
                         "titles": {"path": "/api/v1/titles/", "common": titles["common"]},
                         "defs": {"path": "/api/v1/defs4/", "by_reference": "/api/v1/defs-by-reference/"},
                         "keywords": {"path": "/paieska/k/", "articles": sum(1 for x in kw_stems if x), "stems": kwi["stems"]},
+                        "questions": {"path": "/api/v1/questions/", "files": questions.FILES, "best": questions.BEST, "words": "/api/v1/everyday.json"},
                         "validation": {k: v[k] for k in ("day", "compared", "text_diffs", "silent") if v and k in v} if v else None},
                        self.search_acts)
         incoming = api.write_refs(self.write, self.base, acts, self.search_items, self.search_acts, self.refs, self.decision_info)
         obs = incoming.pop("\0observations", {})
+        # questions in everyday words (D-101)
+        self.write("/api/v1/everyday.json", json.dumps(questions.everyday(SCOPE_DIR / "everyday.yaml"), ensure_ascii=False, separators=(",", ":")))
+        qi = questions.write(self.out, self.search_roots, [self.search_acts[it[0]][1] for it in self.search_items])
+        print(f"question index: {qi['roots']} roots, {qi['bytes'] / 1e6:.1f} MB in {qi['files']} files")
         self.soft_warnings += self._static_rel(incoming)
         self._static_obs(obs, acts)
         # a research recipe any agent can load (an Agent Skill; the MCP server's prompt says the same, D-036)
@@ -2220,6 +2230,10 @@ class Site:
                 "Chancellery's Register of Legal Acts open data (CC BY 4.0); never consolidated by us. "
                 f"Official publication: https://www.e-tar.lt. Errors and takedown requests: {CONTACT}", "",
                 "## How to use", "",
+                f"- A question? One request returns the best articles with their texts and labels: "
+                f"{self.base}/api/search?q=<the question in Lithuanian, as people ask it>&read=3&limit=5, "
+                f"e.g. {self.base}/api/search?q=Kas+gresia+u%C5%BE+vairavim%C4%85+neturint+teisi%C5%B3%3F&read=3&limit=5 (JSON, no key; `read`: how many "
+                f"texts, 0-5). The same in the MCP server's search_law ({self.base}/mcp). Check that a text answers the question: the search ranks, it does not judge",
                 f"- Article URL: {self.base}/ta/<tar_kodas>/str/<number>/ (superscripts as -n: 21-1, 6.228-1); part #d2, point #d2-p3",
                 f"- Point URL (rules approved by a Government resolution, a minister's order or the energy regulator, e.g. Kelių eismo taisyklės): {self.base}/ta/<tar_kodas>/p/<number>/; sub-point #p3.1",
                 f"- EU law (D-037: GDPR, NIS2 and its implementing rules, AI Act, Data Act, Cyber Resilience Act, eIDAS, the electricity "

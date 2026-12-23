@@ -10,7 +10,7 @@ Each rule as it is in force today (2026-12-22), and the reason you need to judge
 | Rules made of points, annexes | [D-025](#d-025), [D-027](#d-027), [D-033](#d-033), [D-043](#d-043), [D-052](#d-052), [D-053](#d-053), [D-069](#d-069) |
 | EU law | [D-014](#d-014), [D-037](#d-037), [D-047](#d-047), [D-096](#d-096) |
 | Past and coming versions | [D-029](#d-029), [D-030](#d-030), [D-040](#d-040), [D-078](#d-078), [D-085](#d-085) |
-| Search, links, assistants | [D-001](#d-001), [D-028](#d-028), [D-035](#d-035), [D-036](#d-036), [D-044](#d-044), [D-049](#d-049), [D-067](#d-067), [D-068](#d-068), [D-075](#d-075), [D-093](#d-093) |
+| Search, links, assistants | [D-001](#d-001), [D-028](#d-028), [D-035](#d-035), [D-036](#d-036), [D-044](#d-044), [D-049](#d-049), [D-067](#d-067), [D-068](#d-068), [D-075](#d-075), [D-093](#d-093), [D-098](#d-098), [D-101](#d-101) |
 | Explanations | [D-007](#d-007), [D-080](#d-080), [D-083](#d-083), [D-087](#d-087), [D-089](#d-089), [D-090](#d-090) |
 | Votes, other projects' findings | [D-054](#d-054), [D-059](#d-059), [D-077](#d-077), [D-081](#d-081) |
 | Sources and how they are used | [D-004](#d-004), [D-019](#d-019), [D-039](#d-039), [D-041](#d-041), [D-056](#d-056), [D-084](#d-084), [D-092](#d-092) |
@@ -348,3 +348,6 @@ Replaced by D-092 on the day it was written. It allowed slow, hand-started readi
 
 ### D-100
 **A page's date in the sitemap is the day its words or status changed.** A change of design no longer marks every page as changed, and search engines are told only about pages where the law, its status or an explanation is new.
+
+### D-101
+**A whole question can be typed into the search.** "Kas gresia už vairavimą neturint teisių?" has words that no single article holds together, so questions and long phrases are ranked by relevance: rare words weigh more, and long texts don't win by length. For some everyday words the law's own are searched too ("alga": "darbo užmokestis"), from a list we keep by hand ([scope/everyday.yaml](../scope/everyday.yaml)); the answer names them. References ("DK 52") and short terms are searched as before. People and programs get the same order. The search ranks, it doesn't judge: for many questions the right article is not among the first, so check that a text answers the question, and try the law's own words if none does. One request can bring the first results' texts as well (`read`).

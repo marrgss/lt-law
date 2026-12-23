@@ -181,9 +181,44 @@ check("words across acts", r.results.length > 0, r);
 r = await call("search_law", { query: "pranešimas apie incidentą" });
 check("an act guessed from the words but empty there: every act ('apie' names none)", r.results.some((x) => x.cite === "KSĮ" || /incident/i.test(x.title)), r);
 r = await call("search_law", { query: "viešieji pirkimai skirstomųjų tinklų operatorius" });
-check("few articles have every word: those first, then all but one, saying which", r.results.length > 1
-  && r.results.some((x) => x.lacks_word) && r.results.findIndex((x) => x.lacks_word) >= r.results.filter((x) => !x.lacks_word).length
-  && /lacking one word/.test(r.hint), r);
+check("four words or more that few articles have together: by relevance, saying what each lacks", r.results.length === 10
+  && r.results.some((x) => x.lacks_words) && r.results.every((x) => !x.lacks_word) && /^Read as a question/.test(r.hint), r);
+// questions in everyday words (D-101)
+{
+  const read = (p) => fs.readFileSync(path.join(root, p)), M = JSON.parse(read("api/v1/meta.json")), e = JSON.parse(read("api/v1/everyday.json"));
+  const file = (w) => new Uint8Array(read(`api/v1/questions/${W.fnv1a(w) % M.questions.files}.bin`));
+  const [from, to] = M.item_ranges.dk, per = M.items_per_file, plain = (s) => s.toLowerCase().replace(/[ąčęėįšųūž]/g, (c) => "aceeisuuz"["ąčęėįšųūž".indexOf(c)]);
+  const missing = [];
+  for (let i = from; i <= to; i += 7) {
+    const it = JSON.parse(read(`api/v1/items/${Math.floor(i / per)}.json`))[i % per];
+    for (const w of plain(it[2] || "").match(/[a-z]{3,}/g) || []) {
+      let there = false, last = -1, rising = true;
+      const n = W.weightsIn(file(W.rootOf(e, w)), W.rootOf(e, w), (id, x) => { if (id === i && x > 0) there = true; if (id <= last || id >= M.items) rising = false; last = id; });
+      if (!rising || !n || (!there && n < M.questions.best)) missing.push(it[1] + " " + w);
+    }
+  }
+  check("questions/: the Worker cuts words as the build does, and finds every word of a title at its article", !missing.length, missing.slice(0, 8));
+  check("a word that isn't there has no weights", W.weightsIn(file("qqqq"), "qqqq", () => { throw new Error(); }) === 0);
+}
+for (const [q, asks] of [["Ar darbdavys gali sumažinti man algą?", true], ["kiek dienų atostogų priklauso", true], ["DK 52", false], ["kasmetinės atostogos", false],
+  ["darbo sutarties nutraukimas šalių susitarimu", false], ["kas yra vartotojas", false], ["apsauga nuo triukšmo", false], ["elektros ar dujų tiekimas", false]]) check(`asks a question: "${q}" ${asks}`, W.asksQuestion(q) === asks);
+r = await call("search_law", { query: "Kas gresia už vairavimą neturint teisių?" });
+check("a question: ANK 424 among the first three, the law's words named", r.results.slice(0, 3).some((x) => x.act === "ank" && x.label === "424") && /teisė vairuoti transporto priemones/.test(r.hint) && r.results[0].snippet, r.results.map((x) => x.cite + " " + x.label));
+{
+  const ten = r.results.map((x) => x.url), more = await call("search_law", { query: "Kas gresia už vairavimą neturint teisių?", limit: 30 });
+  check("a question: people (30 results) and programs (10) get one order", JSON.stringify(more.results.slice(0, 10).map((x) => x.url)) === JSON.stringify(ten));
+}
+r = await call("search_law", { query: "Ar pagal darbo kodeksą vaikas gali dirbti nuo 16 metų?" });
+check("a question: an age is no article number", r.results.length === 10 && r.results.every((x) => x.act === "dk" || x.suggested), r.results.length);
+r = await call("search_law", { query: "Ką sako darbo kodekso 52 straipsnis?" });
+check("a question naming an article: that article", r.results.length === 1 && r.results[0].label === "52", r.results.length);
+r = await call("search_law", { query: "How many vacation days does an employee get?" });
+check("a question in English: told to ask in Lithuanian", /ask in Lithuanian/.test(r.hint), r.hint);
+r = await call("search_law", { query: "Kiek dienų atostogų man priklauso?", act: "DK", limit: 5 });
+check("a question within one act", r.results.length === 5 && r.results.every((x) => x.act === "dk"), r.results);
+r = await call("search_law", { query: "Kokia bauda gresia už vairavimą išgėrus?", read: 3, limit: 5 });
+check("a question with `read`: three texts in the same answer, each a piece at most", r.texts.length === 3 && r.texts[0].label === r.results[0].label && r.texts[0].status
+  && r.texts.every((x) => x.text.length === 1 || x.text.reduce((n, b) => n + b.text.length, 0) <= 12000), r.texts.map((x) => x.label));
 r = await call("search_law", { query: "energijos bendrija" });
 // (since 2026-11-03 the query names an act, the renewable-energy community status rules: their points come first)
 check("closer title words first: bendrijų before bendrieji (RfG)", (/bendrij/i.test(r.results[0].title || "") || /bendrij/i.test(r.results[0].act_name || ""))

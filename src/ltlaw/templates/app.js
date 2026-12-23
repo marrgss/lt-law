@@ -173,6 +173,7 @@
     box.textContent = "";
     var p = document.createElement("p"); p.className = "aka";
     p.textContent = "Rasta: " + d.results.length + (d.more ? " (yra daugiau – patikslinkite, pvz. pridėkite akto santrumpą)" : "");
+    if (/^Read as a question/.test(d.hint || "")) p.textContent += ". Tinkamiausi viršuje; ne kiekviename yra visi klausimo žodžiai, todėl pasitikrinkite tekstą.";
     box.appendChild(p);
     var ul = document.createElement("ul"); ul.className = "toc hits";
     d.results.forEach(function (r) {

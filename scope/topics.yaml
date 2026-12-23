@@ -76,6 +76,7 @@ topics:
   - {when: ["ginkl laik neteis", "neteis ginkl"], refs: [BK 253]}
   - {when: ["narkot turej", "narkot laik"], refs: [BK 259]}
   # taxes
+  - {when: ["registr pvm"], refs: [PVMĮ 71]}
   - {when: ["but pardav", "nam pardav", "nekilnoj turt pardav"], refs: [GPMĮ 17]}
   - {when: ["gyventoj pajam mokest", "pajam mokes tarif"], refs: [GPMĮ 6]}
   - {when: ["mokestin patikrin"], refs: [MAĮ 115, MAĮ 117]}

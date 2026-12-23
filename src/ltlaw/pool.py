@@ -26,7 +26,7 @@ from typing import Callable
 
 from ltlaw import currency, eurlex, source
 
-LISTS = ("sitemap", "redirects", "search_items", "search_stems", "search_acts", "upcoming", "refs",
+LISTS = ("sitemap", "redirects", "search_items", "search_stems", "search_roots", "search_acts", "upcoming", "refs",
          "def_refs", "def_rows", "concepts", "soft_warnings")
 CARRIED = set(LISTS) | {"aliases", "alias_of", "eu_implemented_by", "ledger_today", "sources_today", "lastmod",
                         "terms_total", "act_index", "eu_act"}  # what a record carries, or per-act scratch

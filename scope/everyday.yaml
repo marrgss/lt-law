@@ -1,0 +1,240 @@
+# Everyday words → the words the law uses for the same thing, for questions asked in everyday language (D-101): "alga" is
+# in no article of the Labour Code, which says "darbo užmokestis". `when`: words or phrases as people write them (compared by
+# their roots, questions.root; of a phrase every word must be in the question, in any order); one is enough. `law`: the law's
+# words, searched next to the question's own with less weight; the answer's hint names them. A word
+# written "=šuns" counts only in that form ("šunį" and "sūnų" have one root without diacritics). Unlike scope/topics.yaml
+# nothing here names an article: only words that mean the same, or the legal name of the thing.
+words:
+  # work
+  - {when: [alga, atlyginimas darbas, atlyginimas darbdavys, atlyginimas mokėti, atlyginimas sumažinti], law: darbo užmokestis}
+  - {when: [išeiti darbas, išeinu darbas, išėjau darbas, mesti darbas], law: darbo sutarties nutraukimas darbuotojo iniciatyva}
+  - {when: [savo noru, savo valia], law: darbuotojo iniciatyva}
+  - {when: [atleisti darbas, atleido darbas, atleidžia darbas, išmesti darbas, atleido, atleisti nėščia], law: darbo sutarties nutraukimas darbdavys atleidimas}
+  - {when: [bandomasis laikotarpis, bandomasis], law: išbandymas išbandymo terminas}
+  - {when: [viršininkas, šefas, bosas, vadovas darbuotojas], law: darbdavys}
+  - {when: [neoficialiai dirbti, nelegaliai dirbti, be sutarties dirbti, vokelis, vokeliuose], law: nelegalus darbas nedeklaruotas darbas}
+  - {when: [nėščia, nėštukė, laukiuosi], law: nėščia nėštumas gimdymas}
+  - {when: [dekretas, dekretinės], law: nėštumo ir gimdymo atostogos vaiko priežiūra}
+  - {when: [biuletenis, nedarbingumas, sergu, susirgau, susirgo, sirgti, ligonis], law: ligos išmoka laikinasis nedarbingumas liga}
+  - {when: [slaugymas, slaugyti, slaugau], law: slaugyti prižiūrėti}
+  - {when: [bedarbis, bedarbė, bedarbio], law: nedarbo draudimo išmoka bedarbis}
+  - {when: [susižalojau darbe, susižalojau darbas, susižeidžiau darbas, trauma darbas, sužeistas darbas], law: nelaimingas atsitikimas darbe}
+  - {when: [pertrauka, pertraukėlė], law: pertrauka pailsėti ir pavalgyti}
+  - {when: [laidotuvės], law: laidojimo pašalpa mirtis laidojimas}
+  - {when: [šventė, šventinė, per šventes], law: švenčių diena}
+  - {when: [sekmadienis, šeštadienis, savaitgalis], law: poilsio diena}
+  - {when: [namų dirbti, iš namų dirbti], law: nuotolinis darbas}
+  - {when: [laisva diena, laisvadienis, atsiprašyti darbas], law: nemokamos atostogos laisvas laikas}
+  - {when: [antras darbas, papildomai dirbti], law: papildomas darbas}
+  - {when: [pašalpa], law: socialinė pašalpa išmoka}
+  - {when: [elektroninis paštas darbinis, paštas vadovas, kompiuteris darbdavys, telefonas darbdavys], law: darbuotojo privatus gyvenimas informacinių technologijų naudojimas stebėsena}
+  - {when: [skundas darbdavys, nesumoka alga, nemoka alga, nesumokėjo alga, nesumoka atlyginimas, nemoka atlyginimas], law: darbo ginčų komisija darbo ginčas}
+  # family
+  - {when: [skyrybos, išsiskirti, išsiskyrėme, skirtis žmona, skirtis vyras, ištuoka], law: santuokos nutraukimas}
+  - {when: [skyrybos turtas, skyrybos butas, skyrybos namas, dalybos], law: sutuoktinių turto padalijimas}
+  - {when: [alimentai, mokėti vaikas skyrybos], law: išlaikymas išlaikymo dydis}
+  - {when: [žmona, vyras], law: sutuoktinis}
+  - {when: [tuoktis, vestuvės, susituokti, vedybos], law: santuoka santuokinis}
+  - {when: [mama, motina, tėtis, tėvas], law: tėvai}
+  - {when: [seneliai, senelė, anūkas, anūkai], law: vaikaičiai giminaičiai}
+  - {when: [matytis vaikas, matytis anūkai, pasimatyti vaikas, matyti vaikas], law: bendrauti bendravimas su vaiku}
+  - {when: [naujagimis, kūdikis], law: naujagimis vaiko gimimas}
+  - {when: [muša, sumušė, mušti, smurtauja], law: smurtas fizinis skausmas sveikatos sutrikdymas}
+  - {when: [vyras muša, muša žmona, smurtas šeima, smurtas namai, muša vaikas], law: smurtas artimoje aplinkoje orderis}
+  # inheritance
+  - {when: [mirė, mirus, miršta, mirė tėvas], law: palikėjas palikimas paveldėjimas}
+  - {when: [paveldėti, palikimas], law: palikimas įpėdinis paveldėjimas}
+  - {when: [be testamento, nepaliko testamentas, nepalikęs testamentas, nėra testamentas], law: paveldėjimas pagal įstatymą įpėdinių eilė}
+  - {when: [skolos paveldėti, skolos mirusio, skolos palikimas], law: atsakomybė už palikėjo skolas}
+  # housing, neighbours, property
+  - {when: [butas nuoma, nuomininkas, nuomotojas, nuomos kaina, nuomoti butas, iškeldinti], law: gyvenamosios patalpos nuoma nuomos mokestis}
+  - {when: [butas], law: gyvenamoji patalpa}
+  - {when: [namas], law: gyvenamasis namas}
+  - {when: [užpylė, užliejo, apliejo, užpylimas], law: žalos atlyginimas statinių savininko atsakomybė}
+  - {when: [nuostoliai, kompensuoti žala], law: žala žalos atlyginimas nuostoliai}
+  - {when: [važiuoti sklypas, kelias sklypas, praeiti sklypas, kelias namas], law: kelio servitutas}
+  - {when: [tvora], law: sklypo aptvaras sklypo riba}
+  - {when: [atstumas sklypas, atstumas kaimynas, atstumas tvora], law: statinių išdėstymas gretimo sklypo atžvilgiu}
+  - {when: [dalis namas, dalis butas, bendras namas, bendras butas], law: bendroji dalinė nuosavybė bendraturtis}
+  - {when: [pirmumas pirkti, pirmas pirkti, pirmumas nusipirkti], law: pirmenybės teisė pirkti}
+  - {when: [daugiabutis, laiptinė, balkonas], law: daugiabutis namas butų ir kitų patalpų savininkai}
+  - {when: [stogas, rūsys, liftas], law: bendrojo naudojimo objektai}
+  - {when: [gyventojų susirinkimas], law: savininkų susirinkimas visuotinis susirinkimas}
+  - {when: [stato leidimas, nelegali statyba, pastatė leidimas], law: savavališka statyba}
+  - {when: [statyti namas, pasistatyti, leidimas statyba, leidimas statyti], law: statybą leidžiantis dokumentas}
+  - {when: [nugriauti, griauti], law: statinio nugriovimas savavališkos statybos padarinių šalinimas}
+  - {when: [medis, medžiai, nukirsti, nupjauti medis], law: želdiniai kirsti}
+  - {when: [triukšmas, triukšmauti, garsi muzika, muzika naktį, loja, lojimas], law: viešoji rimtis triukšmas}
+  - {when: [kiemas], law: žemės sklypas}
+  - {when: [persikrausčiau, persikėliau, adresas, prisiregistruoti], law: gyvenamosios vietos deklaravimas}
+  - {when: [padovanoti, padovanojau, dovanoti butas, padovanotas], law: dovanojimas dovanojimo panaikinimas}
+  - {when: [radau, rastas, pametė], law: radinys rastas daiktas}
+  - {when: [socialinis būstas], law: socialinio būsto nuoma}
+  - {when: [šildymas kompensacija, kompensacija šildymas], law: būsto šildymo išlaidų kompensacijos}
+  # buying, consumer rights, debts
+  - {when: [nusipirkau, pirkau, pirkti, nupirkti, nusipirkti], law: pirkėjas pirkimas–pardavimas}
+  - {when: [internetu pirkti, internetu nusipirkau, internetu pirkau, internetinė parduotuvė], law: nuotolinė sutartis teisė atsisakyti sutarties}
+  - {when: [=parduotuvė, =parduotuvės, =parduotuvėje, =parduotuvei, =parduotuvę], law: pardavėjas}
+  - {when: [sugedo, brokas, brokuotas, defektas, gedimas, sulūžo, neveikia], law: netinkamos kokybės daiktas trūkumai}
+  - {when: [pataisyti, sutaisyti], law: pašalinti trūkumus}
+  - {when: [garantija, garantinis], law: kokybės garantija garantinis terminas}
+  - {when: [grąžinti prekė, grąžinti daiktas, grąžinti drabužis, grąžinti batai, netiko], law: daiktų keitimas ir grąžinimas}
+  - {when: [paskolinti, paskolinau, pasiskolinti, pasiskolinau, paskolino], law: paskola paskolos gavėjas}
+  - {when: [greitas kreditas, vartojimo paskola, greitieji kreditai], law: vartojimo kreditas vartojimo kredito gavėjas}
+  - {when: [persigalvojau, apsigalvojau, persigalvoti], law: teisė atsisakyti sutarties}
+  - {when: [anksčiau laiko], law: prieš terminą}
+  - {when: [vėluoja grąžinti, vėluoja mokėti, laiku nemoka, pavėlavau sumokėti], law: praleistas terminas palūkanos}
+  - {when: [dalimis mokėti, dalimis sumokėti, skola dalimis, išsimokėti], law: išdėstymas įvykdymo atidėjimas}
+  - {when: [antstolis], law: išieškojimas skolininkas}
+  - {when: [antstolis alga, antstolis atlyginimas, nuskaičiuoti atlyginimas, nuskaičiuoti alga, atskaityti alga], law: išskaitos iš darbo užmokesčio}
+  - {when: [asmeninis bankrotas, žmogus bankrotas, bankrotas skolos, bankrutuoti], law: fizinio asmens bankrotas}
+  - {when: [banko kortelė, nuskaitė pinigai, nurašė pinigai, banko sąskaita sukčiai], law: neautorizuota mokėjimo operacija mokėjimo priemonė}
+  - {when: [sukčiai, apgavo, apgavikas], law: sukčiavimas apgaulė}
+  - {when: [rangovas, meistras, buto remontas], law: rangos sutartis darbų trūkumai}
+  - {when: [kelionių agentūra, kelionė atšaukė, kelionių organizatorius], law: organizuota turistinė kelionė kelionių organizatorius}
+  - {when: [skrydis, lėktuvas, avialinijos], law: skrydis oro vežėjas keleiviai}
+  - {when: [be rašytinės sutarties, žodinė sutartis, susitarėme žodžiu], law: rašytinė forma}
+  # courts, police, crimes
+  - {when: [paduoti teismas, kreiptis teismas, padaviau teismas, bylinėtis], law: ieškinys ieškinio pareiškimas}
+  - {when: [kainuoja teismas, teismo išlaidos, kainuoti teismas], law: žyminis mokestis bylinėjimosi išlaidos}
+  - {when: [senatis, senaties], law: ieškinio senatis ieškinio senaties terminai}
+  - {when: [apskųsti sprendimas teismo, apskųsti teismo], law: apeliacinis skundas apeliacinio skundo padavimo terminas}
+  - {when: [apskųsti, skųstis, skundžia], law: skundas apskundimas}
+  - {when: [apskųsti bauda, skundas bauda, neteisinga bauda], law: nutarimo administracinio nusižengimo byloje apskundimas}
+  - {when: [parodymai, liudyti], law: liudytojas liudytojo teisės}
+  - {when: [nemokamas advokatas, neturiu advokatas, valstybė advokatas, nemokamai advokatas], law: valstybės garantuojama teisinė pagalba}
+  - {when: [kalėjimas, pasodins, sėdėti], law: laisvės atėmimas}
+  - {when: [areštinė, policija laikyti, policija sulaikė, sulaikytas], law: laikinas sulaikymas}
+  - {when: [pavogė, vagis, vogti, vagia], law: vagystė svetimas turtas pagrobti}
+  - {when: [padirbti, padirbinėti, klastoti, padirbtas, suklastoti], law: suklastojimas suklastotas dokumentas}
+  - {when: [užpuolė, apsiginti, gintis], law: būtinoji gintis}
+  - {when: [grasina, grasinti], law: grasinimas}
+  - {when: [narkotikai, žolė rūkyti, kanapės], law: narkotinės ar psichotropinės medžiagos}
+  - {when: [šmeižia, apšmeižė, šmeižtas, paskleidė melą, garbė], law: garbė ir orumas tikrovės neatitinkantys duomenys šmeižimas}
+  - {when: [filmuoti, fotografuoti, nufilmavo, nuotrauka], law: teisė į atvaizdą nuotrauka atvaizdas}
+  - {when: [ištrinti duomenys, pamiršti duomenys], law: teisė reikalauti ištrinti duomenis}
+  - {when: [mano duomenys, asmens duomenys], law: duomenų subjektas duomenų valdytojas}
+  # traffic
+  - {when: [automobilis, mašina, auto], law: transporto priemonė}
+  - {when: [išgėrus, išgėręs, girtas, promilės, neblaivus], law: neblaivus apsvaigęs nuo alkoholio}
+  - {when: [viršijau greitį, viršyti greitis, greičio viršijimas, viršijo greitį], law: nustatyto greičio viršijimas}
+  - {when: [neturint teisių, be teisių, vairuotojo teisės, vairavimo teisės, neturėdamas teisių], law: teisė vairuoti transporto priemones vairuotojo pažymėjimas}
+  - {when: [saugos diržas, diržas, neprisisegęs], law: saugos diržais naudotis}
+  - {when: [statyti automobilis, statyti mašina, parkuoti, stovėjimas automobilis, palikti automobilis], law: sustoti ir stovėti draudžiama}
+  - {when: [avarija, susidūrimas], law: eismo įvykis}
+  - {when: [neapdraustas vairuotojas, avarija draudimas, civilinis draudimas automobilis], law: transporto priemonių valdytojų civilinės atsakomybės draudimas}
+  - {when: [paspirtukas], law: elektrinė mikrojudumo priemonė}
+  - {when: [kėdutė, kėdutė vaikas], law: vaikų prisegimo sistema}
+  - {when: [dviratis, dviračiu], law: dviračio vairuotojas}
+  - {when: [autobusas, troleibusas, kontrolierius bilietas], law: važiavimas be bilieto keleivinis transportas}
+  # taxes
+  - {when: [pardavus butas, pardaviau butas, pardavus namas, pardaviau namas, parduoti butas mokestis], law: turto pardavimo pajamos neapmokestinamosios pajamos}
+  - {when: [deklaruoti pajamos, deklaruoti pinigai, deklaruoti uždirbti], law: metinė pajamų deklaracija}
+  - {when: [uždirbti, uždarbis, uždirbau], law: pajamos}
+  - {when: [užsienis dirbti, užsienyje pajamos, užsienyje uždirbti], law: užsienio valstybėje gautos pajamos}
+  - {when: [susigrąžinti mokesčiai, grąžinti mokesčiai, atgauti mokesčiai], law: gyventojo patirtos išlaidos atimamos iš pajamų}
+  # health, social security, children
+  - {when: [gydytojas, ligoninė, poliklinika, medikas], law: sveikatos priežiūros specialistas sveikatos priežiūros įstaiga pacientas}
+  - {when: [gydytojo klaida, blogai gydė, gydytojas klaida, gydymo klaida], law: paciento sveikatai padaryta žala}
+  - {when: [gydytojas pasakyti, gydytojas papasakoti, gydytojas giminės], law: informacija apie pacientą konfidenciali privataus gyvenimo neliečiamumas}
+  - {when: [pensija anksčiau, ankstyva pensija, išeiti pensija], law: išankstinė senatvės pensija senatvės pensijos išankstinis skyrimas}
+  - {when: [vaiko pinigai, pinigai vaikas valstybė], law: išmoka vaikui}
+  - {when: [darželis], law: ikimokyklinis ugdymas}
+  - {when: [vaikas dirbti, paauglys dirbti, nepilnametis dirbti], law: asmenys iki aštuoniolikos metų įdarbinimas}
+  - {when: [neįgalus, neįgalusis, invalidas, neįgalumas], law: asmuo su negalia negalia}
+  - {when: [nedirbantis, nedirbu, nedirbti], law: savarankiškai mokėti įmokas}
+  # state, documents, citizenship, army
+  - {when: [=pasas, =pasą, =paso, =pasus, =pasui, tapatybės kortelė], law: asmens tapatybės kortelė ir pasas}
+  - {when: [pamečiau, pamesti, pamestas], law: praradimas prarastas}
+  - {when: [dvi pilietybės, dviguba pilietybė, antra pilietybė], law: kartu ir kitos valstybės pilietis}
+  - {when: [seneliai lietuviai, lietuvių kilmė, seneliai pilietybė], law: lietuvių kilmės asmuo pilietybės atkūrimas}
+  - {when: [balsuoti], law: rinkimų teisė rinkėjas balsavimas}
+  - {when: [mitingas, protestas, eitynės], law: susirinkimas pranešimas apie organizuojamą susirinkimą}
+  - {when: [kariuomenė, armija, šauktinis, karinė tarnyba, šaukimas], law: karo prievolė privalomoji pradinė karo tarnyba}
+  - {when: [užsienietė, emigrantas, imigrantas, ukrainietis, Ukraina], law: užsienietis}
+  - {when: [leidimas gyventi, žmona užsienietė], law: leidimas laikinai gyventi šeimos susijungimas}
+  - {when: [savivaldybė atsakyti, institucija atsakyti, valdininkas atsakyti], law: prašymo nagrinėjimas administracinis sprendimas}
+  - {when: [policininkas, policija], law: policijos pareigūnas}
+  - {when: [pareigūnas neteisėtai, valstybė žala, policija žala], law: valdžios institucijų neteisėti veiksmai}
+  # everyday life
+  - {when: [alus, degtinė, vynas, alkoholis], law: alkoholiniai gėrimai}
+  - {when: [rūkyti, cigaretės, rūkymas], law: tabako gaminiai rūkymas}
+  - {when: [parkas, gatvė, aikštė], law: vieša vieta}
+  - {when: [šiukšlės, šiukšlinti], law: atliekos}
+  - {when: [=šuo, =šunys, =šuns, =šunį, =šunis, =šunims, katė, katinas], law: gyvūnas gyvūnų laikymas}
+  - {when: [čipuoti, =čipas, =čipą, mikroschema], law: gyvūnų ženklinimas registravimas}
+  - {when: [prieglauda šuo, prieglauda katė, prieglauda gyvūnas], law: gyvūnų globėjas}
+  - {when: [fejerverkai, petardos, saliutas], law: civilinės pirotechnikos priemonės}
+  - {when: [deginti žolė, deginti lapai, laužas], law: žolės deginimas augalų deginimas}
+  - {when: [atjungti elektra, išjungti elektra], law: elektros energijos persiuntimo nutraukimas}
+  - {when: [elektros tiekėjas, pakeisti tiekėjas, keisti tiekėjas], law: nepriklausomas tiekėjas tiekėjo keitimas}
+  - {when: [internetas sutartis, telefono sutartis, ryšio sutartis], law: elektroninių ryšių paslaugų teikimo sutartis galutinis paslaugų gavėjas}
+  - {when: [firma, verslas], law: juridinis asmuo įmonė}
+  - {when: [uždaryti įmonė, uždaryti firma], law: likvidavimas juridinio asmens pabaiga}
+  - {when: [pirkti žemė, nusipirkti žemė, ūkininkas, hektarai], law: žemės ūkio paskirties žemė įsigyti}
+  - {when: [bauda, baudos], law: užtraukia baudą}
+  # added by area after the first measurement (D-101)
+  - {when: [Sodra], law: Valstybinio socialinio draudimo fondas}
+  - {when: [VMI, mokesčių inspekcija], law: mokesčių administratorius}
+  - {when: [darbo birža], law: Užimtumo tarnyba}
+  - {when: [techninė apžiūra, techapžiūra, techninės apžiūros], law: privalomoji techninė apžiūra}
+  - {when: [konkurentai darbas, konkurentas dirbti, pas konkurentus], law: susitarimas dėl nekonkuravimo}
+  - {when: [siunčia miestas, siunčia užsienį, komandiruotė, komandiruotės], law: darbuotojo komandiruotė dienpinigiai}
+  - {when: [pamaina, pamainos], law: kasdienis nepertraukiamas poilsis pamaina}
+  - {when: [žemina darbas, žemina vadovas, užgaulioja, mobingas, mobina, priekabiauja], law: psichologinis smurtas priekabiavimas garbė ir orumas}
+  - {when: [kursai išeiti, kursai grąžinti, mokymai grąžinti], law: mokymo išlaidų atlyginimas}
+  - {when: [egzaminai dirbti, egzaminams, mokausi dirbu], law: mokymosi atostogos}
+  - {when: [kurti kartu, gyvename nesusituokę, sugyventinis, partneris nesusituokę], law: bendras gyvenimas neįregistravus santuokos sugyventiniai}
+  - {when: [vyro skola, žmonos skola, skola vyras, skola žmona], law: sutuoktinių prievolės bendras turtas}
+  - {when: [nesupranta liga, prižiūrėti teisiškai, demencija, neveiksnus], law: neveiksnumas globa globėjas}
+  - {when: [avansas, rankpinigiai], law: avansas rankpinigiai preliminarioji sutartis}
+  - {when: [užstatas nuoma, užstatas butas, depozitas butas], law: užstatas nuomos sutarties įvykdymo užtikrinimas}
+  - {when: [klaida pervedžiau, klaidą pervedžiau, ne ta sąskaita], law: be pagrindo įgytas turtas nepagrįstas praturtėjimas}
+  - {when: [šuo įkando, apkandžiojo, įkando], law: gyvūnų padaryta žala}
+  - {when: [svetima žemė naudotis, naudojuosi žeme], law: įgyjamoji senatis}
+  - {when: [hipoteka, įkeisti butas, bankas atims butas], law: hipoteka įkeitimas}
+  - {when: [laiduotojas, laiduoti, laidavau], law: laidavimas}
+  - {when: [draudimas nemoka, draudikas neišmoka, draudimas neišmokėjo], law: draudimo išmoka draudikas draudžiamasis įvykis}
+  - {when: [raudona šviesa, raudoną šviesą, šviesoforas], law: šviesoforo signalas}
+  - {when: [paleisti kalėjimas, išeiti kalėjimas, paleidžia kalėjimas], law: lygtinis paleidimas iš laisvės atėmimo vietos}
+  - {when: [kyšis, kyšininkavimas, duoti kyšį], law: kyšininkavimas papirkimas}
+  - {when: [išprievartavo, prievartauti, išprievartavimas], law: išžaginimas seksualinis prievartavimas}
+  - {when: [persekioja, seka mane], law: neteisėtas persekiojimas}
+  - {when: [slėpti mokesčiai, nemoka mokesčiai, mokesčių slėpimas], law: mokesčių nesumokėjimas}
+  - {when: [dingo žmogus, dingęs žmogus], law: nežinia kur esantis asmuo}
+  - {when: [namus policija, krata, policija buto], law: krata būsto neliečiamumas}
+  - {when: [kapinės, kapas, palaidoti], law: laidojimas kapinės kapavietė}
+  - {when: [skiepai, skiepyti, skiepas], law: skiepijimas imunoprofilaktika}
+  - {when: [abortas], law: nėštumo nutraukimas}
+  - {when: [vaistai, receptas vaistai], law: vaistiniai preparatai receptas}
+  - {when: [greitoji pagalba, iškviesti greitoji, greitoji neatvyko], law: greitoji medicinos pagalba}
+  - {when: [kazino, lažybos, lošimai, lošti], law: azartiniai lošimai}
+  - {when: [dronas, dronai], law: bepilotis orlaivis}
+  - {when: [reklaminiai skambučiai, reklaminės žinutės, reklama skambina, skambina siūlo], law: tiesioginė rinkodara sutikimas}
+  - {when: [nukopijavo nuotrauka, autorius kūrinys, plagiatas, parsisiųsti filmą], law: autorių teisės kūrinys}
+  - {when: [trumpalaikė nuoma, nuoma turistams], law: apgyvendinimo paslaugos}
+  - {when: [verslo liudijimas, individuali veikla], law: individuali veikla verslo liudijimas}
+  - {when: [mokytis namuose, mokyti namuose], law: ugdymas šeimoje}
+  - {when: [patyčios, tyčiojasi], law: patyčios smurtas}
+  - {when: [vandens skaitiklis, skaitiklis], law: matavimo priemonė patikra}
+  - {when: [pakeisti vardą, pakeisti pavardę, vardo keitimas], law: vardo ir pavardės pakeitimas}
+  - {when: [balsuoti metų, balsuoti amžius], law: 18 metų turi rinkimų teisę rinkėjas}
+  - {when: [tėvas naujagimis, vyras naujagimis, tėvas gimus vaikui], law: tėvystės atostogos}
+  - {when: [pranešiau pažeidimas, pranešiau vagystė, pranešiau darbdavys, pranešti pažeidimas įmonė], law: pranešėjas apie pažeidimą neigiamas poveikis pranešėjui}
+  - {when: [skųstis parduotuvė, skųstis prekė, skųstis pardavėjas, skųstis paslauga], law: vartojimo ginčas vartotojo kreipimasis}
+  - {when: [apgavo sutartis, sutartis negalioja, panaikinti sutartis], law: sandorio pripažinimas negaliojančiu}
+  - {when: [testamentas išbraukti, testamentas nieko nepalikti, testamentas atimti], law: privalomoji palikimo dalis}
+  - {when: [gyvenu viena, gyvenu vienas, viena pensininkė], law: vienišo asmens išmoka}
+  - {when: [per dieną dirbti, valandų dirbti, dirbti valandos], law: darbo laiko norma maksimalusis darbo laikas}
+  - {when: [užregistruoti vaikas, registruoti gimimas, gimimo liudijimas], law: gimimo registravimas civilinės būklės aktai}
+  - {when: [įkurti, atidaryti įmonę], law: steigimas steigėjai}
+  - {when: [vaikas parduoti, vaikas nusipirkti, vaikas be tėvų sutikimo, nepilnametis pirkti], law: nepilnamečių civilinis veiksnumas sandoriai}
+  - {when: [parduoti be sutikimo vyras, parduoti butą vyras, parduoti butą žmona], law: bendroji jungtinė sutuoktinių nuosavybė sandoriai rašytinis sutikimas}
+  - {when: [kas atsako, kas atlygins, kas mokės žala, sudaužė, apgadino], law: pareiga atlyginti padarytą žalą}
+  - {when: [bauda senatis, bauda nebeskiriama, per kiek laiko bauda], law: administracinės nuobaudos skyrimo terminai}
+  - {when: [nemoka išlaikymo, nemoku išlaikymo, nemoka alimentų, nemoku alimentų], law: vengimas išlaikyti vaiką}
+  - {when: [nurašyti skolos, skolos nurašomos], law: atleidimas nuo skolų likusių reikalavimų nurašymas}
+  - {when: [hektarų pirkti, žemės kiek pirkti], law: didžiausias žemės plotas}
+  - {when: [mokėti pats sveikatos draudimas, sveikatos draudimas nedirbantis], law: privalomojo sveikatos draudimo įmokos}
+  - {when: [neateiti teismas, neatvykti teismas], law: neatvykimas į teismo posėdį bauda atvesdinimas}
+  - {when: [mokinio kuprinė, mokinio teisės], law: mokinio teisės ir pareigos}
