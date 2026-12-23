@@ -34,8 +34,8 @@ from . import coming, eu
 from .currency import ActStatus, Laws, _article_repealed, _pretty, apply_register_state, assess
 from .today import _suvestine_valid_on, _with_header, find_today, find_today_only, mark_new
 from .validate import dropped_lines
-from .xref import Linker, Others
-from . import eurlex, transposition
+from .xref import Linker, Others, raised
+from . import eurlex, moved, pointed, starts, transposition
 from . import api, caselaw, definitions, explain, feeds, fulltext, seimas, thirdparty
 from .parse import Act, Article, Block, Note, parse
 from . import source
@@ -160,6 +160,34 @@ def _day_before(d: str) -> str:
 
 env = Environment(loader=FileSystemLoader(pathlib.Path(__file__).parent / "templates"),
                   autoescape=select_autoescape(["html"]), trim_blocks=True, lstrip_blocks=True)
+
+
+SAID = "2:"  # a hash made by said_hash
+RE_MAIN = re.compile(r"<main\b.*?</main>", re.S)
+RE_LAG_BOX = re.compile(r'<div class="box box-unknown"><strong>Atviruose duomenyse naujausi.*?</div>', re.S)  # comes and goes on every page
+
+
+def said_hash(tpl: str, html: str, ctx: dict, moving: list[str]) -> str:
+    """What a page says, as a hash: its day in the sitemap, and what IndexNow announces, change only with it. Until
+    2026-12-23 it was the whole HTML, so each release that touched the design told search engines that all 164,000 pages
+    had changed. A provision's page: the law's words, its status and what is coming; not the lines around them. Any
+    other page: the words of its main part, without the tags."""
+    if tpl == "article.html":
+        def words(blocks) -> list:
+            return [[b["text"], b.get("cells")] if isinstance(b, dict) else [b.text, b.cells or None] for b in blocks or []]
+        st, f, fc, x = ctx.get("status"), ctx.get("future"), ctx.get("future_change"), ctx.get("explanation")
+        said = json.dumps([ctx["art"]["title"], words(ctx.get("blocks")), ctx.get("shown_state"), st and [st.state, st.applies_from, st.part_pending, st.note],
+                           f and [f.get("applies_from"), bool(f.get("repealed")), bool(f.get("other_article")), f.get("title"), words(f.get("blocks")),
+                                  [str(c["html"]) for c in f.get("changes") or []]],
+                           fc and list(fc[:2]), ctx.get("expires"), ctx.get("gone_from"), ctx.get("repeal_on"), x and x["sentences"]],
+                          ensure_ascii=False, default=str)
+    else:
+        m = RE_MAIN.search(html)
+        said = re.sub(r"<[^>]+>", " ", RE_LAG_BOX.sub("", m[0] if m else html))
+        for x in moving:
+            said = said.replace(x, "")
+        said = " ".join(said.split())
+    return SAID + hashlib.sha1(said.encode()).hexdigest()[:16]
 
 
 def act_key_of(sa: dict) -> str:
@@ -1026,11 +1054,13 @@ class Site:
                                             day=self.day, stale=stale, watermark=wm,
                                             register_lag=wm if lag is not None and lag > REGISTER_LAG_DAYS else None, **ctx)
         self.write(path, html)
-        # sitemap lastmod = the day the page last changed, ignoring dates that move every day
+        # sitemap lastmod = the day what the page says last changed (D-100), ignoring dates that move every day
         eu_read = ctx.get("eu_checked") or (ctx.get("transposed") or {}).get("checked")  # re-read weekly (transposition)
-        h = hashlib.sha1(html.replace(self.day, "").replace(fetched or "\0", "").replace(wm or "\0", "").replace(eu_read or "\0", "").encode()).hexdigest()[:16]
+        h = said_hash(tpl, html, ctx, [x for x in (self.day, fetched, wm, eu_read) if x])
         old = self.lastmod.get(path)
-        if not old or old[0] != h:
+        if old and not old[0].startswith(SAID):  # a hash of the whole HTML (until 2026-12-23): its day stays
+            self.lastmod[path] = [h, old[1]]
+        elif not old or old[0] != h:
             self.lastmod[path] = [h, self.day]
         self.sitemap.append(canonical)  # always produced; robots.txt + noindex decide indexing
 
@@ -1156,6 +1186,9 @@ class Site:
                       started=st.started, ended_by=ended_by(act.header_notes, info.tar, self.by_tar) if st.expires else None)
         # an act that took effect by its own date, which the register's open data have not reached: the same fact for programs (additive)
         by_date = {"in_force_by_date": st.started} if st.started else {}
+        # from when the act itself applies, not only its consolidation (D-099); None when the register's day isn't sure
+        since = None if not_yet else starts.of_act(act, row, scope_act, self.day)
+        common["since"] = starts.words(since, bool(st.expires and st.expires <= self.day))
         arts = act.main.articles
         # acronyms are the words this act itself writes in capitals in its text (PVM, ES, VMI)
         acr = {w for x in arts for b in x.blocks for w in re.findall(r"\b[A-ZĄČĘĖĮŠŲŪŽ]{2,4}\b", b.text)}
@@ -1216,11 +1249,38 @@ class Site:
                               "state_label": self.label(sx.state, sx.applies_from)})
             return self.nav("article", info.abbr, arts=items if len(items) > 1 else None, contents=contents_at[arts[i].label])
 
+        # each provision's text in force today: what the others point to is quoted from it (pointed.py)
+        now = {}
+        for a in arts:
+            if st.articles[a.label].state != "repealed" and (a.label in today_map or st.articles[a.label].state == "current"):
+                now[a.label] = today_map[a.label].article if a.label in today_map else a.variant_on(self.day)
+        firsts = [b.text for a in arts[:3] for b in a.blocks]
+        quoter = pointed.Quoter(link, {k: x.blocks for k, x in now.items()},
+                                pointed.own_names(scope_act["name"], firsts) if link.points else None, display_text)
+
+        def quoted(label: str, blocks: list[Block]) -> list[dict]:
+            return [{**q, "name": pointed.named(q["label"], q["anchor"], link.points),
+                     "url": self.base + url[q["label"]] + (f"#{q['anchor']}" if q["anchor"] else ""),
+                     "text": raised(q["text"], [h for *_, h in link.spans(q["text"], q["label"])])}
+                    for q in quoter.quotes(label, blocks)]
+
+        # where a provision that the coming whole new wording lacks went (moved.py)
+        coming_text = None
+        if act.version_from and act.version_from > self.day:
+            new = {a.label: x for a in arts if not _article_repealed(x := a.variant_on(self.day))[0]}
+            coming_text = moved.NewWording({k: [display_text(b) for b in x.blocks] for k, x in new.items()},
+                                           [b.text for x in act.main.annexes for b in x.blocks], [x.title for x in new.values()])
+
+        def moved_to(x: Article) -> dict | None:
+            hit = coming_text and coming_text.find([display_text(b) for b in x.blocks], x.title)
+            return hit and {**hit, "pretty": hit["label"] and _pretty(hit["label"]),
+                            "url": hit["label"] and self.base + url[hit["label"]] + ("#nuo" if hit["label"] in today_map else "")}
+
         art_json: list[dict] = []
         from .ledger import fingerprint
         led = self.ledger_today[info.abbr] = {}
         # defined terms (a law's "Pagrindinės … sąvokos", a rule's definitions point): with their definition below each article that uses them (definitions.py)
-        finder = definitions.Finder(definitions.terms_of(arts), {a.label: _plain(a) for a in arts})
+        finder = definitions.Finder(definitions.terms_of(arts), {a.label: _plain(a) for a in arts}, definitions.terms_opened(now.values()))
         act_key = act_key_of(scope_act)  # = alias below
         assert act_key == api_key(act_alias(scope_act.get("slug"), info.name, info.abbr, info.tag))
         own_url = self.base + base_path
@@ -1251,7 +1311,8 @@ class Site:
                           "blocks": _blocks(stored_shown.blocks, meta) if size < 25000 or other_article else None,
                           "title": stored_shown.title, "other_article": other_article, "repealed": future_repeal,
                           # the coming consolidation has the same words (131 of 947 on 2026-12-22): not announced as a change
-                          "same_text": not (ch or other_article or future_repeal)}
+                          "same_text": not (ch or other_article or future_repeal),
+                          "moved": moved_to(tt.article) if other_article else None}
             if tt:
                 today_src = _today_source(tt)
             # the stored text's other wordings; not when today's text is a new wording (B47): the stored one is then
@@ -1386,6 +1447,7 @@ class Site:
                       etar_doc=ETAR_DOC,
                       explanation=explain.for_article(explained, a.label, printed_fingerprint(shown), shown_state, ex_records, self.day),
                       eu_mentioned=eu_here, eu_annex=annex_fact, defined_terms=terms_here, refs_here=refs_here,
+                      pointed=quoted(a.label, shown.blocks) if a.label in now else [],
                       findings=[f for f in found_here if f["tier"] == "patikrinta"], third_source=self.third_source, jsonld=ld_json(ld), expires=st.expires,
                       art={"pretty": a.num.pretty(), "title": shown.title, "label": a.label}, status=s, status_label=label,
                       today_src=today_src if tt else None, future=future,
@@ -1437,6 +1499,8 @@ class Site:
                       shown_state=x_state, repeal_on=None, future_change=st_x.future_change,
                       changes_on=x_changes,
                       gone_from=act.version_from if act.version_from > self.day and x_state == "current" else None,
+                      moved=moved_to(x.article) if x_state == "current" else None,
+                      pointed=quoted(x.article.label, x.article.blocks) if x_state == "current" else [],
                       crumbs=[], blocks=_blocks(x.article.blocks, meta, link, x.article.label, record=True), art_notes=_refs(x.article.notes, meta),
                       other_variants=[], prev=None, next=None, **common)
             art_json.append({"label": x.article.label, "pretty": pretty, "title": x.article.title, "url": self.base + path_u, "path": [],
@@ -1596,6 +1660,8 @@ class Site:
                                 "status": "not checked", "consolidation_valid_from": ann_from, "consolidation_valid_to": ann_to} for x in annex_list]
         data["act"]["notices"] = st.notices
         data["act"] |= by_date
+        if since:
+            data["act"]["in_force_since"] = {"from": since["from"], "text": common["since"]}
         data["act"]["preamble"] = act.main.preamble
         data["act"]["header_notes"] = act.header_notes
         data["source"]["model"] = origin["origin"]

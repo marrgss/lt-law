@@ -90,13 +90,15 @@ Checks:
   - `data-state` and `data-status-day` on `<main>`;
   - `/ta/<tar_kodas>/data.json`: the whole act, each article exactly as shown;
   - `/index.json`, `/llms.txt`, `/search-index.json`, `/status.json`;
-  - `sitemap.xml` with `lastmod` from content changes.
+  - `sitemap.xml` with `lastmod`: the day a page's words or status changed, not its design (D-100).
 - EU law: the act's own annex of implemented EU acts and EU acts named in an article, as CELEX numbers linked to EUR-Lex (D-014).
 - EU directives (D-096, `transposition.py`): the transposition deadlines and the acts Lithuania reported to the Commission, on the directive's page and in the list of an act that implements it; on an article, the directives that the act which added or last changed it put into the annex; the same in `data.json`, `articles.json` and the agents' `get_act_contents` and `related`.
 - `noindex` and `robots.txt: Disallow` unless the build is `--indexable` (D-012).
 - JavaScript (`/app.js`) only adds search, a remembered sidebar, "copy citation" and a stale-page warning (D-017).
 
 **Cross-references (`xref.py`).** On article pages, references inside the same act become links ("šio kodekso 52 straipsnio 2 dalyje" → `/str/52/#d2`), only when the target exists; the words are unchanged (data.json keeps plain text). The nightly gate fails a build with a link that has no target.
+
+**A page that answers by itself (D-099).** A provision's page also carries: from when the act applies (`starts.py`: the register's day, unless the act's own entry clause speaks against it; `act.in_force_since` in `data.json`); the short provisions of the same act that its text points to for an exception, a case or a condition, word for word (`pointed.py`); terms defined in the article about them (`definitions.terms_opened`); and, when a coming new wording has no such provision, where its words are there (`moved.py`). Each says nothing when it can't be sure.
 
 ## 5. Freshness
 - The footer of every page gives the status day and the date the data were last checked.
@@ -190,7 +192,7 @@ A second part next to the acts: how the Seimas voted, from the Chancellery's ope
 ## 9. Repository map
 ```
 src/ltlaw/      source, parse, points, numbers, currency, today, decisions, eu, eurlex (EUR-Lex), transposition, xref, definitions,
-                fulltext, ledger, feeds, render, api (the static API), scopecheck (a new act's name and document),
+                starts, pointed, moved, fulltext, ledger, feeds, render, api (the static API), scopecheck (a new act's name and document),
                 validate, etar (validation only)
 src/ltlaw/templates/   Jinja2 pages and app.js
 bin/            nightly.py, build_site.py, split_site.py (several Workers), add_acts.py (the procedure for new acts),

@@ -21,6 +21,8 @@
 <p class="src">{{ act.consolidation }} {{ version }}</p>
 {% if version_from > day %}<p class="src-note">(būsima; straipsniai rodomi su šiandien galiojančiu tekstu)</p>
 {% endif %}
+{% if since %}<p class="src-note">{{ since }}.</p>
+{% endif %}
 <p class="src-links"><a class="btn-official" href="{{ act.etar_url }}">Oficialus tekstas {{ act.official_site }} ↗</a></p>
 </div>
 <div class="counts"><h2 class="ctx-h">Šiandien ({{ day }})</h2>

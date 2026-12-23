@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {% from "_ended.html" import ending_act %}
 {% set main_class = "art" %}
+{# where its words are in the coming new wording of the whole act (moved.py): a fact about words, not about the rule #}
+{% macro moved_line(m) %} {% if m.label %}{{ "Beveik toks pat kaip dabartinis" if m.same else "Panašiausias į dabartinį" }} tekstas naujoje redakcijoje – <a href="{{ m.url }}">{{ m.pretty }} {{ act.u.nom }}</a>.{% else %}{{ act.u.gen | ucfirst }}, kurio tekstas panašus į dabartinį, naujoje redakcijoje neradome (palyginti žodžiai; ta pati taisyklė gali būti išdėstyta kitaip).{% endif %}{% endmacro %}
 {% block main %}
 <div class="art-head">
 <nav class="crumbs" aria-label="Kelias"><a href="{{ act_url }}">{{ act.name }}{{ act.paren }}</a>{% for h in crumbs %} › {{ h }}{% endfor %}</nav>
@@ -19,7 +21,7 @@
 {% if started %}<p class="aka">{{ started.note }}.</p>{% endif %}
 {% if register_lag and status.state == "current" and not stale %}{# the site-wide stale bar already says it; the date stays in the footer #}<div class="box box-unknown"><strong>Atviruose duomenyse naujausi teisės aktai paskelbti {{ register_lag }}.</strong> Pakeitimai, paskelbti vėliau ir jau įsigalioję, čia dar neįvertinti – tikrinkite <a href="{{ act.etar_url }}">{{ act.official_site }} ↗</a>.</div>{% endif %}
 {% if expires and status.state != "repealed" %}<div class="box box-unknown"><strong>Visas šis teisės aktas netenka galios {{ expires }}.</strong> Iki tol taikomas žemiau pateiktas tekstas.{{ ending_act(ended_by, false) }}</div>{% endif %}
-{% if gone_from and status.state == "current" %}<div class="box box-unknown"><strong>Šis {{ act.u.nom }} galioja šiandien, bet naujoje akto redakcijoje, taikomoje nuo {{ gone_from }}, jo nebėra</strong> (jis panaikinamas arba pernumeruojamas). Tuo pačiu numeriu nuo {{ gone_from }} gali būti kitas {{ act.u.nom }} – tikrinkite <a href="{{ act.etar_url }}">{{ act.official_site }} ↗</a>.</div>{% endif %}
+{% if gone_from and status.state == "current" %}<div class="box box-unknown"><strong>Šis {{ act.u.nom }} galioja šiandien, bet naujoje akto redakcijoje, taikomoje nuo {{ gone_from }}, jo nebėra</strong>{% if moved %}.{{ moved_line(moved) }}{% else %} (jis panaikinamas arba pernumeruojamas).{% endif %} Tuo pačiu numeriu nuo {{ gone_from }} gali būti kitas {{ act.u.nom }} – tikrinkite <a href="{{ act.etar_url }}">{{ act.official_site }} ↗</a>.</div>{% endif %}
 {% if status.state == "repealed" %}
 {% if expires and expires <= day %}<div class="box box-repealed"><strong>Šis teisės aktas neteko galios {{ expires }}.</strong> Žemiau – paskutinis jo tekstas, šiandien nebetaikomas.{{ ending_act(ended_by, true) }} Galiojančius teisės aktus rasite <a href="https://www.e-tar.lt">e-tar.lt ↗</a>.</div>
 {% else %}<div class="box box-repealed"><strong>Šio {{ act.u.gen }} nebetaikoma.</strong> Žemiau – tik pakeitimų nuorodos.</div>{% endif %}
@@ -55,6 +57,8 @@ Tikrinkite <a href="{{ act.etar_url }}">{{ act.official_site }} ↗</a>.</div>
 <div class="strip">
 <p class="src">Šaltinis: {% if today_src %}{{ today_src }}{% else %}{{ act.consolidation }} {{ version }}{% endif %}</p>
 {% set fut = not today_src and version_from > day and status.state == "current" %}{% if fut or source_note %}<p class="src-note">({% if fut %}būsima redakcija; šio straipsnio tekstas joje toks pat kaip šiandien{% if source_note %}; {% endif %}{% endif %}{{ source_note or "" }})</p>
+{% endif %}
+{% if since %}<p class="src-note">{{ since }}.</p>
 {% endif %}
 <p class="src-links"><a class="btn-official" href="{{ act.etar_url }}">Oficialus tekstas {{ act.official_site }} ↗</a>{% if not act.eu %} <a href="{{ root }}/kaip-buvo/?u={{ canonical[root | length:] | urlencode }}" rel="nofollow">Ankstesnės redakcijos</a>{% endif %}</p>
 </div>
@@ -94,7 +98,7 @@ Tikrinkite <a href="{{ act.etar_url }}">{{ act.official_site }} ↗</a>.</div>
 {% if future.repealed %}<h2 id="nuo">Nuo {{ future.applies_from }} šis {{ act.u.nom }} netenka galios</h2>
 <p class="aka">Taip nustatyta jau priimtoje, bet dar neįsigaliojusioje akto redakcijoje.</p>
 {% elif future.other_article %}<h2 id="nuo">Nuo {{ future.applies_from }} šiuo numeriu – kitas {{ act.u.nom }}{% if future.title %}: „{{ future.title }}“{% endif %}</h2>
-<p class="aka">Naujoje akto redakcijoje šiuo numeriu bus kito turinio {{ act.u.nom }} (aktas išdėstomas nauja redakcija arba {{ act.u.plural }} pernumeruojami), todėl pakeitimai nelyginami.</p>
+<p class="aka">Naujoje akto redakcijoje šiuo numeriu bus kito turinio {{ act.u.nom }} (aktas išdėstomas nauja redakcija arba {{ act.u.plural }} pernumeruojami), todėl pakeitimai nelyginami.{% if future.moved %}{{ moved_line(future.moved) }}{% endif %}</p>
 {% elif future.same_text %}<h2 id="nuo">Nuo {{ future.applies_from }} tekstas toks pat</h2>
 {% else %}<h2 id="nuo">Nuo {{ future.applies_from }} bus taip</h2>{% endif %}
 {% if future.same_text %}<p class="aka">Akto redakcijoje, taikomoje nuo {{ future.applies_from }} ({{ act.consolidation }} {{ version }}), šio {{ act.u.gen }} žodžiai tokie patys kaip dabar.</p>
@@ -106,6 +110,12 @@ Tikrinkite <a href="{{ act.etar_url }}">{{ act.official_site }} ↗</a>.</div>
 </details>{% endif %}
 {% endif %}
 
+{% if pointed %}
+<section class="card terms" id="nurodyta"><h2>Ką sako nurodytos nuostatos</h2>
+<p class="aka">Šio akto nuostatos, į kurias tekstas nukreipia dėl išimčių, atvejų ar sąlygų, žodis žodžiui. Ilgos čia necituojamos.</p>
+<dl>{% for q in pointed %}<dt><a href="{{ q.url }}">{{ q.name }}</a></dt><dd>„{{ q.text }}“</dd>{% endfor %}</dl>
+</section>
+{% endif %}
 {% if refs_here %}
 <div class="notes" style="margin-top:14px">Šiame tekste nurodyta sąvokas suprasti taip, kaip jos apibrėžtos šiuose aktuose: {% for r in refs_here %}<a href="{{ r.url }}">{{ r.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</div>
 {% endif %}

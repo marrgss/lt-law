@@ -4,7 +4,7 @@ Each rule as it is in force today (2026-12-22), and the reason you need to judge
 
 | Topic | Rules |
 |---|---|
-| **What the site promises its readers** | [D-002](#d-002) the text is never changed · [D-005](#d-005) no keys, no registration · [D-007](#d-007), [D-080](#d-080) machine-written text · [D-010](#d-010) uncertain means flagged · [D-024](#d-024) the quality bar · [D-031](#d-031) no tracking · [D-061](#d-061) nothing between the reader and the text · [D-086](#d-086) support · [D-088](#d-088) what "no known errors" covers · [D-090](#d-090) when an explanation counts as checked · [D-092](#d-092) e-tar · [D-093](#d-093) links in the law's own words |
+| **What the site promises its readers** | [D-002](#d-002) the text is never changed · [D-005](#d-005) no keys, no registration · [D-007](#d-007), [D-080](#d-080) machine-written text · [D-010](#d-010) uncertain means flagged · [D-024](#d-024) the quality bar · [D-031](#d-031) no tracking · [D-061](#d-061) nothing between the reader and the text · [D-086](#d-086) support · [D-088](#d-088) what "no known errors" covers · [D-090](#d-090) when an explanation counts as checked · [D-092](#d-092) e-tar · [D-093](#d-093), [D-099](#d-099) links in the law's own words |
 | Which text applies today | [D-009](#d-009), [D-010](#d-010), [D-011](#d-011), [D-016](#d-016), [D-020](#d-020), [D-023](#d-023), [D-026](#d-026), [D-057](#d-057), [D-058](#d-058), [D-067](#d-067), [D-074](#d-074), [D-097](#d-097) |
 | Which acts are here | [D-003](#d-003), [D-008](#d-008), [D-013](#d-013), [D-015](#d-015), [D-033](#d-033), [D-034](#d-034), [D-038](#d-038), [D-042](#d-042), [D-046](#d-046), [D-048](#d-048), [D-060](#d-060), [D-071](#d-071), [D-072](#d-072), [D-073](#d-073), [D-074](#d-074), [D-076](#d-076) |
 | Rules made of points, annexes | [D-025](#d-025), [D-027](#d-027), [D-033](#d-033), [D-043](#d-043), [D-052](#d-052), [D-053](#d-053), [D-069](#d-069) |
@@ -342,3 +342,9 @@ Replaced by D-092 on the day it was written. It allowed slow, hand-started readi
 
 ### D-098
 **A search takes from the index only what it needs.** Long questions used to parse megabytes of index and could end in an error. The build now also writes the acts' names and the definitions in forms the search can read a line at a time. The results are the same. When data can't be read, the API answers 503 with `Retry-After` and says to try again.
+
+### D-099
+**A provision's page should answer by itself.** It says from when the act itself applies, if the register's day and the act's own text don't disagree; quotes, word for word, the short provisions of the same act that the text points to for an exception, a case or a condition; and quotes a term from the article that defines it. When a provision has no place in a coming new wording, the page names the provision there with the same or the nearest words, or says that none was found. Where a rule can't be sure, the page says nothing more than before.
+
+### D-100
+**A page's date in the sitemap is the day its words or status changed.** A change of design no longer marks every page as changed, and search engines are told only about pages where the law, its status or an explanation is new.

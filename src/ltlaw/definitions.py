@@ -71,10 +71,39 @@ def terms_of(articles) -> list[Term]:
     return out
 
 
+# "1. Suinteresuotasis asmuo – aktyviąją rinkimų teisę … turintis fizinis asmuo …" in an article about that term
+RE_OPENING = re.compile(r"^(?:\d+(?:\.\d+)*[¹²³⁴⁵⁶⁷⁸⁹⁰]*\.\s*)?(?P<term>[A-ZĄČĘĖĮŠŲŪŽ][^–()„“:;,.\d]{4,80}?)\s*(?:\(toliau[^)]*\)\s*)?\s–\s"
+                        r"(?P<meaning>[a-ząčęėįšųūž]\S*\s.{20,})$", re.S)
+# not what the term means: a rate ("nuo 0,01 procento …"), a pointer to its own article, a duty ("… privalo perduoti")
+RE_NOT_MEANING = re.compile(r"^(?:nuo|iki|ne) \S*\d|^(?:šiame|šio|šioje) |:$|^(?!.*\bkuri)[^.]*\bprivalo\b|^.{0,115} – ", re.S)
+RE_NOT_CONCEPT = re.compile(r"\b(?:tiksl|paskirt|uždavin|funkcij|misij|princip)\w*|^ši\w* ", re.I)
+
+
+def terms_opened(articles) -> list[Term]:
+    """Terms defined outside the definitions article (D-099): an article whose title names the term and whose first part
+    begins "Term – meaning" (RK 103 "Suinteresuotųjų asmenų vykdoma rinkimų agitacija": "1. Suinteresuotasis asmuo –
+    …"). Two words or more: a single one ("Prievolė", "Vaikai") is on too many pages. Not a term two articles open with
+    (ANK 691–693), a purpose or a task, or a clause between two dashes."""
+    out: dict[str, list[Term]] = {}
+    for a in articles:
+        title = (a.title or "").strip().rstrip(".")
+        first = next((b for b in a.blocks if b.kind in ("part", "para") and b.text), None)
+        if not title or first is None or RE_DEFS_TITLE.search(title) or not (m := RE_OPENING.match(first.text)):
+            continue
+        term, meaning = m["term"].strip(), m["meaning"].strip()
+        stems, words = tuple(_seq(term)), _seq(title)
+        if len(stems) < 2 or RE_NOT_CONCEPT.search(term) or RE_NOT_MEANING.search(meaning):
+            continue
+        if any(all(same(x, y, 4) for x, y in zip(stems, words[i:])) for i in range(len(words) - len(stems) + 1)):
+            out.setdefault(" ".join(stems), []).append(Term(term, a.label, first.anchor or "", stems, meaning))
+    return [ts[0] for ts in out.values() if len(ts) == 1]
+
+
 class Finder:
     """The defined terms found in one act's article texts."""
 
-    def __init__(self, terms: list[Term], article_texts: dict[str, str]):
+    def __init__(self, terms: list[Term], article_texts: dict[str, str], opened: list[Term] = ()):
+        """`opened`: terms_opened; one is dropped if the definitions article has it or if over a quarter of the articles use it."""
         seqs = {k: _seq(v) for k, v in article_texts.items()}
         n = max(1, len(seqs))
         share = {}
@@ -82,19 +111,26 @@ class Finder:
             if len(t.stems) == 1:
                 share[t.stems] = sum(1 for s in seqs.values() if any(same(t.stems[0], w) for w in s)) / n
         self.terms = [t for t in terms if len(t.stems) > 1 or share.get(t.stems, 0) <= 0.25]
+        known = {t.stems for t in terms}
+        self.opened = [t for t in opened if t.stems not in known and sum(1 for s in seqs.values() if self._at(t, s) is not None) / n <= 0.25]
+
+    @staticmethod
+    def _at(t: Term, seq: list[str]) -> int | None:
+        """Where the term's words stand in the text's words, the first time."""
+        k = len(t.stems)
+        slack = 3 if k == 1 else 4  # several words in a row: each may differ more
+        return next((i for i in range(len(seq) - k + 1)
+                     if seq[i][:3] == t.stems[0][:3] and all(same(x, y, slack) for x, y in zip(t.stems, seq[i:i + k]))), None)
 
     def found(self, label: str, text: str) -> list[Term]:
         """Terms in `text` (an article's shown title and text), by first occurrence, not on their own definitions page."""
         seq = _seq(text)
         hits = []
         seen = set()
-        for t in self.terms:
+        for t in [*self.terms, *self.opened]:
             if t.label == label or t.term.lower() in seen:
                 continue
-            k = len(t.stems)
-            slack = 3 if k == 1 else 4  # several words in a row: each may differ more
-            pos = next((i for i in range(len(seq) - k + 1)
-                        if seq[i][:3] == t.stems[0][:3] and all(same(x, y, slack) for x, y in zip(t.stems, seq[i:i + k]))), None)
+            pos = self._at(t, seq)
             if pos is not None:
                 hits.append((pos, t))
                 seen.add(t.term.lower())

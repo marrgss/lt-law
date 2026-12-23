@@ -55,6 +55,9 @@ def main() -> None:
     if not urls:
         print(f"indexnow: no page changed on {day}")
         return
+    if len(urls) > len(entries) / 2 and not a.all:  # the law never changes like that in a day: our pages did (D-100)
+        print(f"indexnow: {len(urls)} of {len(entries)} pages changed on {day}: a change of ours, not of the law; nothing sent (--all sends)")
+        return
     host = re.match(r"https?://([^/]+)", urls[0]).group(1)
     print(f"indexnow: {len(urls)} URLs ({'all' if a.all else 'changed on ' + day}) for {host}")
     if a.dry_run:

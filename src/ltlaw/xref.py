@@ -156,8 +156,8 @@ class Linker:
         return [(m.start(1) + n.start(), m.start(1) + n.end(), f"{url}#d{explicit(n.group(0))}")
                 for n in re.finditer(_PN, m.group(1)) if f"d{explicit(n.group(0))}" in have]
 
-    def html(self, text: str, here: str, anchor: str | None = None, record: bool = False) -> Markup:
-        """`record`: the page's own text (not an older wording shown below it): its links go to `sink`."""
+    def spans(self, text: str, here: str) -> list[tuple[int, int, str]]:
+        """Every reference of `text` with a target: (start, end, address); they may overlap (html: the first wins)."""
         spans: list[tuple[int, int, str]] = []
         for m in RE_HERE.finditer(text):
             frag = self._part(here, m.group(1), m.group(2))
@@ -197,6 +197,11 @@ class Linker:
                     spans.append((m.start(), m.end(), f"{self.base}{self.seg}/{lab}/" + self._part(lab, m.group(2), None)))
         if self.others is not None:
             spans += list(self.others.find(text))
+        return spans
+
+    def html(self, text: str, here: str, anchor: str | None = None, record: bool = False) -> Markup:
+        """`record`: the page's own text (not an older wording shown below it): its links go to `sink`."""
+        spans = self.spans(text, here)
         if not spans:
             return Markup(escape(text))
         out, pos = [], 0
