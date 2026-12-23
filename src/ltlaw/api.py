@@ -5,6 +5,7 @@ to answer one question.
 
   /api/v1/meta.json                status day, data dates, counts, the bar (what the site promises)
   /api/v1/acts.json                every act: key (its alias), cite, name, unit, URL, status counts, text chunks
+  /api/v1/acts.txt                 the same and the acts' names, sorted, as the Worker's search reads it (acts_table)
   /api/v1/text/<alias>/<k>.json    the articles of one act, about 40 per file; article label L is in file
                                    fnv1a(L) % chunks (the Worker computes it, no index needed)
   /api/v1/items/<k>.json           the search items (one per article page) in blocks of 500, in the order of
@@ -17,13 +18,18 @@ The texts are exactly those of the pages (data.json's "blocks"), never edited (D
 """
 from __future__ import annotations
 
+import itertools
 import json
-from . import citerole
 import pathlib
+import re
 
 import yaml
 
+from . import citerole
+from .fulltext import FOLD, stem
+
 PER_CHUNK = 40
+BIG_CHUNK = 400_000  # characters
 ITEMS_PER_FILE = 500
 
 
@@ -36,8 +42,20 @@ def fnv1a(s: str) -> int:
     return h
 
 
-def chunks_for(n: int) -> int:
-    return max(1, -(-n // PER_CHUNK))
+def chunks_for(sizes: dict[str, int]) -> int:
+    """In how many files an act's texts go ({label: size}): about PER_CHUNK articles each; more while a file of several
+    articles is over BIG_CHUNK, as a search reads a whole file for one article's snippet (CLP's two long annexes shared
+    one of 2.7 MB, 2026-12-23)."""
+    n = start = max(1, -(-len(sizes) // PER_CHUNK))
+    while n < 8 * start:
+        files: dict[int, list[int]] = {}
+        for label, size in sizes.items():
+            files.setdefault(fnv1a(label) % n, []).append(size)
+        # (what the others add to a file's longest article: that one is read whatever the number of files)
+        if all(sum(f) <= BIG_CHUNK or sum(f) - max(f) <= BIG_CHUNK // 4 for f in files.values()):
+            return n
+        n += 1
+    return start
 
 
 def _amenders(x: dict) -> list[dict]:
@@ -90,13 +108,55 @@ def _article(x: dict) -> dict:
 
 def write_act(write, alias: str, art_json: list[dict]) -> int:
     """The act's article texts in chunk files; returns the number of chunks."""
-    n = chunks_for(len(art_json))
+    arts = {x["label"]: _article(x) for x in art_json}
+    n = chunks_for({label: len(json.dumps(x, ensure_ascii=False)) for label, x in arts.items()})
     files: list[dict] = [{} for _ in range(n)]
-    for x in art_json:
-        files[fnv1a(x["label"]) % n][x["label"]] = _article(x)
+    for label, x in arts.items():
+        files[fnv1a(label) % n][label] = x
     for k, f in enumerate(files):
         write(f"/api/v1/text/{alias}/{k}.json", json.dumps(f, ensure_ascii=False, separators=(",", ":")))
     return n
+
+
+def acts_table(rows: list[dict]) -> str:
+    """acts.json for the Worker's search: a text it reads in place, a line at a time (the format and what a folded text
+    stands for: worker-mcp/index.js, `register`, whose madeRegister makes the same; bin/check_mcp.mjs compares them)."""
+    def fold(s: str) -> str:
+        return s.lower().translate(FOLD)
+
+    def ascii_(s: str) -> str:
+        return re.sub(r"[^ -~]|%", lambda m: re.sub(r"(..)(..)", r"%\2\1%", m[0].encode("utf-16-le").hex()), s)
+
+    places: dict[str, int] = {}
+    words: dict[str, list[int]] = {}
+    n_stems: dict[str, int] = {}
+    for i, a in enumerate(rows):
+        short = [fold(x) for x in (a["key"], a["abbr"], a["abbreviation"], a["cite"]) if x]
+        name, genitive, tag = fold(a["name"]), fold(a.get("genitive") or ""), a["abbreviation"] or ""
+        xs = ["@" + a["key"], *short, *("!" + x for x in short), "=" + name, *map(fold, a.get("names") or [])]
+        if len(tag) >= 4 and tag[-1] in "įĮ":
+            xs.append("~" + fold(tag)[:-1])
+        if genitive:
+            xs += ["=" + genitive, "=" + genitive.removeprefix("lietuvos respublikos ")]
+        if m := re.search(r"/(?:ta|es)/([^/]+)", a["url"]):
+            xs.append("/" + fold(m[1]))
+        if m := re.search(r"/es/3(\d{4})[A-Z](\d{4})/", a["url"]):
+            y, n = int(m[1]), int(m[2])
+            for year in (y, y % 100) if y < 2000 else (y,):
+                xs += [f"#{year}/{n}", f"#{n}/{year}"]
+        for x in xs:
+            places.setdefault(x, i)
+        ws = {w for w in re.split(r"[^a-z]+", name) if len(w) >= 4}
+        for w in ws:
+            words.setdefault(w, []).append(i)
+        for s in {stem(w) for w in ws}:
+            n_stems[s] = n_stems.get(s, 0) + 1
+    lines = [json.dumps(a, separators=(",", ":")) for a in rows]
+    starts = itertools.accumulate((len(x) + 1 for x in lines[:-1]), initial=0)
+    return "\n\n".join([" ".join(sorted(s for s, c in n_stems.items() if c * 4 > len(rows))),
+                        "\n".join(sorted(f"{ascii_(x)}\t{i}" for x, i in places.items())),
+                        "\n".join(sorted(f"{w}\t{','.join(map(str, v))}" for w, v in words.items())),
+                        "".join(f"{n:08d}" for n in starts), "\n".join(lines)])
 
 
 def write_topics(write, acts: list[dict], path: pathlib.Path) -> list[str]:
@@ -120,14 +180,15 @@ def write_topics(write, acts: list[dict], path: pathlib.Path) -> list[str]:
 def write_site(write, acts: list[dict], search_items: list[list], upcoming: list[dict], meta: dict,
                search_acts: list[list] | None = None) -> None:
     """`search_acts`: search-index.json's act list; an item's first field is an index into it."""
-    write("/api/v1/acts.json", json.dumps({"unofficial": True, "acts": [{
+    rows = [{
         "key": a["alias"].rstrip("/").rsplit("/", 1)[-1], "abbr": a["abbr"], "abbreviation": a.get("tag") or None, "cite": a["cite"],
         "name": a["name"], "unit": a["unit"], "url": a["url"], "official_url": a["official_url"], "n": a["n"],
         "counts": a["counts"], "chunks": a["api_chunks"], "consolidation_valid_from": a.get("consolidation_valid_from"),
         "consolidation_valid_to": a.get("consolidation_valid_to"), "expires": a.get("expires"),
         **({"in_force_by_date": a["in_force_by_date"]} if a.get("in_force_by_date") else {}),
-        **({"names": a["names"]} if a.get("names") else {}), **({"genitive": a["genitive"]} if a.get("genitive") else {})} for a in acts]},
-        ensure_ascii=False, separators=(",", ":")))
+        **({"names": a["names"]} if a.get("names") else {}), **({"genitive": a["genitive"]} if a.get("genitive") else {})} for a in acts]
+    write("/api/v1/acts.json", json.dumps({"unofficial": True, "acts": rows}, ensure_ascii=False, separators=(",", ":")))
+    write("/api/v1/acts.txt", acts_table(rows))
     for k in range(0, len(search_items), ITEMS_PER_FILE):
         write(f"/api/v1/items/{k // ITEMS_PER_FILE}.json",
               json.dumps(search_items[k:k + ITEMS_PER_FILE], ensure_ascii=False, separators=(",", ":")))

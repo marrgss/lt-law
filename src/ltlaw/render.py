@@ -1621,7 +1621,9 @@ class Site:
             raise SystemExit(f"URL alias /{alias}/ used by both {self.aliases[alias]} and {info.abbr}: set `slug:` in the seed")
         self.aliases[alias] = info.abbr
         self.alias_of[info.abbr] = alias
-        api_chunks = api.write_act(self.write, alias, art_json + annex_json)  # the agents' API (D-028)
+        # the agents' API (D-028), under the act's key, not its alias: twelve acts have a slash in theirs ("(PCB/PCT)",
+        # "(ES) 2021/887"), and programs that found them could not read them (2026-12-23)
+        api_chunks = api.write_act(self.write, api_key(alias), art_json + annex_json)
         self.redirects.append(f"/{alias}/:n {base_path}{info.u['seg']}/:n/ 301")
         self.redirects.append(f"/{alias} {base_path} 301")
         # the bare alias ("/dk/") lands here through the account's Bulk Redirects (bin/cf_redirects.py): no page there
@@ -2008,6 +2010,16 @@ class Site:
                 shards.setdefault(k, []).append(r)
         for k, rows in shards.items():
             self.write(f"/api/v1/defs/{k}.json", json.dumps(rows, ensure_ascii=False, separators=(",", ":")))
+        # the same in small files, which the Worker reads (a search spent more CPU on the ones above than on the law's text,
+        # 2026-12-23); those above stay for the Worker of an older release (a rollback)
+        small: dict[str, list[dict]] = {}
+        for r in self.def_rows:
+            for k in definitions.tail_keys(r):
+                small.setdefault(f"defs4/{k}", []).append(r)
+        for r in self.def_refs:
+            small.setdefault(f"defs-by-reference/{r['act']}", []).append(r)
+        for k, rows in small.items():
+            self.write(f"/api/v1/{k}.json", json.dumps(rows, ensure_ascii=False, separators=(",", ":")))
         try:  # an error here must not take the acts' pages down with it: the nightly reports it (site.soft_warnings)
             self.decision_pages(checked)
         except Exception as e:  # noqa: BLE001
@@ -2103,6 +2115,7 @@ class Site:
                         "register_newest_publication": index.get("register_newest_publication"),
                         "acts": len(acts), "fulltext": {"stem": fulltext.STEM, "path": "/paieska/t/", "common": self.fulltext["common"]},
                         "titles": {"path": "/api/v1/titles/", "common": titles["common"]},
+                        "defs": {"path": "/api/v1/defs4/", "by_reference": "/api/v1/defs-by-reference/"},
                         "keywords": {"path": "/paieska/k/", "articles": sum(1 for x in kw_stems if x), "stems": kwi["stems"]},
                         "validation": {k: v[k] for k in ("day", "compared", "text_diffs", "silent") if v and k in v} if v else None},
                        self.search_acts)

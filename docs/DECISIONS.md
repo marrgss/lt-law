@@ -339,3 +339,6 @@ Replaced by D-092 on the day it was written. It allowed slow, hand-started readi
 
 ### D-097
 **A change is read from its own instructions, and a doubt covers only what the change can reach.** An act that a later act plainly repeals as a whole is shown as no longer in force from the stated day, even if the register has not been read since. An order that rewrites one chapter, or dates its items one by one, affects only those points. An act that starts on a day its own text states is shown as in force from that day, with a line saying how far the register's data reach, until those data pass the day (at most 14 days). Where the text leaves a doubt, the warning stays.
+
+### D-098
+**A search takes from the index only what it needs.** Long questions used to parse megabytes of index and could end in an error. The build now also writes the acts' names and the definitions in forms the search can read a line at a time. The results are the same. When data can't be read, the API answers 503 with `Retry-After` and says to try again.

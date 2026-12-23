@@ -2,7 +2,7 @@
 //
 // Read-only. Every answer comes from the site's static files under /api/v1/ (src/ltlaw/api.py), fetched from
 // SITE_ORIGIN and cached; no database, no state, no secrets except an optional Access service token while the
-// site is private. Sized for the Workers free plan (10 ms CPU per request): no file is parsed whole to answer.
+// site is private. A request may use 50 ms of CPU (wrangler.site.toml): the large files are not parsed whole.
 //
 //   POST /mcp                  MCP (Streamable HTTP, JSON responses): tools search_law, get_article, get_articles,
 //                              related, find_definition, list_acts, get_act_contents, upcoming_changes,
@@ -22,8 +22,21 @@ const PROTOCOLS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const LT = "ąčęėįšųūž", ASCII = "aceeisuuz";
 const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
 
-const fold = (s) => (s || "").toLowerCase().replace(/[ąčęėįšųūž]/g, (c) => ASCII[LT.indexOf(c)]);
+const PLAIN = [];  // char code -> its plain letter
+[...LT].forEach((c, i) => { PLAIN[c.charCodeAt(0)] = ASCII[i]; });
+// (a loop, not a replace() with a callback: half the CPU, and a search folds a lot of text)
+const fold = (s) => {
+  s = (s || "").toLowerCase();
+  let out = "", from = 0;
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    if (c > 0x104 && c < 0x17f && PLAIN[c]) { out += s.slice(from, i) + PLAIN[c]; from = i + 1; }
+  }
+  return from ? out + s.slice(from) : s;
+};
 const stemOf = (w) => w.slice(0, Math.min(6, Math.max(4, w.length - 2)));  // as fulltext.stem
+
+const bits = (x) => { let n = 0; for (; x; x &= x - 1) n++; return n; };
 
 export function fnv1a(s) {  // as api.fnv1a
   let h = 0x811c9dc5;
@@ -64,7 +77,9 @@ const ownFiles = (env) => (env._files ? env : Object.assign(Object.create(env), 
 
 async function loadJSON(env, path, { keep = false, text = false } = {}) {
   const hit = memo.get(path);
-  if (hit && Date.now() - hit.t < 10 * 60 * 1000) return hit.v;
+  // (the static assets belong to the Worker's version: a new build is a new isolate, so nothing here grows old; parsing
+  // them again every 10 minutes cost a search 20 ms)
+  if (hit && (env.ASSETS || Date.now() - hit.t < 10 * 60 * 1000)) return hit.v;
   const headers = { "User-Agent": "atviri-teises-aktai-mcp" };
   if (env.ACCESS_CLIENT_ID) {  // while the site is behind Cloudflare Access (private staging)
     headers["CF-Access-Client-Id"] = env.ACCESS_CLIENT_ID;
@@ -92,20 +107,67 @@ async function asset(env, path) {
   return r;
 }
 
+// --- reading a large file without parsing it whole ------------------------------------------------------
+// A search reads megabytes of index and needs a few entries of each file: JSON.parse of whole files was most of its CPU
+// (2026-12-23: searches of 4-12 words went over the Worker's 50 ms and were cut off with Cloudflare's error 1102). These
+// find the entries in the file's text and parse only those. They rest on one property of JSON: inside a string a quote is
+// always written \", so `"stem":[` or `],[12,"` in the text is always the structure, never someone's words. The files
+// are as api.py and fulltext.py write them (compact); each reader takes any other shape by parsing it whole.
+const getText = (env, path) => getJSON(env, path, { text: true });
+
+// the postings of a stem in a full-text shard ({"stem":[ids],…}), as an array of ids, each once: of the stem itself, or of
+// every stem that starts with it (`prefix`)
+export function postingsOf(text, stem, prefix) {
+  const lists = [], mark = '"' + stem + (prefix ? "" : '"');
+  for (let at = text.indexOf(mark); at >= 0; at = text.indexOf(mark, at + 1)) {
+    const q = text.indexOf('"', at + 1);
+    if (text.slice(q, q + 3) !== '":[')  // another shape
+      return [...new Set(Object.entries(JSON.parse(text)).flatMap(([k, v]) => (k === stem || (prefix && k.startsWith(stem)) ? v : [])))];
+    lists.push(JSON.parse(text.slice(q + 2, text.indexOf("]", q) + 1)));
+    if (!prefix) break;
+  }
+  return lists.length === 1 ? lists[0] : [...new Set(lists.flat())];
+}
+
+// the search items at the positions `want` (ascending) of a block ([[act, "label", …],…], `n` of them)
+export function itemsAt(text, n, want) {
+  const starts = [1];
+  for (let at = text.indexOf("],["); at >= 0; at = text.indexOf("],[", at + 1)) {
+    let i = at + 3, c = text.charCodeAt(i);
+    while (c >= 48 && c <= 57) c = text.charCodeAt(++i);
+    if (i > at + 3 && c === 44 && text.charCodeAt(i + 1) === 34) starts.push(at + 2);  // `],[12,"`
+  }
+  if (starts.length !== n || want.length * 2 > n) { const all = JSON.parse(text); return want.map((i) => all[i]); }
+  return want.map((i) => (i < n ? JSON.parse(text.slice(starts[i], i + 1 < n ? starts[i + 1] - 1 : text.lastIndexOf("]"))) : undefined));
+}
+
+// one article of a text file ({"52":{"label":"52",…},…}), or null
+export function articleIn(text, label) {
+  const key = JSON.stringify(label), at = text.indexOf(`${key}:{"label":${key},`);
+  if (at >= 0) {
+    const from = at + key.length + 1, next = text.indexOf('":{"label":"', from);
+    const to = next < 0 ? text.lastIndexOf("}") : text.lastIndexOf('},"', next) + 1;
+    try { return JSON.parse(text.slice(from, to)); } catch { /* another shape: whole, below */ }
+  } else if (!text.includes(key)) return null;
+  return JSON.parse(text)[label] || null;
+}
+const readArticle = async (env, a, label) => {
+  const text = await getText(env, `/api/v1/text/${a.key}/${fnv1a(label) % a.chunks}.json`);
+  return text ? articleIn(text, label) : null;
+};
+
 const meta = (env) => getJSON(env, "/api/v1/meta.json", { keep: true });
 const acts = async (env) => (await getJSON(env, "/api/v1/acts.json", { keep: true })).acts;
 
 async function findAct(env, name) {
   if (!name) return null;
-  const all = await acts(env);
+  const reg = await register(env);
   const f = fold(String(name)).replace(/\s+/g, " ").trim();
-  const tar = (a) => (a.url || "").split(/\/(?:ta|es)\//)[1]?.split("/")[0] || "";  // the TAR code (CELEX for EU acts), as in the URLs
-  const ft = f.replace(/\//g, "-");  // "110203NISAK14/3-742": its pages are at /ta/110203NISAK14-3-742/
-  return all.find((a) => [a.key, a.abbr, a.abbreviation, a.cite].some((x) => x && fold(x) === f) || (tar(a) && fold(tar(a)) === ft))
-    || foldedActs(all).get(f) || foldedActs(all).get("=" + f) || euNumbered(all, f)
-    || all.find((a) => fold(a.name) === f)
-    || all.find((a) => fold(a.name).startsWith(f) && f.length >= 6)
-    || null;
+  // a short name, or the TAR code (CELEX for EU acts) as in the URLs ("110203NISAK14/3-742": its pages are at
+  // /ta/110203NISAK14-3-742/); of two acts, the first in the list
+  const first = Math.min(reg.place("!" + f), reg.place("/" + f.replace(/\//g, "-")));
+  if (first < Infinity) return reg.at(first);
+  return reg.get(f) || reg.get("=" + f) || euNumbered(reg, f) || (f.length >= 6 && reg.startingWith(f)) || null;
 }
 
 function envelope(m) {
@@ -413,10 +475,7 @@ export async function getArticle(env, { act, article, n, part, date, find, offse
 
 // An article (or point) as the site has it today, whole; a sub-point ("52.1"): its point, with the anchor p52.1
 async function siteArticle(env, a, label) {
-  const tryLabel = async (l) => {
-    const chunk = await getJSON(env, `/api/v1/text/${a.key}/${fnv1a(l) % a.chunks}.json`);
-    return chunk && chunk[l] ? chunk[l] : null;
-  };
+  const tryLabel = (l) => readArticle(env, a, l);
   const art = await tryLabel(label);
   if (art || !label.includes(".") || a.unit !== "punktas") return { art, anchor: null };
   const point = await tryLabel(label.split(".")[0]);
@@ -471,6 +530,22 @@ const sameWord = (a, b) => {  // as definitions.same: one word, inflected (a sha
 const seqMatch = (q, t) => q.length === t.length && q.every((w, i) => sameWord(w, t[i]));
 const endsWith = (q, t) => q.length < t.length && q.every((w, i) => sameWord(w, t[t.length - q.length + i]));
 
+const termWords = (query) => {  // the words of a query short enough to be a defined term, or null
+  const q = defWords(String(query).slice(0, 120));
+  return q.length && q.length <= 5 ? q : null;
+};
+// the files that hold the definitions a term can match: by the first 4 letters of its last word (every match shares them,
+// sameWord; definitions.tail_keys), or, on a site built before 2026-12-23, by the first 2 of its first and last words
+const defFiles = (m, q) => (m.defs ? [`${m.defs.path}${q[q.length - 1].slice(0, 4)}.json`]
+  : [...new Set([q[0].slice(0, 2), q[q.length - 1].slice(0, 2)])].map((k) => `/api/v1/defs/${k}.json`));
+async function defRows(env, m, q) {
+  const rows = (await Promise.all(defFiles(m, q).map((f) => getJSON(env, f)))).flat().filter(Boolean);
+  if (!m.defs || q.length < 2) return rows;
+  // first the terms that have a word like the query's first one, then the others (the order of the older files)
+  const near = (r) => { const t = defWords(r.term); return [t[0], t[t.length - 1], defWords(r.alias)[0]].some((w) => w && w.startsWith(q[0].slice(0, 2))); };
+  return rows.filter(near).concat(rows.filter((r) => !near(r)));
+}
+
 const defKey = (d) => fold(String(d || "")).replace(/[^a-z0-9]+/g, " ").trim();
 
 export async function findDefinition(env, { term, act, limit }) {
@@ -483,12 +558,12 @@ export async function findDefinition(env, { term, act, limit }) {
     only = await findAct(env, act);
     if (!only) return { error: `unknown act "${act}"; see list_acts` };
   }
-  const keys = [...new Set([q[0].slice(0, 2), q[q.length - 1].slice(0, 2)])];
-  const rows = (await Promise.all(keys.map((k) => getJSON(env, `/api/v1/defs/${k}.json`)))).flat().filter(Boolean);
+  const rows = await defRows(env, m, q);
   // an act whose terms are "suprantamos taip, kaip jos apibrėžtos … įstatyme" (feedback P10): those acts' definitions too
   let via = [], from = new Set();
   if (only) {
-    const refs = ((await getJSON(env, "/api/v1/definitions_by_reference.json")) || {}).references || [];
+    const refs = m.defs ? (await getJSON(env, `${m.defs.by_reference}${only.key}.json`)) || []
+      : ((await getJSON(env, "/api/v1/definitions_by_reference.json")) || {}).references || [];
     via = refs.filter((r) => r.act === only.key && (!r.terms || r.terms.some((t) => seqMatch(q, defWords(t)))));
     for (const r of via) for (const a of r.acts) from.add(a.act);
   }
@@ -536,13 +611,15 @@ export async function searchLaw(env, args) {
   // and the index files the query's words fall in (text, titles, definitions), in the same round: a file read the first
   // time at a Cloudflare location takes 250-430 ms whatever its size, 60 ms after (2026-11-11), so a search costs its
   // rounds of reads, not its bytes. A word that turns out to name an act ("darbo kodeksas") reads one in vain.
+  const alts = String(args.query || "").split("|").map((x) => x.trim()).filter(Boolean).slice(0, 3);
   const pre = [...new Set(fold(String(args.query || "").slice(0, 300)).split(/[^a-z]+/).filter((w) => w.length >= 4).slice(0, 12)
     .map((w) => w.slice(0, 2)))];
-  for (const p of [meta(env), acts(env), getJSON(env, "/api/v1/cited.json", { keep: true }), getJSON(env, "/api/v1/topics.json", { keep: true }),
-    ...pre.flatMap((k) => [getJSON(env, `/paieska/t/${k}.json`), getJSON(env, `/paieska/k/${k}.json`), getJSON(env, `/api/v1/titles/${k}.json`),
-                           getJSON(env, `/api/v1/defs/${k}.json`)])])
+  for (const p of [meta(env), register(env), getJSON(env, "/api/v1/cited.json", { keep: true }), getJSON(env, "/api/v1/topics.json", { keep: true }),
+    ...pre.flatMap((k) => ["/paieska/t/", "/paieska/k/", "/api/v1/titles/"].map((d) => getText(env, `${d}${k}.json`))),
+    // (the definitions' files only for a term of at most 5 words: definedIn)
+    meta(env).then((m) => Promise.all((alts.length < 2 ? [String(args.query || "")] : alts).map(termWords).filter(Boolean)
+      .flatMap((q) => defFiles(m, q)).map((f) => getJSON(env, f))))])
     p.catch(() => {});  // their own callers handle a failure
-  const alts = String(args.query || "").split("|").map((x) => x.trim()).filter(Boolean).slice(0, 3);
   if (alts.length < 2) {
     const [base, topic] = await Promise.all([searchOne(env, args), topicFirst(env, args)]);  // the topic's articles meanwhile
     return withTopic(args, base, topic);
@@ -555,8 +632,8 @@ export async function searchLaw(env, args) {
   for (let i = 0; results.length < limit && runs.some((r) => i < r.results.length); i++)
     runs.forEach((r, k) => { const x = r.results[i]; if (x && !seen.has(x.url) && results.length < limit) { seen.add(x.url); results.push({ ...x, found_by: alts[k] }); } });
   const { results: _r, more: _m, hint: _h, defined_in: _d, ...env0 } = runs[0];
-  const all = await acts(env), byKey = new Map(all.map((a) => [a.key, a]));
-  const snips = await snippets(env, results.slice(0, 10).map((x) => [byKey.get(x.act), x.label, x._words || []]));
+  const reg = await register(env);
+  const snips = await snippets(env, results.slice(0, 10).map((x) => [reg.byKey(x.act), x.label, x._words || []]));
   results.forEach((x, j) => { Object.assign(x, snips[j] || {}); delete x._words; });
   return { ...env0, results, wordings: alts.map((q, k) => ({ query: q, results: runs[k].results.length, more: runs[k].more, hint: runs[k].hint })),
            defined_in: runs.map((r) => r.defined_in).filter(Boolean).flat().slice(0, 5) };
@@ -578,8 +655,8 @@ async function topicFirst(env, args) {
     const refs = best.refs.slice(0, 3);
     const got = await Promise.all(refs.map(([act, n]) => getArticle(env, { act, article: n })));
     const found = got.map((r, j) => [r, refs[j][2]]).filter(([r]) => !r.error);
-    const all = await acts(env), byKey = new Map(all.map((a) => [a.key, a]));
-    const snips = await snippets(env, found.map(([r, part]) => [byKey.get(r.act.key), r.label, words.filter((w) => w.length >= 4), part]));
+    const reg = await register(env);
+    const snips = await snippets(env, found.map(([r, part]) => [reg.byKey(r.act.key), r.label, words.filter((w) => w.length >= 4), part]));
     return found.map(([r], j) => ({ ...summary(r), suggested: true, ...(snips[j] || {}) }));
   } catch { return []; }  // the ordinary results still come (a failed read fails searchOne itself, as before)
 }
@@ -627,25 +704,25 @@ const FILLER = new Set(["daryti", "padaryti", "galima", "galiu", "galime", "reik
 
 async function searchOne(env, { query, act, limit }, snip = true, guess = true) {
   const m = await meta(env);
-  const all = await acts(env);
+  const reg = await register(env);
   limit = Math.max(1, Math.min(Number(limit) || 10, 30));
   // a long query costs CPU (10 ms a request on the free plan) and means nothing: the first 300 characters
   let q = String(query || "").slice(0, 300).replace(/(\d)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (x, d, s) => d + "-" + [...s].map((c) => SUP.indexOf(c)).join(""));
   let words = fold(q).replace(/\bstr\.?(?=\s|$)|\bstraipsni\w*|\bp\.(?=\s|$)|\bpunkt\w*|\barticles?\b|\bart\.?(?=\s|$)/g, " ").split(/[\s,;]+/).filter(Boolean)
     .slice(0, 12);  // the act-name matching below is quadratic in the words: 12 is plenty for a question
   // "dk52", "ck6.228": an act's short name run into the number
-  words = words.flatMap((w) => { const g = /^([a-z]{2,10})(\d[\d.-]*)$/.exec(w); return g && foldedActs(all).has(g[1]) ? [g[1], g[2]] : [w]; });
+  words = words.flatMap((w) => { const g = /^([a-z]{2,10})(\d[\d.-]*)$/.exec(w); return g && reg.get(g[1]) ? [g[1], g[2]] : [w]; });
   // an act named in the query ("DK 52", "darbo kodeksas atostogos") or given as `act`
   let only = act ? await findAct(env, act) : null;
   if (act && !only) return { error: `unknown act "${act}"; see list_acts` };
   // an EU act by its number, in any form: "Reglamento (ES) 2016/679 6 straipsnis", "2019/944 15", "direktyvos 2003/88 7"
-  if (!only && (only = euNumbered(all, words.join(" ")))) words = words.filter((w) => !EU_NUMBER.test(w) && !EU_WORDS.test(w));
+  if (!only && (only = euNumbered(reg, words.join(" ")))) words = words.filter((w) => !EU_NUMBER.test(w) && !EU_WORDS.test(w));
   if (!only) {
     const written = new Set(String(q).split(/[\s,;]+/).filter(asAbbr).map(fold));  // the words written as short names
     for (let n = Math.min(words.length, 8); n >= 1 && !only; n--) {
       for (let i = 0; i + n <= words.length && !only; i++) {
         if (n === 1 && WORD_LIKE.has(words[i]) && !written.has(words[i])) continue;
-        const a = await findActQuiet(all, words.slice(i, i + n).join(" "));
+        const a = findActQuiet(reg, words.slice(i, i + n).join(" "));
         if (a) { only = a; words = words.slice(0, i).concat(words.slice(i + n)); }
       }
     }
@@ -654,24 +731,26 @@ async function searchOne(env, { query, act, limit }, snip = true, guess = true) 
   // at least two of the query's words and half of them, and no other act's name as many; the rest is searched in it,
   // and in every act if that finds nothing (a guess, not the user's choice: "viešieji pirkimai skirstomųjų tinklų
   // operatorius" is not ESO's network-access order, whose name has three of the words)
-  const generic = genericNameStems(all);  // "įstatymas", "taisyklės": in most acts' names, they name none
+  const { generic } = reg;  // "įstatymas", "taisyklės": in most acts' names, they name none
   // how often other acts cite each act (api.write_refs): the law a question is most likely about, among equals
   const cited = (await getJSON(env, "/api/v1/cited.json", { keep: true }).catch(() => null)) || {};
   let guessed = false;
+  // the words of an act's name that name it: of 4+ letters, neither in most acts' names nor a question's
+  const own = (a) => fold(a.name || "").split(/[^a-z]+/).filter((x) => x.length >= 4 && !generic.has(stemOf(x)) && !NAME_STOP.has(x));
   if (!only && guess) {
     const qs = words.filter((w) => /^[a-z]{4,}$/.test(w) && !NAME_STOP.has(w)).map(stemOf).filter((s) => !generic.has(s));
-    const hits = (a) => { const nw = fold(a.name || "").split(/[^a-z]+/); return qs.filter((s) => nw.some((x) => x.startsWith(s))); };
+    const hits = new Map();  // act -> the query's stems its name holds (the acts holding none can't be the guess)
+    for (const s of qs) for (const i of nameActs(reg, s)) hits.has(i) ? hits.get(i).push(s) : hits.set(i, [s]);
     // names as good in words: the one whose name is nothing but the query's words ("Pridėtinės vertės mokesčio
     // įstatymas", not the rules on "… importo pridėtinės vertės mokesčiu ir akcizais", 2026-11-03), or the act the law
     // relies on when one clearly is (cited by other acts 10+ times and 5 times more than the next)
-    const ranked = all.map((a) => [hits(a), a]).sort((x, y) => y[0].length - x[0].length || (cited[y[1].key] || 0) - (cited[x[1].key] || 0));
-    const whole = (h, a) => fold(a.name || "").split(/[^a-z]+/).filter((x) => x.length >= 4 && !generic.has(stemOf(x)) && !NAME_STOP.has(x))
-      .every((x) => h.some((st) => x.startsWith(st)));
+    const ranked = [...hits].sort((x, y) => x[0] - y[0]).map(([i, h]) => [h, reg.at(i)])
+      .sort((x, y) => y[0].length - x[0].length || (cited[y[1].key] || 0) - (cited[x[1].key] || 0));
+    const whole = (h, a) => own(a).every((x) => h.some((st) => x.startsWith(st)));
     // a narrow act whose long name happens to hold the words is no guess (the clauses of data processing contracts for
     // "asmens duomenų tvarkymas", the producers' reporting rules for "gaminantis vartotojas"): only a name that is the
     // query, or an act other acts cite
-    const wholeName = (h, a) => fold(a.name || "").split(/[^a-z]+/).filter((x) => x.length >= 4 && !generic.has(stemOf(x)) && !NAME_STOP.has(x))
-      .filter((x) => !h.some((st) => x.startsWith(st))).length <= 1;
+    const wholeName = (h, a) => own(a).filter((x) => !h.some((st) => x.startsWith(st))).length <= 1;
     const phrase = (h, a) => { const nw = fold(a.name || "").split(/[^a-z]+/).filter(Boolean);
       return nw.some((x, i) => h.every((st, k) => (nw[i + k] || "").startsWith(st))); };
     let [best, second] = ranked;
@@ -738,33 +817,37 @@ async function searchOne(env, { query, act, limit }, snip = true, guess = true) 
   if (!terms.length && !tterms.length) return { ...envelope(m), results: [], hint: "Name an act and an article (\"DK 52\"), or use words of 4+ letters." };
   const lookup = async (path, w) => {
     const stem = stemOf(w);
-    const shard = (await getJSON(env, `${path}${stem.slice(0, 2)}.json`)) || {};
-    const ids = new Set();
-    for (const k in shard) if (k === stem || (stem.length < m.fulltext.stem && k.startsWith(stem))) for (const i of shard[k]) ids.add(i);
+    const text = (await getText(env, `${path}${stem.slice(0, 2)}.json`)) || "";
+    const ids = postingsOf(text, stem, stem.length < m.fulltext.stem);
     // no article has that form: one letter shorter ("šmeižtas" and the law's "šmeižimas" share "šmeiž", not "šmeižt")
-    if (!ids.size && stem.length >= 5) for (const k in shard) if (k.startsWith(stem.slice(0, -1))) for (const i of shard[k]) ids.add(i);
-    return ids;
+    return ids.length || stem.length < 5 ? ids : postingsOf(text, stem.slice(0, -1), true);
   };
-  const inAll = (sets) => (sets.length ? [...sets[0]].filter((i) => sets.every((s) => s.has(i))) : []);
+  // which of the words each article has, a bit a word: a common word is in tens of thousands of articles, and a Set of
+  // them for every word was a third of a search's CPU (2026-12-23)
+  const maskOf = (lists) => { const a = new Uint16Array(m.items); lists.forEach((l, k) => { for (const i of l) a[i] |= 1 << k; }); return a; };
+  const inAll = (lists, mask) => (lists.length ? lists[0].filter((i) => mask[i] === (1 << lists.length) - 1) : []);
   // the text index: every word somewhere in the article; the titles index: words in its title (ranked first)
   // (both read together, and the definitions meanwhile)
   const defsP = definedIn(env, query, only);
-  const tsetsP = Promise.all(tterms.map((w) => lookup(m.titles.path, w)));
-  tsetsP.catch(() => {});
-  const textSets = terms.length ? await Promise.all(terms.map((w) => lookup(m.fulltext.path, w))) : [];
+  const titlesP = Promise.all(tterms.map((w) => lookup(m.titles.path, w)));
+  titlesP.catch(() => {});
+  const inText = await Promise.all(terms.map((w) => lookup(m.fulltext.path, w)));
   // search words written for the situations an article governs (D-068), often not in its text ("dienpinigiai" for
   // GPMĮ 17): counted like the text's words; a result that needed them says which (via_keywords)
-  const kwSets = terms.length && m.keywords ? await Promise.all(terms.map((w) => lookup(m.keywords.path, w).catch(() => new Set()))) : [];
-  const rawSets = textSets.map((x) => new Set(x));
-  kwSets.forEach((ks, k) => { for (const i of ks) textSets[k].add(i); });
-  const viaKw = (id) => terms.filter((_, k) => !rawSets[k].has(id) && kwSets[k] && kwSets[k].has(id));
+  const inKw = terms.length && m.keywords ? await Promise.all(terms.map((w) => lookup(m.keywords.path, w).catch(() => []))) : [];
+  const viaKw = (id) => terms.filter((_, k) => inKw[k] && inKw[k].includes(id) && !inText[k].includes(id));
+  const has = maskOf(inText);
+  const lists = inText.map((l, k) => (inKw[k] && inKw[k].length ? l.concat(inKw[k].filter((i) => !(has[i] & (1 << k)))) : l));
+  inKw.forEach((l, k) => { for (const i of l) has[i] |= 1 << k; });
+  const ALL = (1 << terms.length) - 1;
+  const lacksN = (i) => bits(ALL & ~has[i]);  // how many of the words it lacks
   let titleIds = [], titleAll = [];
   if (tterms.length) {
-    const tsets = await tsetsP;
-    titleIds = titleAll = inAll(tsets);
-    if (terms.length) { const inText = new Set(inAll(textSets)); titleIds = titleIds.filter((i) => inText.has(i)); }
+    const tl = await titlesP;
+    titleIds = titleAll = inAll(tl, maskOf(tl));
+    if (terms.length) titleIds = titleIds.filter((i) => has[i] === ALL);
   }
-  let ids = terms.length ? inAll(textSets) : titleIds;
+  let ids = terms.length ? inAll(lists, has) : titleIds;
   const range = only && m.item_ranges && m.item_ranges[only.key];
   const inRange = (i) => !range || (i >= range[0] && i <= range[1]);
   // no article has every word (a question in many words: "viešieji pirkimai skirstomųjų tinklų operatorius"): those
@@ -772,28 +855,27 @@ async function searchOne(env, { query, act, limit }, snip = true, guess = true) 
   // it is: "pirkimai" is in thousands of articles). Not for a guessed act: every act is tried first.
   // Fewer than 3 with every word (one article of a fee methodology happens to have all five, far apart): those first,
   // then the ones with all but one, rather than the one alone.
-  let lacking = null;  // id -> the word it lacks
-  const missN = new Map();  // id -> how many of the words it lacks
   const full = ids.filter(inRange);
-  if (!guessed && ((terms.length >= 3 && full.length < limit) || (terms.length === 2 && !full.length))) {
-    lacking = new Map();
+  const wider = !guessed && ((terms.length >= 3 && full.length < limit) || (terms.length === 2 && !full.length));
+  if (wider) {
     // inside one named act, also those lacking up to half the words (after the closer ones): a situation described in
     // four words often shares only two with the article that governs it (2026-12-14 situation benchmark: the gold was
     // missing from the first 30 in every miss)
     const maxMiss = (range && terms.length >= 3) || terms.length >= 4 ? Math.floor(terms.length / 2) : 1;
-    for (const i of new Set(textSets.flatMap((s) => [...s]))) {
-      const miss = inRange(i) ? terms.filter((_, k) => !textSets[k].has(i)) : [];
-      if (miss.length >= 1 && miss.length <= maxMiss) { lacking.set(i, miss[0]); missN.set(i, miss.length); }
+    const lacking = new Uint8Array(m.items);
+    ids = full.slice();
+    for (const l of lists) for (const i of l) {
+      if (lacking[i] || has[i] === ALL || !inRange(i) || lacksN(i) > maxMiss) continue;
+      lacking[i] = 1;
+      ids.push(i);
     }
-    const fullSet = new Set(full);
-    ids = full.concat([...lacking.keys()]);
-    titleIds = titleIds.filter((i) => fullSet.has(i)).concat(titleAll.filter((i) => lacking.has(i)));
+    titleIds = titleIds.filter(inRange).concat(titleAll.filter((i) => lacking[i]));
   }
-  const size = new Map(terms.map((w, k) => [w, textSets[k].size]));  // lacking a common word ranks first
+  const missN = (i) => (wider ? lacksN(i) : 0);
+  const size = new Map(terms.map((w, k) => [w, lists[k].length]));  // lacking a common word ranks first
   // candidates: title matches first, then the rest of the text matches, item blocks of the act if one is named
-  let ordered = [...new Set(titleIds.concat(ids))];
-  if (range) ordered = ordered.filter(inRange);  // only that act's items
-  const idset = new Set(ordered);
+  const wanted = new Uint8Array(m.items);
+  const ordered = titleIds.concat(ids).filter((i) => inRange(i) && !wanted[i] && (wanted[i] = 1));  // (each once; only that act's items)
   // load the items' blocks (500 each); at most 8 blocks, the act's if one is named
   // at most 8 item blocks: those holding the most matches (a title match counts 5), where the words cluster
   // an act whose own name has the query's words ("valstybinė pensija" → Valstybinių pensijų įstatymas) ranks its
@@ -803,41 +885,50 @@ async function searchOne(env, { query, act, limit }, snip = true, guess = true) 
   // (a long name that merely holds a word says nothing: "… pailgintas atostogas, sąrašo ir šių atostogų trukmės aprašas" is
   // not the act about "atostoginiai"; at least a third of the name's own words must be the query's)
   const nameScore = (a) => {
-    const nw = fold(a.name || "").split(/[^a-z]+/).filter((x) => x.length >= 4 && !generic.has(stemOf(x)) && !NAME_STOP.has(x));
+    const nw = own(a);
     const hit = nstems.filter((s) => nw.some((x) => x.startsWith(s))).length;
     return hit && nw.filter((x) => nstems.some((s) => x.startsWith(s))).length * 3 >= nw.length ? hit : 0;
   };
-  const spans = Object.entries(m.item_ranges || {}).map(([k, r]) => [r[0], r[1], k]).sort((x, y) => x[0] - y[0]);
-  const actOf = (i) => {  // binary search: a common word can match thousands of articles
-    let lo = 0, hi = spans.length - 1;
-    while (lo <= hi) { const mid = (lo + hi) >> 1, sp = spans[mid]; if (i < sp[0]) hi = mid - 1; else if (i > sp[1]) lo = mid + 1; else return sp[2]; }
-    return null;
-  };
-  const byKeyA = new Map(all.map((a) => [a.key, a]));
-  const nameOf = new Map();
-  for (const k in (m.item_ranges || {})) { const a = byKeyA.get(k); if (a) nameOf.set(k, nameScore(a)); }
-  const weight = new Map(), inTitle = new Set(titleIds);
+  const nameOf = new Map(), scoreAt = [];  // by the act's key; by the first item of its range (only acts holding a word of the query's)
+  for (const j of new Set(nstems.flatMap((s) => nameActs(reg, s)))) {
+    const a = reg.at(j), r = (m.item_ranges || {})[a.key], n = r ? nameScore(a) : 0;
+    if (n) { nameOf.set(a.key, n); scoreAt.push([r[0], r[1], n]); }
+  }
+  const actScore = new Uint8Array(m.items);
+  for (const [from, to, n] of scoreAt) actScore.fill(n, from, to + 1);
+  // the blocks holding an article with every word first (a widened search must not push them out), then by weight
+  const weight = new Map(), inTitle = new Set(titleIds), fullBlocks = new Set(), perMiss = [];
   for (const i of ordered) {
     const k = Math.floor(i / m.items_per_file);
     // an article with every word outweighs many lacking some: their blocks must be read first (2026-12-14)
-    const mn = missN.get(i) || 0;
-    weight.set(k, (weight.get(k) || 0) + ((inTitle.has(i) ? 5 : 1) + 3 * (nameOf.get(actOf(i)) || 0)) * (mn === 0 ? 20 : mn === 1 ? 4 : 1));
+    const mn = missN(i);
+    if (!mn) fullBlocks.add(k);
+    weight.set(k, (weight.get(k) || 0) + ((inTitle.has(i) ? 5 : 1) + 3 * actScore[i]) * (mn === 0 ? 20 : mn === 1 ? 4 : 1));
   }
-  // the blocks holding an article with every word first (a widened search must not push them out), then by weight
-  const fullBlocks = new Set(ordered.filter((i) => !missN.get(i) && !(lacking && lacking.has(i))).map((i) => Math.floor(i / m.items_per_file)));
   const files = [...weight.entries()].sort((x, y) => fullBlocks.has(y[0]) - fullBlocks.has(x[0]) || y[1] - x[1]).slice(0, 8).map(([k]) => k);
-  const blocks = await Promise.all(files.map((k) => getJSON(env, `/api/v1/items/${k}.json`)));
+  // an article lacking fewer words always comes first (the sort below): once `limit` articles lack at most n, those
+  // lacking more can't be among the results, and aren't parsed
+  const chosen = files.map((k) => { const l = []; for (let i = k * m.items_per_file; i < (k + 1) * m.items_per_file; i++) if (wanted[i]) l.push(i); return l; });
+  let found = 0, most = 0;
+  for (const l of chosen) for (const i of l) { found++; perMiss[missN(i)] = (perMiss[missN(i)] || 0) + 1; }
+  if (!only || range) for (let n = perMiss[0] || 0; n < limit && most < terms.length; n += perMiss[most] || 0) most++;
+  else most = terms.length;
+  const blocks = await Promise.all(files.map((k) => getText(env, `/api/v1/items/${k}.json`)));
   const items = [], idOf = new Map();
-  files.forEach((k, j) => (blocks[j] || []).forEach((it, n) => {
-    const id = k * m.items_per_file + n;
-    if (idset.has(id) && (!only || m.item_acts[it[0]] === only.key)) { items.push(it); idOf.set(it, id); }
-  }));
-  const lacks = (it) => lacking && lacking.get(idOf.get(it));
+  files.forEach((k, j) => {
+    const at = chosen[j].filter((i) => missN(i) <= most), first = k * m.items_per_file;
+    if (!blocks[j]) { found -= chosen[j].length; return; }
+    itemsAt(blocks[j], Math.min(m.items_per_file, m.items - first), at.map((i) => i - first)).forEach((it, n) => {
+      if (it && (!only || m.item_acts[it[0]] === only.key)) { items.push(it); idOf.set(it, at[n]); } else found--;
+    });
+  });
+  const lackWord = (i) => terms.find((_, k) => !(has[i] & (1 << k)));
+  const lacks = (it) => (wider && missN(idOf.get(it)) ? lackWord(idOf.get(it)) : undefined);
   const isAnnex = (it) => it[1].startsWith("priedas-");
   // a rule set's points have no headings: their "title" is the point's first words, so the words there say less than
   // in an article's heading ("šilumos kaina": ŠŪĮ 32 "Šilumos kainodara" before a contract clause opening with them;
   // benchmark 73 -> 75 of 80 top-1, 2026-11-09); an annex's first line neither
-  const heading = (it) => (byKeyA.get(m.item_acts[it[0]])?.unit !== "punktas" && !isAnnex(it) ? 1 : 0);  // a long annex has many words: after articles as good in title words
+  const heading = (it) => (reg.byKey(m.item_acts[it[0]])?.unit !== "punktas" && !isAnnex(it) ? 1 : 0);  // a long annex has many words: after articles as good in title words
   // how closely the title's words match beyond the stem: "bendrijų" shares "bendrij" with "bendrija", "bendrieji" (RfG's
   // "Bendrieji reikalavimai") only "bendri"
   const lcp = (a, b) => { let n = 0; while (n < a.length && a[n] === b[n]) n++; return n; };
@@ -852,13 +943,12 @@ async function searchOne(env, { query, act, limit }, snip = true, guess = true) 
     return [qstems.filter((s) => tw.some((x) => x.startsWith(s))).length,
             3 * (nameOf.get(ak) || 0) / Math.max(1, nstems.length) + Math.log10(1 + (cited[ak] || 0)), it, closeness(tw),
             longw.filter((w) => tw.includes(w)).length];  // the very word: DK 130 "Atostoginiai" before 125 "Atostogų rūšys"
-  }).sort((x, y) => (missN.get(idOf.get(x[2])) || 0) - (missN.get(idOf.get(y[2])) || 0) || y[0] - x[0] || (y[0] > 0 && heading(y[2]) - heading(x[2])) || isAnnex(x[2]) - isAnnex(y[2]) || y[3] - x[3] || (size.get(lacks(y[2])) || 0) - (size.get(lacks(x[2])) || 0) || y[1] - x[1] || y[4] - x[4]
-                    || (byKeyA.get(m.item_acts[y[2][0]])?.n || 0) - (byKeyA.get(m.item_acts[x[2][0]])?.n || 0))
+  }).sort((x, y) => missN(idOf.get(x[2])) - missN(idOf.get(y[2])) || y[0] - x[0] || (y[0] > 0 && heading(y[2]) - heading(x[2])) || isAnnex(x[2]) - isAnnex(y[2]) || y[3] - x[3] || (size.get(lacks(y[2])) || 0) - (size.get(lacks(x[2])) || 0) || y[1] - x[1] || y[4] - x[4]
+                    || (reg.byKey(m.item_acts[y[2][0]])?.n || 0) - (reg.byKey(m.item_acts[x[2][0]])?.n || 0))
     .map(([s, , it, c]) => [s, it, c]).slice(0, limit);  // last: the general act (more articles) before a special one
   if (!scored.length && guessed) return searchOne(env, { query, act, limit }, snip, false);
-  const byKey = byKeyA;
   const snipWords = terms.length ? terms : longw;  // a word an article lacks finds no part there: harmless
-  let snips = snip ? await snippets(env, scored.slice(0, 10).map(([, it]) => [byKey.get(m.item_acts[it[0]]), it[1], snipWords])) : [];
+  let snips = snip ? await snippets(env, scored.slice(0, 10).map(([, it]) => [reg.byKey(m.item_acts[it[0]]), it[1], snipWords])) : [];
   // the words together: in the title, or all in one part of the text (the snippets' parts, read anyway). Among the first
   // ten, equal in title words, those first; when none has them, the words lie apart: "ankstyvasis įspėjimas" finds ANK
   // articles with "ankstyvas" in one part and "įspėjimą" (a penalty) in another, the law's term is "ankstyvasis perspėjimas"
@@ -866,7 +956,7 @@ async function searchOne(env, { query, act, limit }, snip = true, guess = true) 
   // (with all-but-one results after them: among those with every word only)
   const hasAll = (j) => !lacks(scored[j][1]);
   let apart = false;
-  if (snips.length && snips.some(Boolean) && terms.length >= 2 && (!lacking || full.length)) {
+  if (snips.length && snips.some(Boolean) && terms.length >= 2 && (!wider || full.length)) {
     const order = snips.map((_, j) => j).sort((a, b) => hasAll(b) - hasAll(a) || scored[b][0] - scored[a][0]
                                                        || (scored[b][0] > 0 && heading(scored[b][1]) - heading(scored[a][1])) || scored[b][2] - scored[a][2]
                                                        || together(b) - together(a) || a - b);
@@ -877,17 +967,17 @@ async function searchOne(env, { query, act, limit }, snip = true, guess = true) 
   const res = {
     ...envelope(m),
     results: scored.map(([s, it], j) => {
-      const a = byKey.get(m.item_acts[it[0]]) || {};
+      const a = reg.byKey(m.item_acts[it[0]]) || {};
       return { act: a.key, cite: a.cite, act_name: a.name, number: it[4], label: it[1], title: it[2], url: it[3],
-               status_label: it[5], title_match: s, ...(lacking ? { lacks_word: lacks(it) } : {}),
-               ...(missN.get(idOf.get(it)) > 1 ? { lacks_words: terms.filter((_, k) => !textSets[k].has(idOf.get(it))) } : {}),
+               status_label: it[5], title_match: s, ...(wider ? { lacks_word: lacks(it) } : {}),
+               ...(missN(idOf.get(it)) > 1 ? { lacks_words: terms.filter((_, k) => !(has[idOf.get(it)] & (1 << k))) } : {}),
                ...(viaKw(idOf.get(it)).length ? { via_keywords: viaKw(idOf.get(it)) } : {}),
                ...(snip ? snips[j] || {} : { _words: snipWords }) };
     }),
-    more: ordered.length > items.length ? `${ordered.length} articles contain ${lacking ? "all the words or most of them" : "all the words"}; name an act to narrow` : undefined,
-    hint: lacking && full.length ? `Only ${full.length} article${full.length > 1 ? "s have" : " has"} all the words (first)${apart ? ", and they lie apart there (the law may use another term)" : ""}; then those lacking one word (lacks_word), then two or more (lacks_words). Try other wordings ("a | b").`
-      : lacking && scored.length ? "No article has all the words: these lack one (lacks_word), then more (lacks_words). Try other wordings (\"a | b\")."
-      : lacking ? "No article has all the words or all but one: search with fewer words, the law's own terms (\"skaitiklių patikra | matavimo priemonių patikra\"), not the whole question."
+    more: ordered.length > found ? `${ordered.length} articles contain ${wider ? "all the words or most of them" : "all the words"}; name an act to narrow` : undefined,
+    hint: wider && full.length ? `Only ${full.length} article${full.length > 1 ? "s have" : " has"} all the words (first)${apart ? ", and they lie apart there (the law may use another term)" : ""}; then those lacking one word (lacks_word), then two or more (lacks_words). Try other wordings ("a | b").`
+      : wider && scored.length ? "No article has all the words: these lack one (lacks_word), then more (lacks_words). Try other wordings (\"a | b\")."
+      : wider ? "No article has all the words or all but one: search with fewer words, the law's own terms (\"skaitiklių patikra | matavimo priemonių patikra\"), not the whole question."
       : apart ? "The words lie apart in these articles (no title or part has them all): the law may use another term. Try other wordings (\"a | b\")."
       : undefined,
     defined_in: await defsP,  // the query is a defined term: where it is defined (feedback S8)
@@ -996,20 +1086,51 @@ export async function related(env, { act, article, n, part, limit }) {
   };
 }
 
+// Which of the stems (at most 12, as they are folded) start a word of the text: a bit a stem. The same as folding the text and
+// looking for each, in one pass and without copying it: an annex can be a million characters (2026-12-23).
+const LETTER = new Uint8Array(0x180);  // char code -> its folded letter's code; 0: not a letter; 1: lowercased otherwise
+for (let c = 0; c < 0x180; c++) { const f = fold(String.fromCharCode(c)); LETTER[c] = f.length > 1 ? 1 : /[a-z0-9]/.test(f) ? f.charCodeAt(0) : 0; }
+export function stemsIn(stems) {  // -> the reader of a text (prepared once: an annex has thousands of parts)
+  const byFirst = new Array(128).fill(null);
+  stems.forEach((s, k) => { (byFirst[s.charCodeAt(0)] ||= []).push(k); });
+  return (text) => {
+    let found = 0, before = 0;
+    for (let i = 0; i < text.length; i++) {
+      const code = text.charCodeAt(i), c = code < 0x180 ? LETTER[code] : 0;
+      if (c === 1 || code === 0x212a) {  // "İ", the Kelvin sign: the long way
+        const f = fold(text);
+        return stems.reduce((n, s, k) => (wordAt(f, s) >= 0 ? n | (1 << k) : n), 0);
+      }
+      if (before < 97 && byFirst[c] !== null) for (const k of byFirst[c]) if (!(found & (1 << k))) {
+        const s = stems[k];
+        let n = 1;
+        while (n < s.length && LETTER[text.charCodeAt(i + n)] === s.charCodeAt(n)) n++;
+        if (n === s.length) found |= 1 << k;
+      }
+      before = c;
+    }
+    return found;
+  };
+}
+
+// where a word of the folded text starts with the stem, or -1
+function wordAt(text, stem) {
+  for (let at = text.indexOf(stem); at >= 0; at = text.indexOf(stem, at + 1)) {
+    const before = at ? text.charCodeAt(at - 1) : 0;
+    if (before < 97 || before > 122) return at;
+  }
+  return -1;
+}
+
 // For search (D-036): where in the article the words are, so an agent can pick what to read: the first part holding
 // all of them (else the most), its anchor and the words around the first one. The first 10 results; never fails a search.
 async function snippets(env, hits) {
   try {
-    const files = new Map();
-    const load = (a, label) => {
-      const path = `/api/v1/text/${a.key}/${fnv1a(label) % a.chunks}.json`;
-      if (!files.has(path)) files.set(path, getJSON(env, path));
-      return files.get(path);
-    };
+    env = ownFiles(env);  // a text file holds several articles: read once
     return await Promise.all(hits.map(async ([a, label, words, anchor]) => {
       const stems = [...new Set((words || []).map(stemOf))];
       if (!a || !a.chunks || (!stems.length && !anchor)) return null;
-      const art = ((await load(a, label)) || {})[label];
+      const art = await readArticle(env, a, label);
       if (!art) return null;
       // a topic names the part that answers it (GPMĮ 17 1 d. 5 p. for per diems: the word itself is not in it)
       const named = anchor && (art.text || []).find((b) => b.anchor === anchor);
@@ -1017,16 +1138,17 @@ async function snippets(env, hits) {
       if (!stems.length) return null;
       // the part with the most of the words; between equals, the one with the word rarest in the article ("kontaktiniai
       // duomenys": the part with "kontaktiniai", not the first of many with "duomenys")
-      const has = (art.text || []).map((b) => { const f = fold(b.text); return stems.map((s) => new RegExp("(^|[^a-z])" + s).test(f)); });
-      const freq = stems.map((_, i) => has.filter((h) => h[i]).length);
+      const read = stemsIn(stems), has = (art.text || []).map((b) => read(b.text));
+      const freq = stems.map((_, i) => has.reduce((n, h) => n + ((h >> i) & 1), 0));
       let best = null, bestN = 0, bestR = 0;
       has.forEach((h, k) => {
-        const n = h.filter(Boolean).length, r = Math.max(0, ...h.map((x, i) => (x ? 1 / freq[i] : 0)));
+        if (!h) return;
+        const n = bits(h), r = Math.max(...freq.map((f, i) => (h & (1 << i) ? 1 / f : 0)));
         if (n > bestN || (n === bestN && n && r > bestR)) { best = art.text[k]; bestN = n; bestR = r; }
       });
       if (!best) return null;
       const f = fold(best.text);
-      const at = Math.min(...stems.map((s) => { const i = f.search(new RegExp("(^|[^a-z])" + s)); return i < 0 ? Infinity : i; }));
+      const at = Math.min(...stems.map((s) => { const i = wordAt(f, s); return i < 0 ? Infinity : Math.max(0, i - 1); }));
       const from = Math.max(0, at - 80), to = Math.min(best.text.length, at + 220);
       return { part: best.anchor || undefined, words_in_part: `${bestN}/${stems.length}`,
                snippet: (from ? "…" : "") + best.text.slice(from, to).trim() + (to < best.text.length ? "…" : "") };
@@ -1038,7 +1160,7 @@ async function snippets(env, hits) {
 async function definedIn(env, query, only) {
   try {
     const q = String(query || "").slice(0, 120);
-    if (defWords(q).length === 0 || defWords(q).length > 5) return undefined;
+    if (!termWords(q)) return undefined;
     const r = await findDefinition(env, { term: q, act: only ? only.key : undefined, limit: 5 });
     return r.results && r.results.length ? r.results.map((x) => ({ term: x.term, cite: x.cite, number: x.number, url: x.url })) : undefined;
   } catch { return undefined; }
@@ -1047,63 +1169,116 @@ async function definedIn(env, query, only) {
 // the words that say what kind of act it is name none: once 3,000 acts were in, "įstatymas" was in 18% of the names and
 // counted as a word of the query's, so the VAT law lost to a rule on the 0% VAT rate (2026-12-14)
 const KIND_STEMS = ["istaty", "kodeks", "taisyk", "apras", "tvark", "nuosta", "reglam", "direkt", "metodi", "lietuv", "respub", "statut"];
-const genericMemo = new WeakMap();  // per acts list: those, and stems found in more than a quarter of the acts' names
-function genericNameStems(all) {
-  let g = genericMemo.get(all);
-  if (!g) {
-    const n = new Map();
-    for (const a of all) for (const s of new Set(fold(a.name || "").split(/[^a-z]+/).filter((w) => w.length >= 4).map(stemOf))) n.set(s, (n.get(s) || 0) + 1);
-    g = new Set([...KIND_STEMS, ...[...n].filter(([, c]) => c * 4 > all.length).map(([s]) => s)]);
-    genericMemo.set(all, g);
-  }
-  return g;
+// The register: the acts by their names. What it holds, by a folded text (each the first act in the list that has it):
+//   "x" any short or other name ("dk", "gdpr")   "!x" a short name   "~x" a short name without its "Į" ("pvm" for PVMĮ)
+//   "=x" the whole name, or as texts cite it ("energetikos istatymo")   "/x" the TAR code   "#x" an EU act's number
+// place(x): the act's place in the list, or Infinity; get(x): the act; at(place); byKey(key); startingWith(x): the first
+// whose name starts so; holding(stem): for each word of the names that starts with it, the places of the acts whose names
+// hold the word; generic: KIND_STEMS and the stems found in more than a quarter of the names.
+let made = { from: null, reg: null };  // per isolate
+async function register(env) {
+  const table = await getJSON(env, "/api/v1/acts.txt", { keep: true, text: true }).catch(() => null);
+  const from = table || await acts(env);
+  if (made.from !== from) made = { from, reg: table ? tableRegister(table) : madeRegister(from) };
+  return made.reg;
 }
 
-const folded = new WeakMap();  // per acts list (memoised with it): the folded names, made once, not per comparison
-function foldedActs(all) {
-  let f = folded.get(all);
-  if (!f) {
-    f = new Map();
-    for (const a of all) {
-      for (const x of [a.key, a.abbr, a.abbreviation, a.cite]) if (x && !f.has(fold(x))) f.set(fold(x), a);
-      if (a.abbreviation && /į$/i.test(a.abbreviation) && fold(a.abbreviation).length >= 4) {  // "PVM" for PVMĮ, "GPM" for GPMĮ
-        const k = "~" + fold(a.abbreviation).slice(0, -1);
-        if (!f.has(k)) f.set(k, a);
-      }
-      if (!f.has("=" + fold(a.name))) f.set("=" + fold(a.name), a);
-      for (const n of a.names || []) if (!f.has(fold(n))) f.set(fold(n), a);  // "gdpr", "ai act" (scope/names.yaml)
-      // how texts cite it: "Energetikos įstatymo 15 straipsnis", "Lietuvos Respublikos energetikos įstatymo"
-      if (a.genitive) for (const g of [fold(a.genitive), fold(a.genitive).replace(/^lietuvos respublikos /, "")]) if (!f.has("=" + g)) f.set("=" + g, a);
-      // its number: "2016/679", "1907/2006", "92/43" from the CELEX in its URL
-      const c = /\/es\/3(\d{4})[A-Z](\d{4})\//.exec(a.url || "");
-      if (c) {
-        const y = +c[1], n = +c[2], forms = c[1] >= "2015" || /\/es\/3\d{4}L/.test(a.url) ? [`${y}/${n}`, `${n}/${y}`] : [`${n}/${y}`, `${y}/${n}`];
-        if (y < 2000) forms.push(`${y % 100}/${n}`, `${n}/${y % 100}`);
-        for (const x of forms) if (!f.has("#" + x)) f.set("#" + x, a);
-      }
+// The register as the build prepares it (api.acts_table), read in place, a line at a time: parsing acts.json and making
+// the maps of madeRegister took a new isolate 60 ms, more than the whole CPU limit of a request (2026-12-23).
+// Five parts, an empty line between: the generic stems; "<x>\t<place>" and "<word>\t<place>,<place>…", both sorted; where
+// each act's row starts (8 digits each); the rows (as in acts.json). All ASCII, which V8 reads many times faster: another
+// letter of <x> is %<hex>%.
+const ascii = (s) => s.replace(/[^ -~]|%/g, (c) => `%${c.charCodeAt(0).toString(16).padStart(4, "0")}%`);
+export function tableRegister(table) {
+  const [head, names, words, starts, rows] = table.split("\n\n");
+  const from = (list, x) => {  // where the first line not before `x` starts in a sorted list
+    let lo = 0, hi = list.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1, at = mid ? list.lastIndexOf("\n", mid - 1) + 1 : 0, end = list.indexOf("\n", at) + 1 || list.length;
+      if (list.slice(at, end) < x) lo = end; else hi = at;
     }
-    folded.set(all, f);
-  }
-  return f;
+    return lo;
+  };
+  const lines = (list, x) => {  // the lines that start with `x`: what follows the tab
+    const out = [];
+    for (let at = from(list, x); at < list.length && list.startsWith(x, at);) {
+      const end = list.indexOf("\n", at) < 0 ? list.length : list.indexOf("\n", at);
+      out.push(list.slice(list.indexOf("\t", at) + 1, end));
+      at = end + 1;
+    }
+    return out;
+  };
+  const seen = new Map();
+  const at = (i) => {
+    if (!seen.has(i)) {
+      const start = i * 8 < starts.length ? +starts.slice(i * 8, i * 8 + 8) : -1, end = rows.indexOf("\n", start);
+      seen.set(i, start < 0 ? undefined : JSON.parse(rows.slice(start, end < 0 ? rows.length : end)));
+    }
+    return seen.get(i);
+  };
+  const place = (x) => { const [i] = lines(names, ascii(x) + "\t"); return i === undefined ? Infinity : +i; };
+  const keys = new Map();
+  const byKey = (key) => { if (!keys.has(key)) keys.set(key, at(place("@" + key))); return keys.get(key); };
+  return {
+    at, place, byKey, get: (x) => at(place(x)),
+    generic: new Set([...KIND_STEMS, ...head.split(" ")]),
+    holding: (stem) => lines(words, stem).map((l) => l.split(",").map(Number)),
+    startingWith: (x) => at(Math.min(...lines(names, "=" + ascii(x)).map(Number).filter((i) => fold(at(i).name).startsWith(x)))),
+  };
 }
+
+// The same made here, for a site built before acts.txt
+export function madeRegister(all) {
+  const names = all.map((a) => fold(a.name || "")), byWord = new Map(), n = new Map(), places = new Map();
+  const put = (x, i) => { if (!places.has(x)) places.set(x, i); };
+  all.forEach((a, i) => {
+    put("@" + a.key, i);
+    for (const x of [a.key, a.abbr, a.abbreviation, a.cite]) if (x) { put(fold(x), i); put("!" + fold(x), i); }
+    if (a.abbreviation && /į$/i.test(a.abbreviation) && a.abbreviation.length >= 4) put("~" + fold(a.abbreviation).slice(0, -1), i);  // "PVM" for PVMĮ, "GPM" for GPMĮ
+    put("=" + names[i], i);
+    for (const x of a.names || []) put(fold(x), i);  // "gdpr", "ai act" (scope/names.yaml)
+    // how texts cite it: "Energetikos įstatymo 15 straipsnis", "Lietuvos Respublikos energetikos įstatymo"
+    if (a.genitive) { const g = fold(a.genitive); put("=" + g, i); put("=" + g.replace(/^lietuvos respublikos /, ""), i); }
+    const tar = (a.url || "").split(/\/(?:ta|es)\//)[1]?.split("/")[0];
+    if (tar) put("/" + fold(tar), i);
+    // its number: "2016/679", "1907/2006", "92/43" from the CELEX in its URL, year and number in either order
+    const c = /\/es\/3(\d{4})[A-Z](\d{4})\//.exec(a.url || "");
+    if (c) for (const y of +c[1] < 2000 ? [+c[1], +c[1] % 100] : [+c[1]]) { put(`#${y}/${+c[2]}`, i); put(`#${+c[2]}/${y}`, i); }
+    const stems = new Set();
+    for (const w of new Set(names[i].split(/[^a-z]+/))) if (w.length >= 4) {
+      stems.add(stemOf(w));
+      if (byWord.has(w)) byWord.get(w).push(i); else byWord.set(w, [i]);
+    }
+    for (const st of stems) n.set(st, (n.get(st) || 0) + 1);
+  });
+  const place = (x) => places.get(x) ?? Infinity, at = (i) => all[i];
+  return {
+    at, place, size: places.size, get: (x) => at(place(x)), byKey: (key) => at(place("@" + key)),
+    generic: new Set([...KIND_STEMS, ...[...n].filter(([, c]) => c * 4 > all.length).map(([st]) => st)]),
+    holding: (stem) => [...byWord].filter(([w]) => w.startsWith(stem)).map((x) => x[1]),
+    startingWith: (x) => at(names.findIndex((name) => name.startsWith(x))),
+  };
+}
+// the places of the acts, each once, whose name has a word that starts with the stem
+const nameActs = (reg, stem) => [...new Set(reg.holding(stem).flat())];
 
 // "2016/679", "(ES) 2016/679", "2003/88/EB": the EU act with that number
 const EU_NUMBER = /^\(?(\d{1,4}\/\d{1,4})(?:\/[a-z]+)?\)?[.,;]?$/;
-function euNumbered(all, phrase) {
+function euNumbered(reg, phrase) {
   for (const w of String(phrase).split(/\s+/)) {
     const m = EU_NUMBER.exec(w);
-    if (m && foldedActs(all).has("#" + m[1])) return foldedActs(all).get("#" + m[1]);
+    const a = m && reg.get("#" + m[1]);
+    if (a) return a;
   }
   return null;
 }
 // the words around such a number that name no more than it does: "Reglamento (ES) Nr. 2016/679"
 const EU_WORDS = /^\(?(?:reglament\w*|direktyv\w*|sprendim\w*|es|eb|eeb|nr\.?|igyvendinimo|deleguot\w*|komisijos|tarybos|europos|parlamento|ir|regulation|directive|eu|ec)\)?$/;
 
-async function findActQuiet(all, phrase) {
+function findActQuiet(reg, phrase) {
   const f = phrase.trim();
   if (!f || /^\d/.test(f)) return null;
-  const m = foldedActs(all);
-  return m.get(f) || m.get("~" + f) || m.get("=" + f) || null;
+  return reg.get(f) || reg.get("~" + f) || reg.get("=" + f) || null;
 }
 
 function summary(r) {
@@ -1252,7 +1427,7 @@ async function voteFilter(env, s, query) {
     const ok = new Set(s.ix.items.map((x, i) => [x, i]).filter(([x]) => x.law === ln[1].toUpperCase()).map(([, i]) => i));
     return { test: (v) => ok.has(v.it), how: `law No. ${ln[1].toUpperCase()}` };
   }
-  const a = (await findAct(env, q)) || (await findActQuiet(await acts(env), fold(q)));  // "PVM": PVMĮ
+  const a = (await findAct(env, q)) || findActQuiet(await register(env), fold(q));  // "PVM": PVMĮ
   if (a) {
     const ok = new Set(s.ix.items.map((x, i) => [x, i]).filter(([x]) => x.act === a.key).map(([, i]) => i));
     if (ok.size) return { test: (v) => ok.has(v.it), how: `act ${a.cite || a.key} (by its number or name in the agenda item)` };
@@ -1263,10 +1438,10 @@ async function voteFilter(env, s, query) {
   const nums = toks.filter((w) => /^\d+(-\d+)?$/.test(w));
   if (nums.length) {
     const rest = toks.filter((w) => !nums.includes(w) && !/^(str|straipsn\w*|p|punkt\w*|dal\w*|d)$/.test(w));
-    const all = await acts(env);
-    let act = rest.length ? (await findAct(env, rest.join(" "))) || (await findActQuiet(all, rest.join(" "))) : null;
+    const reg = await register(env);
+    let act = rest.length ? (await findAct(env, rest.join(" "))) || findActQuiet(reg, rest.join(" ")) : null;
     for (let n = rest.length; n >= 1 && !act; n--)
-      for (let i = 0; i + n <= rest.length && !act; i++) act = await findActQuiet(all, rest.slice(i, i + n).join(" "));
+      for (let i = 0; i + n <= rest.length && !act; i++) act = findActQuiet(reg, rest.slice(i, i + n).join(" "));
     if (act) {
       const has = (t) => nums.every((n) => new RegExp(`(^|[^0-9-])${n}($|[^0-9-])`).test(t));
       const ok = new Set(s.ix.items.map((x, i) => [x, i]).filter(([x]) => x.act === act.key && has(x.t || "")).map(([, i]) => i));
@@ -1605,7 +1780,7 @@ async function rpc(env, msg) {
         const result = await tool.run(env, (params && params.arguments) || {});
         return reply({ content: [{ type: "text", text: asText(result) }], structuredContent: result, isError: Boolean(result.error) });
       } catch (e) {
-        return reply({ content: [{ type: "text", text: `The site's data could not be read: ${e.message}` }], isError: true });
+        return reply({ content: [{ type: "text", text: busy(e) }], isError: true });
       }
     }
     default: return fail(-32601, `method ${method} not found`);
@@ -1616,6 +1791,9 @@ const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods
                "Access-Control-Allow-Headers": "Content-Type, Mcp-Session-Id, Mcp-Protocol-Version, Accept" };
 // the REST API's answers: an error has its HTTP status too (404: no such act or article; 400: a bad request)
 const rest = (v) => json(v, !v.error ? 200 : /unknown act|has no|had no|no official consolidation/.test(v.error) ? 404 : 400);
+// a file that could not be read, said so that a program knows what to do. (A request over the CPU limit can't say anything:
+// Cloudflare ends it with its own error 1102, and a Worker can't see how much CPU it has used.)
+const busy = (e) => `The service is busy: its data could not be read just now (${e.message}). Try again in a few seconds.`;
 const json = (v, status = 200) => new Response(JSON.stringify(v), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...CORS } });
 
 export default {
@@ -1655,7 +1833,9 @@ export default {
                                                     "/api/what-changed?act=&from=", "/api/still-valid?act=&article=&date="],
                     tools: TOOLS.map((t) => t.name), site: env.SITE_ORIGIN, unofficial: true });
     } catch (e) {
-      return json({ error: `The site's data could not be read: ${e.message}` }, 502);
+      const r = json({ error: busy(e) }, 503);
+      r.headers.set("Retry-After", "5");
+      return r;
     }
   },
 };

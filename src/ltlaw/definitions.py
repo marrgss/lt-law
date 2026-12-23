@@ -175,6 +175,12 @@ def shard_keys(row: dict) -> set[str]:
     return keys - {None}
 
 
+def tail_keys(row: dict) -> set[str]:
+    """The same definitions in small files, for the Worker (/api/v1/defs4/<key>.json): by the first four letters of the
+    term's and the alias's last word. Every term the search takes for the query's shares them (`same`)."""
+    return {s[-1][:4] for t in (row["term"], row.get("alias")) if (s := _seq(t or ""))}
+
+
 # --- definitions by reference (feedback P10): "sąvokos suprantamos taip, kaip jos apibrėžtos … įstatyme" --------------
 # A sentence that says where its act's terms are defined: "Kitos … sąvokos suprantamos taip, kaip jos apibrėžtos
 # Lietuvos Respublikos elektros energetikos įstatyme", "… ši sąvoka atitinka Reglamento (ES) Nr. 1143/2014 … apibrėžtą

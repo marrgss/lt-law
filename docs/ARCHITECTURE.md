@@ -83,6 +83,7 @@ Checks:
 - `/kaip-buvo/?u=<article>&data=<date>` (the Worker, D-030): the official consolidation of an article in force on a past day since 2020, with its periods and "Kas pakeista".
 - `/vert/` and `/vert/<TAR>/` (D-034, `decisions.py`): the regulator's electricity decisions, labelled from the period in their title and their series, with each decision's text and the e-tar link for its annexes; `/api/v1/vert.json`.
 - `/mcp`, `/api/search|article|acts|contents|upcoming` (the Worker, D-028): MCP and REST for agents over `/api/v1/`; `date=` answers from the R2 history; annexes as `priedas-<n>` (D-043).
+  Search reads its large files in place and parses only the entries it needs (D-098): the word index, `api/v1/acts.txt` (the acts by name), `defs4/` and `defs-by-reference/` (definitions in small files).
 - Article page: breadcrumbs, the status badge and the date until which it holds ("Žyma teisinga iki D"), source and dates, warning box if needed, the text with amendment notes linked to e-tar, the future text and a word diff when there is one, EU acts mentioned, previous and next.
 - Machine-readable, all describing the same text as the page:
   - JSON-LD `Legislation`: identifier, `legislationDateVersion`, `legislationLegalForce`, licence;

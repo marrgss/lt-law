@@ -74,6 +74,54 @@ check("notification gets no answer", (await mcp({ jsonrpc: "2.0", method: "notif
 const list = await mcp({ jsonrpc: "2.0", id: 2, method: "tools/list" });
 check("tools/list: 13 tools (10 for the acts, 3 for the Seimas votes)", list.result.tools.length === 13, list);
 
+// twelve acts with a slash in their short name could be found but not read (2026-12-23): every act listed has its texts
+{
+  const acts = JSON.parse(fs.readFileSync(path.join(root, "api/v1/acts.json"), "utf8")).acts;
+  const none = acts.filter((a) => a.n && !fs.existsSync(path.join(root, "api/v1/text", a.key, "0.json"))).map((a) => a.key);
+  check("every act listed has its texts under its key", !none.length, none.slice(0, 12));
+}
+// the large files read in place, not parsed whole (a search ran over the Worker's CPU limit, 2026-12-23): each reader finds
+// what parsing the whole file finds, in the files of this build
+{
+  const read = (p) => fs.readFileSync(path.join(root, p), "utf8"), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const shard = read("paieska/t/pa.json"), whole = JSON.parse(shard);
+  check("postingsOf: a stem's list, and the lists of every stem that starts so",
+    Object.keys(whole).slice(0, 300).every((k) => same(W.postingsOf(shard, k, false), whole[k])) &&
+    ["pare", "parei", "past"].every((s) => same(W.postingsOf(shard, s, true), [...new Set(Object.entries(whole).flatMap(([k, v]) => (k.startsWith(s) ? v : [])))])) &&
+    W.postingsOf(shard, "paqqqq", false).length === 0 && same(W.postingsOf('{"pare": [1, 2], "parei": [2, 3]}', "pare", true), [1, 2, 3]));
+  const block = read("api/v1/items/0.json"), all = JSON.parse(block), at = [0, 1, 7, all.length - 1];
+  check("itemsAt: some items of a block", same(W.itemsAt(block, all.length, at), at.map((i) => all[i])) && same(W.itemsAt('[[0, "1"], [0, "2"]]', 2, [1]), [[0, "2"]]));
+  const quoted = [[0, "1", 'a "],[5,"b" c'], [0, "2", "],[7,"], [1, "3", "x"], [1, "4", "y"]];
+  check("itemsAt: a title that looks like the structure", same(W.itemsAt(JSON.stringify(quoted), 4, [1]), [quoted[1]]));
+  const dk = fs.readdirSync(path.join(root, "api/v1/text/dk")).map((f) => read("api/v1/text/dk/" + f));
+  check("articleIn: every article of a text file", dk.every((t) => Object.entries(JSON.parse(t)).every(([l, x]) => same(W.articleIn(t, l), x)) && W.articleIn(t, "9999") === null));
+  const fold = (s) => s.toLowerCase().replace(/[ąčęėįšųūž]/g, (c) => "aceeisuuz"["ąčęėįšųūž".indexOf(c)]);
+  const stems = ["darbo", "salyg", "teis", "uzmoke", "2017"], texts = [...Object.values(JSON.parse(dk[0])).flatMap((x) => x.text.map((b) => b.text)),
+    "", "TEISĖ", "neteisė", "a2017", "İ teisė", "10 K darbo", "„Sąlygos“, ne-teisė", "teis", "tei"];
+  check("stemsIn: the words of a text that start with a stem", texts.every((t) => W.stemsIn(stems)(t) ===
+    stems.reduce((n, s, k) => (new RegExp("(^|[^a-z])" + s).test(fold(t)) ? n | (1 << k) : n), 0)));
+  if (fs.existsSync(path.join(root, "api/v1/acts.txt"))) {  // (a site built before 2026-12-23 has none)
+    const acts = JSON.parse(read("api/v1/acts.json")).acts, table = read("api/v1/acts.txt"), a = W.tableRegister(table), b = W.madeRegister(acts);
+    const [, names, words] = table.split("\n\n").map((x) => x.split("\n").map((l) => l.split("\t")[0]));
+    const plain = names.map((x) => x.replace(/%([0-9a-f]{4})%/g, (_, h) => String.fromCharCode(parseInt(h, 16))));
+    const sorted = (l) => [...new Set(l.flat())].sort((x, y) => x - y);
+    const wrong = plain.filter((x) => a.place(x) !== b.place(x));
+    check(`acts.txt: ${names.length} names lead to the acts they lead to in acts.json`, !wrong.length && a.place("nera tokio") === Infinity && b.size === names.length, wrong.slice(0, 5));
+    check("acts.txt: every act's row, the names' words and the common stems", acts.every((x, i) => same(a.at(i), x) && same(a.byKey(x.key), x)) &&
+      words.filter((_, i) => i % 10 === 0).every((w) => same(sorted(a.holding(w.slice(0, 6))), sorted(b.holding(w.slice(0, 6))))) && same([...a.generic].sort(), [...b.generic].sort()));
+    check("acts.txt: an act by how its name starts", ["darbo kode", "lietuvos banko v", "nera tokio"].every((x) => same(a.startingWith(x), b.startingWith(x))));
+    // the longest questions agents ask must stay far from the CPU limit: what is parsed, counted, not timed (before: 16 MB)
+    const parse = JSON.parse;
+    let parsed = 0;
+    JSON.parse = (t, ...r) => { parsed += t.length; return parse(t, ...r); };
+    await call("search_law", { query: "mėlynoji kortelė panaikinimas vaiko priežiūros atostogos darbo užmokestis" });
+    JSON.parse = parse;
+    check("a long question parses under 4 MB of the index", parsed > 0 && parsed < 4e6, parsed);
+  }
+  const broken = await worker.fetch(new Request("http://mcp.local/api/search?q=nuotolinis+darbas"), { SITE_ORIGIN: ORIGIN, ASSETS: { fetch: async () => { throw new Error("test"); } } });
+  check("files that can't be read: 503, try again", broken.status === 503 && broken.headers.get("Retry-After") === "5" && /Try again in a few seconds/.test((await broken.json()).error));
+}
+
 // comparing a past text with today's (D-078): the pages' display is not a change; a flattened superscript is found
 check("plainLine: the pages' superscript and formula mark are not a change",
   W.plainLine("3¹. Darbdavys  apskaičiuoja pagal šią formulę: [formulė šaltinio tekste pateikta paveikslėliu – žr. e-tar.lt]") ===
