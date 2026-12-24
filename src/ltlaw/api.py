@@ -70,6 +70,9 @@ def _source(src: dict | None, st: dict) -> dict | None:
     if src and st.get("state") == "current" and (src.get("consolidation_valid_from") or "") > (st.get("day") or "9999"):
         return {**src, "note": f"The text is read from the consolidation valid from {src['consolidation_valid_from']}; this "
                                "article's wording is the same in the text in force today, hence 'Galioja šiandien'."}
+    if src and st.get("state") == "current" and (src.get("consolidation_valid_to") or "9999") < (st.get("day") or ""):  # the same, after its end
+        return {**src, "note": f"The consolidation ended on {src['consolidation_valid_to']} and a newer one is not in our data yet; no later "
+                               "amendment of this article was found, hence 'Galioja šiandien'."}
     return src
 
 

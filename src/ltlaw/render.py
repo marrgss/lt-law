@@ -804,6 +804,10 @@ def short_names(a: dict, acts: list[dict]) -> dict:
     return {"short": sorted(names - taken)} if names - taken else {}
 
 
+# a text in force today read from a consolidation that has ended: without this, "nuo 2027-01-01 iki 2027-01-01" beside "Galioja šiandien" reads as a contradiction
+NO_NEWER = "naujesnės redakcijos čia dar nėra; "
+
+
 def version_words(start: str | None, end: str | None = None) -> str:
     """"nuo 2024-01-01 iki 2025-01-01"; nothing for an act with no consolidation date ("nuo None" on 8,000 pages until 2026-11-05)."""
     return f"nuo {start}" + (f" iki {end}" if end else "") if start else ""
@@ -1431,7 +1435,7 @@ class Site:
                 ld["temporalCoverage"] = f"{s.applies_from}/.."
             note = ("" if tt or st.version_state == "current" or s.state != "current" else
                     f"vėlesnių šio {u['gen']} pakeitimų ši redakcija neapima" if st.version_state == "future"
-                    else f"vėlesnių šio {u['gen']} pakeitimų neaptikta")
+                    else (NO_NEWER if act.version_to and act.version_to < self.day else "") + f"vėlesnių šio {u['gen']} pakeitimų neaptikta")
             ver = f"redakcija, galiojanti {self.day}" if shown_state == "current" else \
                 f"redakcija nuo {act.version_from}" if act.version_from else "priimtas tekstas"
             # the next date on which this page's label stops being true (E1: app.js flips it on the day)

@@ -25,3 +25,14 @@ def test_other_source_lines_stay():
     assert line("Seimo kanceliarijos suvestinė redakcija", "2026-11-01") == "Šaltinis: Seimo kanceliarijos suvestinė redakcija nuo 2026-11-01 iki 2026-11-01"
     assert line("X redakcija", today_src="Kitas šaltinis") == "Šaltinis: Kitas šaltinis"
     assert "nuo 2027-01-01" in line("X redakcija", state="pending")
+
+
+def test_an_ended_consolidation_is_explained_to_people_and_programs():
+    from ltlaw import api
+    assert render.NO_NEWER == "naujesnės redakcijos čia dar nėra; "
+    src = {"consolidation_valid_from": "2027-01-01", "consolidation_valid_to": "2027-01-01"}
+    assert "newer one is not in our data yet" in api._source(src, {"state": "current", "day": "2027-01-11"})["note"]
+    assert api._source(src, {"state": "current", "day": "2027-01-01"}) == src
+    assert api._source(src, {"state": "outdated", "day": "2027-01-11"}) == src
+    assert api._source({**src, "consolidation_valid_to": None}, {"state": "current", "day": "2027-01-11"})["consolidation_valid_to"] is None
+    assert "from the consolidation valid from 2027-01-01" in api._source(src, {"state": "current", "day": "2026-12-24"})["note"]
