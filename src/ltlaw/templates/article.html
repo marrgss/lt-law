@@ -55,8 +55,8 @@ Tikrinkite <a href="{{ act.etar_url }}">{{ act.official_site }} ↗</a>.</div>
 </div>
 <aside class="ctx" aria-label="Apie šį {{ act.u.acc }}">
 <div class="strip">
-<p class="src">Šaltinis: {% if today_src %}{{ today_src }}{% else %}{{ act.consolidation }} {{ version }}{% endif %}</p>
-{% set fut = not today_src and version_from > day and status.state == "current" %}{% if fut or source_note %}<p class="src-note">({% if fut %}būsima redakcija; šio straipsnio tekstas joje toks pat kaip šiandien{% if source_note %}; {% endif %}{% endif %}{{ source_note or "" }})</p>
+{% set fut = not today_src and version_from > day and status.state == "current" %}<p class="src">Šaltinis: {% if today_src %}{{ today_src }}{% elif fut %}{{ act.consolidation }}, {{ 'kuri' if act.consolidation.endswith('redakcija') else 'kuris' }} įsigalios {{ version_from }}{% else %}{{ act.consolidation }} {{ version }}{% endif %}</p>
+{% if fut or source_note %}<p class="src-note">({% if fut %}šio {{ act.u.gen }} tekstas joje toks pat, koks galioja šiandien{% if source_note %}; {% endif %}{% endif %}{{ source_note or "" }})</p>
 {% endif %}
 {% if since %}<p class="src-note">{{ since }}.</p>
 {% endif %}
