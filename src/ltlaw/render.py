@@ -35,7 +35,7 @@ from .currency import ActStatus, Laws, _article_repealed, _pretty, apply_registe
 from .today import _suvestine_valid_on, _with_header, find_today, find_today_only, mark_new
 from .validate import dropped_lines
 from .xref import Linker, Others, raised
-from . import eurlex, moved, newwording, pointed, starts, transposition
+from . import eurlex, moved, nearby, newwording, pointed, purpose, starts, transposition
 from . import api, caselaw, definitions, explain, feeds, fulltext, questions, seimas, signposts, thirdparty
 from .parse import Act, Article, Block, Note, parse
 from .points import RE_UNDOTTED
@@ -827,7 +827,17 @@ def _after_number(b: Block) -> str:
     return re.sub(r"^\d+(?:-\d+|[⁰¹²³⁴-⁹]+)?\.\s*", "", display_text(b))  # as the page prints it (D-104): "669.1." is 66⁹.1
 
 
-def list_title(a: Article) -> str:
+LINE, LINE_LONG, LIST_MOST = 88, 140, 30_000
+
+
+def front_line(arts: list[Article]) -> int:
+    """How long the opening words of a rule's points may be on its front page (D-106): a model choosing from the list
+    which point to open named the right one first in 44 of 60 questions at 140 characters (and at 200), in 31 at 88
+    (2026-12-24). A list that would grow over LIST_MOST characters keeps the short lines."""
+    return LINE_LONG if sum(len(list_title(a, LINE_LONG)) for a in arts) <= LIST_MOST else LINE
+
+
+def list_title(a: Article, room: int = LINE) -> str:
     """The title in lists (contents, navigation, search): a point has none, so its first words."""
     if a.title:
         return a.title
@@ -839,17 +849,19 @@ def list_title(a: Article) -> str:
             continue
         t = _after_number(b) if not first else display_text(b)
         first = f"{first} {t}".strip()
-        if not first.endswith(":") or len(first) > 160:
+        if not first.endswith(":") or len(first) > max(160, room):
             break
-    return first if len(first) <= 90 else first[:88].rsplit(" ", 1)[0] + "…"
+    return first if len(first) <= room + 2 else first[:room].rsplit(" ", 1)[0].rstrip(" ,;–(") + "…"
 
 
-def act_description(info, u: dict) -> str:
-    """An act's contents page in search results. People search "… įstatymas aktuali redakcija" and the act's name
-    (Search Console, 2026-10-28): say that this is today's text, article by article, and what each page adds."""
+def act_description(info, u: dict, says: str | None = None) -> str:
+    """An act's contents page in search results: what the act regulates, in its own words (D-106). Without such words:
+    that this is today's text; the title says "aktuali redakcija", what people search for (Search Console, 2026-10-28)."""
+    if says:
+        return purpose.snippet(says, 155)
     s = (f"{info.name}{info.paren}: aktuali, šiandien galiojanti redakcija {u['ins_pl']}. Prie kiekvieno – ar galioja "
          f"šiandien, būsimi pakeitimai ir nuoroda į e-tar.lt.")
-    return s if len(s) <= 160 else f"{info.name}{info.paren}: aktuali redakcija {u['ins_pl']}, su galiojimo žymomis ir nuoroda į e-tar.lt."
+    return s if len(s) <= 160 else _clip(f"{info.name}{info.paren}: aktuali redakcija {u['ins_pl']}, su galiojimo žymomis ir nuoroda į e-tar.lt.", 200)
 
 
 def _description(a: Article, lead: str = "") -> str:
@@ -1012,6 +1024,7 @@ class Site:
         self.search_stems: list[set] = []   # the words of each item's page, for full-text search (fulltext.py)
         self.signs = signposts.load()  # who should read on, and why (signposts.py)
         self.sign_ends = signposts.wanted(self.signs)
+        self.sign_test = {(x["act"], x["label"]) for x in self.signs if x.get("pair") is not None}
         self.sign_facts: list[tuple] = []  # ((act, label), the text and state today) of both ends of every signpost
         self.search_roots: list[str] = []   # how often each item says each word, for questions (questions.py)
         self.search_acts: list[list] = []   # [abbr, name]
@@ -1312,6 +1325,25 @@ class Site:
                      "text": raised(q["text"], [h for *_, h in link.spans(q["text"], q["label"])])}
                     for q in quoter.quotes(label, blocks)]
 
+        # a short provision's page: its neighbours' words and the abbreviations given elsewhere (nearby.py). The pages of
+        # the signposts' test stay as they were until it ends (D-102): a neighbour is often what a line points to
+        now_text = {k: " ".join(display_text(b) for b in x.blocks if b.text and b.kind != "editorial") for k, x in now.items()}
+        given = nearby.abbreviations(now_text)
+
+        def beside(i: int, quotes: list[dict]) -> tuple[list[dict], list[dict]]:
+            a = arts[i]
+            if a.label not in now or (act_key, a.label) in self.sign_test:
+                return [], []
+            path = lambda x: x.path[-1] if x.path else None  # noqa: E731
+            near = [x for x in arts[max(0, i - nearby.REACH):i + nearby.REACH + 1]
+                    if x is not a and path(x) is path(a) and x.label in now and not any(q["label"] == x.label for q in quotes)]
+            by = {x.label: x for x in near}
+            # a point's own number stands beside its text already
+            bare = lambda k, t: re.sub(r"^\d+[⁰¹²³⁴-⁹]*\.\s+", "", t) if u["nom"] == "punktas" else t  # noqa: E731
+            return ([{"url": self.base + url[k], "pretty": by[k].num.pretty(), "title": now[k].title, "text": bare(k, t)}
+                     for k, t in nearby.neighbours(now_text[a.label], [(x.label, now_text[x.label]) for x in near])],
+                    [{"short": x, "url": self.base + url[k], "pretty": _pretty(k), "words": w} for x, k, w in nearby.used(now_text[a.label], a.label, given)])
+
         # where a provision that the coming whole new wording lacks went (moved.py)
         coming_text = None
         if act.version_from and act.version_from > self.day:
@@ -1495,16 +1527,22 @@ class Site:
                 {"@type": "ListItem", "position": 2, "name": info.name, "item": self.base + base_path},
                 {"@type": "ListItem", "position": 3, "name": f"{a.num.pretty()} {u['nom']}"}]}
             fx = _facts(shown, meta) if shown_state != "repealed" else None  # per article: never carried over
+            quotes = quoted(a.label, shown.blocks) if a.label in now else []
+            near, short_for = beside(i, quotes) if shown_state == "current" else ([], [])
+            side = side_nav(i)
+            for it in side["arts"] or []:  # words that stand whole on the page are not said again beside it
+                if (x := next((x for x in near if x["url"] == it["url"]), None)) is not None:
+                    it["title"] = x["title"] or ""
             self.page("article.html", url[a.label], page_title=title, source_note=note, jsonld2=ld_json(crumbs_ld),
                       description=_description(shown, f"{info.cite} {a.num.pretty()} {u['short']} · {label}"),
                       cite=cite,
-                      nav=side_nav(i), eu_count=len(eu_list), eu_link=eu_link,
+                      nav=side, eu_count=len(eu_list), eu_link=eu_link,
                       facts=fx,
                       practice=caselaw.block(cited.get(a.label, []), [fx["last"]["adopted"]] if fx else []),
                       etar_doc=ETAR_DOC,
                       explanation=explain.for_article(explained, a.label, printed_fingerprint(shown), shown_state, ex_records, self.day),
                       eu_mentioned=eu_here, eu_annex=annex_fact, defined_terms=terms_here, refs_here=refs_here,
-                      pointed=quoted(a.label, shown.blocks) if a.label in now else [],
+                      pointed=quotes, near=near, short_for=short_for,
                       findings=[f for f in found_here if f["tier"] == "patikrinta"], third_source=self.third_source, jsonld=ld_json(ld), expires=st.expires,
                       art={"pretty": a.num.pretty(), "title": shown.title, "label": a.label}, status=s, status_label=label,
                       today_src=today_src if tt else None, future=future,
@@ -1605,6 +1643,9 @@ class Site:
                                   "state_now": "pending", "change": "added"})
 
         # table of contents, paginated by book when the act has books (CK)
+        front = {a.label: today_map[a.label].article if a.label in title_now else a for a in arts}
+        room = front_line(list(front.values()))
+
         def toc_items(articles: list[Article]) -> list[dict]:
             items = []
             for a, new in contents_order(articles):
@@ -1612,7 +1653,7 @@ class Site:
                           for depth, h, hid in new]  # the ids: the side nav's outline, the article pages' links
                 s = st.articles[a.label]
                 items.append({"kind": "art", "depth": len(a.path), "url": self.base + url[a.label],
-                              "pretty": a.num.pretty(), "title": title_now.get(a.label, list_title(a)), "state": eff[a.label],
+                              "pretty": a.num.pretty(), "title": list_title(front[a.label], room), "state": eff[a.label],
                               "state_label": self.label(s.state, s.applies_from)})
             return items
 
@@ -1648,11 +1689,18 @@ class Site:
             for line in pre:
                 if re.search(r"vadovaudam|įgyvendindam|atsižvelgdam", line, re.I):
                     self.refs += [(root + "#pagrindas", url) for *_, url in self.others.find(line) if not url.startswith(root)]
+        # what the act does, in the words of its first provision: only while that provision is in force today
+        first = arts[0] if arts else None
+        says = None
+        if first is not None and first.label in now and eff.get(first.label) == "current" and not (st.expires and st.expires <= self.day):
+            blocks = [b for b in now[first.label].blocks if b.kind in ("part", "para", "point", "sub") and b.text]
+            says = purpose.says([_after_number(b) if i == 0 else display_text(b) for i, b in enumerate(blocks)])
+        purpose_of = {"text": says, "url": self.base + url[first.label], "pretty": first.num.pretty()} if says else None
         transposed = self.transposition.directive(info.tar) if is_eu else None
         common["eu_checked"] = min((x["transposition"]["checked"] for x in eu_list if x.get("transposition")), default=None)
         if len(page_list) == 1:
             self.page("act.html", base_path, page_title=f"{info.name}{info.paren} – aktuali redakcija {u['ins_pl']}", jsonld=None,
-                      description=act_description(info, u),
+                      description=act_description(info, u, says), purpose=purpose_of,
                       part_title=None, parts=None, toc=toc_items(arts), counts=counts, act_flags=flags, annexes=annexes, expires=st.expires,
                       preamble=act.main.preamble, header_notes=act.header_notes, approval=self._approval(act), notices=st.notices, implemented_by=self.eu_implemented_by.get(info.tar) if is_eu else None, transposed=transposed, today_only=[{"url": self.base + f"{base_path}{u['seg']}/{x.article.label}/", "pretty": x.article.num.pretty(),
                                                        "title": x.article.title} for x in today_only]
@@ -1672,7 +1720,7 @@ class Site:
                           nav=self.nav("act", info.abbr, contents=self.base + base_path),
                           counts=counts, act_flags=flags, annexes=None, expires=st.expires, **common)
             self.page("act.html", base_path, page_title=f"{info.name}{info.paren} – aktuali redakcija {u['ins_pl']}", jsonld=None,
-                      description=act_description(info, u),
+                      description=act_description(info, u, says), purpose=purpose_of,
                       part_title=None, parts=parts, toc=None, counts=counts, act_flags=flags, annexes=annexes, expires=st.expires,
                       preamble=act.main.preamble, header_notes=act.header_notes, approval=self._approval(act), notices=st.notices, implemented_by=self.eu_implemented_by.get(info.tar) if is_eu else None, transposed=transposed, today_only=[{"url": self.base + f"{base_path}{u['seg']}/{x.article.label}/", "pretty": x.article.num.pretty(),
                                                        "title": x.article.title} for x in today_only]

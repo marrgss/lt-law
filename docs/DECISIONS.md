@@ -1,6 +1,6 @@
 # Rules the site follows
 
-Each rule as it is in force today (2026-12-23), and the reason you need to judge it. Code comments cite rules by number (`D-010`), so the entries are in number order; the table below finds them by topic. A replaced rule keeps its number and names what replaced it. Two numbers are not in use here: D-063 (an experiment that is not part of the site) and D-082 (never used).
+Each rule as it is in force today (2026-12-24), and the reason you need to judge it. Code comments cite rules by number (`D-010`), so the entries are in number order; the table below finds them by topic. A replaced rule keeps its number and names what replaced it. Two numbers are not in use here: D-063 (an experiment that is not part of the site) and D-082 (never used).
 
 | Topic | Rules |
 |---|---|
@@ -10,7 +10,7 @@ Each rule as it is in force today (2026-12-23), and the reason you need to judge
 | Rules made of points, annexes | [D-025](#d-025), [D-027](#d-027), [D-033](#d-033), [D-043](#d-043), [D-052](#d-052), [D-053](#d-053), [D-069](#d-069), [D-103](#d-103), [D-104](#d-104) |
 | EU law | [D-014](#d-014), [D-037](#d-037), [D-047](#d-047), [D-096](#d-096) |
 | Past and coming versions | [D-029](#d-029), [D-030](#d-030), [D-040](#d-040), [D-078](#d-078), [D-085](#d-085), [D-105](#d-105) |
-| Search, links, assistants | [D-001](#d-001), [D-028](#d-028), [D-035](#d-035), [D-036](#d-036), [D-044](#d-044), [D-049](#d-049), [D-067](#d-067), [D-068](#d-068), [D-075](#d-075), [D-093](#d-093), [D-098](#d-098), [D-101](#d-101), [D-102](#d-102) |
+| Search, links, assistants | [D-001](#d-001), [D-028](#d-028), [D-035](#d-035), [D-036](#d-036), [D-044](#d-044), [D-049](#d-049), [D-067](#d-067), [D-068](#d-068), [D-075](#d-075), [D-093](#d-093), [D-098](#d-098), [D-101](#d-101), [D-102](#d-102), [D-106](#d-106), [D-107](#d-107) |
 | Explanations | [D-007](#d-007), [D-080](#d-080), [D-083](#d-083), [D-087](#d-087), [D-089](#d-089), [D-090](#d-090) |
 | Votes, other projects' findings | [D-054](#d-054), [D-059](#d-059), [D-077](#d-077), [D-081](#d-081) |
 | Sources and how they are used | [D-004](#d-004), [D-019](#d-019), [D-039](#d-039), [D-041](#d-041), [D-056](#d-056), [D-084](#d-084), [D-092](#d-092) |
@@ -363,3 +363,9 @@ Replaced by D-092 on the day it was written. It allowed slow, hand-started readi
 
 ### D-105
 **A coming text is printed once.** Whole, when it is short or mostly new; otherwise only the paragraphs that change, with the words that go in brackets ("per [buvo: 5] 10 darbo dienų"), and a line saying that everything else stays as it is above. The JSON has the whole coming text.
+
+### D-106
+**An act's front page says what the act is about, in the act's own words.** The words come from its first provision ("Aprašas nustato …", "Šio įstatymo tikslas – …"), are quoted and linked, and are given to search engines as the page's description. When the first provision doesn't say, or isn't in force, nothing is shown. In rules made of points, which have no titles, the list shows up to 140 characters of each point, 88 when the list is very long. Assistants usually enter an act through this page and choose from it what to open.
+
+### D-107
+**A short provision's page carries what stands beside it.** Up to 400 characters of its own text: the provisions right before and after it, in the same chapter, are printed whole when they are as short. An abbreviation explained elsewhere in the act is spelled out with a link, only when the words' first letters match it and the act gives it one meaning.

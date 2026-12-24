@@ -117,6 +117,14 @@ Tikrinkite <a href="{{ act.etar_url }}">{{ act.official_site }} ↗</a>.</div>
 <dl>{% for q in pointed %}<dt><a href="{{ q.url }}">{{ q.name }}</a></dt><dd>„{{ q.text }}“</dd>{% endfor %}</dl>
 </section>
 {% endif %}
+{% if short_for %}
+<div class="notes" style="margin-top:14px">Santrumpos: {% for x in short_for %}{{ x.short }} – „{{ x.words }}“ (<a href="{{ x.url }}">{{ x.pretty }} {{ act.u.short }}</a>){% if not loop.last %}; {% endif %}{% endfor %}.</div>
+{% endif %}
+{% if near %}
+<section class="card terms" id="greta"><h2>Gretimi {{ act.u.plural }}</h2>
+<dl>{% for x in near %}<dt><a href="{{ x.url }}">{{ x.pretty }} {{ act.u.short }}</a>{% if x.title %} {{ x.title }}{% endif %}</dt><dd>„{{ x.text }}“</dd>{% endfor %}</dl>
+</section>
+{% endif %}
 {% if refs_here %}
 <div class="notes" style="margin-top:14px">Šiame tekste nurodyta sąvokas suprasti taip, kaip jos apibrėžtos šiuose aktuose: {% for r in refs_here %}<a href="{{ r.url }}">{{ r.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</div>
 {% endif %}

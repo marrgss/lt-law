@@ -39,6 +39,8 @@
 <p class="aka data-links"><a href="{{ act_url }}articles.json">Straipsnių sąrašas JSON formatu</a> · <a href="{{ act_url }}data.json">visas aktas JSON formatu</a> · <a href="{{ act_url }}atom.xml">šio akto pakeitimai (Atom)</a></p>
 </aside>
 <div class="art-body">
+{% if purpose %}<p class="purpose"><strong>Apie ką šis aktas</strong> (<a href="{{ purpose.url }}">{{ purpose.pretty }} {{ act.u.short }}</a>): „{{ purpose.text }}“</p>
+{% endif %}
 {% if preamble %}<h2 id="preambule">Preambulė</h2><div class="law">{% for l in preamble %}<p class="para">{{ l }}</p>{% endfor %}</div>{% endif %}
 {% if implemented_by %}<p><strong>Lietuvos teisės aktai, kurie {{ "ją perkelia" if act.number.startswith("Direktyva") else "jį įgyvendina" }}</strong> (pagal jų priedus): {% for x in implemented_by %}<a href="{{ x.url }}">{{ x.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
 {% if transposed %}

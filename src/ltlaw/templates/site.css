@@ -87,6 +87,7 @@ ul.toc li{margin:.15em 0}
 /* an act's contents (UX-SPEC §2.4): number column and title column, nesting by class instead of inline margins */
 ul.toc-act li.ta{display:grid;grid-template-columns:var(--num-w,5.5rem) minmax(0,1fr);column-gap:.5rem;align-items:baseline;margin:.2em 0}
 ul.toc-act li.ta>a{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:640px){ul.toc-act li.ta>.tt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
 ul.toc-act .lvl-1{padding-left:1rem}ul.toc-act .lvl-2{padding-left:2rem}ul.toc-act .lvl-3{padding-left:3rem}ul.toc-act .lvl-4,ul.toc-act .lvl-5{padding-left:4rem}
 ul.toc-act li.h{margin-top:.9em}
 .side .outline .lvl-1{padding-left:.75rem}

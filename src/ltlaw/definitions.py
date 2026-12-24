@@ -159,6 +159,20 @@ def _clean(t: str | None) -> str | None:
 RE_OWN_PURPOSE = re.compile(r"(?:šio\s+)?(?:įstatymo|kodekso|nutarimo|taisyklių|aprašo|nuostatų|reglamento)\s+(?:paskirtis|tikslas|tikslai)", re.I)
 
 
+def _with_items(meaning: str, own: str, rest) -> str:
+    """A meaning that ends in a colon ("valstybės informacinė sistema, kurioje:") with the list it announces: the blocks
+    right after it that are its items ("1) …", "a) …", or 26.4.1 under 26.4), as printed."""
+    if not meaning.endswith(":"):
+        return meaning
+    n = re.match(r"\d+(?:\.\d+)+", own or "")
+    for b in rest:
+        t = b.text.strip()
+        if not (re.match(r"(?:\d{1,2}|[a-zą-ž])\)\s", t) or n and t.startswith(n[0] + ".") and t[len(n[0]) + 1:][:1].isdigit()):
+            break
+        meaning = f"{meaning} {t}"
+    return meaning
+
+
 def definitions_in(art) -> list[dict]:
     """The definitions one article (or point) makes, as shown today:
     - a law's definitions article ("Pagrindinės … sąvokos"): each part "N. Term (toliau – alias) – meaning";
@@ -173,12 +187,12 @@ def definitions_in(art) -> list[dict]:
     defs_article = bool(title and RE_DEFS_TITLE.search(title))
     defs_point = not defs_article and bool(re.search(r"\bsąvok", blocks[0].text[:200], re.I))
     if defs_article or defs_point:
-        for b in blocks:
+        for i, b in enumerate(blocks):
             if re.match(r"\d+\)", b.text) and (b.anchor or "").startswith("d"):
                 continue  # "1)" inside a part is an item of one definition (VPĮ 2 str. 34 d.), not a term of its own
             if (m := RE_DEF_ANY.match(b.text)) and _seq(m.group("term")):
                 out.append({"term": _clean(m.group("term")), "alias": _clean(m.group("short")),
-                            "definition": m.group("meaning").strip(), "anchor": b.anchor, "kind": "definition"})
+                            "definition": _with_items(m.group("meaning").strip(), b.text, blocks[i + 1:]), "anchor": b.anchor, "kind": "definition"})
         return out
     # "Įstatymo paskirtis" / "Įstatymo tikslas": the act stating its own purpose, not a concept (34 acts made it look
     # like one shared term, 2026-12-10); "Statinio paskirtis", "Baudžiamojo proceso paskirtis" stay
