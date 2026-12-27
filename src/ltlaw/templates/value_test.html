@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block main %}
+{% set a = t.arms %}
+<nav class="crumbs" aria-label="Kelias"><a href="{{ root }}/">Pradžia</a> › <a href="{{ root }}/apie/">Kaip tai veikia</a> › Bandymas</nav>
+<h1>Bandymas: ar ši svetainė padeda dirbtinio intelekto asistentui</h1>
+<p>{{ t.date }} dirbtinio intelekto (DI) modeliui pateikėme {{ t.n }} klausimų apie Lietuvos teisę. Ieškodamas mūsų svetainėje, jis teisingai atsakė į <strong>{{ a.our_search.right }}</strong>, ieškodamas internete – į <strong>{{ a.web.right }}</strong>, iš atminties – į <strong>{{ a.memory.right }}</strong>.</p>
+<p><strong>Tai mūsų pačių bandymas, ir jo sąlygos mums palankios.</strong> Visi klausimai paimti iš teisės aktų, kurie šioje svetainėje yra, o ieškant internete neleista atverti dviejų oficialių svetainių. Abejotinus atvejus įskaičius interneto paieškos naudai, lieka {{ t.lenient.web }} ir {{ t.lenient.ours }}, o toks skirtumas gali būti ir atsitiktinis. Plačiau – <a href="#ribos">ko šis bandymas neįrodo</a>.</p>
+
+<h2>Ko klausėme</h2>
+<p>Klausimai parašyti taip, kaip klaustų žmogus ar smulkusis verslininkas: aprašyta padėtis, o teisės aktas dažniausiai neįvardytas. Pavyzdžiui: „{{ t.example.question }}“ (Teisingas atsakymas: {{ t.example.expected[0] }}.) Nuostatos, apie kurias klausiama, atrinktos burtais iš penkių grupių:</p>
+<ul>
+  <li>per pastaruosius 12 mėnesių pasikeitusios įstatymų nuostatos – {{ t.groups.A }};</li>
+  <li>bent trejus metus nesikeitusios įstatymų nuostatos – {{ t.groups.B }};</li>
+  <li>mažiau žinomos taisyklės: Vyriausybės nutarimai ir ministrų įsakymai – {{ t.groups.C }};</li>
+  <li>nuostatos, kurios keičiasi apie 2027 m. sausio 1 d., – {{ t.groups.D }};</li>
+  <li>ES direktyvos ir jas perkeliantys Lietuvos teisės aktai – {{ t.groups.E }}.</li>
+</ul>
+
+<h2>Kaip atsakinėta</h2>
+<p>Į tuos pačius klausimus tas pats modelis ({{ t.model }}) atsakė keturiais būdais, kiekvieną kartą nematydamas ankstesnių atsakymų:</p>
+<ul>
+  <li><strong>iš atminties</strong> – nieko neieškodamas;</li>
+  <li><strong>ieškodamas internete</strong> – galėjo atverti bet kurį viešą puslapį, išskyrus e-tar.lt ir e-seimas.lrs.lt;</li>
+  <li><strong>ieškodamas mūsų svetainėje</strong> – tik joje, o reikiamą straipsnį turėjo rasti pats;</li>
+  <li><strong>gavęs mūsų puslapį</strong> – skaitė tik tą puslapį, iš kurio paimtas klausimas.</li>
+</ul>
+
+<h2>Kaip vertinta</h2>
+<p>Teisingus atsakymus užrašėme prieš bandymą. Modelio atsakymus sumaišėme ir vertintojams nesakėme, kuriuo būdu kuris gautas. Visus {{ t.answers }} atsakymų atskirai įvertino du vertintojai; jų nuomonės išsiskyrė dėl {{ t.split }}. „Iš dalies“ reiškia, kad dalies atsakymo trūksta, bet nieko svarbaus nesupainiota. Atskirai vertinta, ar nurodytas tinkamas teisės aktas ir jo straipsnis ar punktas.</p>
+
+<h2>Rezultatas</h2>
+<div class="tbl"><table>
+  <thead><tr><th>Kaip atsakyta</th><th>Teisingai</th><th>Iš dalies</th><th>Klaidingai</th><th>„Nežinau“</th><th>Tinkamas šaltinis</th></tr></thead>
+  <tbody>
+  {% for k, name in [("memory", "Iš atminties"), ("web", "Ieškant internete"), ("our_search", "Ieškant mūsų svetainėje"), ("our_page", "Gavus mūsų puslapį")] %}
+    <tr><td>{{ name }}</td><td><strong>{{ a[k].right }}</strong></td><td>{{ a[k].partly }}</td><td>{{ a[k].wrong }}</td><td>{{ a[k].dont_know }}</td><td>{{ a[k].source }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+<p>Palyginus abi paieškas: į {{ t.plain.only_ours }} klausimų teisingai atsakyta ieškant mūsų svetainėje, bet ne internete, į {{ t.plain.only_web }} – atvirkščiai. Jei abu būdai būtų vienodai geri, toks ar didesnis skirtumas atsitiktinai pasitaikytų retai (p = {{ t.plain.p }}).</p>
+
+<h2 id="ribos">Ko šis bandymas neįrodo</h2>
+<ul>
+  <li><strong>Klausimai paimti iš aktų, kuriuos turime.</strong> Todėl bandymas nerodo, kaip dažnai žmonės čia apskritai rastų atsakymą. Ar nuostata žmogui rūpėtų, sprendė vienas vertintojas; įvairiose grupėse jis atmetė nuo {{ t.skipped[0] }} iki {{ t.skipped[1] }} % peržiūrėtų nuostatų.</li>
+  <li><strong>Ieškoti internete buvo sunkiau, nei būna iš tikrųjų.</strong> Atverti e-tar.lt ir e-seimas.lrs.lt neleido mūsų pačių taisyklė. Kitas asistentas šiuos puslapius galbūt būtų perskaitęs.</li>
+  <li><strong>Vienas modelis, vienas kartas.</strong> Kitas modelis, o ir tas pats kitą dieną, galėtų atsakyti kitaip.</li>
+  <li><strong>Bandymą sumanėme, atlikome ir įvertinome patys.</strong> Klausimus ir teisingus atsakymus rašė, atsakymus vertino DI modeliai; teisininkas jų neperžiūrėjo. Teisingi atsakymai paimti iš šios svetainės teksto: jei jame būtų klaida ar ko nors trūktų, bandymas to neparodytų. Vieną tokią spragą radome vėliau: klausime apie darbo užmokesčio duomenis (D03) mūsų puslapyje nebuvo pakeitimo įstatymo taisyklės, nuo kada darbdaviai tuos duomenis pradeda teikti. Be to, kai kurie atsakymai išdavė, iš kur jie gauti, todėl vertinta ne visai aklai.</li>
+  <li><strong>Skirtumas gali būti mažesnis.</strong> Interneto paieškos naudai galima įskaičiuoti {{ t.kinds.page_not_opened }} atsakymus, kai modelis reikiamo teksto negalėjo perskaityti, {{ t.kinds.key_debatable }}, kai galima ginčytis dėl mūsų pačių teisingo atsakymo, ir dar {{ t.partly_left }}, teisingą iš dalies. Tada būtų {{ t.lenient.web }} ir {{ t.lenient.ours }}, o tokį ar didesnį skirtumą atsitiktinumas duotų maždaug vieną kartą iš aštuonių (p = {{ t.lenient.p }}). Dar vienas atsakymas – „ne“ – buvo teisingas, tik priežastis nurodyta klaidinga; įskaičius ir jį, būtų {{ t.most_lenient.web }} ir {{ t.most_lenient.ours }} (p = {{ t.most_lenient.p }}).</li>
+  <li><strong>Dalį skirtumo lemia mažiau žinomos taisyklės.</strong> Be jų teisingų atsakymų būtų {{ t.known.web }} ir {{ t.known.ours }} iš {{ t.known.n }} (p = {{ t.known.p }}).</li>
+  <li><strong>Daug nulėmė pats modelis.</strong> Prieš ieškodamas jis klausimą performulavo teisės aktų žodžiais. Įvedus klausimą tokį, koks parašytas, tuometinė mūsų paieška reikiamą straipsnį rasdavo retai.</li>
+  <li><strong>Ieškodamas internete modelis mūsų svetainės nepaminėjo nė karto.</strong> Asistentui ji padeda tik tada, kai jis ją randa arba kai jam ją nurodote.</li>
+</ul>
+
+<h2>Kaip pakartoti</h2>
+<p>Klausimai, teisingi atsakymai su citatomis, visi 200 modelio atsakymų ir jų įvertinimai, užduotis modeliui ir vertinimo taisyklės surašyti <a href="{{ code_url }}/blob/main/docs/{{ file }}">viename viešame faile</a>.</p>
+<p>Teisingi atsakymai nustatyti {{ t.date }}; dalis jų nuo 2027 m. sausio 1 d. gali nebetikti. Po bandymo svetainę ir jos paiešką taisėme, remdamiesi ir šiais klausimais, todėl sąžiningam pakartojimui reikia naujų klausimų.</p>
+<p>Radote klaidą klausime, atsakyme ar vertinime? Rašykite <a href="mailto:{{ contact }}">{{ contact }}</a>.</p>
+{% endblock %}

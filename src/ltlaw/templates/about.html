@@ -74,7 +74,8 @@
   <li><strong>VERT sprendimai:</strong> <a href="{{ root }}/api/v1/vert.json">/api/v1/vert.json</a> – kiekvienas sprendimas su mūsų žyma ir nuoroda į e-tar.lt.</li>
   <li><strong>Kaip buvo anksčiau:</strong> kiekvieno straipsnio puslapyje – nuoroda „ankstesnės redakcijos“ (Seimo kanceliarijos suvestinės redakcijos nuo 2020 m. ir kas pakeista).</li>
 </ul>
-
+{% if trial %}<p>Ar svetainė padeda asistentui atsakyti teisingai, bandėme patys: <a href="{{ root }}/apie/bandymas/">klausimai, rezultatas ir ko bandymas neįrodo</a>.</p>
+{% endif %}
 <h2>Kodėl tai daroma</h2>
 <p>Seimo kanceliarijos atviri duomenys yra didelis žingsnis, bet jie skirti programuotojams, o oficialus e-tar.lt sunkiai skaitomas paieškos sistemoms ir dirbtinio intelekto asistentams. Ši svetainė tuos pačius duomenis paverčia paprastais, cituojamais puslapiais. Tai pavyzdys, kaip teisės aktai galėtų būti pateikiami visiems: kiekvienas straipsnis savo adresu, su žyma, ar jis galioja šiandien, be paskyrų, registracijos ir iššokančių langų, vienodai žmonėms ir jų dirbtinio intelekto asistentams. Jei tokią paslaugą kada nors teiks valstybė, ši svetainė bus nebereikalinga – ir tai būtų geras rezultatas.</p>
 <h2 id="kodas">Atviras kodas</h2>

@@ -36,7 +36,7 @@ from .today import _suvestine_valid_on, _with_header, find_today, find_today_onl
 from .validate import dropped_lines
 from .xref import Linker, Others, raised
 from . import eurlex, moved, nearby, newwording, pointed, purpose, starts, transposition
-from . import api, caselaw, definitions, explain, feeds, fulltext, questions, seimas, signposts, thirdparty, unpublished
+from . import api, applies, caselaw, definitions, explain, feeds, fulltext, questions, seimas, signposts, thirdparty, unpublished, valuetest
 from .parse import Act, Article, Block, Note, parse
 from .points import RE_UNDOTTED
 from .raising import Raiser, canonical, up
@@ -1299,6 +1299,9 @@ class Site:
         doubt = {k: why for k, hit in news_of.items()
                  if (why := [unpublished.reason(x, u["acc"]) for x in hit if unpublished.doubtful(x, self.day, self.lagging)])}
         st.notices += unpublished.notices(adopted_news)
+        # how recent changes apply (old contracts, pending cases, rights that begin later): the amending laws' own rules (D-110)
+        apply_rules = {} if is_eu or u["seg"] != "str" or not_yet else applies.for_act(
+            self.laws, scope_act, self.day, {a.label for a in arts}, {k: set(v) for k, v in link.anchors.items()})
 
         def seen_state(label: str) -> str:
             """The state an article's label shows: by the dates we hold, "unknown" when `doubt` has it."""
@@ -1541,6 +1544,7 @@ class Site:
                 "other_versions": [{"valid_from": v.valid_from, "valid_to": v.valid_to, "blocks": [b.text for b in v.blocks]}
                                    for v in others],
                 "eu_mentioned": eu_here, **({"eu_added_to_annex": annex_fact} if annex_fact else {}),
+                **({"application_rules": apply_rules[a.label]} if a.label in apply_rules and shown_state != "repealed" else {}),
                 "defined_terms": [{k: v for k, v in t.items() if k != "short"} for t in terms_here],
                 "third_party_findings": found_here,
                 "explanation": ({"ai_generated": True, "summary": ex["summary"], "written_on": ex["written_on"],
@@ -1580,6 +1584,7 @@ class Site:
                       explanation=explain.for_article(explained, a.label, printed_fingerprint(shown), shown_state, ex_records, self.day),
                       eu_mentioned=eu_here, eu_annex=annex_fact, defined_terms=terms_here, refs_here=refs_here,
                       pointed=quotes, near=near, short_for=short_for,
+                      apply_rules=apply_rules.get(a.label) if shown_state != "repealed" else None,
                       findings=[f for f in found_here if f["tier"] == "patikrinta"], third_source=self.third_source, jsonld=ld_json(ld), expires=st.expires,
                       art={"pretty": a.num.pretty(), "title": shown.title, "label": a.label}, status=s if shown_state == dated or tt else with_changes(s, state="unknown"), status_label=label,
                       today_src=today_src if tt else None, future=future,
@@ -2271,9 +2276,13 @@ class Site:
                       description="Kiekvieno patikrinto teisės akto rezultatai: teksto skirtumai ir žymos, palyginti su e-tar.lt.", validation=v,
                       fetched=checked, rows=sorted(({**r, **by.get(r["abbr"], {"name": r["abbr"], "url": None})} for r in v["rows"]),
                                                    key=lambda r: (-num(r["silent"]), -num(r["text_diff"]), r["name"])))
+        if trial := valuetest.results():
+            self.page("value_test.html", "/apie/bandymas/", page_title="Bandymas: ar ši svetainė padeda dirbtinio intelekto asistentui", jsonld=None,
+                      description="50 klausimų apie Lietuvos teisę, keturi būdai atsakyti: kaip bandyta, kas gauta ir ko bandymas neįrodo.",
+                      nav=self.nav("about"), t=trial, file=valuetest.FILE.name)
         self.page("about.html", "/apie/", page_title="Kaip veikia ši svetainė – šaltiniai, tikrinimas, ribojimai", jsonld=None,
                   description="Iš kur paimtas tekstas, kaip nustatoma, ar jis galioja šiandien, ir kaip tikrinama.",
-                  validation=v, sums=sums, fetched=checked, ledger=self.ledger_totals, nav=self.nav("about"),
+                  validation=v, sums=sums, fetched=checked, ledger=self.ledger_totals, nav=self.nav("about"), trial=trial,
                   signs=signposts.audit(), explained=[{**e, "act": names.get(e["act"], e["act"])} for e in explain.summary()], ex_records={w: r | {"second": (s := explain.published_records().get(w)), "passed": explain.passes(s)}
                               for w, r in explain.records().items()})
         index = {"name": "Atviri teisės aktai", "unofficial": True, "contact": CONTACT,

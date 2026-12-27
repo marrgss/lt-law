@@ -99,8 +99,8 @@ def _matches(token: str, label: str) -> bool:
 
 # "… įstatymo Nr. X": the law X that a law amends, when X is itself an amending law. X's title ends in "pakeitimo", or
 # in "papildymo N straipsniu / skyriumi …" or "pripažinimo netekusiu galios" (XV-648 amends "… Įstatymo papildymo 10¹
-# straipsniu įstatymo Nr. XV-445", B45)
-OF_LAW = r"(?:pakeitimo|galios|papildymo [^ ]+(?: ir [^ ]+)? (?:straipsniu|straipsniais|skyriumi|skyriais|skirsniu|skirsniais|dalimi|dalimis|punktu|punktais|priedu|priedais)) įstatymo nr\.\s*([ivxl]+-\d+)"
+# straipsniu įstatymo Nr. XV-445", B45; "papildymo 1-1, 39-7 … ir 58-1 straipsniais", XV-861 on XV-330)
+OF_LAW = r"(?:pakeitimo|galios|papildymo [\w ,()-]+? (?:straipsniu|straipsniais|skyriumi|skyriais|skirsniu|skirsniais|dalimi|dalimis|punktu|punktais|priedu|priedais)) įstatymo nr\.\s*([ivxl]+-\d+)"
 
 # --- amending laws -----------------------------------------------------------------------------
 @dataclass
@@ -914,12 +914,16 @@ class Laws:
         the act's articles 9 and 23¹. Its targets become those (from the amended law's text, else its title); a law
         changing only the amended law's entry article (re-dating) is left as it is (_recent_redating)."""
         tl = " ".join(_sup_parens(title).lower().split())
-        m = re.search(OF_LAW + r"\s+(" + NUMLIST + r")\s+straipsni\w*\s+(?:ir [^ ]+ )?pakeitimo įstatymas", tl)
-        if not m:
+        # the last such number: "… įstatymo Nr. XIII-3203 pakeitimo įstatymo Nr. XIII-3203 pavadinimo ir 3 straipsnio pakeitimo" (XV-1307).
+        # Named without articles ("… įstatymo Nr. XIV-2577 pakeitimo įstatymas", XV-345) it is written anew, with the act's articles.
+        m = next(reversed(list(re.finditer(OF_LAW, tl))), None)
+        tail = tl[m.end():] if m else ""
+        own = {int(t) for mm in RE_NUMLIST.finditer(tail) for t in _nums(mm.group(1)) if t.isdigit()}
+        if not own:
             return
+        gone = {int(t) for mm in re.finditer(r"(" + NUMLIST + r")\s+straipsni\w*\s+pripažinimo", tail) for t in _nums(mm.group(1)) if t.isdigit()}
         x_nr = m.group(1).upper()
         x = self.get(x_nr) if x_nr != law.nr else None
-        own = {int(t) for t in _own_nums(m.group(2))}
         if x is not None and not x.targets:
             x = self._older_text(x_nr) or x  # a law older than TEXT_SINCE is kept from metadata: its text, if cached
         final = x is not None and (x.entry_articles and own <= x.entry_articles or not x.targets and x.title_targets
@@ -938,9 +942,12 @@ class Laws:
             for t in toks:
                 out += (x.targets.get(int(t)) if x is not None and t.isdigit() else None) or []
             # its change of the amended law's entry article re-dates that law (_recent_redating), it names no article
-            # of the act: not "every article in the title" (XV-579 on XIV-2961's 10th, ATĮ)
-            mapped[o] = out or ([] if toks and all(t.isdigit() and int(t) in entry for t in toks) else act_level)
-        law.targets, law.title_targets, law.of_law = mapped, act_level, x_nr
+            # of the act: not "every article in the title" (XV-579 on XIV-2961's 10th, ATĮ). Nor does an article it repeals that our
+            # copy of the amended law no longer has: that change never comes (XV-1231 on XV-677's 1st)
+            quiet = entry | (gone if x is not None and x.targets else set())
+            mapped[o] = out or ([] if toks and all(t.isdigit() and int(t) in quiet for t in toks) else act_level)
+        # with no target at all the title's numbers are read instead (targets_article): a law that changes no article of the act keeps none
+        law.targets, law.title_targets, law.of_law = mapped, act_level if any(mapped.values()) else [], x_nr
 
 
     def ruling(self, nr: str) -> tuple[str | None, str]:

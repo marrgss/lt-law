@@ -115,6 +115,12 @@ Tikrinkite <a href="{{ act.etar_url }}">{{ act.official_site }} ↗</a>.</div>
 {% endif %}
 {% endif %}
 
+{% if apply_rules %}{# the amending laws' own rules on applying their change (applies.py, D-110) #}
+<section class="card terms" id="taikymas"><h2>Kaip taikomi šio {{ act.u.gen }} pakeitimai</h2>
+<p class="aka">Taisyklės iš pačių pakeitimo įstatymų, žodis žodžiui: kam ir nuo kada taikoma tai, ką jie pakeitė. Suvestinės redakcijos tekste jų nėra. „Šis įstatymas“ ir „šis straipsnis“ čia – pakeitimo įstatymas ir jo straipsnis.</p>
+<dl>{% for x in apply_rules %}<dt>{{ x.law | lawlinks }} ({{ x.adopted }}), {{ x.where }}{% if x.applies_from %}; pakeitimas {{ "įsigalioja" if x.applies_from > day else "įsigaliojo" }} {{ x.applies_from }}{% endif %}</dt><dd>„{{ x.text }}“</dd>{% endfor %}</dl>
+</section>
+{% endif %}
 {% if pointed %}
 <section class="card terms" id="nurodyta"><h2>Ką sako nurodytos nuostatos</h2>
 <p class="aka">Šio akto nuostatos, į kurias tekstas nukreipia dėl išimčių, atvejų ar sąlygų, žodis žodžiui. Ilgos čia necituojamos.</p>

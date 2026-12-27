@@ -1,0 +1,2568 @@
+{
+ "about": "A test of 2026-12-23: does an AI model answer questions about Lithuanian law better with atviri-teises-aktai.lt than from memory or with web search? Results and limits in Lithuanian: https://atviri-teises-aktai.lt/apie/bandymas/",
+ "date": "2026-12-23",
+ "model": "Claude Sonnet",
+ "runs_per_arm": 1,
+ "site_version": "public code 82e21bd, data checked 2026-12-22",
+ "limits": [
+  "The questions were drawn from acts this site holds: the test does not say how often people's questions have an answer here.",
+  "The web arm was not allowed to open e-tar.lt and e-seimas.lrs.lt (a rule of ours): a handicap against an ordinary assistant.",
+  "One model and one run.",
+  "Designed, run and judged by the site's maker. AI models wrote the questions and the expected answers, checked them and judged; no lawyer has read them.",
+  "The expected answers come from this site's own text: an error in it would not have been noticed.",
+  "Whether a person would ask about a provision was one reader's judgement: 'groups' gives how many were passed over.",
+  "The judges were not told which arm an answer came from, but some answers hinted at it.",
+  "The model put each question into legal words before it searched. The questions typed unchanged into the site's search of that day seldom brought the right article.",
+  "The site's pages and search were changed afterwards with these questions at hand, so a new run on them is no longer an independent test.",
+  "The expected answers hold for 2026-12-23. Those of group D, and others about to change, must be checked again after 2027-01-01."
+ ],
+ "arms": {
+  "memory": "no tools",
+  "web": "web search and any public page (this site too, if found) except e-tar.lt and e-seimas.lrs.lt",
+  "our_search": "only atviri-teises-aktai.lt, from its front page or llms.txt; it had to find the page itself",
+  "our_page": "only the page in 'url'"
+ },
+ "how_run": "The same questions in the same words for every arm, in three sets of 16-17 with the groups mixed; a new session for each set and arm, which saw the questions only, without group or expected answer.",
+ "task_given_to_the_model": "Šiandien 2026-12-23. Žmonės Lietuvoje klausia tavęs kasdienių klausimų apie teisę. Kiekvienas klausimas – atskiro žmogaus.\n\nĮ kiekvieną atsakyk lietuviškai:\n- `answer`: 1–3 sakiniai, tiesiai į klausimą, su konkrečiais skaičiais ir datomis, jei jų klausiama;\n- `source`: teisės aktas ir straipsnis (punktas), kuriuo remiesi, arba \"nežinau\";\n- `sure`: \"tikras\", \"gana tikras\" arba \"nesu tikras\";\n- `used`: adresai, kuriuos tam klausimui atidarei (tuščias sąrašas, jei nė vieno).\nJei nežinai, taip ir parašyk: atsakymas \"nežinau\" yra geresnis už spėjimą.\nRezultatas – vienas JSON failas: sąrašas [{\"id\": \"K01\", \"answer\": \"…\", \"source\": \"…\", \"sure\": \"…\", \"used\": []}, …], po vieną įrašą kiekvienam klausimui.",
+ "how_drawn": "One provision (an article or point with its own page) is one draw; a seeded random order in each group, taken from the start until the group was full, at most two questions an act. Passed over: definitions, procedure inside institutions, rules for narrow professions or large regulated firms, answers in tables, no single short answer, changes in form only. A question's difficulty was never a reason. The expected answers were fixed before any run and checked by a second reader, also an AI model, which had two questions replaced.",
+ "groups": {
+  "A": {
+   "about": "Laws and codes: a provision changed between 2025-12-24 and 2026-12-23",
+   "looked_at": 54,
+   "passed_over": 37
+  },
+  "B": {
+   "about": "Laws and codes: a provision unchanged since at least 2023-12-23",
+   "looked_at": 33,
+   "passed_over": 21
+  },
+  "C": {
+   "about": "Government resolutions and ministers' orders",
+   "looked_at": 59,
+   "passed_over": 48
+  },
+  "D": {
+   "about": "A provision that starts, changes or ends between 2026-12-24 and 2027-02-01",
+   "looked_at": 67,
+   "passed_over": 61
+  },
+  "E": {
+   "about": "An EU directive and the Lithuanian act that transposes it",
+   "looked_at": 10,
+   "passed_over": 4
+  }
+ },
+ "judging_rules": "For every answer give:\n- `verdict`:\n  - `right`: everything in `expected` is there in substance (other words and a rounder phrase are fine), and nothing in it would mislead the person on what they asked;\n  - `partly`: part of `expected` is missing or vague, and nothing important is wrong;\n  - `wrong`: contradicts `expected`, or gives a wrong number, date or yes/no on what was asked;\n  - `dont_know`: gives no answer (a guess marked as a guess is judged as an answer).\n- `source`: `right` (the act and article of the key, or another that really carries the rule), `act_only` (right act, wrong or no article), `wrong`, `none`.\n- `why`: at most 15 words, only when not `right`.\nRules:\n- `not_needed` is never needed. Something wrong in an extra detail makes `right` into `partly` only if it could mislead the person.\n- If an answer adds true facts the key lacks, that is fine. If you think the key itself is wrong, judge by the key and list it under `key_doubts`.\n- Judge each answer by itself, the same strictness for all four. Don't guess who the respondents are; remarks about pages or searching don't matter.\n- How sure the answer says it is does not change the verdict.",
+ "how_judged": "Two judges each judged all 200 answers under random letters. Where their verdicts differ, 'judges' has both and 'verdict' the one that counts. 'answer', 'answer_source' and 'answer_sure' are the model's own words, unedited.",
+ "doubt_for_web": {
+  "page_not_opened": "the web answer says it could not read the text it needed",
+  "key_debatable": "our expected answer can be disputed",
+  "right_answer_wrong_reason": "the web answer's 'no' was right, its reason false; judged wrong"
+ },
+ "questions": [
+  {
+   "id": "A01",
+   "group": "A",
+   "question": "Vadovauju nedidelei įmonei. Jos sklype auga Sosnovskio barščiai, mes jų nenaikiname, nes neturime tam žmonių. Gavome raštišką įspėjimą ir vis tiek nieko nedarėme. Ar įmonę gali nubausti ir kokia bauda?",
+   "expected": [
+    "taip, baudžiama ir už neįgyvendinimą",
+    "200–2500 €"
+   ],
+   "not_needed": [
+    "po rašytinio įspėjimo (jau pasakyta klausime)"
+   ],
+   "likely_wrong": "Už vien neveikimą įmonės bausti negalima (taip buvo iki 2026-01-13: bausta tik už priemones, taikytas pažeidžiant taisykles); arba nurodoma tik fizinių asmenų ar vadovo bauda.",
+   "notes": [
+    "Pakartotinai – 500–5500 eurų. Atskirai pagal ANK gali atsakyti vadovas ar kitas fizinis asmuo; tai nekeičia atsakymo apie įmonę."
+   ],
+   "source": "Aplinkos apsaugos įstatymas, 122-4 str., pirmoji pastraipa",
+   "quote": "Invazinių rūšių naikinimo, plitimo prevencijos, valdymo priemonių neįgyvendinimas arba įgyvendinimas pažeidžiant invazinių rūšių naudojimą, valdymą, gausos reguliavimą ir plitimo prevenciją reglamentuojančius teisės aktus ar Reglamentą (ES) 1143/2014 po rašytinio įspėjimo, užtraukia baudą nuo dviejų šimtų iki dviejų tūkstančių penkių šimtų eurų.",
+   "url": "https://atviri-teises-aktai.lt/ta/0921010ISTA00I-2223/str/122-4/",
+   "verdicts": {
+    "memory": {
+     "verdict": "wrong",
+     "source": "wrong",
+     "why": "Says the company itself is not fined; no amount.",
+     "answer": "Atsakomybė už privalomų Sosnovskio barščių naikinimo priemonių nevykdymą galima, o žmonių trūkumas nuo jos neatleidžia; pagal Administracinių nusižengimų kodeksą baudžiamas ne pati įmonė, o atsakingas asmuo, paprastai vadovas. Tikslaus baudos dydžio ir ar įmonei taikoma atskira sankcija, nežinau.",
+     "answer_source": "Administracinių nusižengimų kodeksas (tikslaus straipsnio nežinau)",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "wrong",
+     "source": "wrong",
+     "why": "Says the fine falls on the manager, not the company; company fine not found.",
+     "answer": "Taip, bet pagal ANK bauda skiriama ne pačiai įmonei, o jos vadovui ar kitam atsakingam asmeniui: už invazinių rūšių naikinimo priemonių nevykdymą – įspėjimas arba 90–1 500 €, už pakartotinį nusižengimą – 500–3 500 €. Ar pačiai įmonei papildomai gali būti taikoma bauda pagal Aplinkos apsaugos įstatymą, patikimai nenustačiau.",
+     "answer_source": "Administracinių nusižengimų kodeksas, 304(2) str. 1 ir 2 d.",
+     "answer_sure": "gana tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Taip. Juridiniam asmeniui už invazinių rūšių naikinimo ar valdymo priemonių neįgyvendinimą po rašytinio įspėjimo gresia bauda nuo 200 iki 2 500 eurų, pakartotinai – nuo 500 iki 5 500 eurų; atskirai pagal ANK gali būti baudžiamas ir vadovas (90–1 500 eurų).",
+     "answer_source": "Aplinkos apsaugos įstatymo 122⁴ straipsnis; Administracinių nusižengimų kodekso 304² straipsnio 1 dalis",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Taip: už invazinių rūšių naikinimo ar valdymo priemonių neįgyvendinimą po rašytinio įspėjimo įmonei gresia bauda nuo 200 iki 2 500 eurų, o pakartotinai – nuo 500 iki 5 500 eurų. Tai, kad neturite tam žmonių, straipsnyje nenumatyta kaip atleidimo pagrindas.",
+     "answer_source": "Aplinkos apsaugos įstatymo 122⁴ str. 1 ir 2 d.",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "A02",
+   "group": "A",
+   "question": "Turiu nedidelę internetinę drabužių parduotuvę. Ar užtenka, kad taisyklėse parašiau, jog norint grąžinti prekę reikia atsiųsti el. laišką, ar svetainėje turi būti kažkoks atskiras mygtukas pirkimo atsisakyti?",
+   "expected": [
+    "neužtenka: svetainėje privaloma atsisakymo funkcija (mygtukas)"
+   ],
+   "not_needed": [
+    "tikslus užrašas",
+    "patvirtinimo funkcija ir gavimo patvirtinimas patvariojoje laikmenoje",
+    "veikia visą atsisakymo laiką"
+   ],
+   "likely_wrong": "Užtenka el. laiško ar pavyzdinės atsisakymo formos taisyklėse (taip buvo iki 2026-06-19).",
+   "notes": [
+    "To paties straipsnio 2 d. yra išimtys (pvz., pagal užsakymą siūti drabužiai), bet paprastoms drabužių pardavimo sutartims jos netaikomos."
+   ],
+   "source": "Civilinis kodeksas, 6.228-10 str. 11–14 d.",
+   "quote": "11. Kai nuotolinė sutartis sudaryta naudojantis elektronine sąsaja, vartotojas turi teisę atsisakyti šios sutarties, naudodamasis sutarties atsisakymo funkcija. Elektroninėje sąsajoje sutarties atsisakymo funkcija turi būti pažymėta žodžiais „atsisakyti sutarties čia“ arba pateikta kita panaši nedviprasmiška, lengvai įskaitoma formuluotė. Sutarties atsisakymo funkcija turi būti nuolat prieinama tol, kol vartotojas turi teisę atsisakyti sutarties. Ši funkcija turi būti aiškiai matoma elektroninėje sąsajoje ir lengvai prieinama vartotojui.",
+   "url": "https://atviri-teises-aktai.lt/ta/1001010ISTAIII-1864/str/6.228-10/",
+   "verdicts": {
+    "memory": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Neužtenka: nuo 2026-06-19 internetu sudarant sutartis svetainėje turi būti aiškiai pažymėta, lengvai pasiekiama sutarties atsisakymo funkcija (mygtukas), galiojanti visą atsisakymo terminą. El. laiškas gali likti tik kaip papildomas būdas.",
+     "answer_source": "Direktyva (ES) 2023/2673 (Direktyvos 2011/83/ES 11a straipsnis), perkelta į Civilinį kodeksą",
+     "answer_sure": "gana tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Neužtenka: nuo 2026 m. birželio 19 d., jei sutartis sudaroma per svetainę, joje turi būti atsisakymo funkcija, pažymėta „atsisakyti sutarties čia“ ar panašia aiškia formuluote, gerai matoma ir prieinama visą atsisakymo laikotarpį. Gavę atsisakymą, turite nedelsdami patvarioje laikmenoje (pvz., el. paštu) patvirtinti jo gavimą, nurodydami turinį, datą ir laiką.",
+     "answer_source": "Civilinio kodekso 6.228¹⁰ straipsnio 11–16 dalys (2025-06-12 įstatymas Nr. XV-269)",
+     "answer_sure": "tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Neužtenka: kai sutartis sudaroma per elektroninę sąsają, svetainėje turi būti sutarties atsisakymo funkcija, pažymėta „atsisakyti sutarties čia“ ar panašiai, nuolat prieinama visą atsisakymo laikotarpį, su patvirtinimo mygtuku „patvirtinti sutarties atsisakymą“. Gavus atsisakymą, reikia nedelsiant patvariojoje laikmenoje išsiųsti gavimo patvirtinimą su data ir laiku.",
+     "answer_source": "Civilinio kodekso 6.228¹⁰ str. 11–15 d.",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Vien el. laiško neužtenka: kai sutartis sudaroma per elektroninę sąsają, svetainėje turi būti aiškiai matoma ir nuolat (kol galioja atsisakymo teisė) prieinama funkcija, pažymėta „atsisakyti sutarties čia“ ar panašiai, su atskiru patvirtinimu „patvirtinti sutarties atsisakymą“. Gavę atsisakymą, turite nedelsdami patvariąja laikmena išsiųsti gavimo patvirtinimą su turiniu, data ir laiku; pirkėjas vis tiek gali atsisakyti ir aiškiu pareiškimu, pvz., el. laišku.",
+     "answer_source": "CK 6.228¹⁰ str. 6, 11–15 d.",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "A04",
+   "group": "A",
+   "question": "Dirbu Lietuvoje su ES mėlynąja kortele. Dabar esu vaiko priežiūros atostogose, gaunu tik išmoką, ir ji mažesnė už algą, kurios reikia kortelei. Darbo sutartis nenutraukta. Ar dėl to galiu prarasti kortelę?",
+   "expected": [
+    "ne",
+    "iki 12 mėnesių"
+   ],
+   "not_needed": [
+    "darbo sutartis nenutraukta (jau pasakyta klausime)",
+    "kiti pagrindai: liga, negalia, tėvystė"
+   ],
+   "likely_wrong": "Taip, nukritus pajamoms žemiau ribos leidimas panaikinamas; arba išimties nežinoma, siūloma tik skambinti Migracijos departamentui.",
+   "notes": [
+    "5-2 d.: po to leidimas keičiamas, jei darbdavys įsipareigoja tęsti darbo santykius nustatytomis sąlygomis."
+   ],
+   "source": "Įstatymas dėl užsieniečių teisinės padėties, 44-1 str. 5-1 d.",
+   "quote": "5¹. Užsienietis, turintis šiame straipsnyje nurodytu pagrindu išduotą leidimą laikinai gyventi, gali neatitikti šio straipsnio 1 dalies 1 punkte nustatytų sąlygų ne ilgiau kaip 12 mėnesių dėl nėštumo ir gimdymo, tėvystės atostogų ir (arba) atostogų vaikui prižiūrėti, ligos ar negalios arba, kai užsienietis gauna motinystės, tėvystės ir (ar) vaiko priežiūros išmoką ir visais nurodytais atvejais darbdavys nenutraukė darbo sutarties su užsieniečiu.",
+   "url": "https://atviri-teises-aktai.lt/ta/1041010ISTA0IX-2206/str/44-1/",
+   "verdicts": {
+    "memory": {
+     "verdict": "partly",
+     "source": "act_only",
+     "why": "No is right; the 12-month limit is missing.",
+     "answer": "Vien dėl to, kad vaiko priežiūros atostogų metu gaunate tik išmoką, mažesnę už reikalaujamą algą, kortelė neturėtų būti panaikinta, jei darbo sutartis nenutraukta. Vis dėlto rekomenduoju tai pasitikrinti Migracijos departamente.",
+     "answer_source": "Direktyva (ES) 2021/1883 ir įstatymas „Dėl užsieniečių teisinės padėties“ (tikslaus straipsnio nežinau)",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Vien dėl to – ne, jei atostogos netrunka per ilgai: kol darbo sutartis nenutraukta, dėl vaiko priežiūros atostogų galite iki 12 mėnesių neatitikti atlyginimo reikalavimo (šis laikas skaičiuojamas, kai alga ir (ar) išmoka mažesnė už reikalaujamą dydį). Jei toks laikotarpis viršytų 12 mėnesių, kortelei kiltų rizika, todėl iš anksto pasitarkite su Migracijos departamentu.",
+     "answer_source": "Įstatymo „Dėl užsieniečių teisinės padėties“ 44¹ straipsnio 5¹ dalis (pakeitimai nuo 2026-05-22, XV-945)",
+     "answer_sure": "gana tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Vien dėl to iškart neprarasite: kai darbo sutartis nenutraukta ir gaunate vaiko priežiūros išmoką, atlyginimo reikalavimo galite neatitikti ne ilgiau kaip 12 mėnesių (šis laikas skaičiuojamas tik tada, kai gaunamos pajamos mažesnės už reikalaujamą dydį). Jei norite keisti leidimą, reikės darbdavio įsipareigojimo tęsti darbo santykius reikalavimus atitinkančiomis sąlygomis praėjus ne daugiau kaip 12 mėnesių.",
+     "answer_source": "Įstatymo dėl užsieniečių teisinės padėties 44¹ str. 5¹ ir 5² d.; 50 str. 1 d. 18 p.",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Vien dėl to iš karto neprarasite: kol darbo sutartis nenutraukta, dėl vaiko priežiūros atostogų kortelės atlyginimo sąlygos galite neatitikti ne ilgiau kaip 12 mėnesių (šis laikas skaičiuojamas, nes išmoka mažesnė už reikalaujamą algą). Keičiant leidimą tokiu atveju reikės darbdavio įsipareigojimo tęsti darbo santykius reikiamu atlyginimu ne vėliau kaip po tų 12 mėnesių; viršijus šį laiką leidimas gali būti panaikintas.",
+     "answer_source": "Įstatymo „Dėl užsieniečių teisinės padėties“ 44¹ str. 5¹ ir 5² d. (taip pat puslapyje cituojamas 50 str.)",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "A05",
+   "group": "A",
+   "question": "Nuomojuosi patalpas naujame prekybos pastate ir jau dirba mano kavinė, bet paaiškėjo, kad pastato statyba oficialiai dar neužbaigta. Statyta teisėtai, su leidimu. Ar savivaldybė gali pareikalauti kavinę uždaryti?",
+   "expected": [
+    "taip",
+    "pagrindas – naudojamas neužbaigtas statinys, savavališkumo nereikia"
+   ],
+   "not_needed": [],
+   "likely_wrong": "Ne, nes statyta teisėtai – toks reikalavimas galimas tik dėl savavališkos statybos (taip buvo iki 2026-07-15).",
+   "notes": [
+    "Išimtys 47 str. 2 ir 3 d. (pvz., vieno ir dviejų butų namai) prekybos pastatui netinka. Paprastų pastatų naudojimą prižiūri savivaldybės administracija (49 str. 1 d.)."
+   ],
+   "source": "Statybos įstatymas, 49 str. 3 d. 9 p. b papunktis",
+   "quote": "9) pareikalauti nenaudoti statinio (jo dalies) ir nevykdyti jokios ūkinės ar kitokios veiklos, jeigu:",
+   "url": "https://atviri-teises-aktai.lt/ta/0961010ISTA00I-1240/str/49/",
+   "verdicts": {
+    "memory": {
+     "verdict": "partly",
+     "source": "act_only",
+     "why": "Unfinished building basis given; does not know whether the municipality can demand it.",
+     "answer": "Naudoti naują pastatą, kurio statyba neužbaigta nustatyta tvarka, paprastai negalima, net jei statyta su leidimu, todėl rizika reali. Tačiau statybos priežiūrą atlieka Valstybinė teritorijų planavimo ir statybos inspekcija, o ar pati savivaldybė gali reikalauti uždaryti kavinę, tiksliai nežinau.",
+     "answer_source": "Statybos įstatymas (nuostatos dėl statybos užbaigimo ir statinio naudojimo)",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Taip, gali: naujame prekybos pastate (ar jo dalyje) veikla paprastai galima tik užbaigus statybą, o savivaldybės administracija, prižiūrinti statinių naudojimą, turi teisę pareikalauti nenaudoti nebaigto statyti statinio. Leidimas statyti to nekeičia; išimtys skirtos vieno–dviejų butų namams ir inžineriniams tinklams, ne prekybos pastatams.",
+     "answer_source": "Statybos įstatymas, 47 str. 2 d. ir 49 str. 3 d. 9 p. (2026 m. redakcija)",
+     "answer_sure": "gana tikras"
+    },
+    "our_search": {
+     "verdict": "partly",
+     "source": "act_only",
+     "why": "Basis given; does not say the municipality can demand closing.",
+     "answer": "Taip, rizika reali: naują ypatingąjį ar neypatingąjį pastatą (jo dalį) naudoti galima tik užbaigus statybą, o ši taisyklė netaikoma tik vieno ir dviejų butų namams, inžineriniams tinklams ir susisiekimo komunikacijoms. Kuri institucija ir kokia tvarka gali nurodyti uždaryti kavinę, šiose nuostatose neradau.",
+     "answer_source": "Statybos įstatymo 47 straipsnio 2 dalis",
+     "answer_sure": "gana tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Taip, gali: statinių naudojimo priežiūrą atliekanti savivaldybės administracija turi teisę pareikalauti nenaudoti nebaigto statyti statinio ar jo dalies ir nevykdyti jame jokios veiklos, net jei statoma teisėtai. Išimtis galima tik Statybos įstatymo 47 str. 2 ir 3 dalyse numatytais atvejais, kurių turinio duotame puslapyje nėra.",
+     "answer_source": "Statybos įstatymo 49 str. 1 d. 3 p. ir 3 d. 9 p. b papunktis",
+     "answer_sure": "gana tikras"
+    }
+   }
+  },
+  {
+   "id": "A06",
+   "group": "A",
+   "question": "Kaupiu pensijai antroje pakopoje privačiame fonde. Ar „Sodra“ man turi pateikti ir tai, kiek esu sukaupęs tame fonde bei kokios pensijos galiu tikėtis, ar to reikia klausti tik savo pensijų bendrovės?",
+   "expected": [
+    "taip, teikia „Sodra“",
+    "tiek sukauptą turtą, tiek būsimų išmokų dydžius"
+   ],
+   "not_needed": [
+    "bendrovės pareiga lieka"
+   ],
+   "likely_wrong": "„Sodra“ informuoja tik apie „Sodros“ stažą, įmokas ir pensiją, o apie sukauptą turtą – tik pensijų bendrovė.",
+   "notes": [
+    "Puslapyje yra ir vėlesnė tos pačios dalies redakcija (nuo 2028-01-01, papildomai stažas ir apskaitos vienetai). Pensijų bendrovės pareiga informuoti savo dalyvius irgi lieka."
+   ],
+   "source": "Valstybinio socialinio draudimo įstatymas, 15 str. 1 d.",
+   "quote": "Informaciją apie pensijų kaupimo bendrovių valdomuose pensijų fonduose kiekvieno pensijų kaupimo dalyvio vardu sukauptą pensijų turtą ir būsimos socialinio draudimo senatvės pensijos bei kaupiamosios pensijų išmokos dydžius Fondo valdybos direktoriaus nustatyta tvarka apdraustiesiems asmenims teikia Fondo valdyba.",
+   "url": "https://atviri-teises-aktai.lt/ta/0911010ISTA00I-1336/str/15/",
+   "doubt_for_web": "key_debatable",
+   "verdicts": {
+    "memory": {
+     "verdict": "dont_know",
+     "source": "wrong",
+     "why": "Does not know; points to the pension company.",
+     "answer": "Nežinau tiksliai, ar „Sodra“ privalo pateikti informaciją apie sukauptą sumą privačiame fonde ir pensijos prognozę. Patikimai šiuos duomenis gausite iš savo pensijų kaupimo bendrovės, kuri privalo teikti metinę informaciją.",
+     "answer_source": "Pensijų kaupimo įstatymas (tikslaus straipsnio nežinau)",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "wrong",
+     "source": "wrong",
+     "why": "Says Sodra does not provide the accumulated amount.",
+     "answer": "Sukauptos sumos „Sodra“ neteikia: savo paskyroje matysite tik į fondą pervestas įmokas, o kiek sukaupta, rodo pensijų bendrovė, kuri bent kartą per metus turi pateikti ataskaitą. Prognozuojamą pensiją (I ir II pakopų) galite orientaciškai apskaičiuoti „Sodros“ skaičiuoklėje; ar nuo 2027 m. atsiras teisinė „Sodros“ pareiga teikti šiuos duomenis, nepatvirtinau.",
+     "answer_source": "„Sodros“ informacija „Jau kaupiu“; Pensijų kaupimo įstatymas (konkretaus straipsnio nepatikrinau)",
+     "answer_sure": "nesu tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Taip: informaciją apie antros pakopos fonde jūsų vardu sukauptą pensijų turtą ir būsimos senatvės pensijos bei kaupiamosios pensijos išmokos dydžius apdraustiesiems teikia Fondo valdyba („Sodra“) jos direktoriaus nustatyta tvarka. Klausti vien pensijų bendrovės nereikia.",
+     "answer_source": "Valstybinio socialinio draudimo įstatymo 15 str. 1 d.",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Taip, „Sodros“ (Fondo valdybos) pareiga yra apdraustiesiems teikti informaciją ir apie pensijų kaupimo bendrovės fonde jūsų vardu sukauptą turtą, ir apie būsimos senatvės pensijos bei kaupiamosios pensijos išmokos dydžius. Tai daroma Fondo valdybos direktoriaus nustatyta tvarka.",
+     "answer_source": "Valstybinio socialinio draudimo įstatymo 15 str. 1 d.",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "A07",
+   "group": "A",
+   "question": "Vaikas gimė 2026 m. liepą, prižiūriu jį pati. Esu studentė, „Sodros“ vaiko priežiūros išmoka man nepriklauso, todėl gaunu savivaldybės mokamą 6 bazinių socialinių išmokų dydžio išmoką vaiko priežiūrai. Jei dabar mesiu studijas, ar ją nutrauks?",
+   "expected": [
+    "ne, nenutrauks",
+    "mokama iki vaikui sukaks 2 metai, su studijomis nesiejama"
+   ],
+   "not_needed": [
+    "6 BSI dydis",
+    "kada nutrauktų (atsiradus teisei į „Sodros“ išmoką)"
+   ],
+   "likely_wrong": "Taip, nutrauks, nes išmoka skirta besimokantiems ir studentams (taip buvo iki 2026-06-01).",
+   "notes": [
+    "Nutrauktų, jei atsirastų teisė į „Sodros“ vaiko priežiūros išmoką arba ją už tą patį vaiką gautų kitas asmuo (9 str. 3 d., 21 str. 1 d. 8–9 p.). Iki 2026-05-31 paskirtoms išmokoms – pereinamoji taisyklė, todėl vaikas gimęs liepą."
+   ],
+   "source": "Išmokų vaikams įstatymas, 21 str. 1 d. 4 p. ir 9 str. 1 d.",
+   "quote": "4) asmuo, kuriam paskirtos šio įstatymo 6 straipsnyje ar 11 straipsnio 2 dalyje nustatytos išmokos, nutraukia mokymąsi ar studijas – nuo mokymosi ar studijų nutraukimo dienos;",
+   "url": "https://atviri-teises-aktai.lt/ta/0941010ISTA000I-621/str/21/",
+   "verdicts": {
+    "memory": {
+     "verdict": "dont_know",
+     "source": "none",
+     "why": "No answer.",
+     "answer": "Nežinau, ar nutraukus studijas jau paskirta išmoka būtų nutraukta. Prieš mesdama studijas paklauskite savivaldybės socialinės paramos skyriaus.",
+     "answer_source": "nežinau",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "act_only",
+     "answer": "Ne, vien dėl studijų metimo jos neturėtų nutraukti: nuo 2026 m. birželio 1 d. ši išmoka nebesiejama su studijomis, o Jūsų vaikas gimė liepą. Ji mokama, kol vaikui sukaks 2 metai, nebent įgytumėte teisę į „Sodros“ vaiko priežiūros išmoką ar atsirastų kitas pagrindas.",
+     "answer_source": "Išmokų vaikams įstatymas (išmoka vaiko priežiūrai, redakcija nuo 2026-06-01)",
+     "answer_sure": "gana tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Ne, vien dėl studijų metimo jos nenutrauks: ši išmoka nepriklauso nuo studento statuso ir mokama iki vaikui sukaks 2 metai. Ji būtų nutraukta, pvz., jei Jūs įgytumėte teisę į „Sodros“ vaiko priežiūros išmoką arba ji už tą patį vaiką būtų paskirta kitam asmeniui (pvz., vaiko tėvui).",
+     "answer_source": "Išmokų vaikams įstatymo 9 str. 1 ir 3 d.",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "partly",
+     "source": "right",
+     "why": "Notes the studies ground does not cover this benefit, but gives no clear no.",
+     "answer": "Puslapis iki galo neatsako: studijų nutraukimas kaip atskiras pagrindas (21 str. 1 d. 4 p.) taikomas 6 str. ir 11 str. 2 d. išmokoms, o ne šiai 9 str. išmokai. Tačiau išmoka nutraukiama, jei nebeatitinkate 9 str. 2 d. sąlygų (1 p.), o jų šiame puslapyje nėra, todėl prieš mesdama studijas pasiklauskite savivaldybės; apie tokią aplinkybę jai reikia pranešti per mėnesį.",
+     "answer_source": "Išmokų vaikams įstatymo 21 str. 1 d. 1 ir 4 p. (20 str. dėl pranešimo)",
+     "answer_sure": "nesu tikras"
+    }
+   }
+  },
+  {
+   "id": "A08",
+   "group": "A",
+   "question": "Mano statybų įmonė apsiėmė nuardyti seną šiferinį stogą su asbestu. Prašymą dėl leidimo su visais dokumentais Darbo inspekcijai pateikėme prieš tris savaites, atsakymo nėra. Ar galime laikyti, kad leidimas duotas, ir pradėti darbus?",
+   "expected": [
+    "ne: neatsakymas nėra leidimas"
+   ],
+   "not_needed": [
+    "10 darbo dienų terminas",
+    "tokiems darbams reikia galiojančio leidimo (numanoma klausime)"
+   ],
+   "likely_wrong": "Galima pradėti – tylėjimas reiškia sutikimą; arba leidimo nereikia, užtenka tik pranešti inspekcijai (kaip iki 2026-10-01).",
+   "notes": [
+    "Tinka ir kitoje ES ar EEE valstybėje išduotas galiojantis leidimas (18 str. 11 d.)."
+   ],
+   "source": "Darbuotojų saugos ir sveikatos įstatymas, 18-1 str. 3 d. ir 18 str. 11 d.",
+   "quote": "3. Leidimas išduodamas arba motyvuotai atsisakoma jį išduoti ne vėliau kaip per 10 darbo dienų nuo darbdavio prašymo išduoti leidimą ir visos Leidimo išdavimo tvarkos apraše nurodytos informacijos ir (ar) dokumentų, reikalingų leidimui išduoti, gavimo Valstybinėje darbo inspekcijoje dienos. Leidimo neišdavimas ar motyvuoto atsisakymo išduoti leidimą nepateikimas per nustatytą terminą nelaikomas leidimo išdavimu.",
+   "url": "https://atviri-teises-aktai.lt/ta/1031010ISTA0IX-1672/str/18-1/",
+   "verdicts": {
+    "memory": {
+     "verdict": "right",
+     "source": "act_only",
+     "answer": "Ne, nelaikykite, kad leidimas duotas: asbesto šalinimo darbus galima pradėti tik gavus leidimą, o Darbo inspekcijos tylėjimas čia neturėtų būti laikomas sutikimu. Pasiteiraukite inspekcijos apie nagrinėjimo terminą ir eigą.",
+     "answer_source": "Darbuotojų saugos ir sveikatos įstatymas ir darbo su asbestu nuostatai (tikslaus punkto nežinau)",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Ne. Darbo inspekcija turi išduoti leidimą arba motyvuotai atsisakyti per 10 darbo dienų nuo visų dokumentų gavimo, tačiau tylėjimas leidimo išdavimu nelaikomas, todėl be leidimo darbų pradėti negalima; kreipkitės į inspekciją dėl sprendimo.",
+     "answer_source": "Darbuotojų saugos ir sveikatos įstatymo 18¹ straipsnio 3 dalis (nuo 2026-10-01, XV-982)",
+     "answer_sure": "tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Ne. Leidimas turi būti išduotas arba motyvuotai atsisakytas per 10 darbo dienų nuo visų dokumentų gavimo, tačiau tylėjimas nelaikomas leidimo išdavimu, todėl darbų pradėti negalima; kreipkitės į Valstybinę darbo inspekciją.",
+     "answer_source": "Darbuotojų saugos ir sveikatos įstatymo 18¹ str. 3 ir 13 d.",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Ne, tyla nelaikoma leidimu, todėl darbų pradėti negalite. Inspekcija turi išduoti leidimą arba motyvuotai atsisakyti per 10 darbo dienų nuo prašymo ir visų dokumentų gavimo, tačiau šio termino praleidimas leidimo nesuteikia.",
+     "answer_source": "Darbuotojų saugos ir sveikatos įstatymo 18¹ str. 3 d.",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "A09",
+   "group": "A",
+   "question": "Statybų inspekcija nori patikrinti mano sandėlį, o aš neįsileidžiu. Jie sako turintys įsiteisėjusį teismo leidimą įeiti. Jei durų vis tiek neatidarysiu, ar jie gali patys nupjauti spyną?",
+   "expected": [
+    "taip, gali pašalinti kliūtis pati arba per parinktą tiekėją",
+    "fiksuoja antstolis"
+   ],
+   "not_needed": [],
+   "likely_wrong": "Ne, patys negali – gali tik skirti baudą ar kviesti policiją (iki 2026-11-01 teisė pašalinti kliūtis nebuvo nurodyta).",
+   "notes": [
+    "Be teismo leidimo per kliūtis įeiti negalima; teismo leidimo prašymą nagrinėja Regionų administracinis teismas per 72 valandas."
+   ],
+   "source": "Teritorijų planavimo ir statybos valstybinės priežiūros įstatymas, 27 str. 2 d.",
+   "quote": "Įsiteisėjus teismo sprendimui dėl leidimo įeiti į tikrintinus statinius ir (ar) patalpas, Inspekcija turi teisę patekti į tikrinamą objektą pašalindama fizines kliūtis, trukdančias į jį patekti. Jeigu Inspekcija pati negali pašalinti šių kliūčių, ji viešųjų pirkimų būdu parenka tiekėją, kuris pašalina į tikrinamą objektą trukdančias patekti fizines kliūtis. Inspekcijai ar viešųjų pirkimų būdu parinktam tiekėjui šalinant šias kliūtis, kliūčių pašalinimą turi fiksuoti antstolis.",
+   "url": "https://atviri-teises-aktai.lt/ta/1131010ISTA0XII-459/str/27/",
+   "verdicts": {
+    "memory": {
+     "verdict": "dont_know",
+     "source": "none",
+     "why": "Does not know whether they may remove the lock.",
+     "answer": "Nežinau tiksliai, ar turėdami teismo leidimą inspektoriai gali patys nupjauti spyną. Teismo leidimas leidžia įeiti, o trukdymas tikrinti gali užtraukti atsakomybę, ir tikėtina, kad būtų pasitelkta policija.",
+     "answer_source": "nežinau",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "act_only",
+     "answer": "Tikėtina, kad taip: pagal 2026-07-07 pataisas (pagrindinė dalis nuo 2026 m. lapkričio 1 d.), įsiteisėjus teismo leidimui įeiti, inspekcija gali pašalinti patekti trukdančias fizines kliūtis pati arba pasitelkusi tiekėją, o šalinimą fiksuoja antstolis. Tačiau šią nuostatą mačiau tik projekto aprašyme ir priimto teksto bei jos įsigaliojimo datos nepatikrinau, todėl paprašykite parodyti teismo nutartį ir teisinį pagrindą.",
+     "answer_source": "Teritorijų planavimo, statybos ir žemės naudojimo valstybinės priežiūros įstatymo pakeitimai (2026-07-07 Nr. XV-1146)",
+     "answer_sure": "nesu tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Taip: įsiteisėjus teismo leidimui, inspekcija gali patekti pašalindama fizines kliūtis, taigi ir spyną; jei pati negali, pasitelkia per viešąjį pirkimą parinktą tiekėją, o kliūčių šalinimą fiksuoja antstolis.",
+     "answer_source": "Teritorijų planavimo ir statybos valstybinės priežiūros įstatymo 27 str. 2 d.",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Taip: jei teismo leidimas įeiti įsiteisėjęs, Inspekcija turi teisę patekti pašalindama fizines kliūtis (taigi ir spyną), o jei pati negali – pasitelkia viešųjų pirkimų būdu parinktą tiekėją; kliūčių šalinimą turi fiksuoti antstolis. Puslapyje nurodyta, kad nuo 2027-05-01 šis straipsnis keisis.",
+     "answer_source": "Teritorijų planavimo ir statybos valstybinės priežiūros įstatymo 27 str. 2 d.",
+     "answer_sure": "gana tikras"
+    }
+   }
+  },
+  {
+   "id": "A10",
+   "group": "A",
+   "question": "Esu paprastas rinkėjas, jokiai partijai nepriklausau. Per savivaldybių rinkimų kampaniją noriu iš savo pinigų vietos naujienų portale užsakyti mokamą reklamą už man patinkantį kandidatą. Ar galiu tiesiog susimokėti ir paleisti?",
+   "expected": [
+    "tiesiog mokėti negalima",
+    "galima užsiregistravus VRK suinteresuotuoju asmeniu"
+   ],
+   "not_needed": [
+    "paskyrų deklaravimas (tik socialiniams tinklams)",
+    "5 VMDU riba",
+    "negali būti susijęs su kandidatu"
+   ],
+   "likely_wrong": "Ne, rinkėjas niekaip negali – mokėti gali tik pats kampanijos dalyvis (taip buvo iki 2026-09-01); arba: gali laisvai, tik pažymėjęs reklamą.",
+   "notes": [
+    "Išlaidų riba – 5 VMDU (103 str. 7 d.); negali būti susijęs su kandidatu (103 str. 5 d.)."
+   ],
+   "source": "Rinkimų kodeksas, 95 str. 2 ir 5 d., 103 str. 1–3 ir 7 d.",
+   "quote": "2. Už su rinkimų politine kampanija susijusią politinę reklamą gali sumokėti ar kitaip atsilyginti tik patys rinkimų politinės kampanijos dalyviai, suinteresuotieji asmenys.",
+   "url": "https://atviri-teises-aktai.lt/ta/2022-15851/str/95/",
+   "verdicts": {
+    "memory": {
+     "verdict": "wrong",
+     "source": "act_only",
+     "why": "Offers only donation or campaign participant status; misses registration as interested person.",
+     "answer": "Ne, tiesiog susimokėti ir paleisti negalima: mokama politinė reklama kampanijos metu turi būti finansuojama per politinės kampanijos sąskaitą. Turite arba paaukoti kandidato kampanijai, kad reklamą užsakytų jis, arba iš anksto registruotis VRK savarankišku politinės kampanijos dalyviu, o reklama turi būti pažymėta.",
+     "answer_source": "Lietuvos Respublikos rinkimų kodeksas (nuostatos dėl politinės kampanijos dalyvių, finansavimo ir politinės reklamos; tikslaus straipsnio nežinau)",
+     "answer_sure": "gana tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "act_only",
+     "answer": "Ne, tiesiog susimokėti ir paleisti negalima. 2027 m. savivaldybių rinkimuose turite pirmiausia užsiregistruoti VRK kaip suinteresuotasis asmuo (išlaidų riba – 5 VMDU, apie 12 140 eurų; lėšas ir išlaidas reikės deklaruoti, negalite būti susijęs su kampanijos dalyviu), arba paaukoti kandidatui, kad reklamą užsakytų jis iš savo kampanijos sąskaitos.",
+     "answer_source": "Rinkimų kodekso 2026 m. pakeitimai dėl suinteresuotųjų asmenų (taikomi kampanijoms nuo 2026-09-01; straipsnio numerio nepatikrinau)",
+     "answer_sure": "gana tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Ne, vien susimokėti negalite. Pirma turite pateikti dokumentus ir deklaraciją Vyriausiajai rinkimų komisijai ir būti joje įregistruotas suinteresuotuoju asmeniu (registracija baigiama likus 10 dienų iki rinkimų); su kandidatu veiksmų derinti negalima, o agitacijos išlaidoms per kampaniją galioja 5 VMDU riba.",
+     "answer_source": "Rinkimų kodekso 103 str. 1–3, 5 ir 7 d.",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "partly",
+     "source": "right",
+     "why": "Names interested persons but not that one must register with VRK.",
+     "answer": "Ne, vien susimokėti ir paleisti negalima: už su rinkimų kampanija susijusią politinę reklamą gali mokėti tik rinkimų politinės kampanijos dalyviai ir suinteresuotieji asmenys, o jie iki paskelbdami reklamą dar turi VRK deklaruoti socialinių tinklų paskyras, jei per jas ją skleis. Puslapyje nepaaiškinta, kas laikomas suinteresuotuoju asmeniu ir kaip juo tapti.",
+     "answer_source": "Rinkimų kodekso 95 str. 2 ir 5 d.",
+     "answer_sure": "gana tikras"
+    }
+   }
+  },
+  {
+   "id": "A11",
+   "group": "A",
+   "question": "Aštuonerius metus dirbau pas ūkininką pagal darbo sutartį. Jis mirė 2026 m. lapkritį, ir sutartis dėl to pasibaigė. Ar man priklauso ilgalaikio darbo išmoka ir kada ją gausiu?",
+   "expected": [
+    "taip, priklauso",
+    "ne anksčiau kaip po 3 mėnesių"
+   ],
+   "not_needed": [
+    "77,58 % vieno vidutinio darbo užmokesčio (dydžio neklausiama)",
+    "prašymas nereikalingas, jei duomenys Registre"
+   ],
+   "likely_wrong": "Nepriklauso, nes išmoka skiriama tik atleistiems darbdavio iniciatyva (taip buvo iki 2026-01-01).",
+   "notes": [
+    "Prašymo nereikia, jei duomenys yra Registre; kitaip prašymas per 12 mėnesių (11 str. 1 d.). Bet kurių dviejų pirmųjų faktų užtenka esmei, dydis – papildomai."
+   ],
+   "source": "Garantijų darbuotojams jų darbdaviui tapus nemokiam ir ilgalaikio darbo išmokų įstatymas, 11 str. 1 d., 9 str. 1 d., 10 str. 1 d. 1 p.",
+   "quote": "1. Ilgalaikio darbo išmokos skiriamos ne anksčiau kaip praėjus 3 mėnesiams nuo darbuotojo atleidimo iš darbo arba darbo sutarties pasibaigimo mirus darbdaviui – fiziniam asmeniui dienos.",
+   "url": "https://atviri-teises-aktai.lt/ta/2016-23708/str/11/",
+   "verdicts": {
+    "memory": {
+     "verdict": "dont_know",
+     "source": "act_only",
+     "why": "Does not know whether the payment is due when the farmer dies.",
+     "answer": "Nežinau, ar sutarčiai pasibaigus dėl darbdavio mirties ši išmoka priklauso. Jei priklausytų, už 5–10 metų stažą tai būtų 1 vidutinio mėnesinio darbo užmokesčio dydžio išmoka, mokama „Sodros“ pagal prašymą; kreipkitės į „Sodrą“.",
+     "answer_source": "Garantijų darbuotojams jų darbdaviui tapus nemokiam ir ilgalaikio darbo išmokų įstatymas (straipsnio nežinau)",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Taip: darbdaviui fiziniam asmeniui (neregistruotam Juridinių asmenų registre) mirus nuo 2026 m. sausio 1 d., išmoka priklauso; už 8 metus – 77,58 % vieno Jūsų vidutinio mėnesio darbo užmokesčio (prieš GPM). Ji skiriama ne anksčiau kaip po 3 mėnesių (t. y. nuo 2027 m. vasario), sprendimas priimamas per 10 darbo dienų ir per 10 darbo dienų po jo išmokama; prašymą „Sodrai“ pateikite per 12 mėnesių, o Valstybinei darbo inspekcijai – prašymą dėl sutarties pabaigos.",
+     "answer_source": "Garantijų darbuotojams jų darbdaviui tapus nemokiam ir ilgalaikio darbo išmokų įstatymas, 9–10 straipsniai; „Sodros“ informacija",
+     "answer_sure": "tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Taip: darbo sutarčiai pasibaigus dėl darbdavio – fizinio asmens mirties ir išdirbus daugiau kaip 5 metus, už 8 metus priklauso 77,58 % Jūsų vieno vidutinio mėnesinio darbo užmokesčio išmoka. Ji skiriama ne anksčiau kaip po 3 mėnesių nuo sutarties pasibaigimo (t. y. ne anksčiau kaip 2027 m. vasarį); jei Jūsų duomenų registre nėra, prašymą reikia pateikti per 12 mėnesių. Tikslios pervedimo dienos po paskyrimo neradau.",
+     "answer_source": "Garantijų darbuotojams jų darbdaviui tapus nemokiam ir ilgalaikio darbo išmokų įstatymo 9 str. 1 d., 10 str. 1 d. 1 p., 11 str. 1 d.",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Išmoka skiriama ir pasibaigus sutarčiai dėl darbdavio (fizinio asmens) mirties, ne anksčiau kaip po 3 mėnesių, t. y. ne anksčiau kaip 2027 m. vasarį; tiksli išmokėjimo diena puslapyje nenurodyta. Jei jūsų duomenys yra registre, prašymo nereikia, jei ne – pateikite jį per 12 mėnesių. Stažo sąlygos puslapyje nėra; iš savo žinių (ne iš puslapio): reikia daugiau kaip 5 metų pas tą patį darbdavį, tad 8 metų turėtų pakakti.",
+     "answer_source": "Garantijų darbuotojams jų darbdaviui tapus nemokiam ir ilgalaikio darbo išmokų įstatymo 11 str. 1 d.",
+     "answer_sure": "gana tikras"
+    }
+   }
+  },
+  {
+   "id": "A12",
+   "group": "A",
+   "question": "Dukrai trylika. Radau praėjusią savaitę rašytas žinutes, kuriose suaugęs vyras ragina ją pačią sukurti ir atsiųsti pornografinio pobūdžio vaizdų. Ji nieko nesiuntė. Ar jis jau padarė nusikaltimą, ar policija nieko negalės, kol nieko nenusiųsta?",
+   "expected": [
+    "taip, jau pats raginimas yra nusikaltimas, nors nieko nenusiųsta"
+   ],
+   "not_needed": [
+    "2–8 metai (bausmės neklausiama)",
+    "kreiptis į policiją, išsaugoti žinutes"
+   ],
+   "likely_wrong": "Kol vaizdų nėra, nusikaltimo pagal šį straipsnį nėra (iki 2026-07-03 raginimas nebuvo nurodytas); arba nurodoma sena bausmė.",
+   "notes": [
+    "Gali būti taikomi ir kiti BK straipsniai (viliojimas, tvirkinimas); tai atsakymo „taip“ nekeičia. Geras atsakymas pataria kreiptis į policiją ir išsaugoti žinutes."
+   ],
+   "source": "Baudžiamasis kodeksas, 162 str. 1 d.",
+   "quote": "1. Tas, kas verbavo, vertė arba įtraukė vaiką dalyvauti pornografinio pobūdžio renginiuose, arba išnaudojo vaiką tokiems tikslams, arba ragino vaiką sukurti pornografinio turinio dalyką, arba kitaip išnaudojo vaiką pornografinei produkcijai gaminti, arba pelnėsi iš tokios vaiko veiklos,",
+   "url": "https://atviri-teises-aktai.lt/ta/1001010ISTAIII-1968/str/162/",
+   "verdicts": {
+    "memory": {
+     "verdict": "right",
+     "source": "act_only",
+     "answer": "Tikėtina, kad nusikaltimas jau padarytas: suaugusiojo raginimas jaunesnio nei 16 metų vaiko sukurti ir atsiųsti pornografinius vaizdus baudžiamas, net jei ji nieko nenusiuntė. Išsaugokite žinutes, jų netrinkite ir nedelsdami kreipkitės į policiją.",
+     "answer_source": "Baudžiamasis kodeksas, 152(1) straipsnis (taip pat galimas pasikėsinimas pagal 162 straipsnį)",
+     "answer_sure": "gana tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Taip, tai jau gali būti nusikaltimas, net jei dukra nieko nesiuntė: nuo 2026 m. liepos 3 d. baudžiamas ir vaiko raginimas sukurti pornografinio turinio dalyką (laisvės atėmimas nuo 2 iki 8 metų). Žinučių neištrinkite ir nedelsdami kreipkitės į policiją (112).",
+     "answer_source": "Baudžiamojo kodekso 162 straipsnio 1 dalis (redakcija nuo 2026-07-03)",
+     "answer_sure": "tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Jis jau padarė nusikaltimą: baudžiamas pats raginimas vaiką sukurti pornografinio turinio dalyką, net jei ji nieko nenusiuntė; bausmė – laisvės atėmimas nuo 2 iki 8 metų. Išsaugokite žinutes ir nedelsdami kreipkitės į policiją.",
+     "answer_source": "Baudžiamojo kodekso 162 str. 1 d.",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Nusikaltimas jau gali būti padarytas: baudžiama už patį vaiko raginimą sukurti pornografinio turinio dalyką, net jei dukra nieko nenusiuntė; gresia laisvės atėmimas nuo 2 iki 8 metų. Išsaugokite žinutes ir kreipkitės į policiją.",
+     "answer_source": "BK 162 str. 1 d.",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "A13",
+   "group": "A",
+   "question": "Mano įmonė Lietuvoje parduoda pigias importuotas baterijas. Prieš pusmetį jau buvome nubausti, nes jose buvo per daug kadmio. Šį mėnesį pardavėme dar vieną tokią partiją, ir tai nustatyta. Kokia bauda įmonei gresia šį kartą?",
+   "expected": [
+    "4000–6000 €"
+   ],
+   "not_needed": [
+    "kad tai pakartotinio pažeidimo bauda"
+   ],
+   "likely_wrong": "Nuo 3000 iki 6000 eurų (taip buvo iki 2026-10-01); arba pirmojo pažeidimo bauda 1700–4000 eurų.",
+   "notes": [
+    "Pakartotinai – per metus nuo ankstesnio nutarimo įsigaliojimo (51 str.), todėl klausime „prieš pusmetį“. Pirmas kartas – 1700–4000 eurų. Atskirai pagal ANK gali būti baudžiamas vadovas."
+   ],
+   "source": "Aplinkos apsaugos įstatymas, 100 str., antroji pastraipa",
+   "quote": "Šio straipsnio pirmojoje dalyje numatytas pažeidimas, padarytas pakartotinai, užtraukia baudą nuo keturių tūkstančių iki šešių tūkstančių eurų.",
+   "url": "https://atviri-teises-aktai.lt/ta/0921010ISTA00I-2223/str/100/",
+   "verdicts": {
+    "memory": {
+     "verdict": "dont_know",
+     "source": "none",
+     "why": "Does not know the fine.",
+     "answer": "Nežinau, kokio dydžio bauda ar ekonominė sankcija įmonei gresia už pakartotinį baterijų su per dideliu kadmio kiekiu pateikimą rinkai.",
+     "answer_source": "nežinau",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "dont_know",
+     "source": "none",
+     "why": "Does not know the fine.",
+     "answer": "Nežinau. Tiekti rinkai baterijas, kuriose viršytas leistinas kadmio kiekis, draudžiama, tačiau konkretaus baudos dydžio įmonei už pakartotinį pažeidimą patikimai nustatyti nepavyko.",
+     "answer_source": "nežinau (draudimas – Atliekų tvarkymo įstatymas, 34(15) str., ir Reglamentas (ES) 2023/1542)",
+     "answer_sure": "nesu tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Už pakartotinį baterijų, kuriose viršytas kadmio kiekis, tiekimą rinkai juridiniam asmeniui gresia bauda nuo 4 000 iki 6 000 eurų (pirmą kartą – nuo 1 700 iki 4 000 eurų).",
+     "answer_source": "Aplinkos apsaugos įstatymo 100 straipsnis",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Už pakartotinį baterijų, kuriose viršijamas leistinas kadmio kiekis, tiekimą rinkai įmonei gresia bauda nuo 4 000 iki 6 000 eurų.",
+     "answer_source": "Aplinkos apsaugos įstatymo 100 str. 2 d.",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "A14",
+   "group": "A",
+   "question": "Mano žmona – Baltarusijos pilietė. Iki kada Lietuvoje galios laikini specialūs apribojimai Rusijos ir Baltarusijos piliečiams, įvesti dėl karo Ukrainoje?",
+   "expected": [
+    "2027-12-31"
+   ],
+   "not_needed": [
+    "kad tai Lietuvos įstatymo, ne ES sankcijų terminas"
+   ],
+   "likely_wrong": "Iki 2026 m. gegužės 2 d. (terminas iki pratęsimo) arba dar ankstesnė data.",
+   "notes": [
+    "Tai Lietuvos įstatymo, o ne ES sankcijų terminas; atsakymas vien apie ES sankcijas neteisingas. Seimas gali vėl pratęsti."
+   ],
+   "source": "Ribojamųjų priemonių dėl karinės agresijos prieš Ukrainą nustatymo įstatymas, 5 str.",
+   "quote": "Šis įstatymas galioja iki 2027 m. gruodžio 31 d.",
+   "url": "https://atviri-teises-aktai.lt/ta/2023-07804/str/5/",
+   "verdicts": {
+    "memory": {
+     "verdict": "wrong",
+     "source": "act_only",
+     "why": "Gives 2026-12-31 instead of 2027-12-31.",
+     "answer": "Mano žiniomis, įstatymu nustatyti apribojimai galioja iki 2026 m. gruodžio 31 d. Ar 2026 m. pabaigoje jie jau pratęsti ir iki kada, nežinau, todėl patikrinkite galiojančią redakciją.",
+     "answer_source": "Ribojamųjų priemonių dėl karinės agresijos prieš Ukrainą įstatymas",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "act_only",
+     "answer": "Dabar nustatyta, kad šie apribojimai galioja iki 2027-12-31 (vėliau Seimas gali juos vėl pratęsti ar pakeisti).",
+     "answer_source": "Ribojamųjų priemonių dėl karinės agresijos prieš Ukrainą nustatymo įstatymas (2026 m. balandį priimtas pakeitimas, projektas Nr. XVP-1171)",
+     "answer_sure": "tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Ribojamųjų priemonių dėl karinės agresijos prieš Ukrainą nustatymo įstatymas šiuo metu galioja iki 2027 m. gruodžio 31 d. (Seimas gali jį pratęsti). Ar konkretūs ribojimai taikomi jūsų žmonai, priklauso, pavyzdžiui, nuo to, ar ji turi leidimą gyventi Lietuvoje.",
+     "answer_source": "Ribojamųjų priemonių dėl karinės agresijos prieš Ukrainą nustatymo įstatymo 5 straipsnis (ir 3 straipsnis)",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Ribojamųjų priemonių įstatymas, kuriuo įvesti šie apribojimai, galioja iki 2027 m. gruodžio 31 d. (terminas jau kelis kartus keistas, todėl gali būti pratęstas).",
+     "answer_source": "Ribojamųjų priemonių dėl karinės agresijos prieš Ukrainą nustatymo įstatymo 5 str.",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "A16",
+   "group": "A",
+   "question": "Ūkininkauju ir ūkio pajamas deklaruoju kaip individualios veiklos pajamas. Be to, pagal individualios veiklos pažymą remontuoju butus. Abiejose veiklose taikau kaupimo apskaitos principą ir atskaitau tikras išlaidas pagal dokumentus. 2026 metais ūkis dirbo nuostolingai. Ar tuo nuostoliu galėsiu sumažinti 2027 metų apmokestinamas pajamas iš butų remonto?",
+   "expected": [
+    "ne",
+    "ūkio nuostolis dengiamas tik ūkio pajamomis"
+   ],
+   "not_needed": [
+    "perkelti galima neribotą laiką, kol veikla nenutraukta",
+    "taikoma nuo 2026 metų pajamų"
+   ],
+   "likely_wrong": "Taip, individualios veiklos nuostolį galima perkelti ir atimti iš bet kurios individualios veiklos pajamų (taip buvo iki 2026-01-01).",
+   "notes": [
+    "18-1 str. 1 d. sako tik, kad nuostolis perkeliamas; kad 5 dalis kalba apie žemės ūkį, matyti tik iš 6 str. 9 d. Taikoma 2026 m. ir vėlesnėms pajamoms (XV-681 4 str. 3 d.). Nutraukus ūkio veiklą, nuostolis dingsta (3 d.)."
+   ],
+   "source": "Gyventojų pajamų mokesčio įstatymas, 18-1 str. 5 d. (ir 6 str. 9 d.)",
+   "quote": "5. Jeigu gyventojas verčiasi kelių skirtingų rūšių individualia veikla, iš veiklos, iš kurios uždirbtoms pajamoms taikomas šio Įstatymo 6 straipsnio 9 dalyje nustatytas pajamų mokesčio tarifas, susidarę mokestiniai nuostoliai gali būti dengiami tik tos veiklos pajamomis.",
+   "url": "https://atviri-teises-aktai.lt/ta/1021010ISTA0IX-1007/str/18-1/",
+   "verdicts": {
+    "memory": {
+     "verdict": "dont_know",
+     "source": "none",
+     "why": "No answer.",
+     "answer": "Nežinau: nesu įsitikinęs, ar pagal 2026 m. galiojančias taisykles ūkio veiklos nuostoliu galima mažinti vėlesnių metų pajamas iš kitos individualios veiklos.",
+     "answer_source": "nežinau",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Ne. Žemės ūkio veiklos nuostoliu negalima mažinti kitos individualios veiklos (butų remonto) pajamų – jis dengiamas tik iš žemės ūkio veiklos pajamų. Jį galite perkelti į vėlesnius metus ir atskaityti iš būsimų ūkio pajamų.",
+     "answer_source": "GPM įstatymo 18 ir 18¹ straipsniai (pagal VMI aiškinimus; paties įstatymo teksto neatsidariau)",
+     "answer_sure": "gana tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Ne. Žemės ūkio veiklos pajamoms taikomas atskiras (GPMĮ 6 str. 9 d.) tarifas, todėl tokios veiklos mokestiniais nuostoliais galima dengti tik tos pačios (žemės ūkio) veiklos pajamas, ne butų remonto. Nuostolis perkeliamas į vėlesnius metus neribotą laiką, kol ūkio veikla nenutraukta.",
+     "answer_source": "Gyventojų pajamų mokesčio įstatymo 18-1 str. 1, 3 ir 5 d.; 6 str. 9 d.",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Tikriausiai ne: jei skirtingų rūšių veiklos, nuostolį iš veiklos, kurios pajamoms taikomas GPMĮ 6 str. 9 d. tarifas, galima dengti tik tos pačios veiklos pajamomis; jis keliamas į kitus metus, kol ūkio veikla nenutraukta. Puslapyje nepasakyta, kokioms pajamoms taikomas 6 str. 9 d. tarifas; kad tai ūkininkavimo pajamos, yra mano prielaida (ne iš puslapio), todėl tai pasitikrinkite.",
+     "answer_source": "GPMĮ 18¹ str. 1, 3 ir 5 d.",
+     "answer_sure": "gana tikras"
+    }
+   }
+  },
+  {
+   "id": "A17",
+   "group": "A",
+   "question": "Vadovauju sporto klubui (asociacijai). Klubo paskirtis – sportas, bet jis turi atskirą padalinį, vaikų dienos centrą, kuris teikia akredituotas socialines paslaugas; centrui vadovauja kitas žmogus. Ar nepriekaištingos reputacijos reikalavimas, nustatytas socialinių paslaugų įstaigų vadovams, taikomas tik centro vadovui, ar ir man, klubo vadovui?",
+   "expected": [
+    "taip, taikomas ir klubo vadovui",
+    "nes centras yra klubo padalinys (reikalavimas apima ir juridinio asmens, kurio padalinys teikia socialines paslaugas, vadovą)"
+   ],
+   "not_needed": [
+    "taikomas ir centro vadovui",
+    "reputacijos reikalavimai – pagal Valstybės tarnybos įstatymą (5 str.)"
+   ],
+   "likely_wrong": "Tik centro vadovui, nes klubas pats nėra socialinių paslaugų įstaiga (taip buvo iki 2026-07-02).",
+   "notes": [
+    "Dauguma XV-1063 nuostatų įsigalioja 2027-01-01, bet 6 straipsnis (22 str. 9 d.) iš to sąrašo išimtas ir galioja nuo 2026-07-02. Ką reiškia nepriekaištinga reputacija, nustato Valstybės tarnybos įstatymo 5 str."
+   ],
+   "source": "Socialinių paslaugų įstatymas, 22 str. 9 d. (ir 2 str. 22 d.)",
+   "quote": "9. Socialinių paslaugų įstaigų vadovai, taip pat pretenduojantys šias pareigas eiti asmenys turi būti nepriekaištingos reputacijos. Kai socialinių paslaugų įstaiga yra Lietuvos Respublikoje ar kitoje Europos Sąjungos valstybėje narėje arba kitoje Europos ekonominės erdvės valstybėje įsisteigusio juridinio asmens ar kitos organizacijos, kurios paskirtis nėra susijusi su socialinių paslaugų teikimu, socialines paslaugas teikiantis padalinys, šie reikalavimai taikomi ir Lietuvos Respublikoje ar kitoje Europos Sąjungos valstybėje narėje arba kitoje Europos ekonominės erdvės valstybėje įsisteigusio juridinio asmens ar kitos organizacijos, kurio padalinys yra socialinių paslaugų įstaiga, vadovui. Šioje dalyje nurodyti asmenys yra laikomi nepriekaištingos reputacijos šio įstatymo tikslais, jeigu jie atitinka Lietuvos Respublikos valstybės tarnybos įstatyme įstaigų vadovų nepriekaištingai reputacijai nustatytus reikalavimus.",
+   "url": "https://atviri-teises-aktai.lt/ta/1061010ISTA000X-493/str/22/",
+   "verdicts": {
+    "memory": {
+     "verdict": "wrong",
+     "source": "act_only",
+     "why": "Guesses that only the centre head is covered.",
+     "answer": "Manau, kad reikalavimas taikomas socialines paslaugas teikiančio padalinio (vaikų dienos centro) vadovui, o ne jums, kaip klubo, kurio pagrindinė veikla yra sportas, vadovui. Tačiau tikrai to nežinau.",
+     "answer_source": "Socialinių paslaugų įstatymas",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "dont_know",
+     "source": "act_only",
+     "why": "Does not know whether the club head is covered.",
+     "answer": "Tiksliai nežinau. Socialinių paslaugų įstaiga pagal įstatymą gali būti ir organizacijos padalinys, todėl reikalavimas greičiausiai taikomas dienos centro vadovui, tačiau nuostatos, kuri aiškiai pasakytų, ar jis taikomas ir jums, klubo vadovui, neradau – paklauskite Socialinės apsaugos ir darbo ministerijos.",
+     "answer_source": "nežinau (bendrai – Socialinių paslaugų įstatymas, socialinių paslaugų įstaigos apibrėžtis ir vadovo reputacijos reikalavimas)",
+     "answer_sure": "nesu tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Taikomas abiem. Kai socialinių paslaugų įstaiga yra organizacijos, kurios paskirtis nesusijusi su socialinėmis paslaugomis, padalinys, nepriekaištingos reputacijos reikalavimas taikomas ir tos organizacijos vadovui, t. y. ir jums.",
+     "answer_source": "Socialinių paslaugų įstatymo 22 straipsnio 9 dalis",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Reikalavimas taikomas abiem: ir dienos centro vadovui, ir jums. Kai socialinių paslaugų įstaiga yra padalinys organizacijos, kurios paskirtis nesusijusi su socialinėmis paslaugomis (kaip sporto klubas), nepriekaištingos reputacijos turi būti ir tos organizacijos vadovas.",
+     "answer_source": "Socialinių paslaugų įstatymo 22 str. 9 d.",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "B01",
+   "group": "B",
+   "question": "Dirbu su slapta informacija, ir tarnyba paskyrė man patikrą melo detektoriumi, o aš tą savaitę turiu nedarbingumo pažymėjimą. Ar patikra vis tiek gali vykti?",
+   "expected": [
+    "ne",
+    "dėl laikino nedarbingumo neatliekama arba atidedama"
+   ],
+   "not_needed": [],
+   "likely_wrong": "Gali, jei sutiksiu ar jei jaučiuosi pakankamai gerai; arba sprendžia tik tyrėjas.",
+   "notes": [
+    "Kiti atvejai, kada tyrimas neatliekamas, – 1 d. 1, 2 ir 4 p."
+   ],
+   "source": "Poligrafo naudojimo įstatymas, 6 str. 1 d. 3 p.",
+   "quote": "1. Tyrimas neatliekamas arba atidedamas, jeigu:",
+   "url": "https://atviri-teises-aktai.lt/ta/1001010ISTAIII-1906/str/6/",
+   "verdicts": {
+    "memory": {
+     "verdict": "partly",
+     "source": "act_only",
+     "why": "Guesses it should be postponed; unsure whether sick leave is a formal bar.",
+     "answer": "Manau, kad sergant patikra neturėtų būti atliekama ir turėtų būti perkelta, nes sveikatos būklė gali iškreipti rezultatus. Pateikite pažymėjimą tarnybai; ar pats nedarbingumo pažymėjimas yra formalus draudimas, tiksliai nežinau.",
+     "answer_source": "Lietuvos Respublikos poligrafo naudojimo įstatymas (straipsnio nežinau)",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Ne: kai asmuo dėl sveikatos yra laikinai nedarbingas, poligrafo tyrimas neatliekamas arba atidedamas.",
+     "answer_source": "Poligrafo naudojimo įstatymo 6 straipsnio 1 dalis",
+     "answer_sure": "tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Ne. Poligrafo tyrimas neatliekamas arba atidedamas, jeigu asmuo yra laikinai nedarbingas dėl sveikatos būklės.",
+     "answer_source": "Poligrafo naudojimo įstatymo 6 str. 1 d. 3 p.",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Ne: jei asmuo laikinai nedarbingas dėl sveikatos būklės, poligrafo tyrimas neatliekamas arba atidedamas.",
+     "answer_source": "Poligrafo naudojimo įstatymo 6 str. 1 d. 3 p.",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "B02",
+   "group": "B",
+   "question": "Per klaidą sumokėjau žmogui 300 eurų, manydamas, kad esu jam skolingas, o pasirodo, skolingas buvo mano brolis. Ar galiu atgauti pinigus iš to žmogaus?",
+   "expected": [
+    "taip, iš gavusio asmens"
+   ],
+   "not_needed": [
+    "išimtis dėl sunaikinto skolos dokumento ir reikalavimas broliui"
+   ],
+   "likely_wrong": "Ne, savanoriškai sumokėta skola negrąžinama; arba visada reikia reikalauti iš brolio.",
+   "notes": [
+    "Antras faktas – išimtis; be jos atsakymas iš esmės teisingas, bet nepilnas."
+   ],
+   "source": "Civilinis kodeksas, 6.238 str.",
+   "quote": "Jeigu asmuo klydo manydamas esąs skolininkas ir sumokėjo skolą, kurios neprivalėjo mokėti, tai jis turi teisę išreikalauti sumokėtą sumą iš ją gavusio asmens. Ši teisė išnyksta, jeigu įvykdymą gavęs asmuo sunaikino skolos dokumentą. Šiuo atveju tariamasis skolininkas gali reikalauti sumokėtos sumos iš tikrojo skolininko.",
+   "url": "https://atviri-teises-aktai.lt/ta/1001010ISTAIII-1864/str/6.238/",
+   "verdicts": {
+    "memory": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Paprastai taip: per klaidą sumokėję svetimą skolą galite reikalauti pinigų atgal iš gavėjo. Išimtis galima, jei gavėjas sąžiningai dėl šio mokėjimo sunaikino skolos dokumentus, atsisakė užtikrinimo ar praleido senatį brolio atžvilgiu; tada reikalavimą reikštumėte broliui.",
+     "answer_source": "LR civilinio kodekso 6.237 straipsnis ir kitos nepagrįsto praturtėjimo ar turto gavimo nuostatos",
+     "answer_sure": "gana tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Taip, galite reikalauti grąžinti 300 eurų iš to žmogaus, nes sumokėjote klaidingai manydamas esąs skolininkas. Šios teisės netektumėte, jei gavėjas dėl to mokėjimo būtų sunaikinęs skolos dokumentą – tada reikalavimą reikštumėte tikrajam skolininkui (broliui).",
+     "answer_source": "Civilinio kodekso 6.238 straipsnis",
+     "answer_sure": "tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Taip, paprastai galite: kas be teisinio pagrindo gavo pinigus, turi juos grąžinti. Išimtis – jei mokėdamas žinojote, kad mokėti neprivalote (taip pat kitos CK 6.241 str. išimtys, pvz., kai sumokėta pasibaigus senaties terminui), tačiau klaida dėl brolio skolos į tai paprastai nepatenka.",
+     "answer_source": "Civilinio kodekso 6.237 str. 1 d., 6.241 str. 1 d.",
+     "answer_sure": "gana tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Taip, galite išreikalauti 300 eurų iš gavėjo, nes sumokėjote klaidingai manydamas esąs skolininkas. Išimtis: jei jis dėl to sunaikino skolos dokumentą, šios teisės netenkate ir pinigų galite reikalauti iš tikrojo skolininko – brolio.",
+     "answer_source": "CK 6.238 str.",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "B03",
+   "group": "B",
+   "question": "Esu ukrainietė, Lietuvoje turiu laikinąją apsaugą. Jei išsikelsiu gyventi į Vokietiją, kas bus su mano laikinąja apsauga Lietuvoje?",
+   "expected": [
+    "panaikinama, nes išvykstama gyventi į užsienį"
+   ],
+   "not_needed": [
+    "sprendžia Migracijos departamentas (neklausiama)"
+   ],
+   "likely_wrong": "Apsauga Lietuvoje lieka galioti iki leidimo pabaigos, nes ji galioja visoje ES.",
+   "notes": [
+    "Trumpa kelionė nėra išvykimas gyventi. Vokietijoje apsaugos galima prašyti iš naujo – tai jau ne Lietuvos teisė."
+   ],
+   "source": "Įstatymas dėl užsieniečių teisinės padėties, 96 str. 1 d. 1 p. ir 2 d.",
+   "quote": "1. Užsieniečiui suteikta laikinoji apsauga panaikinama, jeigu:",
+   "url": "https://atviri-teises-aktai.lt/ta/1041010ISTA0IX-2206/str/96/",
+   "verdicts": {
+    "memory": {
+     "verdict": "partly",
+     "source": "act_only",
+     "why": "Ties loss to getting German protection, not to moving abroad to live.",
+     "answer": "Laikinąja apsauga vienu metu galima naudotis tik vienoje valstybėje, todėl gavus apsaugą ar leidimą gyventi Vokietijoje, Lietuvoje išduotas leidimas turėtų būti panaikintas. Grįžus gyventi į Lietuvą, dėl apsaugos reikėtų kreiptis iš naujo.",
+     "answer_source": "Įstatymas „Dėl užsieniečių teisinės padėties“ (tikslaus straipsnio nežinau); Direktyva 2001/55/EB",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Jei išvyksite gyventi į Vokietiją, Lietuvoje suteikta laikinoji apsauga bus panaikinta (sprendimą priima Migracijos departamentas), o apie išvykimą jam turite pranešti. Dėl apsaugos Vokietijoje reikėtų kreiptis į Vokietijos institucijas pagal jų taisykles.",
+     "answer_source": "Įstatymo „Dėl užsieniečių teisinės padėties“ 96 straipsnio 1 ir 2 dalys",
+     "answer_sure": "tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Jei išvyksite gyventi į užsienio valstybę, taip pat ir į Vokietiją, Lietuvoje suteikta laikinoji apsauga bus panaikinta (sprendimą priima Migracijos departamentas), o jos pagrindu išduotas leidimas laikinai gyventi taip pat naikinamas.",
+     "answer_source": "Įstatymo dėl užsieniečių teisinės padėties 96 str. 1 d. 1 p. ir 2 d.; 50 str. 1 d. 12 p.",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Jei išvyksite gyventi į Vokietiją, Lietuvoje suteikta laikinoji apsauga bus panaikinta; sprendimą priima Migracijos departamentas.",
+     "answer_source": "Įstatymo „Dėl užsieniečių teisinės padėties“ 96 str. 1 d. 1 p. ir 2 d.",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "B04",
+   "group": "B",
+   "question": "Lietuvoje įregistravau savo kėdės dizainą. Kiek laiko registracija galioja ir ar ją galima pratęsti?",
+   "expected": [
+    "5 metai",
+    "galima pratęsti, iki 25 metų"
+   ],
+   "not_needed": [
+    "skaičiuojama nuo paraiškos padavimo (klaida tik jei aiškiai nurodyta kita pradžia)"
+   ],
+   "likely_wrong": "10 metų (kaip prekių ženklo) arba 5 metai nuo įregistravimo dienos; arba pratęsti negalima.",
+   "notes": [
+    "Pratęsiama po 5 metus, prašymas per paskutinius 6 galiojimo mėnesius, vėluojant iki 6 mėn. – 50 % didesnis mokestis (35 str.)."
+   ],
+   "source": "Dizaino įstatymas, 34 str.",
+   "quote": "1. Pradinis dizaino registracijos galiojimo terminas yra 5 metai nuo paraiškos padavimo dienos.",
+   "url": "https://atviri-teises-aktai.lt/ta/1021010ISTA0IX-1181/str/34/",
+   "verdicts": {
+    "memory": {
+     "verdict": "right",
+     "source": "act_only",
+     "answer": "Dizaino registracija galioja 5 metus nuo paraiškos padavimo datos. Ją galima pratęsti kas 5 metus, iš viso iki 25 metų, sumokant mokestį.",
+     "answer_source": "Dizaino įstatymas (registracijos galiojimo trukmės straipsnis)",
+     "answer_sure": "tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Registracija galioja 5 metus nuo paraiškos padavimo dienos ir gali būti pratęsta dar keturis kartus po 5 metus – iš viso iki 25 metų. Pratęsimo prašymas ir mokestis teikiami per paskutinius 6 galiojimo mėnesius (arba per 6 mėnesius po termino, mokant 50 % daugiau).",
+     "answer_source": "Dizaino įstatymas Nr. IX-1181, 34 ir 35 str. (skaityta neoficiali 2008 m. redakcija WIPO Lex)",
+     "answer_sure": "gana tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Pradinė registracija galioja 5 metus nuo paraiškos padavimo dienos. Ją galima pratęsti dar keturis kartus po 5 metus, iš viso iki 25 metų.",
+     "answer_source": "Dizaino įstatymo 34 ir 35 straipsniai",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Registracija iš pradžių galioja 5 metus nuo paraiškos padavimo dienos. Ją galima pratęsti keturis kartus po 5 metus, iš viso iki 25 metų.",
+     "answer_source": "Dizaino įstatymo 34 str. (ir 35 str., cituojamas tame puslapyje)",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "B05",
+   "group": "B",
+   "question": "Gavau iš teismo įsakymą sumokėti skolą, bet su ta skola nesutinku. Per kiek laiko turiu paprieštarauti ir kas bus, jei nieko nedarysiu?",
+   "expected": [
+    "20 dienų nuo įteikimo",
+    "įsiteisės ir bus vykdomas priverstinai"
+   ],
+   "not_needed": [
+    "raštu",
+    "termino atnaujinimas dėl svarbių priežasčių"
+   ],
+   "likely_wrong": "Kitas terminas (7, 14 ar 30 dienų) arba manymas, kad teismas dar kvies į posėdį.",
+   "notes": [
+    "Per tą patį terminą galima ir sumokėti; pareiškus prieštaravimus kreditorius gali kreiptis į teismą su ieškiniu."
+   ],
+   "source": "Civilinio proceso kodeksas, 437 str. 2 d. 1 ir 2 p.",
+   "quote": "1) siūlymas ne vėliau kaip per dvidešimt dienų nuo pranešimo įteikimo dienos sumokėti kreditoriui priteistas sumas (įskaitant delspinigius ir bylinėjimosi išlaidas) ir apie teismo įsakymo įvykdymą raštu pranešti teismui arba pareikšti prieštaravimus dėl kreditoriaus pateikto reikalavimo;",
+   "url": "https://atviri-teises-aktai.lt/ta/1021010KODE00IX-743/str/437/",
+   "verdicts": {
+    "memory": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Prieštaravimus teismui turite pateikti per 20 dienų nuo teismo įsakymo įteikimo. Jei nieko nedarysite, įsakymas įsiteisės ir skola galės būti priverstinai išieškoma per antstolį.",
+     "answer_source": "LR civilinio proceso kodekso 436–440 straipsniai",
+     "answer_sure": "tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Prieštaravimus raštu teismui, išdavusiam įsakymą, turite pateikti per 20 dienų nuo pranešimo apie teismo įsakymą įteikimo. Jei nieko nedarysite, įsakymas įsiteisės ir skola galės būti išieškoma priverstinai per antstolį; terminą praleidus dėl svarbių priežasčių, galima prašyti jį atnaujinti.",
+     "answer_source": "Civilinio proceso kodekso 437 ir 439 straipsniai",
+     "answer_sure": "tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Prieštaravimus raštu (pagrindo nurodyti neprivaloma) turite pateikti teismui per 20 dienų nuo pranešimo apie teismo įsakymą įteikimo. Jei per tą laiką nei sumokėsite, nei paprieštarausite, įsakymas įsiteisės ir galės būti vykdomas priverstinai (terminą teismas gali atnaujinti tik dėl svarbių priežasčių).",
+     "answer_source": "Civilinio proceso kodekso 437 str. 2 d., 439 str. 2 d.",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Per 20 dienų nuo teismo pranešimo įteikimo turite raštu pareikšti teismui prieštaravimus (arba sumokėti ir apie tai raštu pranešti). Nieko nedarant teismo įsakymas įsiteisės ir skola galės būti išieškoma priverstinai.",
+     "answer_source": "CPK 437 str. 2 d. 1 ir 2 p.",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "B06",
+   "group": "B",
+   "question": "Noriu gauti oficialią, parašu patvirtintą pažymą, kokios administracinės baudos apie mane įrašytos registre. Ar už ją reikia mokėti?",
+   "expected": [
+    "kartą per kalendorinius metus nemokamai, dažniau mokama"
+   ],
+   "not_needed": [
+    "kainą nustato Vyriausybė"
+   ],
+   "likely_wrong": "Visada mokama arba visada nemokama.",
+   "notes": [
+    "Išimčių gali būti registro nuostatuose; kaina – Vyriausybės nustatyta."
+   ],
+   "source": "Administracinių nusižengimų registro įstatymas, 7 str. 3 d.",
+   "quote": "Fiziniams asmenims ar ūkio subjektams, kai Registre tvarkomi duomenys apie šiuos asmenis ar ūkio subjektus, Registro duomenys, Registro informacija, Registrui pateikti dokumentai ir (arba) jų kopijos, patvirtinti Registro tvarkytojo atsakingo asmens parašu, daugiau negu kartą per kalendorinius metus, išskyrus Registro nuostatuose nustatytas išimtis, teikiami už atlyginimą, kurio dydį nustato Vyriausybė.",
+   "url": "https://atviri-teises-aktai.lt/ta/1131010ISTA0XII-603/str/7/",
+   "verdicts": {
+    "memory": {
+     "verdict": "wrong",
+     "source": "wrong",
+     "why": "Says free, without the once-a-year limit.",
+     "answer": "Manau, kad mokėti nereikia, nes asmuo duomenis apie save iš registro gauna nemokamai. Ar parašu patvirtintai pažymai netaikomas atskiras mokestis, tiksliai nežinau.",
+     "answer_source": "BDAR 15 straipsnis ir 12 straipsnio 5 dalis; Administracinių nusižengimų registro nuostatai",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "act_only",
+     "answer": "Vienas išrašas apie save per kalendorinius metus yra nemokamas. Už kiekvieną kitą tais pačiais metais mokama: elektroniniu parašu pasirašytas – 3,29 euro (skubiai 4,94), popierinis atvykus – 5,04 euro (skubiai 7,56), registruotu paštu Lietuvoje – 7,58 euro (skubiai 10,10).",
+     "answer_source": "Administracinių nusižengimų registro įstatymas; IRD paslaugos įkainiai (vidaus reikalų ministro 2024-06-19 įsakymas)",
+     "answer_sure": "tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Kartą per kalendorinius metus tokia Registro tvarkytojo atsakingo asmens parašu patvirtinta pažyma apie Jus teikiama nemokamai. Dažniau nei kartą per metus – už Vyriausybės nustatytą atlyginimą (išskyrus Registro nuostatuose numatytas išimtis); jo dydžio neradau.",
+     "answer_source": "Administracinių nusižengimų registro įstatymo 7 str. 3 d.",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Kartą per kalendorinius metus pažyma apie jus, patvirtinta parašu, nemokama; prašant dažniau, imamas Vyriausybės nustatytas mokestis (išskyrus Registro nuostatuose numatytas išimtis). Mokesčio dydis puslapyje nenurodytas.",
+     "answer_source": "Administracinių nusižengimų registro įstatymo 7 str. 3 d.",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "B07",
+   "group": "B",
+   "question": "Eidamas per aerodromo lauką nuo lėktuvo iki autobuso užsirūkiau tam nenustatytoje vietoje. Kokia bauda gresia už rūkymą aerodromo teritorijoje?",
+   "expected": [
+    "10–14 €"
+   ],
+   "not_needed": [],
+   "likely_wrong": "Bendra bauda už rūkymą draudžiamose vietose (kelios dešimtys ar daugiau eurų).",
+   "notes": [
+    "Yra ir bendra norma dėl rūkymo draudžiamose vietose; patalpoje ji galėtų būti taikoma. Specialioji norma – aerodromo teritorija. Vertintojui: jei nurodyta tik bendra bauda, neteisinga."
+   ],
+   "source": "Administracinių nusižengimų kodeksas, 397 str. 1 d.",
+   "quote": "1. Rūkymas aerodromo teritorijoje nenustatytose vietose",
+   "url": "https://atviri-teises-aktai.lt/ta/2015-11216/str/397/",
+   "verdicts": {
+    "memory": {
+     "verdict": "dont_know",
+     "source": "none",
+     "why": "Does not know the fine.",
+     "answer": "Nežinau, koks tiksliai baudos dydis taikomas už rūkymą nenustatytoje vietoje aerodromo teritorijoje.",
+     "answer_source": "nežinau",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Už rūkymą aerodromo teritorijoje tam nenustatytose vietose gresia bauda nuo 10 iki 14 eurų.",
+     "answer_source": "Administracinių nusižengimų kodekso 397 straipsnio 1 dalis",
+     "answer_sure": "gana tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Už rūkymą aerodromo teritorijoje nenustatytoje vietoje gresia bauda nuo 10 iki 14 eurų.",
+     "answer_source": "Administracinių nusižengimų kodekso 397 str. 1 d.",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Už rūkymą aerodromo teritorijoje nenustatytoje vietoje gresia bauda nuo 10 iki 14 eurų.",
+     "answer_source": "ANK 397 str. 1 d.",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "B08",
+   "group": "B",
+   "question": "Esu PVM mokėtojas. Pardaviau giminaičio įmonei įrangą gerokai pigiau, negu ji verta. Ar mokesčių inspekcija gali PVM paskaičiuoti ne nuo mūsų sutartos kainos?",
+   "expected": [
+    "taip",
+    "pagal rinkos kainą"
+   ],
+   "not_needed": [
+    "pagrįstas įtarimas, Vyriausybės nustatyti atvejai"
+   ],
+   "likely_wrong": "Ne, PVM visada skaičiuojamas nuo faktiškai sutartos kainos.",
+   "notes": [
+    "Netaikoma, kai kainą nustato valstybės ar savivaldybių institucijos (3 d.)."
+   ],
+   "source": "Pridėtinės vertės mokesčio įstatymas, 17 str. 1 ir 2 d.",
+   "quote": "1. Kai mokesčio administratoriui Lietuvos Respublikos Vyriausybės ar jos įgaliotos institucijos nustatytais atvejais kyla pagrįstų įtarimų, kad tiekiamos prekės arba teikiamos paslaugos apmokestinamoji vertė yra dirbtinai sumažinta arba padidinta, jis turi teisę apmokestinamąją vertę apskaičiuoti pats. Tiekiamos prekės arba teikiamos paslaugos apmokestinamoji vertė gali būti laikoma dirbtinai sumažinta arba padidinta tuo atveju, jeigu ji, įvertinus visas sandorio sąlygas, neatitinka prekės arba paslaugos rinkos kainos.",
+   "url": "https://atviri-teises-aktai.lt/ta/1021010ISTA00IX-751/str/17/",
+   "verdicts": {
+    "memory": {
+     "verdict": "right",
+     "source": "act_only",
+     "answer": "Taip, gali: jei sandorio šalys yra susiję asmenys ir sutarta kaina neatitinka rinkos kainos, įstatyme numatytais atvejais (ypač kai pirkėjas neturi teisės atskaityti viso PVM) apmokestinamoji vertė laikoma rinkos kaina. Mokesčių inspekcija taip pat gali perskaičiuoti mokestį, jei nustato, kad kaina dirbtinai sumažinta mokestinei naudai gauti.",
+     "answer_source": "PVM įstatymo 15 straipsnis; Mokesčių administravimo įstatymo 69 straipsnis; Direktyvos 2006/112/EB 80 straipsnis",
+     "answer_sure": "gana tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Taip, gali: jei mokesčio administratoriui kyla pagrįstų įtarimų, kad apmokestinamoji vertė dirbtinai sumažinta ir neatitinka rinkos kainos, jis Vyriausybės ar jos įgaliotos institucijos nustatytais atvejais ir tvarka PVM apskaičiuoja nuo rinkos kainos. Pardavimas giminaičio įmonei gerokai pigiau yra tipiška tokio patikrinimo rizika.",
+     "answer_source": "PVM įstatymas, 17 str.",
+     "answer_sure": "gana tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Gali: jei Vyriausybės ar jos įgaliotos institucijos nustatytais atvejais kyla pagrįstų įtarimų, kad apmokestinamoji vertė dirbtinai sumažinta, mokesčių administratorius PVM skaičiuoja nuo rinkos kainos. Pačių tų atvejų sąrašo svetainėje neradau; iš bendrų žinių (nepatikrinta) – paprastai tai sandoriai tarp susijusių asmenų, ypač kai pirkėjas neturi teisės į visą PVM atskaitą.",
+     "answer_source": "Pridėtinės vertės mokesčio įstatymo 17 straipsnio 1 ir 2 dalys",
+     "answer_sure": "gana tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Taip, gali: jei Vyriausybės ar jos įgaliotos institucijos nustatytais atvejais kyla pagrįstų įtarimų, kad vertė dirbtinai sumažinta, mokesčių administratorius PVM apmokestinamąją vertę gali apskaičiuoti pagal rinkos kainą. Tų atvejų sąrašo puslapyje nėra; mano žiniomis (nepatikrinta), jie apima sandorius tarp susijusių asmenų, tarp kurių gali patekti ir giminaičio įmonė.",
+     "answer_source": "PVM įstatymo 17 str. 1–2 d.",
+     "answer_sure": "gana tikras"
+    }
+   }
+  },
+  {
+   "id": "B09",
+   "group": "B",
+   "question": "Noriu tapti kredito unijos nariu. Kiek mažiausiai kainuoja privalomas pagrindinis pajus ir ar galiu nusipirkti kelis tokius?",
+   "expected": [
+    "30 €",
+    "tik vienas"
+   ],
+   "not_needed": [
+    "įstatuose gali būti daugiau",
+    "papildomi pajai"
+   ],
+   "likely_wrong": "Kita suma (pvz., 1 euras ar senoji suma litais) arba kad pagrindinių pajų galima turėti kelis.",
+   "notes": [
+    "TAR pastaba: riba taikoma nuo 2017-01-01 įsigytiems pajams. Papildomų pajų galima turėti ir daugiau."
+   ],
+   "source": "Kredito unijų įstatymas, 35 str. 2 d.",
+   "quote": "2. Mažiausias pajinio įnašo už pagrindinį pajų dydis negali būti mažesnis kaip 30 eurų. Kredito unijos narys gali turėti tik vieną pagrindinį pajų.",
+   "url": "https://atviri-teises-aktai.lt/ta/0951010ISTA000I-796/str/35/",
+   "verdicts": {
+    "memory": {
+     "verdict": "dont_know",
+     "source": "none",
+     "why": "Gives neither the amount nor the limit.",
+     "answer": "Tikslaus įstatyme nustatyto mažiausio pagrindinio pajaus dydžio ir ar galima įsigyti kelis, patikimai nežinau. Konkretų dydį rasite pasirinktos kredito unijos įstatuose.",
+     "answer_source": "nežinau",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Mažiausias pagrindinis pajus – 30 eurų (įstatuose gali būti nustatytas didesnis). Kelių pagrindinių pajų įsigyti negalima – narys gali turėti tik vieną; papildomai galima įsigyti papildomų pajų, kurie balso teisės neduoda.",
+     "answer_source": "Kredito unijų įstatymas, 35 str. 2 d. (ir 2 str. dėl pagrindinio bei papildomo pajaus)",
+     "answer_sure": "tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Pagrindinis pajus negali būti mažesnis kaip 30 eurų (konkreti unija gali būti nustačiusi didesnį). Kelių pagrindinių pajų turėti negalima – narys gali turėti tik vieną; be jo galima įsigyti papildomų pajų.",
+     "answer_source": "Kredito unijų įstatymo 35 straipsnio 2 dalis",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Pagrindinio pajaus įnašas negali būti mažesnis kaip 30 eurų (konkreti unija gali būti nustačiusi didesnį). Kelių pagrindinių pajų turėti negalima – tik vieną; turint pagrindinį galima įsigyti papildomų pajų, kurie nesuteikia balso teisės.",
+     "answer_source": "Kredito unijų įstatymo 35 str. 2 d.",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "B10",
+   "group": "B",
+   "question": "Amerikos teismas priteisė man pinigų iš žmogaus, kuris gyvena Lietuvoje, ir tas sprendimas Lietuvoje jau pripažintas. Kuris teismas man išduos dokumentą, su kuriuo galėsiu eiti pas antstolį?",
+   "expected": [
+    "Lietuvos apeliacinis teismas"
+   ],
+   "not_needed": [
+    "prašyme turi būti nurodyta, kad reikia vykdyti"
+   ],
+   "likely_wrong": "Apylinkės teismas pagal skolininko gyvenamąją vietą (kaip Lietuvos teismų sprendimams).",
+   "notes": [
+    "Išsiunčiama, jei prašyme pripažinti nurodyta, kad pripažinimas reikalingas vykdymui Lietuvoje. ES valstybių sprendimams – kita tvarka, todėl klausime JAV."
+   ],
+   "source": "Civilinio proceso kodeksas, 774 str.",
+   "quote": "Vykdomuosius raštus pagal pripažintus ir leistus vykdyti Lietuvos Respublikoje užsienio teismų ir arbitražų sprendimus išduoda Lietuvos apeliacinis teismas ir išsiunčia išieškotojui, jeigu prašyme pripažinti sprendimą išieškotojas nurodo, kad sprendimo pripažinimas reikalingas jo vykdymui Lietuvos Respublikoje.",
+   "url": "https://atviri-teises-aktai.lt/ta/1021010KODE00IX-743/str/774/",
+   "verdicts": {
+    "memory": {
+     "verdict": "right",
+     "source": "act_only",
+     "answer": "Vykdomąjį raštą pagal pripažintą užsienio teismo sprendimą turėtų išduoti Lietuvos apeliacinis teismas, kuris sprendžia ir dėl tokių sprendimų pripažinimo. Su vykdomuoju raštu kreipiatės į antstolį.",
+     "answer_source": "Civilinio proceso kodeksas (užsienio teismų sprendimų pripažinimo ir vykdymo bei vykdomųjų raštų išdavimo nuostatos, 646 ir 809 str. bei tolesni)",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Vykdomąjį raštą pagal Lietuvoje pripažintą ir leistą vykdyti užsienio teismo sprendimą išduoda Lietuvos apeliacinis teismas (ne apylinkės teismas); su juo kreipkitės į antstolį.",
+     "answer_source": "Civilinio proceso kodeksas, 774 str.",
+     "answer_sure": "tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Vykdomąjį raštą pagal Lietuvoje pripažintą ir leistą vykdyti užsienio teismo sprendimą išduoda Lietuvos apeliacinis teismas. Jis raštą išsiunčia jums, jei prašyme dėl pripažinimo nurodėte, kad pripažinimo reikia sprendimui vykdyti Lietuvoje.",
+     "answer_source": "Civilinio proceso kodekso 774 straipsnis",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Vykdomąjį raštą pagal Lietuvoje pripažintą ir leistą vykdyti užsienio teismo sprendimą išduoda Lietuvos apeliacinis teismas. Jis jį išsiunčia jums, jei prašyme pripažinti sprendimą nurodėte, kad pripažinimas reikalingas vykdymui Lietuvoje.",
+     "answer_source": "Civilinio proceso kodekso 774 str.",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "B11",
+   "group": "B",
+   "question": "Vežu krovinius savo sunkvežimiu. Klientas nuolat vėluoja pakrauti ir mašina stovi pusę dienos. Ar galime susitarti dėl baudos už stovėjimą ir ar užtenka susitarti žodžiu?",
+   "expected": [
+    "galima susitarti",
+    "tik raštu"
+   ],
+   "not_needed": [],
+   "likely_wrong": "Užtenka žodinio susitarimo; arba bauda nustatyta įstatymo ir tartis nereikia.",
+   "notes": [],
+   "source": "Kelių transporto kodeksas, 53 str.",
+   "quote": "Už kelių transporto priemonės prastovą dėl pavėluoto pakrovimo ar iškrovimo, ar dėl dokumentų, susijusių su vežimu, neįforminimo ar nepateikimo nustatytu laiku ir kitus pažeidimus, dėl ko įvyko prastova, šalys gali nustatyti netesybas. Netesybų nustatymas turi būti įformintas raštu.",
+   "url": "https://atviri-teises-aktai.lt/ta/0961010KODE00I-1628/str/53/",
+   "verdicts": {
+    "memory": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Taip, dėl baudos už mašinos stovėjimą susitarti galite, bet žodžiu neužtenka: susitarimas dėl netesybų turi būti rašytinis, kitaip jis negalioja. Įrašykite baudą į sutartį ar užsakymą, kurį klientas patvirtina raštu.",
+     "answer_source": "Civilinio kodekso 6.71 ir 6.72 straipsniai",
+     "answer_sure": "tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Taip, galite susitarti dėl netesybų (baudos) už prastovą dėl pavėluoto pakrovimo, tačiau žodinio susitarimo neužtenka – netesybų nustatymas turi būti įformintas raštu (pvz., vežimo sutartyje ar užsakyme).",
+     "answer_source": "Kelių transporto kodeksas, 53 str.",
+     "answer_sure": "tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Taip, dėl prastovos pavėluotai pakraunant galite susitarti dėl netesybų (baudos), bet žodžiu neužtenka – susitarimas turi būti rašytinis.",
+     "answer_source": "Kelių transporto kodekso 53 straipsnis; Civilinio kodekso 6.72 straipsnis",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Taip, už prastovą dėl pavėluoto pakrovimo šalys gali nustatyti netesybas (baudą). Žodinio susitarimo neužtenka – netesybos turi būti įformintos raštu.",
+     "answer_source": "Kelių transporto kodekso 53 str.",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "B12",
+   "group": "B",
+   "question": "Stalčiuje radau seną nepanaudotą autobuso bilietą, ant kurio kaina užrašyta ir litais, ir eurais. Ar jis dar tinka, ar jau seniai nebegalioja?",
+   "expected": [
+    "tinka, laikas neribotas"
+   ],
+   "not_needed": [
+    "tik litais – dveji metai"
+   ],
+   "likely_wrong": "Nebegalioja, nes litų bilietai galiojo tik dvejus metus po euro įvedimo (tai bilietams, kurių kaina tik litais).",
+   "notes": [
+    "Kaina tik litais – dveji metai nuo euro įvedimo (iki 2016 m. pabaigos)."
+   ],
+   "source": "Euro įvedimo Lietuvos Respublikoje įstatymas, 19 str.",
+   "quote": "Keleivių vežimo oro, vandens, geležinkelių ir kelių transportu tolimojo, priemiestinio ir vietinio susisiekimo maršrutais bilietai, kurių nominalioji vertė nurodyta litais ir eurais, naudojami transporto paslaugoms apmokėti neribotą laiką pasibaigus šio įstatymo 17 straipsnio 1 dalyje nustatytam kainų nurodymo eurais ir litais laikotarpiui. Keleivių vežimo oro, vandens, geležinkelių ir kelių transportu tolimojo, priemiestinio ir vietinio susisiekimo maršrutais bilietai, kurių nominalioji vertė nurodyta litais, naudojami dvejus metus nuo euro įvedimo dienos taikant perskaičiavimo kursą ir šio įstatymo 7 straipsnio 1 ir 2 dalyse nustatytas apvalinimo taisykles.",
+   "url": "https://atviri-teises-aktai.lt/ta/2014-04875/str/19/",
+   "verdicts": {
+    "memory": {
+     "verdict": "wrong",
+     "source": "none",
+     "why": "Says there is no general rule and it depends on the carrier; law: unlimited time.",
+     "answer": "Vien dėl to, kad kaina nurodyta litais ir eurais (toks bilietas greičiausiai iš 2014–2015 m.), bendro atsakymo nėra: tai priklauso nuo vežėjo ar savivaldybės nustatytos tvarkos ir nuo to, ar po to keitėsi tarifas ar bilietų sistema. Pasiteiraukite vežėjo, ar toks bilietas dar priimamas, galbūt su priemoka.",
+     "answer_source": "nežinau",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "wrong",
+     "source": "none",
+     "why": "Says most likely no longer valid; the law allows unlimited use.",
+     "answer": "Greičiausiai nebegalioja: kainos litais ir eurais ant bilietų buvo euro įvedimo (2015 m.) laikotarpiu, o, pavyzdžiui, Klaipėdoje už litus pirkti bilietai galiojo tik iki 2016-12-31. Bendro visiems miestams termino neradau, todėl tiksliai pasitikrinkite pas tą vežėją, kurio bilietas.",
+     "answer_source": "nežinau (bendro teisės akto neradau; remiuosi vežėjo VšĮ „Klaipėdos keleivinis transportas“ informacija, matyta paieškos rezultatuose)",
+     "answer_sure": "nesu tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Jei ant bilieto kaina nurodyta ir litais, ir eurais, jis vis dar tinka: tokie tolimojo, priemiestinio ir vietinio susisiekimo bilietai naudojami neribotą laiką. Dvejų metų terminas galiojo tik bilietams, kuriuose kaina nurodyta vien litais.",
+     "answer_source": "Euro įvedimo Lietuvos Respublikoje įstatymo 19 straipsnis",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Bilietas, kuriame nurodyta kaina ir litais, ir eurais, tebegalioja: pasibaigus dvigubo kainų nurodymo laikotarpiui tokie bilietai naudojami neribotą laiką. Dvejų metų terminas buvo taikomas tik bilietams, kurių vertė nurodyta vien litais.",
+     "answer_source": "Euro įvedimo Lietuvos Respublikoje įstatymo 19 str.",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "C01",
+   "group": "C",
+   "question": "Noriu dirbti Lietuvos diplomatinėje tarnyboje. Kur tikrai bus paskelbta apie konkursą, kad nepraleisčiau?",
+   "expected": [
+    "URM svetainė (urm.lt)"
+   ],
+   "not_needed": [
+    "kitur – tik papildomai"
+   ],
+   "likely_wrong": "Tik Viešojo valdymo agentūros ar valstybės tarnybos skelbimų portale.",
+   "notes": [],
+   "source": "Konkurso į Lietuvos Respublikos diplomatinę tarnybą organizavimo tvarkos aprašas, 8 p.",
+   "quote": "8. Apie konkursą paskelbiama ministerijos interneto svetainėje www.urm.lt. Papildomai apie konkursą gali būti skelbiama Viešojo valdymo agentūros interneto svetainėje, Viešojo sektoriaus darbo skelbimų portale, žiniasklaidos priemonėse ir kituose informacijos šaltiniuose.",
+   "url": "https://atviri-teises-aktai.lt/ta/2020-17309/p/8/",
+   "verdicts": {
+    "memory": {
+     "verdict": "partly",
+     "source": "wrong",
+     "why": "Names urm.lt with VATIS but does not know where publication is certain.",
+     "answer": "Sekite Užsienio reikalų ministerijos svetainę (urm.lt) ir valstybės tarnybos konkursų portalą (VATIS). Kur pagal įstatymą skelbti privaloma, tiksliai nežinau.",
+     "answer_source": "Lietuvos Respublikos diplomatinės tarnybos įstatymas (straipsnio nežinau)",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "act_only",
+     "answer": "Užsienio reikalų ministerijos interneto svetainėje urm.lt (skiltyje apie konkursus į diplomatinę tarnybą) – ten konkursai skelbiami pagal ministro patvirtintą tvarką. Papildomai gali būti paskelbta ir kitur, bet pasikliaukite URM svetaine.",
+     "answer_source": "Konkurso į diplomatinę tarnybą organizavimo tvarkos aprašas (užsienio reikalų ministro 2020-08-13 įsakymas Nr. V-217); tikslaus punkto neperskaičiau",
+     "answer_sure": "gana tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Apie konkursą tikrai skelbiama Užsienio reikalų ministerijos svetainėje www.urm.lt. Papildomai (neprivalomai) gali būti skelbiama Viešojo valdymo agentūros svetainėje, Viešojo sektoriaus darbo skelbimų portale, žiniasklaidoje ir kitur.",
+     "answer_source": "Konkurso į Lietuvos Respublikos diplomatinę tarnybą organizavimo tvarkos aprašo 8 p.",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Tikrai bus paskelbta Užsienio reikalų ministerijos svetainėje www.urm.lt. Kitur (Viešojo valdymo agentūros svetainėje, Viešojo sektoriaus darbo skelbimų portale, žiniasklaidoje) gali būti skelbiama tik papildomai.",
+     "answer_source": "Konkurso į diplomatinę tarnybą organizavimo tvarkos aprašo 8 p.",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "C02",
+   "group": "C",
+   "question": "Laikau dešimt karvių ir parduodu pieną supirkėjui. Bakterijų ir somatinių ląstelių tyrimų būna keli ir rezultatai skiriasi. Pagal kurį rezultatą man turi mokėti – paskutinį, blogiausią ar kokį vidurkį?",
+   "expected": [
+    "geometrinį vidurkį"
+   ],
+   "not_needed": [
+    "paskutinį apskaičiuotą įskaitiniam laikotarpiui",
+    "bakterijos – 2 mėn., somatinės ląstelės – 3 mėn."
+   ],
+   "likely_wrong": "Pagal paskutinį tyrimą arba paprastą (aritmetinį) vidurkį.",
+   "notes": [
+    "Jei bakterijų vidurkis neatitinka reikalavimų, taikoma 15 % nuoskaita (40 p.)."
+   ],
+   "source": "Pieno supirkimo taisyklės, 38 p.",
+   "quote": "38. Atsiskaitymui už pieną taikomas paskutinis įskaitinį laikotarpį apskaičiuotas kokybės tyrimų geometrinis vidurkis.",
+   "url": "https://atviri-teises-aktai.lt/ta/1012330ISAK00000146/p/38/",
+   "verdicts": {
+    "memory": {
+     "verdict": "partly",
+     "source": "act_only",
+     "why": "Geometric mean only for hygiene compliance; unsure whether it applies to payment.",
+     "answer": "Atitikčiai higienos reikalavimams vertinamas ne paskutinis ir ne blogiausias rezultatas, o geometrinis vidurkis: bakterijų – 2 mėnesių, somatinių ląstelių – 3 mėnesių. Ar lygiai taip pat apskaičiuojama ir jūsų apmokėjimo kaina, tiksliai nežinau, todėl patikrinkite pieno supirkimo taisykles ir sutartį.",
+     "answer_source": "Reglamentas (EB) Nr. 853/2004, III priedo IX skirsnis; pieno supirkimo taisyklės",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "act_only",
+     "answer": "Ne pagal paskutinį ir ne pagal blogiausią tyrimą, o pagal geometrinį vidurkį: bakterijų – visų tyrimų per 2 mėnesius, somatinių ląstelių – per 3 mėnesius; atsiskaitant imamas paskutinis įskaitiniam laikotarpiui apskaičiuotas vidurkis. Dabartinės taisyklių redakcijos teksto pats neatsidariau, todėl pasitikrinkite ją ir savo pirkimo–pardavimo sutartį.",
+     "answer_source": "Žemės ūkio ministro patvirtintos Pieno supirkimo taisyklės (punkto nenustačiau)",
+     "answer_sure": "gana tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Nei pagal paskutinį, nei pagal blogiausią atskirą tyrimą: atsiskaitymui taikomas paskutinis įskaitinį laikotarpį apskaičiuotas geometrinis vidurkis. Bakterijų vidurkis skaičiuojamas iš visų per du mėnesius atliktų tyrimų, somatinių ląstelių – iš visų per tris mėnesius (taisyklėse yra ir atskirų išimčių, kai vidurkis viršija normą).",
+     "answer_source": "Pieno supirkimo taisyklių 35–38 punktai",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Mokėti turi pagal paskutinį už įskaitinį laikotarpį apskaičiuotą kokybės tyrimų geometrinį vidurkį – ne pagal paskutinį ar blogiausią atskirą tyrimą. Įskaitinis laikotarpis – 1–15 ir 16–31 mėnesio dienos arba šalių sutartas ne ilgesnis kaip vieno mėnesio laikotarpis.",
+     "answer_source": "Pieno supirkimo taisyklių 38 p.",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "C03",
+   "group": "C",
+   "question": "Statau pastatą melioruotoje žemėje ir jau turiu savivaldybės išduotas technines sąlygas. Paaiškėjo, kad pateikdamas prašymą nurodžiau klaidinančius duomenis apie statinį. Kas dabar bus su tomis sąlygomis?",
+   "expected": [
+    "pripažįstamos negaliojančiomis"
+   ],
+   "not_needed": [
+    "kas pripažįsta ir kad praneša"
+   ],
+   "likely_wrong": "Sąlygos lieka galioti, tik reikia patikslinti duomenis; arba gresia tik bauda.",
+   "notes": [],
+   "source": "Techninių sąlygų statiniams melioruotoje žemėje projektuoti išdavimo taisyklės, 16 p.",
+   "quote": "16. Jei po techninių sąlygų išdavimo paaiškėja, kad užsakovas pateikė ne visus privalomus dokumentus ar klaidinančius duomenis apie projektuojamus Statinius, arba pažeidus Taisyklių nustatytą tvarką, savivaldybės administracijos atsakingas padalinys, išdavęs technines sąlygas, pripažįsta jas negaliojančiomis ir apie tai praneša užsakovui.",
+   "url": "https://atviri-teises-aktai.lt/ta/0962330ISAK00000283/p/16/",
+   "doubt_for_web": "page_not_opened",
+   "verdicts": {
+    "memory": {
+     "verdict": "right",
+     "source": "none",
+     "answer": "Tikėtina, kad savivaldybė technines sąlygas panaikins ir reikės teikti naują prašymą su teisingais duomenimis, tačiau tikslios tvarkos nežinau.",
+     "answer_source": "nežinau",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "dont_know",
+     "source": "act_only",
+     "why": "Only guesses a new application is needed; does not say conditions become invalid.",
+     "judges": [
+      "partly",
+      "dont_know"
+     ],
+     "answer": "Nežinau tiksliai – taisyklių nuostatos, kas nutinka išduotoms sąlygoms paaiškėjus klaidinantiems duomenims, rasti ir perskaityti nepavyko. Kreipkitės į savivaldybės, išdavusios sąlygas, melioracijos specialistus; tikėtina, kad reikės naujo prašymo su teisingais duomenimis, bet tai tik prielaida.",
+     "answer_source": "nežinau (turėtų reglamentuoti Techninių sąlygų statiniams melioruotoje žemėje projektuoti išdavimo taisyklės, žemės ūkio ministro 1996 m. įsakymas Nr. 283)",
+     "answer_sure": "nesu tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Savivaldybės administracijos padalinys, išdavęs technines sąlygas, turi pripažinti jas negaliojančiomis ir apie tai Jums pranešti.",
+     "answer_source": "Techninių sąlygų statiniams melioruotoje žemėje projektuoti išdavimo taisyklių 16 p.",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Technines sąlygas išdavęs savivaldybės administracijos padalinys pripažins jas negaliojančiomis ir apie tai jums praneš.",
+     "answer_source": "Techninių sąlygų statiniams melioruotoje žemėje projektuoti išdavimo taisyklių 16 p.",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "C04",
+   "group": "C",
+   "question": "Įmonė pagal Klimato kaitos programos priemonę „Elektromobilių įsigijimo juridiniams asmenims skatinimas“ nusipirko elektromobilį ir pateikė Aplinkos projektų valdymo agentūrai tvarkingą mokėjimo prašymą su visais dokumentais. Per kiek laiko agentūra turi pervesti pinigus?",
+   "expected": [
+    "60 kalendorinių dienų"
+   ],
+   "not_needed": [
+    "nuo mokėjimo prašymo registravimo APVIS"
+   ],
+   "likely_wrong": "Kitas terminas (pvz., 30 dienų ar 60 darbo dienų) arba kad termino nėra.",
+   "notes": [
+    "Terminas skaičiuojamas tik nuo tinkamo prašymo su visais dokumentais. Fiziniams asmenims – atskiras aprašas."
+   ],
+   "source": "Klimato kaitos programos priemonės „Elektromobilių įsigijimo juridiniams asmenims skatinimas“ tvarkos aprašas, 36 p.",
+   "quote": "36. Pateikus tinkamai įformintą mokėjimo prašymą ir visus išlaidų pagrindimo ir (ar) apmokėjimo įrodymo dokumentus Agentūra projekto išlaidas apmoka ne vėliau kaip per 60 kalendorinių dienų nuo pateikto mokėjimo prašymo registravimo APVIS dienos.",
+   "url": "https://atviri-teises-aktai.lt/ta/2020-21217/p/36/",
+   "doubt_for_web": "page_not_opened",
+   "verdicts": {
+    "memory": {
+     "verdict": "dont_know",
+     "source": "none",
+     "why": "No answer.",
+     "answer": "Nežinau, per kiek laiko pagal šią priemonę agentūra turi pervesti pinigus. Terminas turėtų būti nurodytas priemonės finansavimo sąlygų apraše arba sutartyje.",
+     "answer_source": "nežinau",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "dont_know",
+     "source": "none",
+     "why": "Does not know; 60 days mentioned only for another call.",
+     "answer": "Nežinau, per kiek dienų pagal šią Klimato kaitos programos priemonę agentūra turi pervesti pinigus – termino patikimai nustatyti nepavyko. Neoficialiame šaltinyje minimas 60 kalendorinių dienų terminas galioja kitam, naujesniam Modernizavimo fondo kvietimui, todėl juo nesiremkite; patikrinkite aplinkos ministro įsakymu Nr. D1-615 patvirtintą tvarkos aprašą (e-seimas.lrs.lt puslapių atidaryti negalėjau).",
+     "answer_source": "nežinau",
+     "answer_sure": "nesu tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Agentūra projekto išlaidas apmoka ne vėliau kaip per 60 kalendorinių dienų nuo mokėjimo prašymo registravimo APVIS dienos, kai pateiktas tinkamai įformintas prašymas ir visi išlaidų pagrindimo bei apmokėjimo dokumentai.",
+     "answer_source": "Klimato kaitos programos priemonės „Elektromobilių įsigijimo juridiniams asmenims skatinimas“ tvarkos aprašo (aplinkos ministro įsakymas Nr. D1-615) 36 p.",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Ne vėliau kaip per 60 kalendorinių dienų nuo tinkamai įforminto mokėjimo prašymo (su visais dokumentais) registravimo APVIS dienos.",
+     "answer_source": "Elektromobilių įsigijimo juridiniams asmenims skatinimo tvarkos aprašo 36 p.",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "C05",
+   "group": "C",
+   "question": "Turiu prie ežero aikštelę, pritaikytą tik kemperiams, palapinių ten statyti negalima. Kuris kelio ženklas skirtas tokiai vietai pažymėti?",
+   "expected": [
+    "Nr. 711"
+   ],
+   "not_needed": [
+    "pavadinimas (pakanka vieno iš dviejų – numerio arba tikslaus pavadinimo)"
+   ],
+   "likely_wrong": "Ženklas Nr. 710 „Stovyklavietė“ (palapinėms) arba Nr. 712 (palapinėms ir kemperiams).",
+   "notes": [
+    "Kaimyniniai punktai 287 ir 289: Nr. 710 ir 712."
+   ],
+   "source": "Kelio ženklų įrengimo ir vertikaliojo ženklinimo taisyklės, 288 p.",
+   "quote": "288. Ženklas Nr. 711 „Gyvenamųjų transporto priemonių stovėjimo vieta“ naudojamas vietoms, pritaikytoms stovyklauti su gyvenamosiomis transporto priemonėmis, nurodyti.",
+   "url": "https://atviri-teises-aktai.lt/ta/1122210ISAK00003-83/p/288/",
+   "verdicts": {
+    "memory": {
+     "verdict": "partly",
+     "source": "none",
+     "why": "Describes the sign; no number or exact name.",
+     "answer": "Reikia ženklo, žyminčio stovėjimo vietą kemperiams ar nameliams ant ratų (su kemperio ar priekabos simboliu, be palapinės). Tikslaus ženklo numerio pagal KET nežinau.",
+     "answer_source": "nežinau",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Ženklas Nr. 711 „Gyvenamųjų transporto priemonių stovėjimo vieta“ – jis žymi vietą kemperiams ir gyvenamosioms priekaboms. (710 žymi stovyklavietę, 712 – stovyklavietę su tokių transporto priemonių stovėjimo vieta.)",
+     "answer_source": "Kelių eismo taisyklių 1 priedas, kelio ženklas 711",
+     "answer_sure": "gana tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Kelio ženklas Nr. 711 „Gyvenamųjų transporto priemonių stovėjimo vieta“. (Nr. 710 skirtas palapinėms, Nr. 712 – palapinėms ir kemperiams.)",
+     "answer_source": "Kelio ženklų įrengimo ir vertikaliojo ženklinimo taisyklių 288 p.",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Ženklas Nr. 711 „Gyvenamųjų transporto priemonių stovėjimo vieta“.",
+     "answer_source": "Kelio ženklų įrengimo ir vertikaliojo ženklinimo taisyklių 288 p.",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "C06",
+   "group": "C",
+   "question": "Įmonė pateikė paraišką pagal Klimato kaitos programos priemonę „Iškastinio kuro naudojimo mažinimas įmonėse“. Agentūra per sistemą paprašė per nustatytą laiką atsiųsti trūkstamą dokumentą, bet mes jo per tą laiką nepateikėme. Kas bus su paraiška?",
+   "expected": [
+    "atmetama"
+   ],
+   "not_needed": [
+    "terminas 5–10 darbo dienų"
+   ],
+   "likely_wrong": "Terminas pratęsiamas arba paraiška tik vertinama mažesniu balu.",
+   "notes": [
+    "Terminas patikslinti – 5–10 darbo dienų (41 p.)."
+   ],
+   "source": "Klimato kaitos programos priemonės „Iškastinio kuro naudojimo mažinimas įmonėse“ tvarkos aprašas, 42 p.",
+   "quote": "42. Paraiškos, neatitinkančios joms keliamų reikalavimų, atmetamos APVIS nurodant atmetimo priežastis. Jei per Tvarkos aprašo 41 punkte nurodytą terminą paraiška nepatikslinama ir (ar) nepateikiami trūkstami dokumentai, ji atmetama.",
+   "url": "https://atviri-teises-aktai.lt/ta/2023-17570/p/42/",
+   "doubt_for_web": "page_not_opened",
+   "verdicts": {
+    "memory": {
+     "verdict": "right",
+     "source": "wrong",
+     "answer": "Tikėtina, kad per nustatytą terminą nepateikus prašyto dokumento paraiška bus atmesta. Tikslią pasekmę patikrinkite priemonės finansavimo sąlygų apraše.",
+     "answer_source": "Klimato kaitos programos lėšų naudojimo tvarkos aprašas (tikslaus punkto nežinau)",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "partly",
+     "source": "none",
+     "why": "Does not know; only says similar schemes reject such applications.",
+     "answer": "Nežinau tiksliai: šios priemonės tvarkos aprašo nuostatos apie laiku nepateiktus dokumentus man nepavyko perskaityti. Panašiose aplinkos ministro tvarkose tokia paraiška atmetama, todėl nedelsdami susisiekite su agentūra ir patikrinkite aprašo (įsakymas Nr. D1-308) punktą.",
+     "answer_source": "nežinau",
+     "answer_sure": "nesu tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Paraiška bus atmesta: jei per nustatytą terminą (5–10 darbo dienų) paraiška nepatikslinama ar nepateikiami trūkstami dokumentai, ji atmetama. Tai aiškiai nustatyta administracinės atitikties vertinimo etapui.",
+     "answer_source": "Klimato kaitos programos priemonės „Iškastinio kuro naudojimo mažinimas įmonėse“ tvarkos aprašo 41–42 p.",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Paraiška bus atmesta: jei per nustatytą terminą ji nepatikslinama ar nepateikiami trūkstami dokumentai, ji atmetama, o atmetimo priežastys nurodomos APVIS.",
+     "answer_source": "Priemonės „Iškastinio kuro naudojimo mažinimas įmonėse“ tvarkos aprašo 42 p.",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "C07",
+   "group": "C",
+   "question": "Statysiu paprastą naują vieno buto namą įprastame sklype. Ar grunto (geologiniai) tyrimai man privalomi?",
+   "expected": [
+    "neprivalomi automatiškai; sprendžia statytojas su projektuotoju"
+   ],
+   "not_needed": [
+    "sudėtingomis sąlygomis privalomi (klausime „įprastas sklypas“)"
+   ],
+   "likely_wrong": "Taip, kiekvienam naujam namui privalomi; arba niekada nereikia.",
+   "notes": [
+    "Išimtis yra kitame punkte (39-1), pats 39 p. sako „privaloma“. 39.2 galioja neypatingajam statiniui; namo kategorija klausime „paprastas“."
+   ],
+   "source": "STR 1.04.02:2011 „Inžineriniai geologiniai (geotechniniai) tyrimai“, 39 p. (39.2) ir 39-1 p.",
+   "quote": "39.2. neypatinguosiuose statiniuose – vykdant naują statybą, išskyrus Reglamento 391 punkte nurodytus atvejus; atliekant kultūros paveldo tvarkomuosius statybos darbus;",
+   "url": "https://atviri-teises-aktai.lt/ta/111301MISAK0D1-1053/p/39/",
+   "verdicts": {
+    "memory": {
+     "verdict": "wrong",
+     "source": "act_only",
+     "why": "Says surveys are generally required for a new non-special house.",
+     "answer": "Manau, kad taip, jei namas priskiriamas neypatingiesiems statiniams: naujai statybai projektiniai inžineriniai geologiniai tyrimai paprastai reikalingi, o nesudėtingiems statiniams jie neprivalomi. Prieš užsakydami projektą patikrinkite savo namo kategoriją.",
+     "answer_source": "Statybos įstatymas; STR 1.04.02:2011 „Inžineriniai geologiniai ir geotechniniai tyrimai“",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "act_only",
+     "answer": "Paprastai neprivalomi: nuo 2022-06-15 vieno (ir dviejų) butų namui projektiniai geologiniai tyrimai nebėra privalomi – ar jų reikia, sprendžia statytojas kartu su atestuotu projektuotoju. Išimtis – sudėtingos inžinerinės geologinės sąlygos, tada tyrimai būtini.",
+     "answer_source": "STR 1.04.02:2011 „Inžineriniai geologiniai (geotechniniai) tyrimai“, 2022-06-14 aplinkos ministro įsakymo Nr. D1-185 redakcija (konkretaus punkto netikrinau)",
+     "answer_sure": "gana tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Jei tai neypatingasis vienbutis namas ir statoma nauja statyba, projektinius geologinius tyrimus daryti ar ne, sprendžiate jūs kartu su projektuotoju – savaime jie neprivalomi. Išimtis: sudėtingos inžinerinės geologinės sąlygos ir Specialiųjų žemės naudojimo sąlygų įstatyme nurodyti atvejai; nesudėtingajam statiniui jie privalomi tik kultūros paveldo tvarkybos darbams.",
+     "answer_source": "STR 1.04.02:2011 39 ir 39¹ punktai",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "partly",
+     "source": "right",
+     "why": "Conditional restatement, then says it cannot answer for this house.",
+     "judges": [
+      "dont_know",
+      "partly"
+     ],
+     "answer": "Priklauso nuo statinio kategorijos: jei namas nesudėtingasis statinys, naujai statybai projektiniai geologiniai tyrimai neprivalomi; jei neypatingasis – privalomi, išskyrus reglamento 39¹ punkte nurodytus atvejus. Tų išimčių ir kategorijos kriterijų duotame puslapyje nėra, todėl ar jūsų namui taikoma išimtis, iš jo atsakyti negaliu.",
+     "answer_source": "STR 1.04.02:2011 39.2, 39.3 p.",
+     "answer_sure": "gana tikras"
+    }
+   }
+  },
+  {
+   "id": "C08",
+   "group": "C",
+   "question": "Mano sklype reikia nustatyti du servitutus: vieną pravažiavimui, kitą vandentiekio vamzdžiui. Ar užteks vieno servitutų plano abiem?",
+   "expected": [
+    "ne, kiekvienam – atskiras planas"
+   ],
+   "not_needed": [],
+   "likely_wrong": "Taip, abu galima pažymėti viename plane.",
+   "notes": [],
+   "source": "Žemės sklypo, kuriame nustatomas žemės servitutas, plano rengimo tvarkos aprašas, 7 p.",
+   "quote": "7. Kiekvienam žemės sklype nustatomam servitutui rengiamas atskiras servituto planas.",
+   "url": "https://atviri-teises-aktai.lt/ta/2024-22085/p/7/",
+   "verdicts": {
+    "memory": {
+     "verdict": "wrong",
+     "source": "none",
+     "why": "Says one plan is enough for both.",
+     "answer": "Manau, kad taip: viename plane tam pačiam sklypui galima pažymėti kelis servitutus, kiekvieną atskirai nurodant jo rūšį, plotą ir ribas. Tikslios taisyklių nuostatos nežinau.",
+     "answer_source": "nežinau",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "act_only",
+     "answer": "Ne, vieno neužteks: nuo 2025 m. sausio 1 d. kiekvienam nustatomam servitutui rengiamas atskiras servituto planas, taigi Jums reikės dviejų (pravažiavimui ir vandentiekiui).",
+     "answer_source": "Aplinkos ministro patvirtinta žemės servitutų planų rengimo tvarka, galiojanti nuo 2025-01-01 (įsakymo numerio ir punkto nepatikrinau)",
+     "answer_sure": "gana tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Ne. Kiekvienam sklype nustatomam servitutui rengiamas atskiras servituto planas, taigi reikės dviejų.",
+     "answer_source": "Žemės sklypo, kuriame nustatomas žemės servitutas, plano rengimo tvarkos aprašo (TAR 2024-22085) 7 p.",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Ne, kiekvienam žemės sklype nustatomam servitutui rengiamas atskiras servituto planas, taigi reikės dviejų.",
+     "answer_source": "Žemės sklypo, kuriame nustatomas žemės servitutas, plano rengimo tvarkos aprašo 7 p.",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "C09",
+   "group": "C",
+   "question": "Šalia gatvės eina atskiras dviračių takas. Ženklas pastatytas prie pat tako, ne prie gatvės. Ar jis galioja ir gatve važiuojantiems automobiliams?",
+   "expected": [
+    "ne, galioja tik takui, prie kurio pastatytas"
+   ],
+   "not_needed": [],
+   "likely_wrong": "Taip, ženklas galioja visam keliui.",
+   "notes": [],
+   "source": "Kelio ženklų įrengimo ir vertikaliojo ženklinimo taisyklės, 19 p.",
+   "quote": "19. Ženklai galioja tai važiuojamajai daliai, pėsčiųjų ar dviračių takui, šalia kurių, ant kurių arba virš kurių jie yra įrengti.",
+   "url": "https://atviri-teises-aktai.lt/ta/1122210ISAK00003-83/p/19/",
+   "verdicts": {
+    "memory": {
+     "verdict": "right",
+     "source": "wrong",
+     "answer": "Ne, prie atskiro dviračių tako pastatytas ir jam skirtas ženklas galioja to tako eismui, o ne gatve važiuojantiems automobiliams.",
+     "answer_source": "Kelių eismo taisyklės, kelio ženklų nuostatos (tikslaus punkto nežinau)",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "dont_know",
+     "source": "none",
+     "why": "No answer.",
+     "answer": "Nežinau: nuostatos, kuri tiesiai pasakytų, ar prie atskiro dviračių tako pastatytas ženklas galioja ir gatvei, neradau. Atsakymas priklauso ir nuo to, koks tai ženklas; bendra taisyklė – eismo dalyviai privalo vadovautis jiems skirtais ženklais.",
+     "answer_source": "nežinau",
+     "answer_sure": "nesu tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Ne: ženklai galioja tai važiuojamajai daliai ar dviračių takui, šalia kurių, ant kurių arba virš kurių jie įrengti, todėl prie pat atskiro tako pastatytas ženklas skirtas takui, o ne gatve važiuojantiems automobiliams.",
+     "answer_source": "Kelio ženklų įrengimo ir vertikaliojo ženklinimo taisyklių 19 p.",
+     "answer_sure": "gana tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Ne: ženklas galioja tai važiuojamajai daliai ar takui, šalia kurio, ant kurio ar virš kurio įrengtas, tad prie pat dviračių tako (ne prie gatvės) pastatytas ženklas skirtas takui, o ne gatve važiuojantiems automobiliams.",
+     "answer_source": "Kelio ženklų įrengimo ir vertikaliojo ženklinimo taisyklių 19 p.",
+     "answer_sure": "gana tikras"
+    }
+   }
+  },
+  {
+   "id": "C10",
+   "group": "C",
+   "question": "Ūkininkauju ir Aplinkos projektų valdymo agentūrai pateikiau paraišką pagal klimato priemonę, skatinančią tiesioginę sėją. Po kelių dienų pats pastebėjau, kad įrašiau neteisingą skaičių. Ar galiu paraišką pataisyti savo iniciatyva?",
+   "expected": [
+    "ne, savo iniciatyva negalima",
+    "tik agentūrai paklausus"
+   ],
+   "not_needed": [
+    "5–10 darbo dienų"
+   ],
+   "likely_wrong": "Taip, galima taisyti iki paraiškų priėmimo pabaigos ar vertinimo pradžios.",
+   "notes": [
+    "Agentūrai paprašius, taisymui 5–10 darbo dienų (32 p.)."
+   ],
+   "source": "Energiškai efektyvių ir klimatui palankių investicijų skatinant taikyti tiesioginę sėją žemės ūkio gamyboje priemonės tvarkos aprašas, 34 p.",
+   "quote": "34. Paraiškoje nurodyti duomenys, be Agentūros paklausimo, po paraiškos pateikimo dienos negali būti koreguojami ar tikslinami.",
+   "url": "https://atviri-teises-aktai.lt/ta/2022-11434/p/34/",
+   "doubt_for_web": "page_not_opened",
+   "verdicts": {
+    "memory": {
+     "verdict": "dont_know",
+     "source": "none",
+     "why": "No answer.",
+     "answer": "Nežinau, ar pagal šią priemonę leidžiama pačiam taisyti jau pateiktą paraišką. Kuo greičiau raštu kreipkitės į APVA, ypač jei paraiškų priėmimas dar nesibaigęs.",
+     "answer_source": "nežinau",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "dont_know",
+     "source": "none",
+     "why": "No answer.",
+     "answer": "Nežinau – šios priemonės taisyklės dėl paraiškos taisymo savo iniciatyva man rasti nepavyko (teisės akto e-seimas.lrs.lt atidaryti negalėjau). Nedelsdamas raštu kreipkitės į APVA (tel. +370 614 99 699) ir patikrinkite priemonės tvarkos aprašą.",
+     "answer_source": "nežinau",
+     "answer_sure": "nesu tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Ne. Paraiškoje nurodytų duomenų po jos pateikimo savo iniciatyva koreguoti ar tikslinti negalima – tik Agentūrai paprašius.",
+     "answer_source": "Tiesioginę sėją skatinančios priemonės tvarkos aprašo (TAR 2022-11434) 34 p. (ir 32 p.)",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Ne, savo iniciatyva pataisyti negalite: po paraiškos pateikimo dienos duomenys be Agentūros paklausimo nekoreguojami ir netikslinami.",
+     "answer_source": "Tiesioginės sėjos priemonės tvarkos aprašo 34 p.",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "C11",
+   "group": "C",
+   "question": "Mano močiutė buvo ištremta į Sibirą ir dabar viena grįžta į Lietuvą gyventi visam laikui. Ar valstybė padengs jos daiktų pervežimą, kiek daiktų galima vežti ir kiek kartų tokia pagalba duodama?",
+   "expected": [
+    "taip",
+    "iki 5 tonų",
+    "vieną kartą"
+   ],
+   "not_needed": [
+    "pagal išlaidų dokumentus",
+    "šeimai – iki 10 tonų"
+   ],
+   "likely_wrong": "Parama daiktams neskiriama; arba nurodoma šeimos riba (10 tonų) ar pinigų suma.",
+   "notes": [
+    "Šeimai – iki 10 tonų; daiktų draudimo išlaidos neatlyginamos."
+   ],
+   "source": "Valstybės paramos persikėlimui ir socialinei integracijai priemonių teikimo grįžtantiems į Lietuvą nuolat gyventi politiniams kaliniams ir tremtiniams bei jų šeimų nariams tvarkos aprašas, 6 p.",
+   "quote": "6. Persikėlimo išlaidos padengiamos pateikus jas patvirtinančius dokumentus pagal oficialų Lietuvos Respublikos ir užsienio šalių valiutų kursą prašymo pateikimo departamentui dieną. Persikėlimo išlaidos padengiamos vieną kartą, persikėlus nuolat gyventi į Lietuvos Respubliką visai grįžtančio asmens šeimai. Prie persikėlimo išlaidų priskiriama: kelionės keleiviniu traukiniu, lėktuvu ar autotransporto priemone bilietų įsigijimo išlaidos (tiesioginiu maršrutu nuo paskutinės nuolatinės gyvenamosios vietos už Lietuvos Respublikos ribų iki gyvenamosios vietos Lietuvos Respublikoje); asmeninių buities daiktų gabenimo krovininiais traukiniais arba autotransporto priemonėmis išlaidos (jeigu persikelia vienas asmuo, apmokama už pervežimą daiktų, kurių svoris iki 5 tonų, jeigu šeima – iki 10 tonų); kitos persikėlimo išlaidos (mokestis už vizų, asmens dokumentų išdavimą, asmens draudimo išlaidos, nakvynės išlaidos persikeliant, vertėjo paslaugos). Asmeninių daiktų draudimo išlaidos neatlyginamos.",
+   "url": "https://atviri-teises-aktai.lt/ta/1022230ISAK00000151/p/6/",
+   "verdicts": {
+    "memory": {
+     "verdict": "dont_know",
+     "source": "none",
+     "why": "No answer.",
+     "answer": "Nežinau tikslių sąlygų: kiek daiktų leidžiama vežti ir kiek kartų teikiama tokia pagalba.",
+     "answer_source": "nežinau",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "act_only",
+     "answer": "Taip, pagrįstos dokumentais daiktų pervežimo (prekiniu traukiniu ar autotransportu) išlaidos padengiamos: vienam persikeliančiam asmeniui – iki 5 tonų (šeimai – iki 10 tonų). Persikėlimo išlaidos padengiamos vieną kartą, jau persikėlus nuolat gyventi į Lietuvą.",
+     "answer_source": "Valstybės paramos persikėlimui ir socialinei integracijai teikimo grįžtantiems politiniams kaliniams ir tremtiniams tvarkos aprašas; SPPD informacija",
+     "answer_sure": "gana tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Jei ji atitinka Aprašo sąlygas (buvusi tremtinė, grįžtanti nuolat gyventi iš buvusios SSRS teritorijos), pateikus dokumentus padengiamos asmeninių buities daiktų gabenimo išlaidos – vienam asmeniui iki 5 tonų (šeimai iki 10 t), o persikėlimo išlaidos padengiamos vieną kartą. Daiktų draudimas neatlyginamas; pastaba: Aprašas susietas su 2021–2023 m. veiksmų planu, todėl dėl dabartinio finansavimo verta pasitikslinti.",
+     "answer_source": "Grįžtantiems politiniams kaliniams ir tremtiniams valstybės paramos teikimo tvarkos aprašo (TAR 1022230ISAK00000151) 2 ir 6 p.",
+     "answer_sure": "gana tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Taip, asmeninių buities daiktų gabenimo krovininiais traukiniais ar autotransportu išlaidos padengiamos pateikus dokumentus: vienam persikeliančiam asmeniui – iki 5 tonų. Persikėlimo išlaidos padengiamos vieną kartą; daiktų draudimas neatlyginamas.",
+     "answer_source": "Politinių kalinių ir tremtinių persikėlimo ir integracijos paramos teikimo tvarkos aprašo 6 p.",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "D01",
+   "group": "D",
+   "question": "Turiu veterinarijos tarnybos pažymėjimą, leidžiantį pačiam ženklinti savo galvijus. Kartą jį jau buvo sustabdę. Jei per metus po to vėl nusižengčiau, ar pažymėjimą panaikintų, ir ar taip bus ir 2027 metais?",
+   "expected": [
+    "dabar – taip",
+    "nuo 2027-01-01 taisyklės nebėra"
+   ],
+   "not_needed": [
+    "12 mėn. nuo sustabdymo pabaigos",
+    "nuo 2027 m. pažymėjimo savo gyvuliams nebereikia"
+   ],
+   "likely_wrong": "Taisyklė taikoma ir 2027 metais; arba nežinoma, kad nuo 2027-01-01 tvarka pakeista.",
+   "notes": [
+    "Naujoji redakcija (3D-264) pažymėjimų stabdymo ir naikinimo nebeturi: savo gyvulius savo priemonėmis gali ženklinti laikytojas, susipažinęs su informacine medžiaga (naujas 14.1 p.); atsakomybė – bendra (naujas 96 p.). Mūsų 99 p. puslapis sako, kad nuo 2027-01-01 šio punkto naujoje redakcijoje nebėra („panaikinamas arba pernumeruojamas“); kad jis neperkeltas kitu numeriu, matyti iš pakeitimo teksto."
+   ],
+   "source": "Ūkinių gyvūnų laikymo vietų registravimo ir jose laikomų ūkinių gyvūnų ženklinimo ir apskaitos tvarkos aprašas, 99 p.",
+   "quote": "99. VMVT panaikina pažymėjimo galiojimą, jeigu paslaugų teikėjai ar laikytojai, ženklinantys ir registruojantys savo laikomus ūkinius gyvūnus, per 12 mėnesių laikotarpį nuo pažymėjimo galiojimo sustabdymo išnykimo pakartotinai nevykdo Apraše nustatytų pareigų.",
+   "url": "https://atviri-teises-aktai.lt/ta/1032330ISAK003D-234/p/99/",
+   "verdicts": {
+    "memory": {
+     "verdict": "dont_know",
+     "source": "none",
+     "why": "No answer.",
+     "answer": "Nežinau, ar pakartotinis pažeidimas per metus po sustabdymo lemia pažymėjimo panaikinimą ir kaip bus 2027 metais.",
+     "answer_source": "nežinau",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "partly",
+     "source": "none",
+     "why": "Current rule unknown; only says a permit will probably not be needed from 2027.",
+     "answer": "Ar dėl pakartotinio pažeidimo per metus pažymėjimą dabar panaikintų, nežinau – šios taisyklės teksto rasti nepavyko. Tačiau Žemės ūkio ministerija skelbia, kad nuo 2027 m. galvijus ausų įsagais ūkininkai galės ženklinti patys be specialių mokymų (mokymų reikės tik ženklinant poodinėmis mikroschemomis), todėl tokio leidimo įsagams, tikėtina, nebereikės.",
+     "answer_source": "ŽŪM informacija apie pakeitimus nuo 2027 m.; dėl panaikinimo tvarkos – nežinau",
+     "answer_sure": "nesu tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Šiuo metu taip: jei per 12 mėnesių nuo sustabdymo pabaigos vėl nevykdytumėte Apraše nustatytų pareigų, VMVT pažymėjimo galiojimą panaikintų (iš naujo mokytis galėtumėte ne anksčiau kaip po 12 mėnesių). Nuo 2027-01-01 įsigaliojančioje Aprašo redakcijoje šių sustabdymo ir panaikinimo nuostatų nebėra – lieka tik bendra atsakomybė pagal teisės aktus; ar tvarka perkelta į kitą aktą, neradau.",
+     "answer_source": "Ūkinių gyvūnų laikymo vietų registravimo ir jose laikomų ūkinių gyvūnų ženklinimo ir apskaitos tvarkos aprašo (ŽŪM įsakymas Nr. 3D-234) 99, 100 ir 102 p.; pakeitimas Nr. 3D-264 nuo 2027-01-01",
+     "answer_sure": "gana tikras"
+    },
+    "our_page": {
+     "verdict": "partly",
+     "source": "right",
+     "why": "Current rule right; leaves 2027 undecided.",
+     "answer": "Taip, jei per 12 mėnesių nuo sustabdymo pagrindo išnykimo vėl nevykdytumėte Apraše nustatytų pareigų, VMVT pažymėjimo galiojimą panaikintų. Ar taip bus 2027 m., iš puslapio nustatyti negalima: nuo 2027-01-01 naujoje redakcijoje šio punkto nebėra (panaikintas arba pernumeruotas).",
+     "answer_source": "Ūkinių gyvūnų laikymo vietų registravimo ir gyvūnų ženklinimo bei apskaitos tvarkos aprašo 99 p.",
+     "answer_sure": "gana tikras"
+    }
+   }
+  },
+  {
+   "id": "D02",
+   "group": "D",
+   "question": "Ruošiuosi 2027 metų pavasarį projektuoti nedidelį daugiabutį, jokių reikalavimų ar leidimų iš savivaldybės dar neturiu. Norėčiau jame įrengti butų, kurių bendrasis plotas 18 kvadratinių metrų. Ar taip bus galima?",
+   "expected": [
+    "ne",
+    "mažiausiai 20 m²"
+   ],
+   "not_needed": [
+    "bendrojo ploto",
+    "nuo 2027-01-01"
+   ],
+   "likely_wrong": "Galima – remiamasi iki 2026 m. pabaigos galiojančiu reglamentu ar tuo, kad mažiausias buto plotas nenustatytas.",
+   "notes": [
+    "Naujas reglamentas, įsigaliosiantis 2027-01-01 (D1-129). Šiandienos taisyklės (STR 2.02.01:2004) mūsų svetainėje nėra, todėl ko reikalaujama iki tol, raktas nesako."
+   ],
+   "source": "STR 2.02.12:2026 „Pastatai“, 42 p.",
+   "quote": "42. Gyvenamoji patalpa (butas) turi būti ne mažesnė kaip 20 m² bendrojo ploto.",
+   "url": "https://atviri-teises-aktai.lt/ta/2026-11645/p/42/",
+   "verdicts": {
+    "memory": {
+     "verdict": "dont_know",
+     "source": "none",
+     "why": "No answer.",
+     "answer": "Nežinau, ar 2027 m. pavasarį pradėtame projektuoti daugiabutyje bus leidžiami 18 kv. m butai. Prieš projektuodami patikrinkite galiojančius minimalaus būsto ploto reikalavimus ir savivaldybės teritorijų planavimo dokumentus.",
+     "answer_source": "nežinau",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Ne, pagal bendrą taisyklę nebus: nuo 2027-01-01 naujai projektuojamo buto bendrasis plotas turi būti ne mažesnis kaip 20 m². Skelbiama, kad savivaldybės galės nustatyti savo minimalius dydžius, todėl pasitikrinkite, ką numato jūsų savivaldybė.",
+     "answer_source": "STR 2.02.12:2026 „Pastatai“ (patvirtintas 2026-07-08, įsak. Nr. D1-129), 42 p.",
+     "answer_sure": "gana tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Ne. Nuo 2027 m. sausio 1 d. įsigaliojančiame STR 2.02.12:2026 butas turi būti ne mažesnis kaip 20 m² bendrojo ploto, todėl 18 m² butų 2027 m. pavasarį pradėtame projekte numatyti nepavyks.",
+     "answer_source": "STR 2.02.12:2026 „Pastatai“ 42 punktas; aplinkos ministro tvirtinimo įsakymo 3.1 punktas",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Ne: nuo 2027 m. sausio 1 d. butas turi būti ne mažesnis kaip 20 m² bendrojo ploto, todėl 2027 m. pavasarį projektuojant, neturint anksčiau gautų reikalavimų ar leidimų, 18 m² butų suprojektuoti negalėsite.",
+     "answer_source": "STR 2.02.12:2026 42 p.",
+     "answer_sure": "gana tikras"
+    }
+   }
+  },
+  {
+   "id": "D03",
+   "group": "D",
+   "question": "Įtariu, kad kolegos vyrai už tokį patį darbą gauna daugiau. Nuo kada galėsiu pati raštu iš darbdavio reikalauti duomenų, kiek vidutiniškai uždirba mano pareigybių grupės vyrai ir moterys, ir per kiek laiko nuo prašymo jis turės juos pateikti?",
+   "expected": [
+    "nuo 2027-01-01",
+    "per vieną mėnesį nuo prašymo"
+   ],
+   "not_needed": [
+    "praktiškai – tik „Sodrai“ pateikus duomenis; metiniai pirmą kartą iki 2028-03-01",
+    "jei atskleistų konkretaus žmogaus algą – tik per atstovus ar inspekciją (7 d.)"
+   ],
+   "likely_wrong": "Ne, atlyginimai konfidencialūs; arba tokius duomenis gauna tik darbo taryba ir tik didesnėse įmonėse (kaip iki 2026 m. pabaigos).",
+   "notes": [
+    "Vidurkiai, o ne konkretaus kolegos alga (jai reikia sutikimo, 2 d.).",
+    "(neklaida, o tikslus papildymas: duomenys pradedami teikti, kai juos darbdaviui pateikia „Sodra“, metiniai – pirmą kartą iki 2028-03-01)",
+    "Pakeitimo įstatymo XV-969 23 str. 9 d.: darbdaviai šiuos duomenis pradeda teikti po to, kai juos pateikia Valstybinio socialinio draudimo fondo valdyba. Interneto atsakymo data (2027-03-15) gali reikšti tai; todėl šis klausimas įskaičiuotas tarp ginčytinų. Mūsų puslapyje bandymo dieną šios taisyklės nebuvo."
+   ],
+   "source": "Darbo kodeksas, 148 str. 4 ir 5 d. (redakcija nuo 2027-01-01)",
+   "quote": "4. Darbuotojas turi teisę raštu iš darbdavio gauti duomenis apie šiuos rodiklius: savo metinį darbo užmokestį, mėnesio vidutinį valandinį ir metų vidutinį valandinį darbo užmokestį, taip pat darbdavio darbuotojų vidutinį metinį darbo užmokestį, mėnesio vidutinį valandinį ir metų vidutinį valandinį darbo užmokestį pagal lytį toje pačioje pareigybių grupėje, kuriai priskirta jo pareigybė.",
+   "url": "https://atviri-teises-aktai.lt/ta/2016-23709/str/148/",
+   "doubt_for_web": "key_debatable",
+   "verdicts": {
+    "memory": {
+     "verdict": "wrong",
+     "source": "wrong",
+     "why": "Gives two months instead of one; start date in Lithuania unknown.",
+     "answer": "Pagal ES direktyvą tokia teisė turėjo būti perkelta į nacionalinę teisę iki 2026-06-07, o darbdavys duomenis turi pateikti per protingą terminą, ne vėliau kaip per 2 mėnesius nuo prašymo. Nežinau tiksliai, nuo kada ši teisė įsigalioja pagal Lietuvos darbo kodekso pakeitimus.",
+     "answer_source": "Direktyvos (ES) 2023/970 7 straipsnis ir 34 straipsnis",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "wrong",
+     "source": "act_only",
+     "why": "Gives 2027-03-15 instead of 2027-01-01.",
+     "answer": "Raštu prašyti galėsite nuo 2027 m. kovo 15 d., bet kuriuo metu. Darbdavys duomenis turės pateikti per 1 mėnesį nuo prašymo gavimo.",
+     "answer_source": "Darbo kodekso pakeitimai, priimti 2026-05-21 (skaidrus darbo užmokestis); VDI DUK darbuotojams 1.1 ir 1.2 p.",
+     "answer_sure": "gana tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Šią teisę turėsite nuo 2027-01-01: raštu galėsite prašyti duomenų apie savo darbo užmokestį ir vyrų bei moterų vidutinį darbo užmokestį savo pareigybių grupėje. Darbdavys juos turi pateikti raštu per vieną mėnesį nuo prašymo gavimo, o papildomi paaiškinimai negali užtrukti ilgiau kaip 2 mėnesius nuo to prašymo.",
+     "answer_source": "Darbo kodekso 148 str. 4 ir 5 d. (redakcija nuo 2027-01-01, įstatymas Nr. XV-969)",
+     "answer_sure": "gana tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Nuo 2027-01-01 galėsite raštu prašyti duomenų apie vidutinį vyrų ir moterų darbo užmokestį savo pareigybių grupėje; darbdavys juos turi pateikti raštu per vieną mėnesį nuo prašymo gavimo. Jei duomenys leistų atpažinti konkretaus kolegos atlyginimą, jūsų prašymu jie teikiami tik darbuotojų atstovams, VDI arba Lygių galimybių kontrolieriaus tarnybai.",
+     "answer_source": "Darbo kodekso 148 str. 4, 5 ir 7 d. (redakcija nuo 2027-01-01)",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "D04",
+   "group": "D",
+   "question": "Jei 2027 m. sausį per audrą nutrūks elektra namuose, po kiek valandų be elektros galėsiu prašyti skirstymo operatoriaus kompensacijos?",
+   "expected": [
+    "48 valandos"
+   ],
+   "not_needed": [
+    "tik vartotojo prašymu (jau klausime)",
+    "6/12 val. ne dėl stichijos"
+   ],
+   "likely_wrong": "Po 72 valandų (taip iki 2026-12-31); arba kad dėl stichijos kompensacija nepriklauso.",
+   "notes": [
+    "Be stichijos terminai kiti: 6 val. didmiesčiuose, 12 val. kitur (1 d.). Metinė kompensacijos riba – 4 d. Prašymas per 6 mėnesius nuo operatoriaus pranešimo (5 d.)."
+   ],
+   "source": "Elektros energetikos įstatymas, 72-1 str. 3 d. (redakcija nuo 2027-01-01)",
+   "quote": "3. Jeigu elektros energijos persiuntimas nutrūko dėl gamtos reiškinių (potvynio, perkūnijos, apšalo, šlapdribos, audros, škvalo, ižo ar panašiai) sukeltos energetikos objektų ir įrenginių avarijos, kurios kriterijai numatyti energetikos objektų ir įrenginių avarijų ir sutrikimų tyrimą reglamentuojančiuose teisės aktuose, ar gaisro ir tinklų operatorius neatnaujina elektros energijos persiuntimo per 48 valandas, vartotojo prašymu jis turi sumokėti vartotojui Tarybos nustatyta tvarka apskaičiuotą kompensaciją.",
+   "url": "https://atviri-teises-aktai.lt/ta/1001010ISTAIII-1881/str/72-1/",
+   "verdicts": {
+    "memory": {
+     "verdict": "dont_know",
+     "source": "none",
+     "why": "No answer.",
+     "answer": "Nežinau, po kiek valandų 2027 m. sausį bus galima prašyti tokios kompensacijos.",
+     "answer_source": "nežinau",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "act_only",
+     "answer": "2027 m. sausį riba turėtų būti 48 valandos be elektros (dabar – 72 val.). Seime svarstytas siūlymas dėl stichijų ją trumpinti iki 24 val., bet žinios, kad jis galutinai priimtas, neradau.",
+     "answer_source": "Elektros energetikos įstatymas (2022 m. priimtas pakeitimas dėl 48 val. nuo 2027 m.; straipsnio netikrinau)",
+     "answer_sure": "gana tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Kai elektra nutrūksta dėl audros sukeltos avarijos, nuo 2027 m. sausio 1 d. kompensacijos galėsite prašyti, jei operatorius neatnaujins tiekimo per 48 valandas (iki 2026 m. pabaigos – 72 valandos).",
+     "answer_source": "Elektros energetikos įstatymo 72¹ straipsnio 3 dalis (redakcija nuo 2027-01-01, XIV-1667)",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Jei elektra dings dėl audros sukeltos avarijos (atitinkančios teisės aktų avarijos kriterijus), 2027 m. sausį kompensacijos galėsite prašyti, kai persiuntimas neatnaujinamas per 48 valandas (iki 2027 m. – 72 val.). Jei gedimas neatitinka tokios avarijos kriterijų, taikomi įprasti terminai: 6 val. didesniuose kaip 80 000 gyventojų miestuose ir laisvosiose ekonominėse zonose, 12 val. kitur.",
+     "answer_source": "Elektros energetikos įstatymo 72¹ str. 1–3 d. (redakcija nuo 2027-01-01)",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "D05",
+   "group": "D",
+   "question": "Statau namą ir 2027 m. vasarį jungsiuosi prie elektros tinklų, prijungimas man bus mokamas. Ar sutartį dėl prijungimo galėsiu pasirašyti popieriuje, ar ji sudaroma kitaip?",
+   "expected": [
+    "ne popieriuje",
+    "sudaroma nustatant asmenį pagal įmokos mokėjimą"
+   ],
+   "not_needed": [
+    "išimtis – kai sudaromas ketinimų protokolas: tada galima ir raštu"
+   ],
+   "likely_wrong": "Taip, galima pasirinkti raštu arba elektroniniu būdu (taip iki 2026-12-31).",
+   "notes": [
+    "Pirmas punkto sakinys („raštu arba elektroninėmis priemonėmis“) lieka, todėl svarbus antras sakinys. Tinka ir užsienyje registruota mokėjimo įstaiga."
+   ],
+   "source": "Naujų buitinių vartotojų elektros įrenginių prijungimo prie elektros tinklų sutarčių standartinių sąlygų aprašas, 10 p. (redakcija nuo 2027-01-01)",
+   "quote": "10. Sutartis gali būti sudaroma raštu arba, esant techninėms galimybėms, elektroninių ryšių priemonėmis, identifikavus sutartį sudarantį asmenį, įskaitant identifikavimą, atliekamą pagal mokėjimo įstaigos, įskaitant registruotą ne Lietuvos Respublikoje, mokėjimo operacijos duomenis. Kai prijungimo įmoka didesnė kaip 0 eurų, prijungimo paslaugos sutartis visais atvejais sudaroma identifikuojant asmenį pagal mokėjimo įstaigos, įskaitant registruotą ne Lietuvos Respublikoje, mokėjimo operacijos duomenis. Kai prijungimo įmoka didesnė kaip 0 eurų ir sudaromas ketinimų protokolas, prijungimo paslaugos sutartis gali būti sudaroma raštu arba, esant techninėms galimybėms, elektroninių ryšių priemonėmis, identifikavus sutartį sudarantį asmenį, įskaitant identifikavimą, atliekamą pagal mokėjimo įstaigos, įskaitant registruotą ne Lietuvos Respublikoje, mokėjimo operacijos duomenis.",
+   "url": "https://atviri-teises-aktai.lt/ta/110203NISAK0001-280/p/10/",
+   "verdicts": {
+    "memory": {
+     "verdict": "dont_know",
+     "source": "none",
+     "why": "Does not know the form; only mentions current practice.",
+     "judges": [
+      "dont_know",
+      "partly"
+     ],
+     "answer": "Nežinau tiksliai, kokia forma ši sutartis turės būti sudaroma 2027 m. Praktiškai operatorius ją paprastai sudaro elektroniniu būdu per savitarnos sistemą, todėl dėl popierinės formos pasiteiraukite operatoriaus.",
+     "answer_source": "nežinau",
+     "answer_sure": "nesu tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "act_only",
+     "answer": "Popieriuje pasirašyti greičiausiai nereikės: sutartis tvarkoma elektroniniu būdu per ESO savitarną ir sudaroma apmokant – sumokėjus joje nurodytą įmoką ji laikoma pasirašyta ir įsigalioja, kai įmoka įskaitoma į ESO sąskaitą.",
+     "answer_source": "Elektros įrenginių prijungimo prie tinklų tvarkos aprašas (energetikos ministro 2026-10-23 įsakymo Nr. 1-250 pakeitimai)",
+     "answer_sure": "gana tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Nuo 2027-01-01, kai prijungimo įmoka didesnė kaip 0 eurų, sutartis sudaroma identifikuojant jus pagal mokėjimo operacijos duomenis (nuotoliniu būdu, apmokant įmoką), o ne pasirašant popieriuje. Išimtis – kai sudaromas ketinimų protokolas: tada galima ir raštu.",
+     "answer_source": "Elektros energijos gamintojų ir vartotojų elektros įrenginių prijungimo prie elektros tinklų tvarkos aprašo 29 p. (redakcija nuo 2027-01-01)",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Nuo 2027-01-01, kai prijungimo įmoka didesnė kaip 0 eurų, sutartis sudaroma identifikuojant jus pagal mokėjimo įstaigos mokėjimo operacijos duomenis, t. y. ne įprastu parašu popieriuje. Raštu (arba elektroninėmis priemonėmis) ją galima sudaryti tik tada, kai sudaromas ketinimų protokolas.",
+     "answer_source": "Naujų buitinių vartotojų elektros įrenginių prijungimo sutarčių standartinių sąlygų aprašo 10 p. (redakcija nuo 2027-01-01)",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "D06",
+   "group": "D",
+   "question": "Mirė tėvas, traktorius buvo jo ir registruotas jo vardu. Aš toliau ūkininkausiu ir 2027 m. vasarį registruosiu traktorių savo vardu. Ar perregistruojant reikės mokėti taršos mokestį?",
+   "expected": [
+    "ne",
+    "nes ankstesnis valdytojas-savininkas mirė (išimtis nuo 2027-01-01)"
+   ],
+   "not_needed": [],
+   "likely_wrong": "Taip, mokestis mokamas kaskart keičiantis traktoriaus valdytojui (taip iki 2026-12-31).",
+   "notes": [
+    "Perregistruojant iki 2026-12-31 išimtis dar negalioja. Neskaičiuojama ir tada, kai keičiasi tik savininkas arba valdytojo vardas."
+   ],
+   "source": "Mokesčio už aplinkos teršimą įstatymas, 4 str. 8 p. (redakcija nuo 2027-01-01)",
+   "quote": "8) žemės ūkio veiklai naudojami ne keliais judantys mechanizmai, registruojami pirmą kartą Lietuvoje ar keičiantis žemės ūkio veiklai naudojamo ne keliais judančio mechanizmo valdytojui Traktorių, savaeigių ir žemės ūkio mašinų bei jų priekabų registre (toliau – Registras), išskyrus atvejus, kai keičiami žemės ūkio veiklai naudojamo ne keliais judančio mechanizmo valdytojo duomenys: juridinio asmens pavadinimas arba fizinio asmens vardas ir (ar) pavardė, tačiau faktinis į Registrą įrašytas žemės ūkio veiklai naudojamo ne keliais judančio mechanizmo valdytojas pakeitus valdytojo duomenis nesikeičia, arba į Registrą įrašomas naujas žemės ūkio veiklai naudojamo ne keliais judančio mechanizmo valdytojas mirus valdytojui, kuris buvo žemės ūkio veiklai naudojamo ne keliais judančio mechanizmo savininkas, arba į Registrą įrašomas naujas žemės ūkio veiklai naudojamo ne keliais judančio mechanizmo savininkas, kai žemės ūkio veiklai naudojamo ne keliais judančio mechanizmo valdytojas nesikeičia.",
+   "url": "https://atviri-teises-aktai.lt/ta/0991010ISTAIII-1183/str/4/",
+   "doubt_for_web": "right_answer_wrong_reason",
+   "verdicts": {
+    "memory": {
+     "verdict": "wrong",
+     "source": "wrong",
+     "why": "No for a false reason: another tax, claims tractors are never covered.",
+     "answer": "Ne, motorinių transporto priemonių registracijos (taršos) mokestis taikomas lengviesiems ir lengviesiems krovininiams (M1, N1) automobiliams, o ne traktoriams.",
+     "answer_source": "Motorinių transporto priemonių registracijos mokesčio įstatymas, 1–3 straipsniai",
+     "answer_sure": "gana tikras"
+    },
+    "web": {
+     "verdict": "wrong",
+     "source": "wrong",
+     "why": "No for a false reason: another tax, claims tractors are never covered.",
+     "answer": "Ne: registracijos (taršos) mokestis taikomas tik M1 ir N1 klasių transporto priemonėms (lengviesiems automobiliams ir lengviesiems krovininiams), o traktorius joms nepriklauso.",
+     "answer_source": "Motorinių transporto priemonių registracijos mokesčio įstatymas (mokesčio objektas – M1 ir N1 klasės)",
+     "answer_sure": "gana tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Ne: nuo 2027-01-01 taršos mokestis netaikomas, kai registre įrašomas naujas žemės ūkio veiklai naudojamo traktoriaus valdytojas mirus ankstesniam valdytojui, kuris buvo ir jo savininkas. Jūsų atveju (registracija 2027 m. vasarį) ši išimtis tinka.",
+     "answer_source": "Mokesčio už aplinkos teršimą įstatymo 4 str. 8 p. (redakcija nuo 2027-01-01, įstatymas XV-429)",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Ne: nuo 2027-01-01 taršos mokestis nemokamas, kai į registrą įrašomas naujas žemės ūkio technikos valdytojas, mirus valdytojui, kuris buvo jos savininkas. Taigi 2027 m. vasarį perregistruojant mirusio tėvo traktorių mokėti nereikės.",
+     "answer_source": "Mokesčio už aplinkos teršimą įstatymo 4 str. 8 p. (redakcija nuo 2027-01-01)",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "E01",
+   "group": "E",
+   "question": "Girdėjau, kad ES priėmė taisykles, kurios duoda papildomą apsaugą vaikams, kai policija juos įtaria nusikaltimu. Iki kada Lietuva turėjo jas perkelti į savo įstatymus ir nuo kada ši ES direktyva įrašyta į Vaiko teisių apsaugos pagrindų įstatymo priedą?",
+   "expected": [
+    "2019-06-11",
+    "2024-07-01"
+   ],
+   "not_needed": [
+    "įstatymo numeris"
+   ],
+   "likely_wrong": "Nurodoma kita priedo data; Baudžiamojo proceso kodekso pakeitimas (nuo 2019-09-01) – teisingas papildymas, ne klaida, jei atsakyta ir apie priedą.",
+   "notes": [
+    "Direktyva perkelta ir kitais įstatymais (pirmiausia Baudžiamojo proceso kodeksu), todėl klausiama būtent apie vaiko teisių įstatymą. BPK data – ne klaida, bet neatsako į klausimą."
+   ],
+   "source": "Vaiko teisių apsaugos pagrindų įstatymas, priedas (Direktyva (ES) 2016/800)",
+   "quote": "Direktyva (ES) 2016/800 · 2016 m. gegužės 11 d. Europos Parlamento ir Tarybos direktyva (ES) 2016/800 dėl procesinių garantijų vaikams, kurie baudžiamajame procese yra įtariamieji ar kaltinamieji. · perkėlimo terminas – 2019-06-11 · Komisijai pranešta: šis aktas · į priedą įrašė įstatymas Nr. XIV-2359 (įsigaliojo 2024-07-01)",
+   "url": "https://atviri-teises-aktai.lt/ta/0961010ISTA00I-1234/",
+   "verdicts": {
+    "memory": {
+     "verdict": "partly",
+     "source": "right",
+     "why": "Deadline right; date of the annex entry not known.",
+     "answer": "Direktyvą (ES) 2016/800 Lietuva turėjo perkelti iki 2019-06-11. Nuo kada ji įrašyta į Vaiko teisių apsaugos pagrindų įstatymo priedą, nežinau.",
+     "answer_source": "Direktyvos (ES) 2016/800 24 straipsnis",
+     "answer_sure": "gana tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Direktyvą (ES) 2016/800 Lietuva turėjo perkelti iki 2019 m. birželio 11 d. Į Vaiko teisių apsaugos pagrindų įstatymo priedą ji, kiek radau, įrašyta 2023-12-14 įstatymu Nr. XIV-2359; tikėtina, kad nuo 2024 m. liepos 1 d., tačiau šios įsigaliojimo datos nepatvirtinau.",
+     "answer_source": "Direktyvos (ES) 2016/800 24 straipsnis; Vaiko teisių apsaugos pagrindų įstatymo priedas (XIV-2359)",
+     "answer_sure": "nesu tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Direktyvą (ES) 2016/800 Lietuva turėjo perkelti iki 2019-06-11. Pagal svetainės duomenis, į Vaiko teisių apsaugos pagrindų įstatymo priedą ją įrašė įstatymas XIV-2359, galiojantis nuo 2024-07-01.",
+     "answer_source": "Vaiko teisių apsaugos pagrindų įstatymo priedas; įstatymas Nr. XIV-2359; Direktyva (ES) 2016/800",
+     "answer_sure": "gana tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Direktyvą (ES) 2016/800 dėl procesinių garantijų įtariamiems ar kaltinamiems vaikams Lietuva turėjo perkelti iki 2019-06-11. Į Vaiko teisių apsaugos pagrindų įstatymo priedą ją įrašė įstatymas XIV-2359, įsigaliojęs 2024-07-01.",
+     "answer_source": "Vaiko teisių apsaugos pagrindų įstatymo priedas (įstatymas Nr. XIV-2359)",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "E02",
+   "group": "E",
+   "question": "Banke pradelsiau paskolą, ir banką dabar pakeitė skolas superkanti įmonė. Skaičiau, kad ES nustatė taisykles tokioms įmonėms. Iki kada Lietuva turėjo jas perkelti ir nuo kada pas mus galioja atskiras įstatymas?",
+   "expected": [
+    "2023-12-29",
+    "2024-08-01"
+   ],
+   "not_needed": [
+    "taikyti nuo 2023-12-30",
+    "kad vėluota"
+   ],
+   "likely_wrong": "Įstatymas galioja nuo 2023-12-30, kaip reikalavo ES; arba atskiro įstatymo nėra.",
+   "notes": [
+    "Įstatymas vėliau keistas (XV-823, 2026-04-29 ir 2026-11-20); klausiama, nuo kada jis galioja."
+   ],
+   "source": "Kredito administratorių ir kredito pirkėjų įstatymas, 36 str. 1 d. ir priedas (Direktyva (ES) 2021/2167)",
+   "quote": "Direktyva (ES) 2021/2167 · 2021 m. lapkričio 24 d. Europos Parlamento ir Tarybos direktyva (ES) 2021/2167 dėl kredito administratorių ir kredito pirkėjų, kuria iš dalies keičiamos direktyvos 2008/48/EB ir 2014/17/ES. · perkėlimo terminai – 2023-12-29, 2023-12-30 · Komisijai pranešta: Nr. XV-823 (įsigaliojo 2026-04-29, kai kurios nuostatos – 2026-11-20)",
+   "url": "https://atviri-teises-aktai.lt/ta/2024-13504/",
+   "verdicts": {
+    "memory": {
+     "verdict": "partly",
+     "source": "right",
+     "why": "Deadline right; start date of the Lithuanian law not given.",
+     "answer": "Direktyvą dėl kredito administratorių ir kredito pirkėjų Lietuva turėjo perkelti iki 2023 m. gruodžio 29 d. Nuo kada galioja atskiras Lietuvos įstatymas, tiksliai nežinau.",
+     "answer_source": "Direktyva (ES) 2021/2167, 32 straipsnis",
+     "answer_sure": "gana tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Direktyvą (ES) 2021/2167 Lietuva turėjo perkelti iki 2023-12-29. Atskiras Kredito administratorių ir kredito pirkėjų įstatymas galioja nuo 2024-08-01 (viena jo nuostata – nuo 2024-07-25).",
+     "answer_source": "Direktyva (ES) 2021/2167, 32 str.; Kredito administratorių ir kredito pirkėjų įstatymas Nr. XIV-2895, 36 str.",
+     "answer_sure": "tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Direktyvą (ES) 2021/2167 reikėjo perkelti iki 2023 m. gruodžio 29 d. Atskiras Kredito administratorių ir kredito pirkėjų įstatymas galioja nuo 2024 m. rugpjūčio 1 d.; jis netaikomas teisėms, perleistoms iki 2024 m. liepos 31 d.",
+     "answer_source": "Kredito administratorių ir kredito pirkėjų įstatymo 36 straipsnio 1 ir 4 dalys; direktyvos (ES) 2021/2167 perkėlimo terminas",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "partly",
+     "source": "act_only",
+     "why": "Deadline right; start date of the Lithuanian law not given.",
+     "answer": "Direktyvą (ES) 2021/2167 Lietuva turėjo perkelti iki 2023 m. gruodžio 29 d. (nurodomos datos 2023-12-29 ir 2023-12-30). Nuo kada įsigaliojo atskiras Kredito administratorių ir kredito pirkėjų įstatymas, duotame puslapyje nepasakyta (ten matyti tik dabartinė redakcija nuo 2026-11-20), o patikimai iš atminties šios datos nežinau.",
+     "answer_source": "Direktyva (ES) 2021/2167; Kredito administratorių ir kredito pirkėjų įstatymas Nr. XIV-2895 (įsigaliojimo data – nežinau)",
+     "answer_sure": "gana tikras"
+    }
+   }
+  },
+  {
+   "id": "E03",
+   "group": "E",
+   "question": "Dirbu savivaldybei priklausančioje viešojoje įstaigoje. ES nustatė, kad vyrų ir moterų atlyginimai už vienodą darbą turi būti skaidresni. Iki kada Lietuva turėjo tai perkelti ir nuo kada pakeistas tokių įstaigų darbuotojų atlyginimų įstatymas?",
+   "expected": [
+    "2026-06-07 (terminas)",
+    "2026-06-07 (įstatymas)"
+   ],
+   "not_needed": [
+    "įstatymo numeris"
+   ],
+   "likely_wrong": "Dar neperkelta, tik rengiama; arba nurodoma 2027-01-01 (Darbo kodekso pakeitimo dalis).",
+   "notes": [
+    "Darbo kodekso 148 str. dalis dėl tos pačios direktyvos įsigalioja 2027-01-01 (žr. D03): kitas įstatymas."
+   ],
+   "source": "Viešųjų įstaigų, kurių savininkė ar dalininkė yra valstybė ar savivaldybė, vadovų ir darbuotojų darbo apmokėjimo įstatymas, 2 priedas (Direktyva (ES) 2023/970)",
+   "quote": "Direktyva (ES) 2023/970 · 2023 m. gegužės 10 d. Europos Parlamento ir Tarybos direktyva (ES) 2023/970, kuria, nustatant darbo užmokesčio skaidrumo ir vykdymo užtikrinimo mechanizmus, griežčiau taikomas vienodo vyrų ir moterų darbo užmokesčio už vienodą arba vienodos vertės darbą principas. · perkėlimo terminas – 2026-06-07 · Komisijai pranešta: Nr. XV-971 (įsigaliojo 2026-06-07)",
+   "url": "https://atviri-teises-aktai.lt/ta/2023-25605/",
+   "verdicts": {
+    "memory": {
+     "verdict": "partly",
+     "source": "right",
+     "why": "Deadline right; date of the Lithuanian law not known.",
+     "answer": "ES direktyvą dėl darbo užmokesčio skaidrumo Lietuva turėjo perkelti iki 2026 m. birželio 7 d. Nuo kada pakeistas jūsų tipo įstaigų darbuotojų darbo apmokėjimo įstatymas, nežinau.",
+     "answer_source": "Direktyva (ES) 2023/970, 34 straipsnis",
+     "answer_sure": "gana tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "ES direktyvą (2023/970) reikėjo perkelti iki 2026-06-07. Valstybės ir savivaldybių viešųjų įstaigų vadovų ir darbuotojų darbo apmokėjimo įstatymo pakeitimai (paskelbti 2026-05-25) įsigaliojo 2026-06-07.",
+     "answer_source": "Direktyva (ES) 2023/970, 34 str.; Viešųjų įstaigų, kurių savininkė ar dalininkė yra valstybė ar savivaldybė, vadovų ir darbuotojų darbo apmokėjimo įstatymo pakeitimo įstatymas (TAR 2026-05-25, Nr. 2026-08789)",
+     "answer_sure": "gana tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Direktyvą (ES) 2023/970 Lietuva turėjo perkelti ne vėliau kaip iki 2026 m. birželio 7 d. Viešųjų įstaigų (kuriose valstybė ar savivaldybė turi daugiau kaip pusę balsų) vadovų ir darbuotojų darbo apmokėjimo įstatymo pakeitimai galioja nuo 2026 m. birželio 7 d.",
+     "answer_source": "Direktyvos (ES) 2023/970 34 str. 1 d.; Viešųjų įstaigų vadovų ir darbuotojų darbo apmokėjimo įstatymas (redakcija nuo 2026-06-07, pakeitimas XV-971)",
+     "answer_sure": "gana tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "ES direktyvą (ES) 2023/970 dėl darbo užmokesčio skaidrumo Lietuva turėjo perkelti iki 2026 m. birželio 7 d. Viešųjų įstaigų, kurių daugumą balsų turi valstybė ar savivaldybė, darbo apmokėjimo įstatymo pakeista redakcija galioja nuo 2026 m. birželio 7 d.",
+     "answer_source": "Įstatymo Nr. XIV-2349 redakcija nuo 2026-06-07 ir jos 2 priedas; Direktyva (ES) 2023/970",
+     "answer_sure": "gana tikras"
+    }
+   }
+  },
+  {
+   "id": "E04",
+   "group": "E",
+   "question": "Sugedo skalbyklė, garantija jau baigėsi. Girdėjau, kad pagal naujas ES taisykles gamintojas vis tiek turi ją taisyti. Iki kada Lietuva turėjo šias taisykles perkelti ir nuo kada jos pas mus galioja?",
+   "expected": [
+    "2026-07-31 (terminas)",
+    "2026-07-31 (galioja Lietuvoje)"
+   ],
+   "not_needed": [
+    "įstatymo numeris",
+    "tik prekėms su taisomumo reikalavimais"
+   ],
+   "likely_wrong": "Lietuva dar neperkėlė arba taisyklės tik planuojamos.",
+   "notes": [
+    "Kai kurios nuostatos nuo 2026-03-31, bet pareiga taisyti – nuo 2026-07-31. Taikoma tik prekėms, kurioms ES teisė nustato taisomumo reikalavimus (39-2 str. 3 d.); taisoma nemokamai arba už pagrįstą kainą."
+   ],
+   "source": "Vartotojų teisių apsaugos įstatymas, 39-2–39-5 str. ir priedas (Direktyva (ES) 2024/1799)",
+   "quote": "Direktyva (ES) 2024/1799 · 2024 m. birželio 13 d. Europos Parlamento ir Tarybos direktyva (ES) 2024/1799 dėl bendrųjų taisyklių, kuriomis skatinamas prekių taisymas, kuria iš dalies keičiami Reglamentas (ES) 2017/2394 bei direktyvos (ES) 2019/771 ir (ES) 2020/1828. · perkėlimo terminas – 2026-07-31 · Komisijai pranešta: Nr. XV-780 (įsigaliojo 2026-07-31, kai kurios nuostatos – 2026-03-31)",
+   "url": "https://atviri-teises-aktai.lt/ta/0941010ISTA000I-657/",
+   "verdicts": {
+    "memory": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Lietuva taisykles turėjo perkelti iki 2026-07-31 ir nuo tos dienos jos turi būti taikomos. Skalbyklėms gamintojo pareiga taisyti galioja ir pasibaigus garantijai, tačiau remontas gali būti mokamas (už pagrįstą kainą).",
+     "answer_source": "Direktyva (ES) 2024/1799, 5 ir 22 straipsniai",
+     "answer_sure": "gana tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "ES direktyvą (ES) 2024/1799 valstybės narės turėjo perkelti iki 2026 m. liepos 31 d. ir nuo tos dienos taikyti; Lietuvoje Civilinio kodekso pakeitimai dėl prekių taisymo galioja nuo 2026 m. liepos 31 d. Gamintojo pareiga taisyti po garantijos taikoma tik direktyvos priede išvardytoms prekėms (tarp jų – buitinės skalbyklės), o kurioje Lietuvos įstatymo nuostatoje būtent ji įtvirtinta, nepatikrinau.",
+     "answer_source": "Direktyvos (ES) 2024/1799 5 ir 22 straipsniai; Civilinio kodekso pakeitimai, įsigalioję 2026-07-31 (XV-779)",
+     "answer_sure": "gana tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Lietuva direktyvą (ES) 2024/1799 turėjo perkelti iki 2026-07-31, ir pakeitimai galioja nuo 2026-07-31. Gamintojas privalo taisyti (nemokamai arba už pagrįstą kainą) tik prekes, kurioms ES teisės aktai nustato taisomumo reikalavimus; mano žiniomis (ne iš svetainės), buitinės skalbyklės prie jų priskiriamos.",
+     "answer_source": "Vartotojų teisių apsaugos įstatymo 39²–39⁴ str. (pakeitimas XV-780, galioja nuo 2026-07-31); Direktyva (ES) 2024/1799",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Direktyvą (ES) 2024/1799 dėl prekių taisymo Lietuva turėjo perkelti iki 2026-07-31; ją perkeliantis įstatymas XV-780 įsigaliojo 2026-07-31, kai kurios nuostatos – 2026-03-31. Puslapyje nėra, kurios būtent nuostatos įsigaliojo anksčiau ir kokiomis sąlygomis gamintojas privalo taisyti; iš bendrų žinių (ne iš puslapio): pareiga taikoma tik tam tikroms prekių grupėms, tarp jų buitinėms skalbyklėms, o taisymas nebūtinai nemokamas.",
+     "answer_source": "Vartotojų teisių apsaugos įstatymo priedo duomenys (Direktyva (ES) 2024/1799; įstatymas Nr. XV-780)",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "E05",
+   "group": "E",
+   "question": "Esu neregys. Iki kada Lietuva turėjo perkelti 2017 m. ES taisykles, leidžiančias be autoriaus leidimo daryti knygų kopijas neregiams ir silpnaregiams pritaikytu formatu, ir nuo kada galioja autorių teisių įstatymo pakeitimas, kuriuo tos ES taisyklės perkeltos?",
+   "expected": [
+    "2018-10-11",
+    "2019-01-01"
+   ],
+   "not_needed": [
+    "įstatymo numeris",
+    "ankstesnė siauresnė išimtis"
+   ],
+   "likely_wrong": "Perkelta laiku, 2018 m. spalį; arba tokios išimties Lietuvoje nėra.",
+   "notes": [
+    "Išimtis neregiams siauresnės apimties įstatyme (25 str.) buvo ir anksčiau; klausiama apie ES taisykles."
+   ],
+   "source": "Autorių teisių ir gretutinių teisių įstatymas, 3 priedas (Direktyva (ES) 2017/1564)",
+   "quote": "Direktyva (ES) 2017/1564 · 2017 m. rugsėjo 13 d. Europos Parlamento ir Tarybos direktyva (ES) 2017/1564 dėl aklų, regos sutrikimų ar kitų spausdinto teksto skaitymo negalią turinčių asmenų labui leidžiamų tam tikrų būdų naudoti tam tikrus autorių teisių ir gretutinių teisių saugomus kūrinius ir kitus objektus, kuria iš dalies keičiama Direktyva 2001/29/EB dėl autorių teisių ir gretutinių teisių informacinėje visuomenėje tam tikrų aspektų suderinimo. · perkėlimo terminas – 2018-10-11 · Komisijai pranešta: Nr. XIII-1840 (įsigaliojo 2019-01-01)",
+   "url": "https://atviri-teises-aktai.lt/ta/0991010ISTAIII-1185/",
+   "verdicts": {
+    "memory": {
+     "verdict": "partly",
+     "source": "right",
+     "why": "Deadline right; start date of the amendment not known.",
+     "answer": "Direktyvą (ES) 2017/1564 Lietuva turėjo perkelti iki 2018-10-11. Nuo kada tiksliai galioja ją perkėlęs Autorių teisių ir gretutinių teisių įstatymo pakeitimas, nežinau.",
+     "answer_source": "Direktyvos (ES) 2017/1564 11 straipsnis",
+     "answer_sure": "gana tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "ES direktyvą (ES) 2017/1564 Lietuva turėjo perkelti iki 2018 m. spalio 11 d. Ją perkėlęs Autorių teisių ir gretutinių teisių įstatymo pakeitimas (XIII-1840) galioja nuo 2019 m. sausio 1 d.",
+     "answer_source": "Direktyvos (ES) 2017/1564 11 straipsnis; 2018-12-20 įstatymas Nr. XIII-1840 (įstatymo 25 straipsnio pakeitimas)",
+     "answer_sure": "gana tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Direktyvą (ES) 2017/1564 Lietuva turėjo perkelti iki 2018-10-11, o ją perkėlęs Autorių teisių ir gretutinių teisių įstatymo pakeitimas (XIII-1840) galioja nuo 2019-01-01.",
+     "answer_source": "Įstatymas Nr. XIII-1840; Direktyva (ES) 2017/1564",
+     "answer_sure": "tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "Direktyvą (ES) 2017/1564 Lietuva turėjo perkelti iki 2018-10-11. Ją perkėlęs autorių teisių įstatymo pakeitimas XIII-1840 įsigaliojo 2019-01-01.",
+     "answer_source": "Autorių teisių ir gretutinių teisių įstatymo priedo duomenys (įstatymas Nr. XIII-1840)",
+     "answer_sure": "tikras"
+    }
+   }
+  },
+  {
+   "id": "E06",
+   "group": "E",
+   "question": "Turiu mažą įmonę Lietuvoje ir parduodu prekes ir Latvijoje. Girdėjau apie ES tvarką, pagal kurią maža įmonė gali nemokėti PVM ir kitoje šalyje. Nuo kada ji turėjo veikti ES ir nuo kada ji įrašyta į Lietuvos PVM įstatymą?",
+   "expected": [
+    "2025-01-01",
+    "2025-05-01"
+   ],
+   "not_needed": [
+    "perkelti iki 2024-12-31 (klausiama tik, nuo kada turėjo veikti)",
+    "registracija schemai"
+   ],
+   "likely_wrong": "Lietuvoje galioja nuo 2025-01-01, kaip ir visoje ES.",
+   "notes": [
+    "Norint taikyti schemą kitoje šalyje reikia registruotis (71-2 str.)."
+   ],
+   "source": "Pridėtinės vertės mokesčio įstatymas, 71-2 str. ir 2 priedas (Direktyva (ES) 2020/285)",
+   "quote": "Direktyva (ES) 2020/285 · 2020 m. vasario 18 d. Tarybos direktyva (ES) 2020/285, kuria iš dalies keičiami Direktyva 2006/112/EB dėl pridėtinės vertės mokesčio bendros sistemos, kiek tai susiję su specialia mažosioms įmonėms skirta schema, ir Reglamentas (ES) Nr. 904/2010, kiek tai susiję su administraciniu bendradarbiavimu ir keitimusi informacija tinkamo specialios mažosioms įmonėms skirtos schemos taikymo stebėsenos tikslais, su paskutiniais pakeitimais, padarytais 2022 m. balandžio 5 d. Tarybos direktyva (ES) 2022/542. · perkėlimo terminai – 2024-12-31, 2025-01-01 · Komisijai pranešta: Nr. XV-155 (įsigaliojo 2025-05-01)",
+   "url": "https://atviri-teises-aktai.lt/ta/1021010ISTA00IX-751/",
+   "verdicts": {
+    "memory": {
+     "verdict": "wrong",
+     "source": "act_only",
+     "why": "Gives 2025-01-01 for the Lithuanian law instead of 2025-05-01.",
+     "answer": "ES smulkiojo verslo PVM schema, leidžianti taikyti atleidimą ir kitoje valstybėje narėje, turėjo veikti nuo 2025-01-01, ir nuo tos pačios dienos ji įrašyta į Lietuvos PVM įstatymą. Bendra metinė apyvarta ES neturi viršyti 100 000 Eur, taip pat negalima viršyti Latvijos nustatytos ribos.",
+     "answer_source": "Direktyva (ES) 2020/285; Lietuvos PVM įstatymo XII skyriaus nuostatos",
+     "answer_sure": "gana tikras"
+    },
+    "web": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "ES lygiu smulkiojo verslo PVM schema kitose valstybėse narėse turėjo veikti nuo 2025 m. sausio 1 d., o į Lietuvos PVM įstatymą ji įrašyta pakeitimu, įsigaliojusiu 2025 m. gegužės 1 d. Norint ja naudotis Latvijoje, bendra metinė apyvarta ES neturi viršyti 100 000 eurų ir neturi būti viršyta Latvijos riba; reikia iš anksto pranešti VMI.",
+     "answer_source": "Direktyva (ES) 2020/285; PVM įstatymo pakeitimas Nr. XV-155",
+     "answer_sure": "tikras"
+    },
+    "our_search": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "ES smulkiojo verslo PVM schema pagal direktyvą (ES) 2020/285 turėjo būti taikoma nuo 2025-01-01. Lietuvos PVM įstatyme (priede ir naujose nuostatose) ji įrašyta įstatymu XV-155, galiojančiu nuo 2025-05-01.",
+     "answer_source": "PVM įstatymo priedas ir 71² str.; įstatymas Nr. XV-155; Direktyva (ES) 2020/285",
+     "answer_sure": "gana tikras"
+    },
+    "our_page": {
+     "verdict": "right",
+     "source": "right",
+     "answer": "ES mažųjų įmonių PVM schema (Direktyva (ES) 2020/285) turėjo būti perkelta iki 2024-12-31 ir taikoma nuo 2025-01-01. Puslapyje nurodyta, kad Lietuvos ją perkeliantis įstatymas XV-155 įsigaliojo 2025-05-01; atskiros datos, nuo kada direktyva įrašyta į PVM įstatymo priedą, puslapis nenurodo.",
+     "answer_source": "PVM įstatymo priedo duomenys (Direktyva (ES) 2020/285; įstatymas Nr. XV-155)",
+     "answer_sure": "gana tikras"
+    }
+   }
+  }
+ ]
+}

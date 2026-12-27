@@ -79,6 +79,10 @@ def _source(src: dict | None, st: dict) -> dict | None:
 EU_ANNEX_NOTE = "The act that added or last changed this article also put these directives into this act's annex; it does not say that the article transposes them."
 
 
+APPLY_NOTE = ("Rules the amending laws themselves give on how their change of this article applies (old contracts, pending cases, rights that begin "
+              "later), word for word; the consolidated text above doesn't contain them. 'Šis įstatymas' in them is the amending law.")
+
+
 def _article(x: dict) -> dict:
     st = x["status"]
     refs = _amenders(x)
@@ -101,6 +105,8 @@ def _article(x: dict) -> dict:
             # directives the act that added or last changed this article put into the annex, with their transposition
             # deadlines (D-096): a fact about that act, not that the article transposes them
             **({"eu_added_to_annex": {**x["eu_added_to_annex"], "note": EU_ANNEX_NOTE}} if x.get("eu_added_to_annex") else {}),
+            # the amending laws' own rules on how their change applies, word for word (D-110)
+            **({"application_rules": {"note": APPLY_NOTE, "rules": x["application_rules"]}} if x.get("application_rules") else {}),
             # others' open findings about this article, with the project's tier and our check (D-081)
             **({"third_party_findings": x["third_party_findings"]} if x.get("third_party_findings") else {}),
             # a labelled, audited plain-language explanation (D-080): AI-written, never the law text

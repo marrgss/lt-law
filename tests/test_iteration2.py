@@ -567,6 +567,40 @@ SEIMO PIRMININKAS
 """
 
 
+
+def test_a_law_on_an_amending_law_is_known_by_every_form_of_its_title():
+    """XV-1307 put "Keisis nuo 2027-01-01" on SDPĮ 3 and XV-1231 "Gali būti pasenęs" on TPSVPĮ 1: their "3" and "1" are articles of the
+    amending laws they amend, not of the act."""
+    from ltlaw import currency
+    laws = currency.Laws.__new__(currency.Laws)
+    laws.meta = {}
+    laws._cache = {
+        "XIII-3203": currency.AmendingLaw("XIII-3203", "2021-01-01", targets={1: ["23"], 2: ["54"]}, entry_articles={3}),
+        "XV-677": currency.AmendingLaw("XV-677", "2026-11-01", targets={2: ["31"]}, entry_articles={3}),
+        "XIV-2413": currency.AmendingLaw("XIV-2413", "2024-11-01", targets={18: ["27"], 22: ["28"], 25: ["39"]}, entry_articles={36}),
+    }
+
+    def read(targets, title):
+        law = currency.AmendingLaw("XV-9", "2027-01-01", targets=targets)
+        laws._remap_law_of_law(law, title)
+        return law
+    law = read({2: ["3"]}, "Lietuvos Respublikos socialinio draudimo pensijų įstatymo Nr. I-549 23 ir 54 straipsnių pakeitimo įstatymo Nr. XIII-3203 "
+               "pakeitimo įstatymo Nr. XIII-3203 pavadinimo ir 3 straipsnio pakeitimo įstatymas")
+    assert law.targets == {} and law.final_of == "XIII-3203"
+    t = "Lietuvos Respublikos teritorijų planavimo valstybinės priežiūros įstatymo Nr. XII-459 24 ir 31 straipsnių pakeitimo įstatymo Nr. XV-677 "
+    law = read({1: ["1"]}, t + "1 straipsnio pripažinimo netekusiu galios įstatymas")  # the change of 24 never comes: our copy has dropped it
+    assert law.targets == {1: []} and law.of_law == "XV-677"
+    assert not any(law.targets_article(x) for x in ("1", "24", "31"))
+    law = read({1: ["2"]}, t + "2 straipsnio pripažinimo netekusiu galios įstatymas")  # our copy still has it: 31 is flagged
+    assert law.targets == {1: ["31"]}
+    law = read({1: ["18"], 2: ["22"], 3: ["25"]}, "Lietuvos Respublikos statybos įstatymo Nr. I-1240 1, 2, 3 straipsnių, 1 priedo pakeitimo ir Įstatymo "
+               "papildymo 11-2, 27-2, 68 straipsniais įstatymo Nr. XIV-2413 18, 22 ir 25 straipsnių pakeitimo įstatymas")
+    assert law.targets == {1: ["27"], 2: ["28"], 3: ["39"]}
+    law = read({1: ["2", "6"]}, "Lietuvos Respublikos nekilnojamojo turto mokesčio įstatymo Nr. X-233 2 ir 6 straipsnių pakeitimo įstatymo Nr. XIII-3203 "
+               "pakeitimo įstatymas")  # written anew, with the act's own articles (XV-345)
+    assert law.targets == {1: ["2", "6"]} and law.of_law is None
+
+
 def test_the_promulgation_formula_quoted_in_an_article_is_text():
     # Prezidento įstatymas 11 quotes it: articles 12–24 were read as signature lines (2026-11-02); the Speaker's form
     # opening with "Vadovaudamasis … dalimi," is a real one (PVMĮ)
