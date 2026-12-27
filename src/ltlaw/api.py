@@ -86,7 +86,7 @@ def _article(x: dict) -> dict:
             "place": [" ".join(p for p in (h.get("num"), h.get("kind")) if p) + (f" – {h['title']}" if h.get("title") else "")
                       for h in x.get("path") or []],
             "status": {k: st.get(k) for k in ("state", "label", "day", "label_valid_until", "reasons", "note",
-                                               "future_change", "repealed_from", "applies_from", "in_force_by_date") if st.get(k)},
+                                               "future_change", "repealed_from", "applies_from", "in_force_by_date", "adopted_not_in_data") if st.get(k)},
             "source": _source(x.get("text"), st),
             "text": [{"anchor": b.get("anchor"), "text": b["text"]} for b in x.get("blocks") or []],
             "amended_by": sorted({r["nr"] for r in refs}),

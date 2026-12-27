@@ -19,7 +19,7 @@ import hashlib
 import json
 import pathlib
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace as with_changes
 from types import SimpleNamespace
 from urllib.parse import quote
 
@@ -36,7 +36,7 @@ from .today import _suvestine_valid_on, _with_header, find_today, find_today_onl
 from .validate import dropped_lines
 from .xref import Linker, Others, raised
 from . import eurlex, moved, nearby, newwording, pointed, purpose, starts, transposition
-from . import api, caselaw, definitions, explain, feeds, fulltext, questions, seimas, signposts, thirdparty
+from . import api, caselaw, definitions, explain, feeds, fulltext, questions, seimas, signposts, thirdparty, unpublished
 from .parse import Act, Article, Block, Note, parse
 from .points import RE_UNDOTTED
 from .raising import Raiser, canonical, up
@@ -181,7 +181,8 @@ def said_hash(tpl: str, html: str, ctx: dict, moving: list[str]) -> str:
         said = json.dumps([ctx["art"]["title"], words(ctx.get("blocks")), ctx.get("shown_state"), st and [st.state, st.applies_from, st.part_pending, st.note],
                            f and [f.get("applies_from"), bool(f.get("repealed")), bool(f.get("other_article")), f.get("title"), words(f.get("blocks")),
                                   [str(c["html"]) for c in f.get("changes") or []]],
-                           fc and list(fc[:2]), ctx.get("expires"), ctx.get("gone_from"), ctx.get("repeal_on"), x and x["sentences"]],
+                           fc and list(fc[:2]), ctx.get("expires"), ctx.get("gone_from"), ctx.get("repeal_on"), x and x["sentences"]]
+                          + ([[[n["adopted"], n["title"]] for n in ctx["adopted_news"]]] if ctx.get("adopted_news") else []),
                           ensure_ascii=False, default=str)
     else:
         m = RE_MAIN.search(html)
@@ -1006,6 +1007,9 @@ class Site:
             LAW_DOCS.update({k: v["dokumento_id"] for k, v in laws.meta.items() if v.get("dokumento_id")})
             if (source.DATA / "seimas").exists():  # the adoption vote next to an amending law in the notes (D-054 step 2)
                 ADOPTED.update(seimas.adopted_votes(source.DATA / "seimas", laws.meta))
+        self.unpublished: dict[str, list[dict]] = {}  # act -> laws the Seimas adopted that the open data lack (D-108; prepare)
+        lag = working_days_between(self.watermark, day) if self.watermark else 0
+        self.lagging = lag > REGISTER_LAG_DAYS
         self.built = dt.datetime.now().astimezone().strftime("%Y-%m-%d %H:%M")
         self.sitemap: list[str] = []
         self.refs: list[tuple[str, str]] = []  # (from URL, to URL): links between articles and from decisions (D-036)
@@ -1046,6 +1050,8 @@ class Site:
         """Read each act's TAR code first: links between acts, and the sidebar's entry for each. `refresh` is called with
         the directives these acts are, implement or mention, before what is stored about them is read (transposition)."""
         import yaml
+        if self.laws is not None and (source.DATA / "seimas").exists():
+            self.unpublished = unpublished.load(source.DATA / "seimas", self.laws, scope_acts, self.watermark)
         targets = []
         pages, listed, mentioned = {}, [], []
         abbrs = {sa["abbr"] for sa in scope_acts}
@@ -1121,6 +1127,17 @@ class Site:
             self.lastmod[path] = [h, self.day]
         self.sitemap.append(canonical)  # always produced; robots.txt + noindex decide indexing
 
+    def _adopted_list(self, acts: list[dict]) -> list[dict]:
+        """/pakeitimai/numatomi/: the adopted laws the open data lack (D-108), newest day first, by act, with the
+        articles their titles name that have a page here."""
+        days: dict[str, list[dict]] = {}
+        for a in acts:
+            for x in self.unpublished.get(a["abbr"], []):
+                seg = a.get("seg", "str")
+                arts = [{"n": n, "url": f"{a['url']}{seg}/{n}/"} for n in x["articles"] if (self.out / a["path"] / seg / n / "index.html").exists()]
+                days.setdefault(x["adopted"], []).append({**x, "name": f"{a['tag']} – {a['name']}" if a.get("tag") else a["name"], "url": a["url"], "arts": arts})
+        return [{"day": d, "laws": sorted(days[d], key=lambda r: (r["name"], r["draft"] or ""))} for d in sorted(days, reverse=True)]
+
     def changes_pages(self, events: list[dict], built: list[dict], areas: list[dict]) -> None:
         """/pakeitimai/ and each area's: what changed, for people (the Atom feeds hold the same for readers). After the
         night's events are known, so bin/nightly.py calls it after finish(); finish() has put the addresses in the sitemap."""
@@ -1128,7 +1145,7 @@ class Site:
         groups = [g for g in areas if g.get("slug")]
         self.page("changes.html", "/pakeitimai/", page_title="Kas pasikeitė Lietuvos teisės aktuose – Atviri teisės aktai", jsonld=None, nav=self.nav("changes"),
                   description="Naujausi Lietuvos ir ES teisės aktų pakeitimai šioje svetainėje: nauji tekstai ir pasikeitusios žymos, pagal dienas ir sritis.",
-                  group=None, days=CHANGES_DAYS, areas=groups, atom=f"{self.base}/atom.xml",
+                  group=None, days=CHANGES_DAYS, areas=groups, atom=f"{self.base}/atom.xml", n_adopted=sum(map(len, self.unpublished.values())),
                   digest=feeds.digest(events, self.base, self.day, acts, CHANGES_DAYS))
         for g in groups:
             self.page("changes.html", f"/sritis/{g['slug']}/pakeitimai/", page_title=f"{g['name']}: kas pasikeitė – Atviri teisės aktai", jsonld=None, nav=self.nav("changes"),
@@ -1274,6 +1291,20 @@ class Site:
             today_map, today_only = {}, []
         elif not is_eu:
             mark_new(act, st, today_map, scope_act["dokumento_id"], scope_act, self.laws, self.day)
+        # laws adopted by the Seimas that the open data do not hold yet (D-108): said on the articles they name; the label
+        # stops saying "Galioja šiandien" once such a law may be in force and nothing here can tell
+        adopted_news = [] if not_yet or st.expires and st.expires <= self.day else self.unpublished.get(scope_act["abbr"], [])
+        adopted_news = [{**x, "what": unpublished.what(x, u["acc"])} for x in adopted_news]
+        news_of = {k: hit for k in [*st.articles, *(x.article.label for x in today_only)] if (hit := unpublished.touching(adopted_news, k))}
+        doubt = {k: why for k, hit in news_of.items()
+                 if (why := [unpublished.reason(x, u["acc"]) for x in hit if unpublished.doubtful(x, self.day, self.lagging)])}
+        st.notices += unpublished.notices(adopted_news)
+
+        def seen_state(label: str) -> str:
+            """The state an article's label shows: by the dates we hold, "unknown" when `doubt` has it."""
+            state = st.articles[label].state
+            state = "current" if label in today_map and state != "repealed" else state
+            return "unknown" if state == "current" and label in doubt else state
         title_now = {k: list_title(v.article) for k, v in today_map.items() if st.articles[k].state != "repealed"}
         eu_impl = eu.implemented(act)
         eu_list = [{"celex": x.ref.celex if x.ref else None, "short": x.ref.short if x.ref else None,
@@ -1310,14 +1341,13 @@ class Site:
                 sx = st.articles[x.label]
                 items.append({"pretty": x.num.pretty(), "title": title_now.get(x.label, list_title(x)), "url": self.base + url[x.label],
                               "current": k == i,
-                              "state": "current" if x.label in today_map and sx.state != "repealed" else sx.state,
-                              "state_label": self.label(sx.state, sx.applies_from)})
+                              "state": seen_state(x.label), "state_label": self.label("unknown" if seen_state(x.label) == "unknown" else sx.state, sx.applies_from)})
             return self.nav("article", info.abbr, arts=items if len(items) > 1 else None, contents=contents_at[arts[i].label])
 
         # each provision's text in force today: what the others point to is quoted from it (pointed.py)
         now = {}
         for a in arts:
-            if st.articles[a.label].state != "repealed" and (a.label in today_map or st.articles[a.label].state == "current"):
+            if a.label not in doubt and st.articles[a.label].state != "repealed" and (a.label in today_map or st.articles[a.label].state == "current"):
                 now[a.label] = today_map[a.label].article if a.label in today_map else a.variant_on(self.day)
         firsts = [b.text for a in arts[:3] for b in a.blocks]
         quoter = pointed.Quoter(link, {k: x.blocks for k, x in now.items()},
@@ -1381,7 +1411,8 @@ class Site:
             tt = today_map.get(a.label) if s.state != "repealed" else None
             stored_shown = a.variant_on(self.day)
             shown = tt.article if tt else stored_shown
-            shown_state = "current" if tt else s.state
+            dated = "current" if tt else s.state  # by the dates we hold
+            shown_state = seen_state(a.label)     # the label: "unknown" when an adopted law we cannot read may be in force
             future = None
             if tt and s.state == "pending":
                 ch = _changes(tt.article.blocks, stored_shown.blocks)
@@ -1409,7 +1440,7 @@ class Site:
             others = [] if tt and tt.origin == "new wording" else [v for v in [a, *a.variants] if v is not shown]
             label = self.label(shown_state, s.applies_from)
             gone, gone_on = _article_repealed(shown)
-            repeal_on = gone_on if gone and gone_on and gone_on > self.day and shown_state == "pending" else None
+            repeal_on = gone_on if gone and gone_on and gone_on > self.day and dated == "pending" else None
             if repeal_on:
                 label = f"Netenka galios {repeal_on}"
             text_from, text_to = (tt.version_from, tt.version_to) if tt else (act.version_from, act.version_to)
@@ -1433,19 +1464,20 @@ class Site:
                 ld.pop("legislationLegalForce", None)  # in force until repeal_on, but its text isn't shown here
             elif shown_state == "pending":
                 ld["temporalCoverage"] = f"{s.applies_from}/.."
-            note = ("" if tt or st.version_state == "current" or s.state != "current" else
+            note = ("" if tt or shown_state != dated or st.version_state == "current" or s.state != "current" else
                     f"vėlesnių šio {u['gen']} pakeitimų ši redakcija neapima" if st.version_state == "future"
                     else (NO_NEWER if act.version_to and act.version_to < self.day else "") + f"vėlesnių šio {u['gen']} pakeitimų neaptikta")
             ver = f"redakcija, galiojanti {self.day}" if shown_state == "current" else \
+                f"redakcija nuo {text_from}" if tt and text_from else \
                 f"redakcija nuo {act.version_from}" if act.version_from else "priimtas tekstas"
             # the next date on which this page's label stops being true (E1: app.js flips it on the day)
             # the first day this page's label stops being true: the first staged change, not the last
-            changes_on = ((future["changes_on"] or future["applies_from"]) if shown_state == "current" and future else
+            changes_on = ((future["changes_on"] or future["applies_from"]) if dated == "current" and future else
                           repeal_on or (s.applies_from if shown_state == "pending" else None))
-            if shown_state == "current" and not tt and s.changes_on:  # part dates, expiry, adopted later laws
+            if dated == "current" and not tt and s.changes_on:  # part dates, expiry, adopted later laws
                 changes_on = min(x for x in (changes_on, s.changes_on) if x)
             fchange = (tt.status.future_change if tt and tt.status else None) if tt else s.future_change
-            if shown_state == "current" and fchange:
+            if dated == "current" and fchange:
                 changes_on = min(x for x in (changes_on, fchange[0]) if x)
             if not changes_on and st.expires and st.expires > self.day:
                 changes_on = st.expires
@@ -1453,8 +1485,8 @@ class Site:
                 ld["temporalCoverage"] = f"../{_day_before(changes_on)}"
             if changes_on:
                 self.upcoming.append({"url": self.base + url[a.label], "act": info.abbr, "article": a.num.pretty(),
-                                      "title": list_title(shown), "on": changes_on, "state_now": shown_state,
-                                      "change": coming.kind(changes_on, shown_state, expires=st.expires, repeal_on=repeal_on,
+                                      "title": list_title(shown), "on": changes_on, "state_now": dated,
+                                      "change": coming.kind(changes_on, dated, expires=st.expires, repeal_on=repeal_on,
                                                             future=future, future_change=fchange)})
             eu_here = [{"short": r.short, "url": self.eu_on_site.get(r.celex, r.url), "celex": r.celex,
                         **({} if is_eu else transposition.deadline_fields(self.transposition.rows.get(r.celex)))}
@@ -1488,7 +1520,8 @@ class Site:
                            "future_change": {"from": fchange[0], "law": fchange[1], "certain": fchange[2]} if fchange else None,
                            "part_pending_from": None if tt else s.part_pending, "note": None if tt else s.note,
                            "label_valid_until": _day_before(changes_on) if changes_on else None,
-                           "reasons": [] if tt else s.reasons,
+                           "reasons": doubt.get(a.label, []) if dated == "current" else s.reasons,
+                           **({"adopted_not_in_data": [{k: x[k] for k in ("adopted", "draft", "title", "vote")} for x in news_of[a.label]]} if a.label in news_of else {}),
                            "applies_from": s.applies_from if shown_state in ("pending", "repealed") else None, **by_date},
                 "text": {"consolidation_valid_from": text_from, "consolidation_valid_to": text_to,
                          "source": tt.origin if tt else "Dokumentas"},
@@ -1548,9 +1581,9 @@ class Site:
                       eu_mentioned=eu_here, eu_annex=annex_fact, defined_terms=terms_here, refs_here=refs_here,
                       pointed=quotes, near=near, short_for=short_for,
                       findings=[f for f in found_here if f["tier"] == "patikrinta"], third_source=self.third_source, jsonld=ld_json(ld), expires=st.expires,
-                      art={"pretty": a.num.pretty(), "title": shown.title, "label": a.label}, status=s, status_label=label,
+                      art={"pretty": a.num.pretty(), "title": shown.title, "label": a.label}, status=s if shown_state == dated or tt else with_changes(s, state="unknown"), status_label=label,
                       today_src=today_src if tt else None, future=future,
-                      shown_state=shown_state, repeal_on=repeal_on, changes_on=changes_on,
+                      shown_state=shown_state, repeal_on=repeal_on, changes_on=changes_on, adopted_news=news_of.get(a.label), doubt=doubt.get(a.label) if dated == "current" else None,
                       future_change=fchange,
                       crumbs=path_titles, blocks=_blocks(shown.blocks, meta, link, a.label, record=True), art_notes=_refs(shown.notes, meta),
                       section_remarks=[f"{h.num} {h.kind}: {r}" for h in a.path for r in h.remarks],
@@ -1570,6 +1603,9 @@ class Site:
             pretty = x.article.num.pretty()
             src_ = _today_source(x)
             st_x = x.status
+            x_dated = st_x.state
+            if st_x.state == "current" and x.article.label in doubt:
+                st_x.state, st_x.reasons = "unknown", doubt[x.article.label]
             x_state = st_x.state
             led[x.article.label] = (x_state, fingerprint(x.article))
             srcs["today"][x.article.label] = x.version_from
@@ -1579,7 +1615,7 @@ class Site:
             lbl = self.label(x_state, st_x.applies_from)
             # its end: the stored future version's start, or its own known change (one value everywhere)
             x_changes = min([d for d in (act.version_from if act.version_from > self.day else None,
-                                         st_x.changes_on if x_state == "current" else None) if d] or [None])
+                                         st_x.changes_on if x_dated == "current" else None) if d] or [None])
             ld = {"@context": "https://schema.org", "@type": "Legislation", "name": f"{info.cite} {unit_name(u, pretty, x.article.title)}",
                   "legislationIdentifier": f"{info.number} {x.article.label} str.", "inLanguage": "lt", "legislationJurisdiction": "LT",
                   "url": self.base + path_u, "isBasedOn": info.etar_url, "license": DATA_LICENSE,
@@ -1591,15 +1627,15 @@ class Site:
             self.search_items.append([self.act_index, x.article.label, list_title(x.article), self.base + path_u, pretty, lbl])
             self.search_stems.append(fulltext.stems(" ".join([x.article.title or ""] + [b.text for b in x.article.blocks])))
             self.search_roots.append(questions.counts(list_title(x.article), [b.text for b in x.article.blocks]))
-            self.upcoming.append({"url": self.base + path_u, "act": info.abbr, "article": pretty, "title": list_title(x.article), "on": x_changes, "state_now": x_state,
-                                  "change": "act_ends" if st.expires == x_changes else coming.kind(x_changes, x_state, future_change=st_x.future_change)
-                                  if st_x.changes_on == x_changes else "repealed"}) if x_changes and x_state == "current" else None
+            self.upcoming.append({"url": self.base + path_u, "act": info.abbr, "article": pretty, "title": list_title(x.article), "on": x_changes, "state_now": x_dated,
+                                  "change": "act_ends" if st.expires == x_changes else coming.kind(x_changes, x_dated, future_change=st_x.future_change)
+                                  if st_x.changes_on == x_changes else "repealed"}) if x_changes and x_dated == "current" else None
             self.page("article.html", path_u, page_title=f"{info.cite} {unit_name(u, pretty, x.article.title)} | {info.name}",
                       description=_description(x.article), source_note="", cite=f"{info.cite} {unit_name(u, pretty, x.article.title)} "
-                      f"({info.full_title}, redakcija, galiojanti {self.day}).", nav=self.nav("article", info.abbr, contents=self.base + base_path),
+                      f"({info.full_title}, {f'redakcija nuo {x.version_from}' if x.article.label in doubt else f'redakcija, galiojanti {self.day}'}).", nav=self.nav("article", info.abbr, contents=self.base + base_path),
                       eu_count=len(eu_list), eu_link=eu_link, eu_mentioned=[], jsonld=ld_json(ld), expires=st.expires,
                       art={"pretty": pretty, "title": x.article.title, "label": x.article.label}, status=st_x, status_label=lbl, today_src=src_, future=None,
-                      shown_state=x_state, repeal_on=None, future_change=st_x.future_change,
+                      shown_state=x_state, repeal_on=None, future_change=st_x.future_change, adopted_news=news_of.get(x.article.label), doubt=doubt.get(x.article.label),
                       changes_on=x_changes,
                       gone_from=act.version_from if act.version_from > self.day and x_state == "current" else None,
                       moved=moved_to(x.article) if x_state == "current" else None,
@@ -1611,6 +1647,7 @@ class Site:
                                         "label_valid_until": _day_before(x_changes) if x_changes else None,
                                         "future_change": {"from": st_x.future_change[0], "law": st_x.future_change[1],
                                                           "certain": st_x.future_change[2]} if st_x.future_change else None,
+                                        **({"adopted_not_in_data": [{k: n[k] for k in ("adopted", "draft", "title", "vote")} for n in news_of[x.article.label]]} if x.article.label in news_of else {}),
                                         "not_in_stored_text": True},
                              "text": {"consolidation_valid_from": x.version_from, "consolidation_valid_to": x.version_to, "source": x.origin},
                              "blocks": _blocks(x.article.blocks, meta), "notes": _refs(x.article.notes, meta),
@@ -1658,7 +1695,7 @@ class Site:
                 s = st.articles[a.label]
                 items.append({"kind": "art", "depth": len(a.path), "url": self.base + url[a.label],
                               "pretty": a.num.pretty(), "title": list_title(front[a.label], room), "state": eff[a.label],
-                              "state_label": self.label(s.state, s.applies_from)})
+                              "state_label": self.label("unknown" if eff[a.label] == "unknown" else s.state, s.applies_from)})
             return items
 
         eff = {x["label"]: x["status"]["state"] for x in art_json}
@@ -2160,7 +2197,7 @@ class Site:
                   description=(f"Nuo {top['date']} keičiasi, įsigalioja ar gali keistis {lt_count(top['n'], 'straipsnis ar punktas', 'straipsniai ir punktai', 'straipsnių ir punktų')} "
                                f"šios svetainės teisės aktuose. Sąrašas pagal sritis, su dabartiniu ir nauju tekstu." if top else
                                "Jau priimti, bet dar neįsigalioję Lietuvos teisės aktų pakeitimai pagal datas ir sritis."),
-                  dates=[top] + [d for d in dates if d is not top] if top else [], main=top, days=coming.DAYS, words=coming.WORDS, fetched=checked)
+                  dates=[top] + [d for d in dates if d is not top] if top else [], main=top, adopted=self._adopted_list(acts), lagging=self.lagging, watermark_day=self.watermark, days=coming.DAYS, words=coming.WORDS, fetched=checked)
         # every act, by area: the list the home page held until 2026-12-21 (one hop for people, crawlers and agents)
         self.page("visi.html", "/visi/", page_title="Visi teisės aktai – Atviri teisės aktai", jsonld=None,
                   description=f"Visi {len(acts)} svetainės teisės aktai pagal sritis, su straipsnių galiojimo žymomis.",

@@ -4,6 +4,7 @@
 <h1>{% if main %}Kas keičiasi nuo {{ main.date }}{% else %}Kas keisis artimiausiu metu{% endif %}</h1>
 <p>Jau priimti šios svetainės teisės aktų pakeitimai, kurie įsigalioja per artimiausias {{ days }} d. Prie kiekvieno – nuoroda į straipsnį ar punktą, kur matyti dabartinis tekstas ir, jei jau paskelbtas, naujasis.</p>
 <p class="aka">Sąrašas sudarytas iš registro duomenų, tikrintų {{ fetched }}: vėliau paskelbtų pakeitimų čia dar nėra. Svetainėje yra ne visi Lietuvos teisės aktai.</p>
+{% if adopted %}<p><a href="#priimta">Seimo priimti įstatymai, kurių atviruose duomenyse dar nėra</a></p>{% endif %}
 {% if dates | length > 1 %}<p>Datos: {% for d in dates | sort(attribute="on") %}<a href="#nuo-{{ d.on }}">{{ d.on }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
 {% for d in dates %}
 <h2 id="nuo-{{ d.on }}">Nuo {{ d.date }}</h2>
@@ -18,4 +19,9 @@
 {% if d.same %}<p class="aka">Dar {{ d.same | lt_count('straipsnis ar punktas', 'straipsniai ar punktai', 'straipsnių ar punktų') }} šią dieną gauna naują redakciją, bet jų tekstas toks pat, todėl čia nerodomi.</p>{% endif %}
 {% else %}<p>Per šį laikotarpį numatytų pakeitimų nežinome.</p>
 {% endfor %}
+{% if adopted %}<h2 id="priimta">Seimo priimti, bet atviruose duomenyse dar nepaskelbti įstatymai</h2>
+<p>Seimas šiuos įstatymus jau priėmė, bet registro atviri duomenys (naujausia publikacija – {{ watermark_day }}) jų teksto dar neturi. Todėl čia nematyti, kas ir nuo kada keičiasi{% if lagging %}, o dalis jų jau gali galioti{% endif %} – tikrinkite <a href="https://www.e-tar.lt">e-tar.lt ↗</a>. Straipsniai nurodyti pagal įstatymo pavadinimą.</p>
+{% for d in adopted %}<h3>Priimta {{ d.day }}</h3>
+<ul>{% for x in d.laws %}<li><a href="{{ x.url }}">{{ x.name }}</a>{% if x.arts %}: {% for a in x.arts %}<a href="{{ a.url }}">{{ a.n }}</a>{% if not loop.last %}, {% endif %}{% endfor %} str.{% if x.whole_act %}, gali keistis ir kiti{% endif %}{% elif x.whole_act %}: visas aktas{% endif %}{% if x.of_law %} (keičiamas ankstesnis pakeitimas Nr. {{ x.of_law }}){% endif %}{% if x.draft %} – projektas Nr. {% if x.vote %}<a href="{{ x.vote }}">{{ x.draft }}</a>{% else %}{{ x.draft }}{% endif %}{% endif %}</li>{% endfor %}</ul>
+{% endfor %}{% endif %}
 {% endblock %}
