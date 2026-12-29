@@ -149,8 +149,19 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           mkdir -p data
-          if gh release download state --repo "$REPO" --pattern state.tar.zst --dir /tmp; then
+          # whole and in time, or not at all: a cut-off file must not become the data of a build
+          get() { rm -f /tmp/state.tar.zst; timeout 300 gh release download "$1" --repo "$REPO" --pattern state.tar.zst --dir /tmp && tar --zstd -tf /tmp/state.tar.zst > /dev/null; }
+          got=
+          for i in 1 2 3; do if get state; then got=state; break; fi; echo "no state (try $i)"; sleep $((i * 20)); done
+          if [ -z "$got" ]; then  # missing or unreadable (2026-12-29: a hung upload left none): the newest weekly copy
+            all=$(timeout 60 gh release list --repo "$REPO" --limit 200 --json tagName --jq '.[].tagName') || { echo "::error::GitHub's releases can't be read: no build from nothing, the site stays as it is"; exit 1; }
+            week=$(echo "$all" | grep '^state-[0-9]' | sort -r | head -n 1 || true)
+            if [ -n "$week" ] && get "$week"; then got=$week; echo "::warning::the saved state could not be read: building from the weekly copy $week"; fi
+          fi
+          if [ -n "$got" ]; then
             tar --zstd -xf /tmp/state.tar.zst -C data
+          elif [ -n "$week" ] || [ "$(gh release view state --repo "$REPO" --json assets --jq '.assets|length' 2>/dev/null || echo 0)" != 0 ]; then
+            echo "::error::neither the saved state nor a weekly copy could be read: no build from nothing, the site stays as it is"; exit 1
           else
             echo "no state yet: the first run will fetch everything it needs"
           fi
@@ -218,17 +229,19 @@ jobs:
           # data/seimas (the Seimas votes, D-054) only when present: it is the votes' on-switch (bin/state_asset.py)
           mkdir -p data/decisions && tar --zstd -cf /tmp/state.tar.zst -C data state dokumentas amending suvestine decisions \
             $(test -d data/seimas && echo seimas)
-          # retried: one HTTP 500 from GitHub on this upload threw away a whole build on 2026-12-10
+          # retried: one HTTP 500 from GitHub on this upload threw away a whole build on 2026-12-10; with a time limit
+          # (it takes ~15 s): on 2026-12-29 it hung, with the old asset already deleted (--clobber deletes first)
           for i in 1 2 3 4; do
-            if gh release upload state /tmp/state.tar.zst --repo "$REPO" --clobber; then break; fi
+            if timeout 300 gh release upload state /tmp/state.tar.zst --repo "$REPO" --clobber; then break; fi
             if [ "$i" = 4 ]; then echo "::error::state upload failed 4 times"; exit 1; fi
             echo "state upload failed (try $i); again in $((i * 30)) s"; sleep $((i * 30))
           done
           # a dated copy once a week (ISO week), the newest 12 kept: one bad night can't erase our version history
           tag="state-$(date +%G-W%V)"
           if ! gh release view "$tag" --repo "$REPO" >/dev/null 2>&1; then
-            gh release create "$tag" /tmp/state.tar.zst --repo "$REPO" --prerelease --latest=false \
-              --title "$tag" --notes "Weekly copy of the state asset (docs/OPERATIONS.md, Restoring the state)."
+            timeout 300 gh release create "$tag" /tmp/state.tar.zst --repo "$REPO" --prerelease --latest=false \
+              --title "$tag" --notes "Weekly copy of the state asset (docs/OPERATIONS.md, Restoring the state)." \
+              || { echo "::warning::no weekly copy tonight; the next build tries again"; gh release delete "$tag" --repo "$REPO" --yes --cleanup-tag || true; }
             gh release list --repo "$REPO" --limit 200 --json tagName --jq '.[].tagName' | grep '^state-[0-9]' \
               | sort -r | tail -n +13 | while read -r old; do gh release delete "$old" --repo "$REPO" --yes --cleanup-tag; done
           fi
