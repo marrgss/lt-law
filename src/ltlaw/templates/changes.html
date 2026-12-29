@@ -6,13 +6,17 @@
 <p>Šios svetainės teisės aktų pasikeitimai per pastarąsias {{ days }} d.: naujas tekstas (paskelbta nauja suvestinė redakcija) arba pasikeitusi žyma, pvz., straipsnis įsigaliojo. Data – kada pasikeitimas atsirado svetainėje, o ne kada pakeitimas priimtas ar įsigaliojo: oficialūs duomenys kartais vėluoja.</p>
 <p class="aka">{% if group %}<a href="{{ root }}/pakeitimai/">Visos sritys</a>{% else %}<strong>Visos sritys</strong>{% endif %}{% for a in areas %} · {% if group and a.slug == group.slug %}<strong>{{ a.name }}</strong>{% else %}<a href="{{ root }}/sritis/{{ a.slug }}/pakeitimai/">{{ a.name }}</a>{% endif %}{% endfor %} · <a href="{{ atom }}">Atom srautas</a></p>
 <p><a href="{{ root }}/pakeitimai/numatomi/"><strong>Kas keisis: jau priimti pakeitimai su data →</strong></a>{% if n_adopted %}<br><a href="{{ root }}/pakeitimai/numatomi/#priimta">Seimas priėmė, bet atviruose duomenyse dar nėra: {{ n_adopted | lt_count('įstatymas', 'įstatymai', 'įstatymų') }} →</a>{% endif %}</p>
+{% macro counts(x) %}{% if x.n_text %}{{ x.n_text | lt_count('naujas tekstas', 'nauji tekstai', 'naujų tekstų') }}{% endif %}{% if x.n_text and x.n_mark %}, {% endif %}{% if x.n_mark %}{{ x.n_mark | lt_count('žyma', 'žymos', 'žymų') }}{% endif %}{% endmacro %}
+{% macro act_list(acts) %}<ul>{% for a in acts %}<li><a href="{{ a.url }}">{{ a.name }}</a> – {{ counts(a) }}
+<ul>{% for l in a.lines %}<li>{% for i in l["items"] %}{% if i.url %}<a href="{{ i.url }}">{{ i.n }}</a>{% else %}{{ i.n }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% if l.unit %} {{ l.unit }}{% endif %}: {{ l.what }}{% if l.why %}<span class="rq">{{ l.why }}</span>{% endif %}</li>{% endfor %}{% if a.more %}<li>ir dar {{ a.more }}: <a href="{{ a.atom }}">visi šio akto pakeitimai (Atom)</a></li>{% endif %}</ul></li>
+{% endfor %}</ul>{% endmacro %}
 {% for d in digest %}
 <h2>{{ d.day }}</h2>
-{% for a in d.acts %}
-<details{% if a.n <= 5 %} open{% endif %}><summary><a href="{{ a.url }}">{{ a.name }}</a> – {% if a.n_text %}{{ a.n_text | lt_count('naujas tekstas', 'nauji tekstai', 'naujų tekstų') }}{% endif %}{% if a.n_text and a.n_mark %}, {% endif %}{% if a.n_mark %}{{ a.n_mark | lt_count('žyma', 'žymos', 'žymų') }}{% endif %}</summary>
-<ul>{% for i in a.entries %}<li>{% if i.url %}<a href="{{ i.url }}">{{ i.label }}</a>: {% endif %}{{ i.what }}</li>{% endfor %}{% if a.more %}<li>ir dar {{ a.more }}: <a href="{{ a.atom }}">visi šio akto pakeitimai (Atom)</a></li>{% endif %}</ul></details>
-{% endfor %}
-{% if d.added %}<details><summary>Į svetainę pridėta teisės aktų: {{ d.added | length }}</summary><ul>{% for i in d.added %}<li><a href="{{ i.url }}">{{ i.name }}</a></li>{% endfor %}</ul></details>{% endif %}
+{% if d.areas %}{% for g in d.areas %}
+<details class="chg"{% if d.acts | length <= 5 %} open{% endif %}><summary>{{ g.name }} – {{ g.acts | length | lt_count('teisės aktas', 'teisės aktai', 'teisės aktų') }}: {{ counts(g) }}</summary><div>{{ act_list(g.acts) }}</div></details>
+{% endfor %}{% elif d.acts %}{{ act_list(d.acts) }}{% endif %}
+{% if d.added %}<details class="chg"><summary>Į svetainę pridėta teisės aktų: {{ d.added | length }}</summary><div><ul>{% for i in d.added %}<li><a href="{{ i.url }}">{{ i.name }}</a></li>{% endfor %}</ul></div></details>{% endif %}
+{% if d.fixes %}<details class="chg"><summary>Svetainės klaidų pataisymai – {{ d.fixes | length | lt_count('teisės aktas', 'teisės aktai', 'teisės aktų') }}</summary><div><p>Čia taisėme, kaip svetainė rodo tekstą. Patys teisės aktai nepasikeitė.</p><ul>{% for i in d.fixes %}<li><a href="{{ i.url }}">{{ i.name }}</a>{% if i.what %}: {{ i.what }}{% endif %}</li>{% endfor %}</ul></div></details>{% endif %}
 {% else %}
 <p>Per šį laikotarpį pakeitimų neaptikta.</p>
 {% endfor %}

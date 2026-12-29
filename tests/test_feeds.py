@@ -127,6 +127,36 @@ def test_a_page_of_what_changed_by_day_and_act():
         site.changes_pages(ev, [{"abbr": "DK", "tag": "DK", "name": "Darbo kodeksas", "url": "https://x/ta/1/"}, {"abbr": "BK", "tag": "", "name": "BK", "url": "https://x/ta/2/"}],
                            [{"name": "Darbas", "slug": "darbas", "acts": ["DK"]}])
         html = (pathlib.Path(t) / "pakeitimai" / "index.html").read_text()
-        assert "DK – Darbo kodeksas" in html and "1 naujas tekstas, 1 žyma" in html and "53 str." in html
+        assert "DK – Darbo kodeksas" in html and "1 naujas tekstas, 1 žyma" in html and ">53</a> str.: tekstas" in html
+        assert "<summary>Darbas – 1 teisės aktas: 1 naujas tekstas, 1 žyma</summary>" in html
+        assert 'class="rel' not in html  # app.js takes the first details.rel of a page for "where this is cited" and hides it
         assert "tekstas pasikeitė" in (pathlib.Path(t) / "sritis" / "darbas" / "pakeitimai" / "index.html").read_text()
 
+
+
+def test_our_own_fixes_are_no_new_text_and_equal_changes_share_a_line():
+    # 2026-12-29: "1 naujas tekstas" over "svetainėje pataisytas teksto nuskaitymas … teisės akto tekstas nepasikeitė"
+    from ltlaw import feeds
+    acts = {"IVĮ": {"name": "IVĮ – Išmokų vaikams įstatymas", "url": "https://x/ta/1/"}, "BK": {"name": "BK", "url": "https://x/ta/2/"}}
+    mark = "žyma: Galioja šiandien → Neaišku, ar galioja"
+    ev = [{"day": "2026-12-29", "act": "IVĮ", "article": n, "kind": "change", "url": f"https://x/ta/1/str/{n}/", "text": f"IVĮ {n} str.: {mark}"} for n in ("1", "2", "9")]
+    ev += [{"day": "2026-12-29", "act": "BK", "article": None, "kind": "fix", "url": "https://x/ta/2/",
+            "text": "BK: svetainėje pataisytas teksto nuskaitymas (2 str.: 19, 84¹); teisės akto tekstas nepasikeitė"}]
+    d = feeds.digest(ev, "https://x", "2026-12-29", acts, 14, areas=[{"name": "Sveikata", "acts": ["IVĮ", "BK"]}],
+                     why=lambda act, label, day: "Seimas 2026-12-22 priėmė pakeitimą" if label != "9" else None)[0]
+    assert d["fixes"] == [{"name": "BK", "url": "https://x/ta/2/", "what": "19, 84¹ str."}]
+    assert [(a["name"], a["n_text"], a["n_mark"]) for a in d["acts"]] == [("IVĮ – Išmokų vaikams įstatymas", 0, 3)]
+    lines = d["areas"][0]["acts"][0]["lines"]
+    assert [([i["n"] for i in l["items"]], l["unit"], l["what"], l["why"]) for l in lines] == [
+        (["1", "2"], "str.", mark, "Seimas 2026-12-22 priėmė pakeitimą"), (["9"], "str.", mark, None)]
+    assert lines[0]["items"][1]["url"] == "https://x/ta/1/str/2/"
+
+
+def test_our_fix_to_an_earlier_version_is_ours_too(tmp_path):
+    # VVTK 16 (2026-12-30): shown from an earlier version both nights, the act's stored text the same: no "naujas tekstas"
+    led = _led(tmp_path, [("VVTK", "16", "x"), ("VVTK", "17", "x")])
+    today = {"VVTK": {"16": ("current", "y"), "17": ("current", "y")}}
+    src = {"VVTK": {"text": "t1", "today": {"16": "2024-01-01", "17": "2024-01-01"}, "from": "2027-01-01"}}
+    assert [e["kind"] for e in feeds.detect(led, today, "2026-10-20", {}, {}, sources=src, sources_prev=src)] == ["fix"]
+    now = {"VVTK": dict(src["VVTK"], text="t2")}  # a new text of the act as well: no cause claimed
+    assert {e["text"] for e in feeds.detect(led, today, "2026-10-20", {}, {}, sources=now, sources_prev=src)} == {"VVTK 16 str.: tekstas pasikeitė", "VVTK 17 str.: tekstas pasikeitė"}

@@ -19,12 +19,18 @@ from dataclasses import dataclass, field
 
 import datetime as _dt
 
-from .numbers import Num, Sequence, candidates, split_roman
+from .numbers import Num, Sequence, candidates, from_roman, split_roman
 
 # --- notes -----------------------------------------------------------------------------------
 # "Nr. XV-1, 2025-06-01, …"; rarely the "Nr." is missing ("XI-1046, 2010-09-30, Žin., …", VIĮ)
-REF = re.compile(r"^(?:Nr\.\s*|(?=[IVXL]+-\d+,\s*\d{4}-))([^,]+?)\s*,\s*(\d{4}[- ]\d{2}[- ]\d{2})(?:,\s*paskelbta TAR (\d{4}-\d{2}-\d{2}))?"
+REF = re.compile(r"^(?:Nr\.\s*|(?=[IVXL]+-\d+,\s*\d{4}-))([^,]+?)\s*,\s*(\d{4}[- .]\d{2}[- .]\d{2}|\d\d\.\d\d\.\d\d)\.?(?:,\s*paskelbta TAR (\d{4}-\d{2}-\d{2}))?"
                  r"(?:,\s*i\.\s*k\.\s*(\S+))?")
+
+
+def ref_day(s: str) -> str:
+    """A reference's date as we keep it: "2000 10 10", "1998.12.01", and "94.09.22", "00.08.29" (the laws of 1990-2000)."""
+    d = re.sub(r"[ .]", "-", s)
+    return d if len(d) == 10 else ("19" if d[0] == "9" else "20") + d
 
 
 @dataclass
@@ -111,6 +117,19 @@ class Article:
         out += [r for h in self.path for n in h.notes for r in n.refs]
         out += [r for d in self.duplicates for r in d.all_refs()]
         return out
+
+
+def added_anew(prev: Article, day: str | None, unit: str) -> list[Note] | None:
+    """"34-6 straipsnis. Neteko galios nuo 2026-01-01" and right after it the same number with a text: repealed, then added
+    again (ATĮ 34⁶, GTK 25¹, KET 76; B108). The one article is the new text; the notes of the old one are returned for it, saying
+    whose they are, since "Neteko galios" under a text in force reads as if it were repealed. None when that isn't known:
+    a repeal still to come on `day` (the consolidation's first), or a text of its own under the note."""
+    m = re.match(r"^Neteko galios nuo (\d{4}-\d\d-\d\d)\.?$", prev.title.strip())
+    if not m or prev.blocks or prev.variants or prev.duplicates or not day or m.group(1) > day:
+        return None
+    out = [n for n in prev.notes if "naikinim" in n.label.lower()]
+    rest = [Note(f"{n.label} (ankstesnis {unit})", n.refs) for n in prev.notes if n not in out]
+    return [Note(f"Ankstesnis to paties numerio {unit} neteko galios nuo {m.group(1)}", [r for n in out for r in n.refs]), *rest]
 
 
 @dataclass
@@ -203,6 +222,7 @@ TENS = TENS_WORDS = {"DVIDEŠIMT": 20, "TRISDEŠIMT": 30, "KETURIASDEŠIMT": 40,
 # "DVIDEŠIMT KETVIRTASIS SKIRSNIS", "DVIDEŠIMT ŠEŠTASIS1 SKIRSNIS", "… AŠTUNTASIS(1) …" (Seimo statutas)
 RE_HEAD = re.compile(rf"^(?:([IVXLC]+(?:-?\d+)?)|((?:(?:{'|'.join(TENS)}) )?[{UPPER}][a-ząčęėįšųūž{UPPER}]+?)-?\(?(\d*)\)?) "
                      rf"(KNYGA|DALIS|SKYRIUS|SKIRSNIS)\.?(?: (.+))?$", re.I)
+RE_FIGURE_HEAD = re.compile(r"^(\d+) (SKYRIUS|SKIRSNIS)\. (\S.+)$")  # "2 SKIRSNIS. TEISMINIS NAGRINĖJIMAS" (KTĮ)
 RE_VARIANT = re.compile(r"^(\d+(?:\.\d+)?(?:-\d+)?) straipsnio redakcija nuo (\d{4}) m\. (\w+) (\d{1,2}) d\."
                         r"(?: iki (\d{4}) (?:m\. )?(\w+) (\d{1,2}) d\.)?:$")
 MONTHS = {m: i + 1 for i, m in enumerate(["sausio", "vasario", "kovo", "balandžio", "gegužės", "birželio", "liepos",
@@ -325,9 +345,22 @@ def html_to_text(raw: str) -> str:
 SPACES = str.maketrans({c: " " for c in "\xa0\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u202f\u205f\u3000"})
 
 
+def stub_number(num: str, kind: str, before: list["Heading"]) -> str:
+    """A repealed chapter's number as its line has it, unless the raised figure lost its place: "91 skyrius. Neteko
+    galios …" after chapter IX is 9-1 (UTPĮ), "41 skirsnis" after section 4 is 4-1 (STR 1.05.01)."""
+    last = next((h.num for h in reversed(before) if h.kind == kind.lower()), "")
+    if not (num.isdigit() and len(num) > 1 and re.fullmatch(r"\d+|[IVXLC]+", last)):
+        return num
+    n = int(last) if last.isdigit() else from_roman(last)
+    return f"{num[:-1]}-{num[-1]}" if int(num[:-1]) == n and num[-1] != "0" else num
+
+
 def spaces(s: str) -> str:
     """Every no-break, narrow, thin or figure space as a plain one ("1\u202fstraipsnis", XV-734; B49)."""
     return s.translate(SPACES)
+
+
+RE_BRACKETED = re.compile(r"^(„?\d+)\((\d{1,2})\)(?= straipsnis\b|\. )")
 
 
 def _lines(text: str) -> list[str]:
@@ -341,7 +374,12 @@ def _lines(text: str) -> list[str]:
         l = re.sub(r"[ \t]+", " ", l).strip()
         if l:
             out.append(l)
-    return _unwrap(out)
+    # "9(1) straipsnis", "4(1). …": the register's own way of writing 9¹ where the act has a 91 too: 9-1, as on e-tar
+    return [RE_BRACKETED.sub(r"\1-\2", l) for l in _unwrap(out)]
+
+
+_WRAPPED_REF = [(r"Nr\.", r"[IVXLC]+-\d+,"), (r"Nr\. [IVXLC]+-\d+,", r"\d{2,4}[-. ]\d\d[-. ]\d\d\.?,"),
+                (r"Nr\. [IVXLC]+-\d+, \d{2,4}[-. ]\d\d[-. ]\d\d\.?,", r"Žin\.")]  # a reference's lines, as they break
 
 
 def _unwrap(lines: list[str]) -> list[str]:
@@ -353,13 +391,25 @@ def _unwrap(lines: list[str]) -> list[str]:
     low = sum(1 for l in lines if re.match(r"[a-ząčęėįšųūž]", l))
     if lone < 2 or low <= len(lines) / 4:
         return lines
+    num = r"\d+(?:-\d+|\(\d{1,2}\))?"
     out: list[str] = []
     for l in lines:
-        if out and re.fullmatch(r"\d+(?:-\d+)?", out[-1]) and l.startswith("straipsnis"):
-            out[-1] += " " + l  # "1" / "straipsnis. …"
+        if out and re.fullmatch(num, out[-1]) and l.startswith("straipsnis"):
+            out[-1] += " " + l  # "1" / "straipsnis. …"; "4(1)" / "straipsnis. …" (VGTDĮ)
+        elif out and re.match(rf"{num} straipsnis\. ", out[-1]) and not out[-1].endswith((".", ":")) \
+                and re.match(r"[a-ząčęėįšųūž]", l) and not re.match(r"\w{1,2}\)", l):
+            out[-1] += " " + l  # a title over two lines: "9 straipsnis. Profesinės sąjungos … veiklos" / "sustabdymas ar …" (PSĮ)
+        elif out and re.fullmatch(r"[IVXLC]+", out[-1]) and re.match(r"(?:skyriaus|skirsnio) .*pakeitim\w+:$", l):
+            out[-1] += " " + l  # "IV" / "skirsnio pavadinimo pakeitimai:" (PSĮ)
+        elif re.match(r"Nr\.(?:$| [IVXLC]+-\d+,)", l):
+            out.append(l)  # an amending law's reference starts, whatever the line before it ends with
+        elif out and any(re.fullmatch(x, out[-1]) and re.match(y, l) for x, y in _WRAPPED_REF):
+            out[-1] += " " + l  # "Nr." / "XII-364," / "2013-06-13, Žin., 2013, Nr. 68-3405 (2013-06-28)"
+        elif re.fullmatch(r"[IVXLC]+ (?:skyrius|skirsnis)\.?", l):
+            out.append(l)  # "Nr. …, Žin., 2013, Nr. 68-3405 (2013-06-28)" / "I skirsnis.": no part of the line before (PSĮ)
         elif out and not re.search(r"[.!?;:“\"]$", out[-1]) and not out[-1].isupper() \
-                and not re.match(r"\d+(?:-\d+)? straipsnis", out[-1]) and not l.isupper() \
-                and not re.match(r"\d|[a-ząčęėįšųūž]{1,2}\)|„?\d+(?:-\d+)? straipsnis", l):
+                and not re.match(rf"{num} straipsnis", out[-1]) and not l.isupper() \
+                and not re.match(rf"\d|[a-ząčęėįšųūž]{{1,2}}\)|„?{num} straipsnis", l):
             out[-1] += " " + l  # a sentence going on ("Šis įstatymas" / "nustato …", "Pagal šį" / "Įstatymą …"), not a
             # new part ("2. …", "1) …", "a) …") or a title
         elif out and l.isupper() and out[-1].isupper() and not re.search(r"(SKYRIUS|SKIRSNIS|DALIS|KNYGA)$", out[-1]):
@@ -442,6 +492,8 @@ def _heading(l: str) -> tuple[str, str] | None:
         return "antraštinė dalis", m.group(1)  # Cybersecurity Act): above its chapters, below a part ("I DALIS", SOGL)
     if m := re.fullmatch(r"([IVXLC]+)\.\s*(SKYRIUS|SKIRSNIS)", l, re.I):  # a stray full stop, the whole line: "IX. skyrius"
         l = f"{m.group(1)} {m.group(2)}"  # (STR 2.01.02), "VI.SKYRIUS" (NTR)
+    if (m := RE_FIGURE_HEAD.match(l)) and _is_upper(m.group(3)):
+        return m.group(2).lower(), m.group(1)
     m = RE_HEAD.match(l)
     if not m:
         return None
@@ -471,7 +523,7 @@ def _parse_amendment_list(lines: list[str]) -> list[dict]:
         elif cur["nr"] is None and l.startswith("Nr."):
             m = REF.match(l)
             if m:
-                cur["nr"], cur["adopted"], _, cur["tar_ik"] = m.group(1), m.group(2), m.group(3), m.group(4)
+                cur["nr"], cur["adopted"], _, cur["tar_ik"] = m.group(1), ref_day(m.group(2)), m.group(3), m.group(4)
             else:
                 cur["nr"] = l
         else:
@@ -489,6 +541,39 @@ def _next_article(cur, token: str) -> bool:
 
 
 RE_ART_BARE = re.compile(r"^(\d+(?:-\d+)?) straipsnis ([A-ZĄČĘĖĮŠŲŪŽ].*)$")
+
+
+_CAP = "A-ZĄČĘĖĮŠŲŪŽ"
+_FLAT = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
+RE_SLIPPED = [(re.compile(r"^(\d+)([¹²³⁴⁵⁶⁷⁸⁹]) straipsnis\.? (\S.*)$"), "{0}-{1}"),                # "26¹ straipsnis. …" (ABĮ, InvĮ)
+              (re.compile(r"^(\d+)\. (\d+) straipsnis\. (\S.*)$"), "{0}.{1}"),                      # "1. 101 straipsnis. …" (CK)
+              (re.compile(rf"^(\d+(?:\.\d+)?)() straipsnis ([{_CAP}].{{2,250}})$"), "{0}")]        # "393 straipsnis Motinystės …" (CPK)
+
+
+def _slipped_articles(lines: list[str]) -> list[str]:
+    """An article's line the source wrote with a slip, as it writes the others: only where the number is the next one after
+    the article before (or that article's own with a raised figure), so a sentence naming an article stays a sentence.
+    Until 2026-12-30 ten such articles were text of the one before (CK 1.101, CPK 393, AdvĮ 40)."""
+    def follows(last: str, new: str) -> bool:
+        head, _, n = last.partition("-")[0].rpartition(".")
+        nhead, _, m = new.partition("-")[0].rpartition(".")
+        if "-" in new:  # 26¹ after 26, 26² after 26-1; 15³ after "152", a flattened 15²
+            return nhead == head and (m == n or n == f"{m}{int(new.partition('-')[2]) - 1}")
+        return nhead == head and (int(m) == int(n) + 1 or len(m) == len(n) + 1 and m[:-1] == n)
+    out, last = [], ""
+    for l in lines:
+        if m := RE_ART.match(l):
+            last = m.group(1) if re.fullmatch(r"\d+(?:\.\d+)?(?:-\d+)?", m.group(1)) else ""
+        elif last and " straipsnis" in l[:24]:
+            for rx, form in RE_SLIPPED:
+                if not (m := rx.match(l)):
+                    continue
+                label, title = form.format(m.group(1), m.group(2).translate(_FLAT)), m.group(3)
+                if follows(last, label) and (form != "{0}" or not title.endswith((".", ";", ":", ",")) or title.startswith("Neteko galios nuo ")):
+                    l, last = f"{label} straipsnis. {title}", label
+                break
+        out.append(l)
+    return out
 
 
 def _bare_articles(lines: list[str]) -> list[str]:
@@ -555,7 +640,7 @@ def parse(text: str, document: str | None = None) -> Act:
     """`document`: for a resolution approving several documents, the one to read (its title's first words, scope
     `document:`); the others are left out (D-027)."""
     text = settle_part_variants(text)
-    lines = _bare_articles(_lines(text))
+    lines = _slipped_articles(_bare_articles(_lines(text)))
     from .points import implied_stamp, is_points, parse_points
     if is_points(lines):  # a Government resolution approving rules made of points (KET)
         return parse_points(text, document)
@@ -668,7 +753,7 @@ def parse(text: str, document: str | None = None) -> Act:
                     art.blocks.append(Block("editorial", None, lines[j]))
             i = k
             while i < len(lines) and (m := REF.match(lines[i])):
-                note.refs.append(Ref(m.group(1), m.group(2).replace(" ", "-"), m.group(3), m.group(4)))  # "2000 10 10" (1990s)
+                note.refs.append(Ref(m.group(1), ref_day(m.group(2)), m.group(3), m.group(4)))  # "2000 10 10" (1990s)
                 i += 1
             target = last_target
             if art is not None and any(target is h for h in art.gone_after):
@@ -857,7 +942,7 @@ def parse(text: str, document: str | None = None) -> Act:
         # (the next chapter's heading always follows). "8 dalis" may also be an article's part: only where the act has parts
         if (gone := RE_GONE_HEAD.match(l)) and seg is not None and seg.articles and art is not None and annex is None \
                 and not signing and (gone.group(2).lower() != "dalis" or any(x.kind == "dalis" for x in seg.headings)):
-            hd = Heading(gone.group(2).lower(), gone.group(1), gone.group(3))
+            hd = Heading(gone.group(2).lower(), stub_number(gone.group(1), gone.group(2), seg.headings), gone.group(3))
             seg.articles[-1].gone_after.append(hd)
             seg.headings.append(hd)
             last_target = hd  # "Skirsnio naikinimas:" below it is its own note, not the section's before it
@@ -875,7 +960,7 @@ def parse(text: str, document: str | None = None) -> Act:
                 stack[-1].title = l
                 i += 1
                 continue
-            inline = (m := RE_HEAD.match(l)) and m.group(5)  # none in "2 SKIRSNIS" (EU acts)
+            inline = (m := RE_HEAD.match(l)) and m.group(5) or (m := RE_FIGURE_HEAD.match(l)) and m.group(3)  # none in "2 SKIRSNIS" (EU acts)
             ttl = [inline] if inline else []
             def structural(x: str) -> bool:
                 return bool(_heading(x) or RE_ART.match(x) or RE_PART.match(x) or x.endswith(":") or x.startswith("Nr."))
@@ -924,6 +1009,15 @@ def parse(text: str, document: str | None = None) -> Act:
                 seg.preamble = _preamble(title_lines)  # once, when the act's own text starts
             _tail_to_preamble(seg, stamped, pending, qualified)
             prev = seg.articles[-1] if seg.articles else None
+            if prev is not None and any(c == prev.num for c in candidates(split_roman(m.group(1)))) and \
+                    not (m.group(2) or "").startswith("Nete") and (old := added_anew(prev, vfrom, "straipsnis")) is not None:
+                seg.articles[-1] = art = Article(prev.num, (m.group(2) or "").strip(), notes=old, path=list(stack),
+                                                 gone_after=prev.gone_after)
+                seg.warnings.append(f"article {prev.label}: a repealed entry followed by the article added anew")
+                part_seq, point_seq, cur_part = Sequence(), None, None
+                last_target = art
+                i += 1
+                continue
             if prev is not None and any(c == prev.num for c in candidates(split_roman(m.group(1)))):
                 dup = Article(prev.num, (m.group(2) or "").strip(), path=list(stack))
                 prev.duplicates.append(dup)

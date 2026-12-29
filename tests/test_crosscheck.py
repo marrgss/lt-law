@@ -82,6 +82,25 @@ def test_a_heading_inside_a_point(line):
     assert found and found[0].hold and found[0].where == ["3"]
 
 
+def test_an_article_inside_the_one_before():  # BK 257(1), CPK 393, ABĮ 26¹ (B110): no page of their own until 2026-12-30
+    law = """Suvestinė redakcija nuo 2026-01-01
+LIETUVOS RESPUBLIKOS
+BANDYMO
+ĮSTATYMAS
+2001 m. sausio 5 d. Nr. IX-1
+Vilnius
+1 straipsnis. Dalykas
+Tekstas.
+2 straipsnis. Kita
+Tekstas.
+"""
+    for line, held in (("2(1) straipsnis. Trečia", True), ("3 straipsnis Trečia", True), ("2¹ straipsnis. Trečia", True), ("2 straipsnis, taip pat 3 straipsnis taikomi", False),
+                       ("„10 straipsnis. Cituojama“", False), ("21 straipsnis netenka galios 2024-05-01.", False)):
+        act = parse(law)
+        article(act, "2").blocks.append(block(act, "para", line))
+        assert ("article-inside" in codes(cc._inside(act))) == held, line
+
+
 def test_a_roman_item_in_small_letters_is_no_heading():
     act = parse(RULES)
     article(act, "3").blocks.append(block(act, "para", "II. grupės neįgalumas"))

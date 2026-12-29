@@ -1,5 +1,6 @@
 """Regression tests for the fixes of review iteration 2 (code review of iteration 1, 2026-10-18)."""
 import json
+import types
 
 import pytest
 
@@ -553,6 +554,23 @@ def test_law_of_law_entry_and_final_articles_name_no_article_of_the_act():
     laws._remap_law_of_law(law, "Lietuvos Respublikos valstybės turto įstatymo Nr. VIII-729 5, 6 straipsnių pakeitimo "
                                 "įstatymo Nr. XIII-2398 13 straipsnio pakeitimo įstatymas")
     assert law.targets == {} and law.title_targets == []
+
+
+def test_a_law_on_an_amending_law_older_than_the_acts_new_wording_changes_nothing_in_it():
+    """XV-1262 (2026) changes the final provisions of XIII-1540 (2018); the Sports Law was set out anew by XIV-2859 (2024):
+    all its 32 articles read "Neaišku" for six weeks (B112)."""
+    from ltlaw.currency import _replaced_since
+    laws = MetaLaws({"XIII-1540": {"priimtas": "2018-10-18", "isigalioja": "2019-01-01"}, "XIV-2859": {"priimtas": "2024-06-27", "isigalioja": "2025-01-01"}})
+    law = _amender("XV-1262", {1: []})
+    law.of_law = "XIII-1540"
+    act = types.SimpleNamespace(rewrites=[("2025-01-01", "XIV-2859")])
+    assert _replaced_since(law, act, laws, "2026-06-30")
+    assert not _replaced_since(law, act, laws, "2024-12-31")                     # our text is still the old wording
+    assert not _replaced_since(law, types.SimpleNamespace(rewrites=[]), laws, "2026-06-30")
+    law.of_law = "XIV-2859"
+    assert not _replaced_since(law, act, laws, "2026-06-30")                     # it changes the new wording's own law
+    law.of_law = "XII-1"
+    assert not _replaced_since(law, act, laws, "2026-06-30")                     # a law we know nothing about
 
 
 PROMULGATION = """Suvestinė redakcija nuo 2024-01-01

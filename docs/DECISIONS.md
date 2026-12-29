@@ -383,3 +383,6 @@ Replaced by D-092.
 
 ### D-114
 **An act is added only after it has been checked against the register's own open data.** Every line of its source text must be read, its numbering must go on without unexplained gaps, and its labels must agree with the register's list of amendments and its consolidations. An act that fails waits until a person has compared it with e-tar.lt; a sample of those that pass is compared by hand too.
+
+### D-118
+**The two cautious labels say different things.** "Gali būti pasenęs": a change that already applies was not found in the text, and the page names it. "Neaišku, ar galioja": it can't be established whether the text applies, and the page says why. The page of changes lists what changed in the law by day and area; corrections of the site's own reading of a text are listed apart, because the law did not change.

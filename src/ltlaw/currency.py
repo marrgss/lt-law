@@ -1518,6 +1518,16 @@ def _chapter_additions(law: AmendingLaw, act: Act) -> dict[str, str]:
     return out
 
 
+def _replaced_since(law: AmendingLaw, act: Act, laws: Laws, S: str) -> bool:
+    """`law` amends an amending law older than the one that set the whole act out anew, and our text is that new wording:
+    whatever it changes there (coaches' licences in the final provisions of XIII-1540, by XV-1262), no provision of the act
+    comes from it. SportĮ read "Neaišku" on all 32 articles from 2026-11-18 for this (B112)."""
+    x = laws.meta.get(law.of_law or "") or {}
+    old = max((x.get("priimtas") or "")[:10], (x.get("isigalioja") or "")[:10])
+    return bool(x and x.get("priimtas") and x.get("isigalioja")) and any(
+        w <= S and nr != law.of_law and old < ((laws.meta.get(nr) or {}).get("priimtas") or "")[:10] for w, nr in act.rewrites)
+
+
 def _coming_additions(cands: list, laws: Laws, labels: list[str], have: set[str], day: str, since: str, act: Act) -> list[dict]:
     """Whole articles or points that adopted laws add after `day` and the text lacks (RadSĮ 5¹, VV4Į 2¹: the text held is
     today's, the version from 2027-01-01 a separate one). Only with a readable number and a certain date (D-010)."""
@@ -1626,6 +1636,10 @@ def assess(act: Act, scope_act: dict, laws: Laws, day: str, seen: str | None = N
         if law.redates or law.preamble_only or law.other_doc or law.final_of:
             continue  # it changes another resolution, only the preamble, another of its documents, or another law's
             # final provisions (XIV-2838 re-dating XIV-2241): not this text
+        if _replaced_since(law, act, laws, S):
+            st.notices.append(f"Įstatymas Nr. {law.nr} (galioja nuo {ent}) pakeitė ankstesnio šio akto keitimo įstatymo Nr. {law.of_law} "
+                              f"nuostatas; šio akto teksto jis nekeičia")
+            continue
         refs_anywhere = any(law.nr == r.nr for a in act.main.articles for r in a.all_refs() + a.refs_after())
         toks = [t for ts in law.targets.values() for t in ts] or list(law.title_targets)
         new = [t for t in toks if not any(_matches(t, l) for l in labels)]

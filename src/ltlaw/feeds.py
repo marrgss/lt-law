@@ -27,17 +27,17 @@ NEW_TEXT = {"lt": "tekstas pasikeitė (nauja Seimo kanceliarijos suvestinė reda
 
 def _cause(label: str, now: dict | None, prev: dict | None) -> str | None:
     """Why an article's shown text changed, from where tonight's and last night's texts came from (render.sources_today):
-    another version shown, a new text of the act, or None: shown from the act's stored text both nights and that text
+    another version shown, a new text of the act, or None: shown from the same version both nights and the act's stored text
     the same, so our reading of it changed (a fix on the site, not a change in the law). Anything else (no record of
-    last night; the same other version, whose source we don't track): the plain words, no cause claimed."""
+    last night; the same earlier version while the act got a new text): the plain words, no cause claimed."""
     if not now or not prev:
         return "tekstas pasikeitė"
     v_now, v_prev = now["today"].get(label), prev["today"].get(label)
     if v_now != v_prev:
         v = v_now or now.get("from")
         return f"tekstas pasikeitė (rodoma redakcija, galiojanti nuo {v})" if v else "tekstas pasikeitė (rodoma kita redakcija)"
-    if v_now:
-        return "tekstas pasikeitė"
+    if v_now:  # the same earlier version as last night: a past version doesn't change, so our reading of it did, unless the act
+        return None if now["text"] == prev["text"] else "tekstas pasikeitė"  # has a new text too (then no cause is claimed)
     if now["text"] != prev["text"]:
         if not now.get("eu_version"):
             return NEW_TEXT["lt"]
@@ -133,9 +133,27 @@ def _newest(all_events: list[dict], base: str) -> list[dict]:
     return sorted(once.values(), key=lambda e: e["day"], reverse=True)
 
 
-def digest(all_events: list[dict], base: str, day: str, acts: dict[str, dict], days: int, only: set[str] | None = None, per_act: int = 40) -> list[dict]:
+RE_FIX = re.compile(r"svetainėje pataisytas .*?\(\d+ (str\.|p\.): (.+?)\);")
+
+
+def _lines(items: list[dict]) -> list[dict]:
+    """An act's changes with the same ones on one line ("1, 2, 9 str.: žyma: …"), every provision still a link of its own."""
+    lines: dict[tuple, dict] = {}
+    for i in items:
+        number, _, unit = i["label"].rpartition(" ")
+        same = unit in ("str.", "p.") and bool(number)
+        key = (i["what"], i["why"], unit) if same else (i["what"], i["why"], i["label"])
+        lines.setdefault(key, {"what": i["what"], "why": i["why"], "unit": unit if same else "", "items": []})["items"].append(
+            {"url": i["url"], "n": number if same else i["label"]})
+    return list(lines.values())
+
+
+def digest(all_events: list[dict], base: str, day: str, acts: dict[str, dict], days: int, only: set[str] | None = None, per_act: int = 40,
+           areas: list[dict] | None = None, why=None) -> list[dict]:
     """The events of the last `days` days for a page: per day, per act (those with a new text first), what changed. `acts`:
-    abbr -> {name, url}. An act no longer on the site is left out."""
+    abbr -> {name, url}. An act no longer on the site is left out. What our own fixes changed in a shown text stands apart
+    (`fixes`): the law didn't change, so it is no "new text" (until 2026-12-30 it was counted as one). `areas`: the same acts
+    grouped by area, each under the first that has it. `why(act, provision, day)`: why a label became uncertain, if known."""
     since = (dt.date.fromisoformat(day) - dt.timedelta(days=days - 1)).isoformat()
     by_day: dict[str, dict[str, list[dict]]] = {}
     for e in _newest(all_events, base):
@@ -143,7 +161,7 @@ def digest(all_events: list[dict], base: str, day: str, acts: dict[str, dict], d
             by_day.setdefault(e["day"], {}).setdefault(e["act"], []).append(e)
     out = []
     for d in sorted(by_day, reverse=True):
-        rows, added = [], []
+        rows, added, fixes = [], [], []
         for abbr, evs in by_day[d].items():
             info = acts[abbr]
             added += [{"name": info["name"], "url": info["url"]} for e in evs if e["kind"] == "act_added"]
@@ -151,16 +169,29 @@ def digest(all_events: list[dict], base: str, day: str, acts: dict[str, dict], d
             for e in evs:
                 if e["kind"] == "act_added":
                     continue
+                if e["kind"] == "fix":
+                    m = RE_FIX.search(e["text"])
+                    fixes.append({"name": info["name"], "url": info["url"], "what": f"{m.group(2)} {m.group(1)}" if m else ""})
+                    continue
                 head, _, what = e["text"].partition(": ")
                 m = re.search(r"\S+ (?:str\.|p\.)$", head)  # "4 p." of "… tvarkos aprašo 4 p.": the act is named above
-                items.append({"url": e.get("url"), "label": m.group(0) if m else head, "what": what or head, "text": "tekstas" in what})
+                items.append({"url": e.get("url"), "label": m.group(0) if m else head, "what": what or head, "text": "tekstas" in what,
+                              "why": why(abbr, e.get("article"), d) if why and what.endswith(f"→ {LABEL['unknown']}") else None})
             if items:
                 items.sort(key=lambda i: not i["text"])  # (stable: in the act's order)
                 n_text = sum(i["text"] for i in items)
-                rows.append({"name": info["name"], "url": info["url"], "atom": info["url"] + "atom.xml", "n": len(items), "n_text": n_text,
-                             "n_mark": len(items) - n_text, "entries": items[:per_act], "more": max(0, len(items) - per_act)})
+                rows.append({"act": abbr, "name": info["name"], "url": info["url"], "atom": info["url"] + "atom.xml", "n": len(items), "n_text": n_text,
+                             "n_mark": len(items) - n_text, "entries": items[:per_act], "lines": _lines(items[:per_act]), "more": max(0, len(items) - per_act)})
         rows.sort(key=lambda r: (-r["n_text"], r["name"]))
-        out.append({"day": d, "acts": rows, "added": sorted(added, key=lambda x: x["name"])})
+        groups, left = [], list(rows)
+        for g in areas or []:
+            mine = [r for r in left if r["act"] in set(g["acts"])]
+            left = [r for r in left if r not in mine]
+            if mine:
+                groups.append({"name": g["name"], "acts": mine, "n_text": sum(r["n_text"] for r in mine), "n_mark": sum(r["n_mark"] for r in mine)})
+        if areas and left:
+            groups.append({"name": "Kita", "acts": left, "n_text": sum(r["n_text"] for r in left), "n_mark": sum(r["n_mark"] for r in left)})
+        out.append({"day": d, "acts": rows, "areas": groups, "added": sorted(added, key=lambda x: x["name"]), "fixes": sorted(fixes, key=lambda x: x["name"])})
     return out
 
 

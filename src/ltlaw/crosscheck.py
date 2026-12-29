@@ -25,7 +25,7 @@ _ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100}
 
 @dataclass
 class Finding:
-    code: str                # lost-text | heading-inside | point-inside | annex-inside | numbering | restart | annexes | …
+    code: str                # lost-text | heading-inside | article-inside | point-inside | annex-inside | numbering | restart | annexes | …
     why: str                 # for a person: what was seen, with the place
     where: list[str] = field(default_factory=list)   # provision or annex numbers
     hold: bool = True
@@ -169,10 +169,15 @@ def _before(text: str, act) -> list[str]:
 
 # --- the reading ----------------------------------------------------------------------------------
 
+# "9(1) straipsnis. …", "393 straipsnis Motinystės …": an article's own line, however written (B110); not "12 straipsnis, …" in a
+# sentence, a quoted „10 straipsnis. …“, or a note ("1254 straipsnis netenka galios …")
+RE_ARTICLE_LINE = re.compile(r"^\d[\d.\-¹²³⁴⁵⁶⁷⁸⁹]{0,8}(?: ?\(?\d+\)?)? straipsnis\.? [A-ZĄČĘĖĮŠŲŪŽ]")
+
+
 def _inside(act) -> list[Finding]:
     """A heading, a point or an annex header standing inside a provision: the parser took it for the text's own words."""
     main, points = act.main, getattr(act, "unit", None) == "punktas"
-    heads, pts, stamps, dated = [], [], [], []
+    heads, pts, stamps, dated, arts = [], [], [], [], []
     labels = {a.label for a in main.articles}
     for a in main.articles:
         b0 = _base(a.label)
@@ -184,6 +189,8 @@ def _inside(act) -> list[Finding]:
                 if len(t) < 300 and (RE_HEADING.match(t) or
                                      (m := RE_ROMAN_LINE.match(t)) and roman(m[1]) and _capitals(m[2])):
                     heads.append((a.label, t))
+                elif not points and RE_ARTICLE_LINE.match(t):
+                    arts.append((a.label, t))
                 elif (m := RE_DATED.match(t)) and m[1] <= (act.version_from or ""):  # a later one is shown with its date
                     dated.append((a.label, t))
                 elif re.match(r"^PATVIRTINTA\b", t):
@@ -194,6 +201,9 @@ def _inside(act) -> list[Finding]:
     if heads:
         out.append(Finding("heading-inside", f"{len(heads)} chapter or section heading(s) read as a provision's text: "
                            f"{heads[0][0]}: “{heads[0][1][:70]}”", [x[0] for x in heads]))
+    if arts:
+        out.append(Finding("article-inside", f"{len(arts)} article(s) read as the text of the article before, with no page of their own: in "
+                           f"{arts[0][0]}: “{arts[0][1][:70]}”", [x[0] for x in arts]))
     if pts:
         out.append(Finding("point-inside", f"{len(pts)} point(s) read as the text of the point before: in {pts[0][0]}: “{pts[0][1][:70]}”",
                            [x[0] for x in pts]))
@@ -461,6 +471,12 @@ def labels(text: str, act, st, row: dict, versions: list[dict], official, orders
     if empty:
         out.append(Finding("repealed-current", f"{len(empty)} provision(s) the text itself shows as repealed, and the label says they apply: "
                            f"{', '.join(empty[:6])}", empty))
+    # the other way round: called repealed, while the text prints the number again with words of its own (ATĮ 34⁶, B108)
+    twice = [a.label for a in arts if (s := st.articles.get(a.label)) and s.state == "repealed"
+             and any(not _gone(d, day) for d in a.duplicates)]
+    if twice:
+        out.append(Finding("repealed-copy", f"{len(twice)} provision(s) labelled repealed are printed again with a text: "
+                           f"{', '.join(twice[:6])}", twice))
     # a consolidation later than the text that applies already
     newer = sorted(v for r in versions if start < (v := (r.get("galioja_nuo") or "")[:10]) <= day)
     if newer and len(current) == len(st.articles):

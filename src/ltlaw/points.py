@@ -41,6 +41,123 @@ def _upperish(t: str) -> bool:
     return len(letters) >= 3 and sum(c.isupper() for c in letters) / len(letters) >= 0.8
 
 
+# the register's own note under a heading: whatever its form, the line above it is a chapter's (or a section's) title
+RE_TITLE_NOTE = re.compile(r"^(?:Pakeistas (?:(skyriaus)|skirsnio) pavadinimas|(?:(Skyriaus)|Skirsnio) numeracijos pakeitimas):$")
+# "II skyrius. Nuorodos" (the STR family), "II. skyrius VISUOMENĖS …", "Viii. BAIGIAMOSIOS NUOSTATOS", "I . BENDROSIOS …", "V1. …"
+RE_ODD_HEAD = re.compile(r"^([IVXLC]+)(-?\d)?(\s?\.\s*|\s+)(?:(skyrius|skirsnis)(\.)?\s+)?(\S.{1,320})$", re.I)
+
+
+def _caps(t: str) -> float:
+    letters = [c for c in t if c.isalpha()]
+    return sum(c.isupper() for c in letters) / len(letters) if len(letters) >= 3 else 0.0
+
+
+def _after(lines: list[str], i: int) -> tuple[str, str | None]:
+    """The line after line i and the register's notes on its title, and what those notes call it ("skyrius", "skirsnis")."""
+    j, said = i + 1, None
+    while j < len(lines) and (m := RE_TITLE_NOTE.match(lines[j])):
+        said = "skyrius" if m.group(1) or m.group(2) else "skirsnis"
+        j += 1
+        while j < len(lines) and lines[j].startswith("Nr. "):
+            j += 1
+    return (lines[j] if j < len(lines) else ""), said
+
+
+def _wrapped(lines: list[str], i: int) -> int:
+    """How many lines below line i carry on its title in small letters before the next point ("II. Fitosanitarijos
+    priemonės / bulvių gumbų verpstiškumo …", FPKBGVVT): 1 or 2, else 0."""
+    for k in (1, 2, 3):
+        x = lines[i + k] if i + k < len(lines) else ""
+        if RE_PT.match(x):
+            return k - 1
+        if not x[:1].islower() or len(x) > 120 or x.endswith((".", ";", ",", ":")) or re.match(r"^\w+\)", x):
+            return 0
+    return 0
+
+
+# "27.ŽŪA, nustačiusi …", "561 . Elektros …", "15..Jeigu …": a point whose number is written with a slip
+RE_SLIPPED_PT = re.compile(r"^(\d+)(?: \.\s*|\.\.\s*|\.)([A-ZĄČĘĖĮŠŲŪŽ][^\s.].*)$")
+
+
+def _tidy_headings(lines: list[str]) -> tuple[list[str], dict[str, str]]:
+    """Chapter and section lines written oddly, put into the forms read below: only the figure ("Viii." -> "VIII.") and the
+    line's division ("II skyrius. Nuorodos" -> "II skyrius" / "Nuorodos") change, never a title's words. Until 2026-12-30
+    such a line was the last line of the point before it, its points under the chapter before (B107: 60 rule sets).
+    Only with evidence below it: the next point, another heading or the register's note on its title; only in the approved
+    document itself, not in its annexes. Also returns the rewritten lines with what they were: one that turns out to be
+    no heading is shown as printed (D-002)."""
+    from .parse import _heading
+    out: list[str] = []
+    was: dict[str, str] = {}
+    skip = document = False
+    last = base = ""  # the point before, as its number is printed; and without its raised figure ("322" is 32²: next 33)
+    for i, l in enumerate(lines):
+        if skip:
+            skip = False
+            continue
+        document = bool(RE_APPROVED_DOC.match(l)) or document and not RE_PANNEX.match(l)
+        if not document:
+            out.append(l)
+            continue
+        if mp := RE_PT.match(l):
+            last = mp.group(1).replace("-", "")
+            base = base if base and len(last) > len(base) and last.startswith(base) else last
+        elif last and (ms := RE_SLIPPED_PT.match(l)) and (int(ms.group(1)) in (int(last) + 1, int(base) + 1) or ms.group(1)[:-1] == last):
+            last = ms.group(1)  # only the next number in turn, or the point's own with a raised figure (B110)
+            base = last if int(last) == int(base) + 1 else base
+            out.append(f"{last}. {ms.group(2)}")
+            was[out[-1]] = l
+            continue
+        two = lines[i + 1:i + 3]
+        if re.fullmatch(r"[IVXLC]+\.", l) and len(two) == 2 and _upperish(two[0]) and not RE_PT.match(two[0]) and RE_PT.match(two[1]):
+            out.append(f"{l} {two[0]}")  # "I." / "BENDROSIOS NUOSTATOS" (AKATAVSA)
+            was[out[-1]] = f"{l}\n{two[0]}"
+            skip = True
+            continue
+        m = RE_ODD_HEAD.match(l)
+        if not m or _heading(l) or (out and out[-1].endswith(":")) or l.endswith((";", ":")):
+            out.append(l)
+            continue
+        figure, sup, sep, word, stop, title = m.groups()
+        n = from_roman(figure.upper())
+        nxt, note = _after(lines, i)
+        if n > 40 or to_roman(n) != figure.upper() or re.match(r"E\.", title) or title[:1].isdigit() or not (word or "." in sep):
+            out.append(l)
+            continue
+        point = (mp := RE_PT.match(nxt)) and (n == 1 or mp.group(1) != "1")  # not a list numbered from 1 under it
+        if word:
+            if "." in sep and figure.isupper() and word == "SKYRIUS" and not stop:
+                out.append(l)  # "I. SKYRIUS TAIKYMO SRITIS" (HN 117): read below
+                continue
+            if (stop or _caps(title) >= 0.5) and (note or point or RE_ODD_HEAD.match(nxt) or _heading(nxt) or _wrapped(lines, i)
+                                                  or (stop and len(title) < 200 and not title.endswith((".", ",")))):
+                out += [f"{figure.upper()}{sup or ''} {word}", title]
+                continue
+        elif sup:
+            if _caps(title) >= 0.8 and (note or point):  # "V1. PERSKOLINAMŲ PASKOLŲ …": chapter V¹ (VPPVGTST)
+                out += [f"{figure.upper()}-{sup.lstrip('-')} skyrius", title]
+                continue
+        elif (not figure.isupper() or sep[0] != ".") and (note or point or RE_RHEAD.match(nxt) or _wrapped(lines, i)) \
+                and (_caps(title) >= 0.5 or not figure.islower() or title[:1].isupper() and not title.endswith((".", ","))):
+            out.append(f"{figure.upper()}. {title}")
+            was[out[-1]] = l
+            continue
+        out.append(l)
+    return out, was
+
+
+def _as_printed(segments: list, was: dict[str, str]) -> None:
+    """Puts back the tidied lines that no heading took."""
+    for seg in segments:
+        for a in seg.articles:
+            for v in [a, *a.variants, *a.duplicates]:
+                for k in range(len(v.blocks) - 1, -1, -1):
+                    if (old := was.get(v.blocks[k].text)) is not None:
+                        v.blocks[k].text, *more = old.split("\n")
+                        v.blocks[k + 1:k + 1] = [type(v.blocks[k])("para", None, x) for x in more]
+        seg.tail = [x for t in seg.tail for x in was.get(t, t).split("\n")]
+
+
 RE_NEXT_PART = re.compile(r"^(?:[IVXLC]+ SKYRIUS|[A-ZĄČĘĖĮŠŲŪŽ]+ SKIRSNIS)\b")
 
 
@@ -72,8 +189,15 @@ def _roman_heading(lines: list[str], i: int) -> tuple[int, str, str] | None:
         return None            # not chapter L (11 rule sets lost their chapters to it until 2026-12-15)
     nxt = lines[i + 1] if i + 1 < len(lines) else ""
     # (in ordinary case: "V. Dujinių prietaisų įrengimas" / "I. BENDRIEJI NURODYMAI", DSPĮT)
+    if _after(lines, i)[1] and not t.endswith((";", ":")):
+        return n, m.group(1), t  # "IX. Nacionalinės miškų …" / "Pakeistas skyriaus pavadinimas:" (VMIAMN)
+    if _upperish(t) and t.endswith(",") and _upperish(nxt) and not (RE_PT.match(nxt) or RE_RHEAD.match(nxt)):
+        return n, m.group(1), t  # "II. PRIĖJIMO PRIE DOKUMENTŲ," / "KURIUOSE YRA …" (PNDFYDRT)
+    if not t.endswith((".", ";", ",", ":")) and _wrapped(lines, i):
+        return n, m.group(1), t
     if (_upperish(t) and not t.endswith((";", ",", ":"))) or (len(t) < 160 and not t.endswith((".", ";", ",", ":")) and (
-            RE_PT.match(nxt) or ((mn := RE_RHEAD.match(nxt)) and _upperish(mn.group(2))))):
+            RE_PT.match(nxt) or ((mn := RE_RHEAD.match(nxt)) and (_upperish(mn.group(2)) or (  # "IV. PARDAVĖJO teisės ir
+                mn.group(1) == "I" and i + 2 < len(lines) and RE_PT.match(lines[i + 2])))))):  # PAREIGOS" / "I. Bendrieji …" (PNPT)
         return n, m.group(1), t
     return None
 
@@ -111,6 +235,40 @@ def _roman_level(lines: list[str], i: int, n: int, top: int, sub: int) -> str | 
         nxt = next((h for k in range(i + 1, min(len(lines), i + 3000)) if (h := _roman_heading(lines, k))), None)
         return "top" if nxt is not None and nxt[0] == 1 else "sub"
     return "top" if is_top else "sub" if is_sub else None
+
+
+def _lost_digit(lines: list[str], i: int, token: str, last: str) -> str | None:
+    """"8. 1 % tikimybės …" as the first point of chapter VIII, between points 47 and 49 (STR 2.05.15): point 48, a digit lost
+    in the source. Only when the next point is the one after it."""
+    if not (last.isdigit() and token.isdigit()):
+        return None
+    whole = str(int(last) + 1)
+    after = next((m.group(1) for x in lines[i + 1:i + 200] if (m := RE_PT.match(x))), "")
+    return whole if len(token) < len(whole) and whole.endswith(token) and after == str(int(last) + 2) else None
+
+
+def _figure(num: str) -> int:
+    """A chapter's number as a figure: "IX", "9", "V-1" -> 9, 9, 5; 0 when it has none."""
+    m = re.match(r"\d+|[IVXLC]+", num)
+    return 0 if not m else int(m.group()) if m.group().isdigit() else from_roman(m.group())
+
+
+def _late_chapter(lines: list[str], i: int, rh: tuple[int, str, str], top: int, chap: int, any_read: bool) -> str | None:
+    """"XI. TITLE" out of turn for the "N." series, yet a chapter: "skyrius" when it goes on from "X SKYRIUS" (an amended
+    chapter is written so whatever the act's own form) or the register's note calls it one; "top" when it belongs to the
+    series though its number doesn't go up. Only with that note or the next point right below."""
+    nxt, note = _after(lines, i)
+    n, _, title = rh
+    if not (note or ((m := RE_PT.match(nxt)) and m.group(1) != "1") or _wrapped(lines, i) or title.endswith(",")
+            or ((h := RE_RHEAD.match(nxt)) and h.group(1) == "I")):
+        return None
+    if not top and chap and n == chap + 1 or (note == "skyrius" and not top):
+        return "skyrius"
+    if note:
+        return "top"
+    if _upperish(title) and (n == top or title.startswith("BAIGIAMOSIOS NUOSTATOS")):  # a number printed twice, or wrong
+        return "top" if top else "skyrius"
+    return "top" if n == 2 and not any_read and _upperish(title) else None  # chapter I's line is a title or "1. …" (GSKNT)
 
 
 RE_SIGNER = re.compile(r"^(Ministras Pirmininkas|Ministrė Pirmininkė|[A-ZĄČĘĖĮŠŲŪŽ][a-ząčęėįšųūž]+ (ministras|ministrė))\b")
@@ -246,12 +404,12 @@ def _undotted_point(lines: list[str], i: int, prev, art) -> str | None:
 
 
 def parse_points(text: str, document: str | None = None):
-    from .parse import (MONTHS, REF, RE_HEAD, RE_VERSION, Act, Annex, Article, Block, Heading, Note, Ref, Segment, _heading,
-                        _annex_num, _lines, _parse_amendment_list, _titleish)
+    from .parse import (MONTHS, REF, RE_HEAD, RE_VERSION, Act, Annex, Article, Block, Heading, Note, Ref, Segment, _heading, ref_day, stub_number,
+                        _annex_num, _lines, _parse_amendment_list, _titleish, added_anew)
     # a point numbered with a real superscript ("22¹. Daugiabučio …", PŠKVSPA) reads as e-tar's "22-1." (B60)
     sup = "⁰¹²³⁴⁵⁶⁷⁸⁹"
-    lines = [re.sub(r"^(\d+(?:\.\d+)*)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)\.", lambda m: f"{m.group(1)}-{''.join(str(sup.index(c)) for c in m.group(2))}.", l)
-             for l in _lines(text)]
+    lines, was = _tidy_headings([re.sub(r"^(\d+(?:\.\d+)*)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)\.", lambda m: f"{m.group(1)}-{''.join(str(sup.index(c)) for c in m.group(2))}.", l)
+             for l in _lines(text)])
     vfrom = vto = published = None
     for l in lines[:12]:
         if m := RE_VERSION.match(l):
@@ -295,6 +453,7 @@ def parse_points(text: str, document: str | None = None):
     copies: set[int] = set()            # points printed again further on (ids): a run of them may follow
     roman_top = roman_sub = 0           # older rule sets' chapters "II. SĄVOKOS" and their sections: the last numbers
     roman: set[int] = set()             # those headings (ids)
+    chap = 0                            # the last chapter's number when no "N." series is open: the next may be "N+1. TITLE"
     restarting = _restarting(lines)
     approved_last = ""                  # the last line read after a "PATVIRTINTA" stamp (a title in lower case)
     mode = "head"                       # head | approval | signing | approved | main | annex
@@ -309,7 +468,7 @@ def parse_points(text: str, document: str | None = None):
             note = Note(l.rstrip(": ").strip())
             i += 1
             while i < len(lines) and (m := REF.match(lines[i])):
-                note.refs.append(Ref(ref_key(m.group(1), m.group(2).replace(" ", "-")), m.group(2).replace(" ", "-"), m.group(3), m.group(4)))
+                note.refs.append(Ref(ref_key(m.group(1), ref_day(m.group(2))), ref_day(m.group(2)), m.group(3), m.group(4)))
                 i += 1
             low = note.label.lower()
             if "pried" in low and (after_sep or annex is None):
@@ -472,10 +631,14 @@ def parse_points(text: str, document: str | None = None):
             i += 1
             continue
 
-        if mode == "main" and not _heading(l) and (rh := _roman_heading(lines, i)) \
-                and (level := "top" if (said := re.match(r"SKYRIUS(?:\s|$)", rh[2])) else
-                     _roman_level(lines, i, rh[0], roman_top, roman_sub)) and not restarting \
-                and (roman_top or said or not main.articles or isinstance(last_target, Heading)) \
+        rh = _roman_heading(lines, i) if mode == "main" and not restarting and not _heading(l) else None
+        said = level = late = None
+        if rh:
+            said = re.match(r"SKYRIUS(?:\s|$)", rh[2])
+            level = "top" if said else _roman_level(lines, i, rh[0], roman_top, roman_sub)
+            if not level and (late := _late_chapter(lines, i, rh, roman_top, chap, bool(main.headings))):
+                level = "top"
+        if rh and level and (roman_top or said or late or not main.articles or isinstance(last_target, Heading)) \
                 and not (i and lines[i - 1].endswith(":")):
             # ("III. SKYRIUS SĄVOKOS …" says it is a chapter, in turn or not: HN 117 writes "II SKYRIUS / NUORODOS." between)
             # (chapter I comes before the first point or right after a part's heading, "ANTRA DALIS" (ŠTVT): else a
@@ -497,10 +660,16 @@ def parse_points(text: str, document: str | None = None):
                 ttl.append(lines[i])  # "I. SKYRIUS" / "Bendrosios nuostatos" (VŽVVLIGA)
             # under the act's own chapters ("1 SKYRIUS" / "I. …"), sections and their parts; else chapters and sections
             own = any(h.kind == "skyrius" and id(h) not in roman for h in main.headings)
-            kind = "skyrius" if said else ("skirsnis" if level == "top" else "poskirsnis") if own \
+            kind = "skyrius" if said or late == "skyrius" else ("skirsnis" if level == "top" else "poskirsnis") if own \
                 else ("skyrius" if level == "top" else "skirsnis")
+            if late == "skyrius" and own:  # "X SKYRIUS" … "XI. TITLE" (PRTPASKA): one series, its sections from I again
+                chap, roman_top = rh[0], 0
+            wrapped = 0 if len(ttl) > 1 or _upperish(ttl[0]) else _wrapped(lines, i)
+            ttl += lines[i + 1:i + 1 + wrapped]
+            i += wrapped
             hd = Heading(kind, rh[1], " ".join(ttl).strip())  # ("III. SKYRIUS" / its title on the next line: EETNT)
-            roman.add(id(hd))
+            if not (late == "skyrius" and own):
+                roman.add(id(hd))
             while stack and stack[-1].rank >= hd.rank:
                 stack.pop()
             stack.append(hd)
@@ -511,6 +680,15 @@ def parse_points(text: str, document: str | None = None):
             i += 1
             continue
         gone = RE_GONE_HEAD.match(l) if mode == "main" else None
+        if gone and "-" in (stub := stub_number(gone.group(1), gone.group(2), main.headings)):
+            hd = Heading(gone.group(2).lower(), stub, gone.group(3))  # "41 skirsnis. Neteko galios …" after section 4: 4-1
+            while stack and stack[-1].rank >= hd.rank:
+                stack.pop()
+            stack.append(hd)
+            main.headings.append(hd)
+            art, last_target = None, hd
+            i += 1
+            continue
         if mode == "main" and (h := _heading(l) or (gone and (gone.group(2).lower(), gone.group(1)))):
             kind, num = h
             ttl = [inline] if (inline := (RE_HEAD.match(l).group(5) if RE_HEAD.match(l) else None)) else []  # "I SKYRIUS BENDROSIOS NUOSTATOS"
@@ -532,6 +710,8 @@ def parse_points(text: str, document: str | None = None):
                     else:
                         roman_sub = n
                 hd = Heading(kind, num, gone.group(3))
+                if kind == "skyrius":
+                    chap = n
                 if series:
                     roman.add(id(hd))
                 while stack and stack[-1].rank >= hd.rank:
@@ -541,6 +721,12 @@ def parse_points(text: str, document: str | None = None):
                 art, last_target = None, hd
                 i += 1
                 continue
+            if kind == "skyrius":
+                chap = _figure(num)
+            elif kind != "skirsnis":
+                chap = 0
+            elif roman_top and not any(h.kind == "skyrius" and id(h) not in roman for h in main.headings):
+                chap = roman_top  # "III. …" / "PIRMASIS SKIRSNIS" … "ŠEŠTASIS SKIRSNIS" / "IV. …" (KBAT)
             roman_top = roman_sub = 0  # "PIRMA DALIS" / "I. ĮVADINĖS NUOSTATOS" (ŠTVT): each part's chapters from I
             while i + 1 < len(lines) and not (RE_PT.match(lines[i + 1]) or _heading(lines[i + 1]) or _roman_heading(lines, i + 1)
                                                or lines[i + 1].endswith(":") or RE_SEPARATOR.match(lines[i + 1])):
@@ -569,6 +755,8 @@ def parse_points(text: str, document: str | None = None):
         if m or undotted:
             token, rest = m.groups() if m else (undotted, RE_UNDOTTED.match(l).group(4))
             prev = next((x for x in reversed(seg.articles) if id(x) not in stray), None)
+            if isinstance(last_target, Heading) and prev is not None and (whole := _lost_digit(lines, i, token, prev.label)):
+                token = whole
             if prev is not None and art is not None and any(c == prev.num for c in candidates(token)) \
                     and re.match(rf"{re.escape(token)}\.\d+\.", rest):
                 # the point's number again, then its own subpoints' numbers: a stray table cell ("10.  10.13.  10.14.1. 1
@@ -579,11 +767,8 @@ def parse_points(text: str, document: str | None = None):
                 continue
             if prev is not None and any(c == prev.num for c in candidates(token)):
                 # printed twice: "76. Neteko galios nuo 2020-01-01" left over, then the point added anew (KET 76)
-                if prev.repealed and not prev.blocks and not rest.startswith("Neteko galios"):
-                    new = Article(prev.num, "", [Block("part", prev.label, l, anchor="")], path=list(stack))
-                    new.blocks.append(Block("editorial", None, f"{prev.label}. {prev.title}"))
-                    new.notes = list(prev.notes)
-                    seg.articles[-1] = art = new
+                if not rest.startswith("Nete") and (old := added_anew(prev, vfrom or prev.title[-10:], "punktas")) is not None:
+                    seg.articles[-1] = art = Article(prev.num, "", [Block("part", prev.label, l, anchor="")], old, list(stack))
                     seg.warnings.append(f"point {prev.label}: a repealed entry followed by the point added anew")
                 else:
                     dup = Article(prev.num, "", [Block("part", prev.label, l)], path=list(stack))
@@ -676,6 +861,7 @@ def parse_points(text: str, document: str | None = None):
     if document is not None and main is not None and not doc_matches(main.title, document):
         main = None  # the chosen document isn't in this text
     segments = [s for s in (approval, main) if s is not None]
+    _as_printed(segments, was)
     title = approval.title or (main.title if main else "")
     act = Act(vfrom, vto, published, title, segments, amend)
     act.rewrites = rewrites

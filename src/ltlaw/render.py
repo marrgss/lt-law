@@ -1144,15 +1144,20 @@ class Site:
         night's events are known, so bin/nightly.py calls it after finish(); finish() has put the addresses in the sitemap."""
         acts = {b["abbr"]: {"name": f"{b['tag']} – {b['name']}" if b.get("tag") else b["name"], "url": b["url"]} for b in built}
         groups = [g for g in areas if g.get("slug")]
+
+        def why(abbr: str, label: str | None, day: str) -> str | None:
+            """A label uncertain because the Seimas passed a law whose text the open data lack: that vote's day."""
+            days = sorted({x["adopted"] for x in unpublished.touching(self.unpublished.get(abbr, []), label or "") if x["adopted"] <= day})
+            return f"Seimas {', '.join(days)} priėmė pakeitimą, kurio teksto atviruose duomenyse dar nėra" if days else None
         self.page("changes.html", "/pakeitimai/", page_title="Kas pasikeitė Lietuvos teisės aktuose – Atviri teisės aktai", jsonld=None, nav=self.nav("changes"),
                   description="Naujausi Lietuvos ir ES teisės aktų pakeitimai šioje svetainėje: nauji tekstai ir pasikeitusios žymos, pagal dienas ir sritis.",
                   group=None, days=CHANGES_DAYS, areas=groups, atom=f"{self.base}/atom.xml", n_adopted=sum(map(len, self.unpublished.values())),
-                  digest=feeds.digest(events, self.base, self.day, acts, CHANGES_DAYS))
+                  digest=feeds.digest(events, self.base, self.day, acts, CHANGES_DAYS, areas=groups, why=why))
         for g in groups:
             self.page("changes.html", f"/sritis/{g['slug']}/pakeitimai/", page_title=f"{g['name']}: kas pasikeitė – Atviri teisės aktai", jsonld=None, nav=self.nav("changes"),
                       description=f"{g['name']}: naujausi teisės aktų pakeitimai, nauji tekstai ir pasikeitusios žymos, pagal dienas.",
                       group=g, days=CHANGES_DAYS, areas=groups, atom=f"{self.base}/sritis/{g['slug']}/atom.xml", picked=self.picked_of(g["slug"]),
-                      digest=feeds.digest(events, self.base, self.day, acts, CHANGES_DAYS, set(g["acts"])))
+                      digest=feeds.digest(events, self.base, self.day, acts, CHANGES_DAYS, set(g["acts"]), why=why))
 
     def picked_of(self, area: str) -> list[dict]:
         """The provisions an area's pages name (picked.py), of those built tonight and in force."""

@@ -59,13 +59,13 @@ ul.tiles a span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
 .explain h2 .badge{vertical-align:.1em}
 .explain-s{padding-left:1.1rem;margin:.5rem 0;font-size:1rem;line-height:1.6}.explain-s li{margin:0 0 .5em}
 .es-notes{margin-top:var(--sp-4)}
-details.rel,details.alt{margin:var(--sp-4) 0 0;border:1px solid var(--line);border-radius:8px;font-size:.9375rem}
-details.rel>summary,details.alt>summary{min-height:2.75rem;display:flex;align-items:center;padding:.25rem 1rem;cursor:pointer;font-weight:600}
-details.rel>summary::before,details.alt>summary::before{content:"▸";display:inline-block;width:1.1em;color:var(--muted)}
-details.rel[open]>summary::before,details.alt[open]>summary::before{content:"▾"}
-details.rel>summary::-webkit-details-marker,details.alt>summary::-webkit-details-marker{display:none}
-details.rel>div,details.alt>p,details.alt>.law{padding:0 1rem}
-details.rel>div{padding-bottom:.5rem}details.rel ul{padding-left:1.1rem;margin:.25rem 0}.rq{display:block;color:var(--muted);margin:.1rem 0 .5rem;overflow-wrap:anywhere}
+details:is(.rel,.chg),details.alt{margin:var(--sp-4) 0 0;border:1px solid var(--line);border-radius:8px;font-size:.9375rem}
+details:is(.rel,.chg)>summary,details.alt>summary{min-height:2.75rem;display:flex;align-items:center;padding:.25rem 1rem;cursor:pointer;font-weight:600}
+details:is(.rel,.chg)>summary::before,details.alt>summary::before{content:"▸";display:inline-block;width:1.1em;color:var(--muted)}
+details:is(.rel,.chg)[open]>summary::before,details.alt[open]>summary::before{content:"▾"}
+details:is(.rel,.chg)>summary::-webkit-details-marker,details.alt>summary::-webkit-details-marker{display:none}
+details:is(.rel,.chg)>div,details.alt>p,details.alt>.law{padding:0 1rem}
+details:is(.rel,.chg)>div{padding-bottom:.5rem}details:is(.rel,.chg) ul{padding-left:1.1rem;margin:.25rem 0}.rq{display:block;color:var(--muted);margin:.1rem 0 .5rem;overflow-wrap:anywhere}
 .notes a{color:var(--muted)}
 .law img{max-width:100%;height:auto;background:#fff;vertical-align:middle}.law .tbl{overflow-x:auto;margin:.6em 0}main>.tbl{overflow-x:auto}
 .law .tbl table{margin:0;font-size:14px}
