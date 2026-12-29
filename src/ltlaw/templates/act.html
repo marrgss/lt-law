@@ -30,7 +30,7 @@
   {% if counts.changes_later %}<li><span class="badge b-pending">iš jų keisis vėliau: {{ counts.changes_later }}</span></li>{% endif %}
   {% if counts.pending %}<li><span class="badge b-pending">{{ "taikomi vėliau" if act.eu else "šiandieninio teksto nėra (tik būsimas)" }}: {{ counts.pending }}</span></li>{% endif %}
   {% if counts.outdated %}<li><span class="badge b-outdated">gali būti pasenę: {{ counts.outdated }}</span></li>{% endif %}
-  {% if counts.unknown %}<li><span class="badge b-unknown">nepatikrinti: {{ counts.unknown }}</span></li>{% endif %}
+  {% if counts.unknown %}<li><span class="badge b-unknown">neaišku, ar galioja: {{ counts.unknown }}</span></li>{% endif %}
   {% if counts.repealed %}<li><span class="badge b-repealed">neteko galios: {{ counts.repealed }}</span></li>{% endif %}
 </ul></div>
 {% if eu_list %}

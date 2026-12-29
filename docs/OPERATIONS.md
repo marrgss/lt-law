@@ -3,7 +3,7 @@
 For someone who wants to build the site, run a copy of it, or add acts. How it works inside: [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Build it on your computer
-The commands are in the [README](../README.md#run-it-yourself). They need no account and no key. data.gov.lt answers only European addresses.
+The commands are in the [README](../README.md#run-it-yourself). They need no account and no key.
 - `uv run bin/nightly.py scope/v1.yaml --no-fetch` rebuilds from the data you already have, with every check, into `out/site`. Pages are `noindex` unless you add `--indexable`.
 - Instead of fetching every act, you can start from the data of the last nightly build: the file `state.tar.zst` of this repository's [`state` release](https://github.com/marrgss/lt-law/releases/tag/state), unpacked into `data/`.
 - `node bin/check_mcp.mjs out/site` runs the MCP and REST code against the build; `node bin/check_search_ranking.mjs out/site` scores the search on a fixed set of questions; `uv run bin/check_layout.py --help` explains the layout check.
@@ -45,7 +45,7 @@ The addresses in `worker-mcp/*.toml` and `worker/wrangler.toml` are this site's:
 1. **Candidates:** `uv run bin/rank_candidates.py laws|rules --seeds` lists acts in force that the site lacks and prints seed lines. Put them in a batch file, each with `area: <slug>` (`scope/areas.yaml`).
 2. **The procedure:** `uv run bin/add_acts.py <batch.yaml>` resolves the seeds against the register, fetches the texts and their amending acts, checks names, documents and areas, runs the validators and the full build. An act that fails goes to `scope/queued_seed.yaml` with the reason. A rerun goes on where the last one stopped (`--from STEP`).
    - Amending orders of rules made of points are fetched first: without them an old text would read as current.
-   - The validators compare with e-tar.lt and read only pages fetched before 2026-12-22 (D-092), so an act without them waits until there is another way to check it.
+   - The validators read only e-tar.lt pages fetched before 2026-12-22 (D-092); an act without them can't be compared and is held.
 3. **Review** the report, then propose the batch file and the changed `scope/` files.
 4. **After the release:** `uv run bin/cf_redirects.py --apply`, then `--check`, for the short addresses.
 
@@ -69,4 +69,4 @@ uv run bin/validate_currency.py scope/v1.yaml     # "current" labels against e-t
 uv run bin/validate_today_text.py scope/v1.yaml   # texts recovered from older consolidations
 uv run bin/backtest_history.py                    # the label rules on past consolidations, without e-tar
 ```
-The first three are paused (D-092): they read only pages fetched before 2026-12-22 and stop at the first one they lack. Results go to `validation/`, are committed, and are shown on the site.
+The first three read only e-tar.lt pages fetched before 2026-12-22 and stop at the first one they lack (D-092). Results go to `validation/`, are committed, and are shown on the site.

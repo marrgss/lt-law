@@ -9,11 +9,11 @@ words:
   - {when: [alga, atlyginimas darbas, atlyginimas darbdavys, atlyginimas mokėti, atlyginimas sumažinti], law: darbo užmokestis}
   - {when: [išeiti darbas, išeinu darbas, išėjau darbas, mesti darbas], law: darbo sutarties nutraukimas darbuotojo iniciatyva}
   - {when: [savo noru, savo valia], law: darbuotojo iniciatyva}
-  - {when: [atleisti darbas, atleido darbas, atleidžia darbas, išmesti darbas, atleido, atleisti nėščia], law: darbo sutarties nutraukimas darbdavys atleidimas}
+  - {when: [atleisti darbas, atleido darbas, atleidžia darbas, išmesti darbas, atleido, atleisti =nėščia, atleisti =nėščią], law: darbo sutarties nutraukimas darbdavys atleidimas}
   - {when: [bandomasis laikotarpis, bandomasis], law: išbandymas išbandymo terminas}
   - {when: [viršininkas, šefas, bosas, vadovas darbuotojas], law: darbdavys}
   - {when: [neoficialiai dirbti, nelegaliai dirbti, be sutarties dirbti, vokelis, vokeliuose], law: nelegalus darbas nedeklaruotas darbas}
-  - {when: [nėščia, nėštukė, laukiuosi], law: nėščia nėštumas gimdymas}
+  - {when: [=nėščia, =nėščios, =nėščiai, =nėščią, =nėščiajai, nėštukė, laukiuosi], law: nėščia nėštumas gimdymas}
   - {when: [dekretas, dekretinės], law: nėštumo ir gimdymo atostogos vaiko priežiūra}
   - {when: [biuletenis, nedarbingumas, sergu, susirgau, susirgo, sirgti, ligonis], law: ligos išmoka laikinasis nedarbingumas liga}
   - {when: [slaugymas, slaugyti, slaugau], law: slaugyti prižiūrėti}
@@ -33,7 +33,7 @@ words:
   - {when: [skyrybos, išsiskirti, išsiskyrėme, skirtis žmona, skirtis vyras, ištuoka], law: santuokos nutraukimas}
   - {when: [skyrybos turtas, skyrybos butas, skyrybos namas, dalybos], law: sutuoktinių turto padalijimas}
   - {when: [alimentai, mokėti vaikas skyrybos], law: išlaikymas išlaikymo dydis}
-  - {when: [žmona, vyras], law: sutuoktinis}
+  - {when: [=žmona, =žmonos, =žmonai, =žmoną, vyras], law: sutuoktinis}
   - {when: [tuoktis, vestuvės, susituokti, vedybos], law: santuoka santuokinis}
   - {when: [mama, motina, tėtis, tėvas], law: tėvai}
   - {when: [seneliai, senelė, anūkas, anūkai], law: vaikaičiai giminaičiai}
@@ -58,7 +58,7 @@ words:
   - {when: [dalis namas, dalis butas, bendras namas, bendras butas], law: bendroji dalinė nuosavybė bendraturtis}
   - {when: [pirmumas pirkti, pirmas pirkti, pirmumas nusipirkti], law: pirmenybės teisė pirkti}
   - {when: [daugiabutis, laiptinė, balkonas], law: daugiabutis namas butų ir kitų patalpų savininkai}
-  - {when: [stogas, rūsys, liftas], law: bendrojo naudojimo objektai}
+  - {when: [stogas, =rūsio, =rūsyje, =rūsiai, rūsys namas, rūsys daugiabutis, liftas], law: bendrojo naudojimo objektai}
   - {when: [gyventojų susirinkimas], law: savininkų susirinkimas visuotinis susirinkimas}
   - {when: [stato leidimas, nelegali statyba, pastatė leidimas], law: savavališka statyba}
   - {when: [statyti namas, pasistatyti, leidimas statyba, leidimas statyti], law: statybą leidžiantis dokumentas}
@@ -68,14 +68,14 @@ words:
   - {when: [kiemas], law: žemės sklypas}
   - {when: [persikrausčiau, persikėliau, adresas, prisiregistruoti], law: gyvenamosios vietos deklaravimas}
   - {when: [padovanoti, padovanojau, dovanoti butas, padovanotas], law: dovanojimas dovanojimo panaikinimas}
-  - {when: [radau, rastas, pametė], law: radinys rastas daiktas}
+  - {when: [radau, rastas daiktas, rasta piniginė, rasti pinigai, rastas telefonas, pametė], law: radinys rastas daiktas}
   - {when: [socialinis būstas], law: socialinio būsto nuoma}
   - {when: [šildymas kompensacija, kompensacija šildymas], law: būsto šildymo išlaidų kompensacijos}
   # buying, consumer rights, debts
-  - {when: [nusipirkau, pirkau, pirkti, nupirkti, nusipirkti], law: pirkėjas pirkimas–pardavimas}
+  - {when: [nusipirkau, nupirkti, nusipirkti, =pirkau, =pirkti, =perku, =pirkome, =pirkdamas, =pirkęs, =pirksiu], law: pirkėjas pirkimas–pardavimas}
   - {when: [internetu pirkti, internetu nusipirkau, internetu pirkau, internetinė parduotuvė], law: nuotolinė sutartis teisė atsisakyti sutarties}
   - {when: [=parduotuvė, =parduotuvės, =parduotuvėje, =parduotuvei, =parduotuvę], law: pardavėjas}
-  - {when: [sugedo, brokas, brokuotas, defektas, gedimas, sulūžo, neveikia], law: netinkamos kokybės daiktas trūkumai}
+  - {when: [sugedo, brokas, brokuotas, defektas, gedimas, sulūžo, =neveikia, =neveikė], law: netinkamos kokybės daiktas trūkumai}
   - {when: [pataisyti, sutaisyti], law: pašalinti trūkumus}
   - {when: [garantija, garantinis], law: kokybės garantija garantinis terminas}
   - {when: [grąžinti prekė, grąžinti daiktas, grąžinti drabužis, grąžinti batai, netiko], law: daiktų keitimas ir grąžinimas}
@@ -186,7 +186,7 @@ words:
   - {when: [egzaminai dirbti, egzaminams, mokausi dirbu], law: mokymosi atostogos}
   - {when: [kurti kartu, gyvename nesusituokę, sugyventinis, partneris nesusituokę], law: bendras gyvenimas neįregistravus santuokos sugyventiniai}
   - {when: [vyro skola, žmonos skola, skola vyras, skola žmona], law: sutuoktinių prievolės bendras turtas}
-  - {when: [nesupranta liga, prižiūrėti teisiškai, demencija, neveiksnus], law: neveiksnumas globa globėjas}
+  - {when: [nesupranta liga, prižiūrėti teisiškai, demencija, =neveiksnus, =neveiksnaus, =neveiksniam, =neveiksnų, =neveiksnumas, =neveiksniu, =neveiksni], law: neveiksnumas globa globėjas}
   - {when: [avansas, rankpinigiai], law: avansas rankpinigiai preliminarioji sutartis}
   - {when: [užstatas nuoma, užstatas butas, depozitas butas], law: užstatas nuomos sutarties įvykdymo užtikrinimas}
   - {when: [klaida pervedžiau, klaidą pervedžiau, ne ta sąskaita], law: be pagrindo įgytas turtas nepagrįstas praturtėjimas}

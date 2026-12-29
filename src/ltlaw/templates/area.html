@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "_acts.html" import act_list %}
+{% from "_picked.html" import picked_list %}
 {% set main_class = "art lst" %}
 {% block main %}
 <div class="art-head">
@@ -14,6 +15,8 @@
 <p class="aka">Žymos nustatytos {{ day }}, duomenys tikrinti {{ fetched }}. Tekstas neoficialus; oficialus – <a href="https://www.e-tar.lt">e-tar.lt</a>{% if n_eu %}, ES teisės aktų – <a href="https://eur-lex.europa.eu/">EUR-Lex</a>{% endif %}.</p>
 </aside>
 <div class="art-body">
+{% if picked %}<details><summary><strong>Dažniau atveriami straipsniai ir punktai</strong></summary>{{ picked_list(picked, day) }}</details>
+{% endif %}
 {{ act_list(group.acts) }}
 </div>
 {% endblock %}

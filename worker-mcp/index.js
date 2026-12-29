@@ -1211,7 +1211,7 @@ export async function related(env, { act, article, n, part, limit }) {
           "preamble names it as legal basis), the rules that say how it is applied. check_next/role: what a reference is for, read " +
           "by rule from the words around it (exception: \"išskyrus …\"; applies: \"taikomos … nuostatos\"; procedure: \"… nustatyta " +
           "tvarka\"; deadline; requirements; definition; cases; basis: \"pagal\", \"vadovaujantis\"; sanction, applies and " +
-          "basis are often wrong: confidence low). Machine-read: 66–100% right by role (hand check of 50 each; low confidence marked); the texts decide. observations: what our written rules found about the act " +
+          "basis are often wrong: confidence low). Machine-read, weaker roles marked with low confidence; the texts decide. observations: what our written rules found about the act " +
           "(R2: the legal basis it names is repealed), facts with evidence, not legal conclusions.",
   };
 }
@@ -1792,7 +1792,7 @@ const TOOLS = [
       limit: { type: "integer", default: 50, maximum: 200, description: "Per list" } },
       required: ["act"] } },
   { name: "list_acts", run: (env, a) => listActs(env, { limit: 50, ...a }),
-    description: "The acts on the site, 50 at a time: key, citation form, name, number of articles. Over 1,200 acts: give `query` (words of the name or a common name: \"energetikos\", \"GDPR\"). You rarely need this: search_law and get_article take an act's name, abbreviation, common name or EU number directly.",
+    description: "The acts on the site, 50 at a time: key, citation form, name, number of articles. Over 3,000 acts: give `query` (words of the name or a common name: \"energetikos\", \"GDPR\"). You rarely need this: search_law and get_article take an act's name, abbreviation, common name or EU number directly.",
     inputSchema: { type: "object", properties: {
       query: { type: "string", description: "Words of the act's name, abbreviation or common name" },
       limit: { type: "number", description: "Acts per page, at most 200 (default 50)" },
@@ -1806,7 +1806,7 @@ const TOOLS = [
       limit: { type: "integer", default: 100, maximum: 300, description: "Entries per page, at most 300 (default 100)" } },
       required: ["act"] } },
   { name: "search_votes", run: searchVotes,
-    description: "Seimas votes (the Lithuanian parliament; preview): find votes by a draft number ('XVP-1885'), the number of the law a " +
+    description: "Seimas votes (the Lithuanian parliament): find votes by a draft number ('XVP-1885'), the number of the law a " +
       "draft amends ('XIV-1381'), an act on this site ('DK', 'darbo kodeksas') or Lithuanian words of the agenda item. Newest " +
       "first: when, what was voted on, for/against/abstain, the result, the lrs.lt record. Says what the data lack (factions, " +
       "consensus decisions and secret ballots have no individual votes).",

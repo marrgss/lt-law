@@ -1,4 +1,4 @@
-"""Rules adopted in review iteration 1 (docs/ACCURACY.md, 2026-10-18)."""
+"""Rules for dates, notes and missing articles (D-010, D-023)."""
 from ltlaw.currency import decode_new_label, parse_amending, tar_note_effects
 from ltlaw.parse import Block, parse
 from ltlaw.render import display_text, long_acronyms, sentence_case

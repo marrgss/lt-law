@@ -23,7 +23,7 @@ def test_sanction_only_for_liability_and_penalties():
     assert r("nedaro poveikio įmonės civilinei atsakomybei pagal ⟦29 straipsnį⟧.") == "basis"
 
 
-# Hand check 2026-12-17 (private/research/ROLE-CHECK.md): real clauses from the built site, each an error pattern the
+# Hand check 2026-12-17: real clauses from the built site, each an error pattern the
 # check found, or a right one the fixes must keep. "#n" is the line in private/research/role-check-2026-12-17.jsonl.
 
 
@@ -129,7 +129,7 @@ def test_known_misses(text, op, wrong):
     assert r(text) != wrong
 
 
-# Fresh check 2026-12-17 (private/research/ROLE-CHECK-FRESH.md, role-check-fresh-2026-12-17.jsonl): round 2 fixes,
+# Fresh check 2026-12-17: round 2 fixes,
 # 2026-12-20. Relative clauses and conditions are not "applies"/"exception"; explicit cues before "pagal".
 def test_fresh_check_round2():
     assert r("c) kuriems taikomas ⟦35 straipsnis⟧;") == "scope"  # app18

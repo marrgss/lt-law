@@ -39,6 +39,7 @@ from . import eurlex, moved, nearby, newwording, pointed, purpose, starts, trans
 from . import api, applies, caselaw, definitions, explain, feeds, fulltext, questions, seimas, signposts, thirdparty, unpublished, valuetest
 from .parse import Act, Article, Block, Note, parse
 from .points import RE_UNDOTTED
+from . import picked
 from .raising import Raiser, canonical, up
 from . import source
 
@@ -92,7 +93,7 @@ _ACH_ROMAN = re.compile(r"^([IVXLC]+)\.\s+(\S.{2,250})$")  # "II. VANDUO", in ca
 
 def annex_chapters(blocks: list[Block]) -> list[tuple[int, str, str]]:
     """A long annex's chapters: (index of the chapter's first block, its number, its title). The STR 2.01.02 energy
-    method (annex 2, 300k characters, the page ChatGPT read most in the week to 2026-12-14) has 30: a reader that
+    method (annex 2, 300k characters, a page read often) has 30: a reader that
     keeps a page's start saw chapters I–III only. Chapters must come in turn from I (or 1), one may be missing
     (repealed), else a table's "II. …" row would start one; fewer than three: none."""
     from .numbers import from_roman
@@ -1150,8 +1151,12 @@ class Site:
         for g in groups:
             self.page("changes.html", f"/sritis/{g['slug']}/pakeitimai/", page_title=f"{g['name']}: kas pasikeitė – Atviri teisės aktai", jsonld=None, nav=self.nav("changes"),
                       description=f"{g['name']}: naujausi teisės aktų pakeitimai, nauji tekstai ir pasikeitusios žymos, pagal dienas.",
-                      group=g, days=CHANGES_DAYS, areas=groups, atom=f"{self.base}/sritis/{g['slug']}/atom.xml",
+                      group=g, days=CHANGES_DAYS, areas=groups, atom=f"{self.base}/sritis/{g['slug']}/atom.xml", picked=self.picked_of(g["slug"]),
                       digest=feeds.digest(events, self.base, self.day, acts, CHANGES_DAYS, set(g["acts"])))
+
+    def picked_of(self, area: str) -> list[dict]:
+        """The provisions an area's pages name (picked.py), of those built tonight and in force."""
+        return picked.standing(picked.load().get(area, []), self.search_items, self.search_acts, self.base, STATE_LABEL["current"])
 
     def checkpoint(self) -> dict:
         """State before building one act, so a rejected build can be undone (bin/nightly.py)."""
@@ -2021,7 +2026,7 @@ class Site:
     REL_STUB = re.compile(r'<details class="rel" id="kur-minimas" hidden (data-rel-act="[^"]*" data-rel-n="[^"]*")><summary>([^<]*)</summary><div></div></details>')
     REL_MARK = "<!--onpage:rel-->"  # the side panel's "Šiame puslapyje" list: a line for the filled list
     # what an article's references are for, shown on its page (D-075): only roles whose hand check reached ≥ 95%
-    # (private/research/ROLE-CHECK.md); (role, heading, what this article says of it, what the other says of this one)
+    #; (role, heading, what this article says of it, what the other says of this one)
     PAGE_ROLES: tuple = ("deadline",)  # fresh hand check 12-17 (seed 777001): deadline 50/50; the rest 66–90%
     ROLE_TEXT = {"exception": ("Išimtys", "išimtys nurodytos ten", "daro išimtį šiai nuostatai"),
                  "applies": ("Taikoma kartu", "taikomos jo nuostatos", "taiko šią nuostatą"),
@@ -2221,7 +2226,7 @@ class Site:
                                                 "kiekvienas straipsnis su žyma, ar galioja šiandien, ir nuoroda į "
                                                 + ("e-tar.lt ar EUR-Lex." if n_eu else "e-tar.lt.")),
                       group=g, n_arts=n_arts, n_eu=n_eu, acts_count=acts_count, fetched=checked, nav=self.nav("area", area=g["slug"]),
-                      feed=f"{self.base}/sritis/{g['slug']}/atom.xml", feed_title=f"{g['name']}: pakeitimai")
+                      feed=f"{self.base}/sritis/{g['slug']}/atom.xml", feed_title=f"{g['name']}: pakeitimai", picked=self.picked_of(g["slug"]))
         self.write("/api/v1/definitions.json", json.dumps({
             "unofficial": True, "status_day": self.day, "count": len(self.def_rows),
             "notice": "Definitions as the pages show them today. kind 'definition': a definitions article or point; kind 'title': "
@@ -2278,13 +2283,13 @@ class Site:
                                                    key=lambda r: (-num(r["silent"]), -num(r["text_diff"]), r["name"])))
         if trial := valuetest.results():
             self.page("value_test.html", "/apie/bandymas/", page_title="Bandymas: ar ši svetainė padeda dirbtinio intelekto asistentui", jsonld=None,
-                      description="50 klausimų apie Lietuvos teisę, keturi būdai atsakyti: kaip bandyta, kas gauta ir ko bandymas neįrodo.",
+                      description="50 klausimų apie Lietuvos teisę, keturi būdai atsakyti: kaip bandyta, rezultatas ir ribos.",
                       nav=self.nav("about"), t=trial, file=valuetest.FILE.name)
         self.page("about.html", "/apie/", page_title="Kaip veikia ši svetainė – šaltiniai, tikrinimas, ribojimai", jsonld=None,
                   description="Iš kur paimtas tekstas, kaip nustatoma, ar jis galioja šiandien, ir kaip tikrinama.",
                   validation=v, sums=sums, fetched=checked, ledger=self.ledger_totals, nav=self.nav("about"), trial=trial,
-                  signs=signposts.audit(), explained=[{**e, "act": names.get(e["act"], e["act"])} for e in explain.summary()], ex_records={w: r | {"second": (s := explain.published_records().get(w)), "passed": explain.passes(s)}
-                              for w, r in explain.records().items()})
+                  signs=signposts.audit(), explained=bool(explain.summary()),
+                  ex_second={k: sum(r[k] for r in explain.published_records().values()) for k in ("claims", "errors")})
         index = {"name": "Atviri teisės aktai", "unofficial": True, "contact": CONTACT,
                  "notice": "Unofficial text. Official publication only in the Register of Legal Acts (e-tar.lt).",
                  "source": {"dataset": "https://data.gov.lt/datasets/2613/", "license": "CC BY 4.0",
@@ -2412,7 +2417,7 @@ class Site:
                 f"texts, 0-5). The same in the MCP server's search_law ({self.base}/mcp). Check that a text answers the question: the search ranks, it does not judge",
                 f"- Article URL: {self.base}/ta/<tar_kodas>/str/<number>/ (superscripts as -n: 21-1, 6.228-1); part #d2, point #d2-p3",
                 f"- Point URL (rules approved by a Government resolution, a minister's order or the energy regulator, e.g. Kelių eismo taisyklės): {self.base}/ta/<tar_kodas>/p/<number>/; sub-point #p3.1",
-                f"- EU law (D-037: GDPR, NIS2 and its implementing rules, AI Act, Data Act, Cyber Resilience Act, eIDAS, the electricity "
+                f"- EU law (GDPR, NIS2 and its implementing rules, AI Act, Data Act, Cyber Resilience Act, eIDAS, the electricity "
                 f"market regulation and directive and their cyber security and metering-data rules), in Lithuanian from EUR-Lex: "
                 f"{self.base}/es/<CELEX>/str/<number>/ (inserted articles as 4a). Label 'Taikomas nuo <date>' = the act is in force, "
                 f"this article applies only from that date (read from the act's final article). A directive binds the Member States: "
@@ -2427,10 +2432,9 @@ class Site:
                 "## Guidelines for AI agents", "",
                 "- Check the status before relying on a text: 'Galioja šiandien' = applies today; 'Įsigalios <date>' = adopted, not yet "
                 "in force; 'Gali būti pasenęs' = an amendment in force isn't in this text yet; 'Neaišku, ar galioja' = could not be "
-                "established; 'Neteko galios' = repealed. Statuses are recomputed at least every third night and on every night a label changes.",
+                "established; 'Neteko galios' = repealed. Statuses are recomputed every night.",
                 "- Prefer the JSON (data.json, articles.json), the REST API or the MCP server below to scraping the HTML.",
-                "- Reliability (measured, see /apie/): every act's text is identical to e-tar.lt's version of the same date; "
-                "labels are checked nightly and against e-tar.lt; texts are never consolidated or rewritten by us.",
+                f"- Reliability: texts are never consolidated or rewritten by us. How the labels are checked, the results and the known limits: {self.base}/apie/",
                 "- This is an unofficial mirror: cite the article URL and say the official publication is e-tar.lt.", "",
                 "## For AI agents and programs", "",
                 f"- MCP server (Streamable HTTP, JSON-RPC 2.0, no key): {self.base}/mcp; tools search_law, get_article (optional "
@@ -2440,7 +2444,8 @@ class Site:
                 "related (what an article cites, and the articles of other acts and the regulator's decisions that cite it), "
                 "find_definition (where a term is defined, in every act), list_acts, get_act_contents, upcoming_changes, "
                 "what_changed (the articles of an act whose text differs between two dates since 2020, from the official "
-                "consolidations), check_still_valid (is an article's text on a past date the same as today's; if not, when it changed)",
+                "consolidations), check_still_valid (is an article's text on a past date the same as today's; if not, when it changed), "
+                "search_votes, get_vote, mp_votes (how the Seimas and its members voted, since 2020)",
                 f"- REST, with every endpoint and parameter: {self.base}/api · e.g. {self.base}/api/article?act=DK&n=52&part=2 · "
                 f"{self.base}/api/definition?term=vartotojas · {self.base}/api/search?q=DK+52 · "
                 f"{self.base}/api/articles?ref=DK+52&ref=EE%C4%AE+2+str.+15+d. · {self.base}/api/related?act=E%C4%AE&article=23",
@@ -2486,8 +2491,8 @@ class Site:
         (source.STATE / "lastmod.json").write_text(json.dumps(self.lastmod, separators=(",", ":")))
         bots = ["Googlebot", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User",
                 "PerplexityBot", "Perplexity-User", "Bravebot", "CCBot"]
-        # crawlers skip the dated pages (noindex, one per period of every article: Googlebot spent ~650 fetches a
-        # day on them, 2026-10-25); assistants fetching for a person (*-User) may read them
+        # crawlers skip the dated pages (noindex, one per period of every
+        # article); assistants fetching for a person (*-User) may read them
         rule = lambda b: "Allow: /\n" if b.endswith("-User") else "Disallow: /kaip-buvo/\nAllow: /\n"
         robots = ("".join(f"User-agent: {b}\n{rule(b)}\n" for b in bots) + f"User-agent: *\n{rule('*')}\n"
                   if self.indexable else "User-agent: *\nDisallow: /\n\n")

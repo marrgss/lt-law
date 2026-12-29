@@ -51,10 +51,10 @@ def test_the_sign_test():
 
 def test_the_page_says_the_result_and_its_limits_together(tmp_path, monkeypatch):
     text, site = _page(tmp_path, monkeypatch)
-    lead = text[:text.index("Ko klausėme")]
+    lead = text[:text.index("Kaip bandyta")]
     for must in ("49", "37", "13", "mūsų pačių bandymas", "sąlygos mums palankios", "44 ir 49", "atsitiktinis"):
         assert must in lead, must
-    limits = text[text.index("Ko šis bandymas neįrodo"):]
+    limits = text[text.index("Bandymo ribos"):]
     for must in ("aktų, kuriuos turime", "e-tar.lt ir e-seimas.lrs.lt", "Vienas modelis, vienas kartas", "įvertinome patys", "teisininkas jų neperžiūrėjo",
                  "44 ir 49", "p = 0,13", "45 ir 49", "31 ir 38 iš 39", "performulavo"):
         assert must in limits, must

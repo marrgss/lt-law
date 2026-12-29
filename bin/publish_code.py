@@ -4,7 +4,7 @@
 Usage: uv run bin/publish_code.py [--ref origin/main] [--message "…"] [--push]
 
 The working history stays private (D-022): the public repository gets one commit per publication, holding the tracked
-files of --ref except internal/ (our full reasoning, plans and runbook) and nothing else, authored with the account's
+files of --ref except internal/ (our full reasoning, plans and runbook) and the files listed in internal/unpublished.txt, authored with the account's
 GitHub noreply address. Steps:
   1. export --ref's tracked files without internal/ (git archive) into out/public/ (its own git repository; cloned from the remote
      `public` when that already has commits, so a publication is a new commit on top);
@@ -64,9 +64,18 @@ def patterns() -> list[tuple[re.Pattern, str]]:
     return out
 
 
+def left_out(ref: str) -> list[str]:
+    """The tracked files that internal/unpublished.txt keeps out as well (D-112): our own measuring tools."""
+    text = run("git", "show", f"{ref}:{UNPUBLISHED}/unpublished.txt", check=False)
+    paths = [l.strip() for l in text.splitlines() if l.strip() and not l.startswith("#")]
+    if gone := [p for p in paths if not run("git", "ls-tree", ref, "--", p)]:
+        sys.exit(f"{UNPUBLISHED}/unpublished.txt names files that {ref} doesn't have (renamed?): {', '.join(gone)}")
+    return paths
+
+
 def export(ref: str, dest: pathlib.Path) -> None:
-    """The tracked files of `ref` into `dest`, without UNPUBLISHED (scan() refuses the tree if any of it is there)."""
-    tar = subprocess.run(["git", "archive", ref, "--", ".", f":(exclude){UNPUBLISHED}"], cwd=ROOT, check=True, capture_output=True).stdout
+    """The tracked files of `ref` into `dest`, without left_out() and UNPUBLISHED (scan() refuses the tree if any of it is there)."""
+    tar = subprocess.run(["git", "archive", ref, "--", ".", f":(exclude){UNPUBLISHED}", *(f":(exclude){p}" for p in left_out(ref))], cwd=ROOT, check=True, capture_output=True).stdout
     subprocess.run(["tar", "-x", "-C", str(dest)], input=tar, check=True)
 
 

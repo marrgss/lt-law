@@ -1,0 +1,9 @@
+{# provisions of an area opened more often than others (picked.py): the area's page and its page of changes #}
+{% macro picked_list(picked, day) %}
+<p class="aka">Dalis šios srities nuostatų, kurios atveriamos dažniau nei kitos. {{ day }} visų jų žyma – „Galioja šiandien“.</p>
+<ul class="toc">
+{% for a in picked %}
+<li>{{ a.name }}<ul>{% for i in a['items'] %}<li><a href="{{ i.url }}">{{ i.n }}</a> {{ i.title }}</li>{% endfor %}</ul></li>
+{% endfor %}
+</ul>
+{% endmacro %}

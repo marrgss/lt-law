@@ -1,8 +1,9 @@
 {% extends "base.html" %}
+{% from "_picked.html" import picked_list %}
 {% block main %}
 <nav class="crumbs" aria-label="Kelias"><a href="{{ root }}/">Teisės aktai</a> › {% if group %}<a href="{{ root }}/sritis/{{ group.slug }}/">{{ group.name }}</a> › {% endif %}Kas pasikeitė</nav>
 <h1>Kas pasikeitė{% if group %}: {{ group.name }}{% endif %}</h1>
-<p>Ką per pastarąsias {{ days }} d. aptikome šios svetainės teisės aktuose: naujas tekstas (paskelbta nauja suvestinė redakcija) arba pasikeitusi žyma, pvz., straipsnis įsigaliojo. Data – kada tai aptikome, o ne kada pakeitimas priimtas ar įsigaliojo: oficialūs duomenys kartais vėluoja.</p>
+<p>Šios svetainės teisės aktų pasikeitimai per pastarąsias {{ days }} d.: naujas tekstas (paskelbta nauja suvestinė redakcija) arba pasikeitusi žyma, pvz., straipsnis įsigaliojo. Data – kada pasikeitimas atsirado svetainėje, o ne kada pakeitimas priimtas ar įsigaliojo: oficialūs duomenys kartais vėluoja.</p>
 <p class="aka">{% if group %}<a href="{{ root }}/pakeitimai/">Visos sritys</a>{% else %}<strong>Visos sritys</strong>{% endif %}{% for a in areas %} · {% if group and a.slug == group.slug %}<strong>{{ a.name }}</strong>{% else %}<a href="{{ root }}/sritis/{{ a.slug }}/pakeitimai/">{{ a.name }}</a>{% endif %}{% endfor %} · <a href="{{ atom }}">Atom srautas</a></p>
 <p><a href="{{ root }}/pakeitimai/numatomi/"><strong>Kas keisis: jau priimti pakeitimai su data →</strong></a>{% if n_adopted %}<br><a href="{{ root }}/pakeitimai/numatomi/#priimta">Seimas priėmė, bet atviruose duomenyse dar nėra: {{ n_adopted | lt_count('įstatymas', 'įstatymai', 'įstatymų') }} →</a>{% endif %}</p>
 {% for d in digest %}
@@ -15,4 +16,8 @@
 {% else %}
 <p>Per šį laikotarpį pakeitimų neaptikta.</p>
 {% endfor %}
+{% if picked %}
+<h2>Dažniau atveriami srities straipsniai ir punktai</h2>
+{{ picked_list(picked, day) }}
+{% endif %}
 {% endblock %}

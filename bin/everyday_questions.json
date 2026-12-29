@@ -181,5 +181,6 @@
   {"q": "Ar galiu mokyti vaiką namuose pats?", "gold": ["svietimo 31-1"], "set": "fresh"},
   {"q": "Kaip atsisakyti reklaminių skambučių ir žinučių?", "gold": ["bdar 21", "eri 81"], "set": "fresh"},
   {"q": "Ar šeimininkas turi man grąžinti užstatą išsikraustant iš nuomojamo buto?", "gold": ["ck 6.499", "ck 6.70", "ck 6.98"], "set": "fresh"},
-  {"q": "Ar vaikas be tėvų sutikimo gali parduoti savo telefoną?", "gold": ["ck 2.7", "ck 2.8"], "set": "fresh"}
+  {"q": "Ar vaikas be tėvų sutikimo gali parduoti savo telefoną?", "gold": ["ck 2.7", "ck 2.8"], "set": "fresh"},
+  {"q": "Kam privalomas viešųjų pirkimų specialisto pažymėjimas?", "gold": ["vpi 19"], "set": "seen"}
 ]}

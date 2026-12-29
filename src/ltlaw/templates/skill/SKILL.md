@@ -20,6 +20,7 @@ The site mirrors the Seimas Chancellery's open data: the text of each article un
 | Where a term is legally defined, in every act | `find_definition` | `/api/definition?term=…[&act=…]` |
 | What changed in an act (or one article) between two dates since 2020 | `what_changed` | `/api/what-changed?act=…&from=…[&to=…][&article=…]` |
 | Is the text an article had on a past date still today's? If not, when did it change? | `check_still_valid` | `/api/still-valid?act=…&article=…&date=…[&part=…]` |
+| How the Seimas voted since 2020: votes by a draft, law or words, one vote with every MP's choice, one MP's votes | `search_votes`, `get_vote`, `mp_votes` | – |
 | The acts, an act's contents, coming changes | `list_acts`, `get_act_contents`, `upcoming_changes` | `/api/acts`, `/api/contents`, `/api/upcoming` |
 
 ## A research recipe
@@ -38,6 +39,6 @@ The site mirrors the Seimas Chancellery's open data: the text of each article un
 - Acts are named by abbreviation ("DK", "CK", "EEĮ", "KET", "BDAR"), key, TAR code, CELEX number ("32016R0679") or name ("darbo kodeksas").
 - EU law is here too, in Lithuanian from EUR-Lex: GDPR (BDAR), NIS2 and its implementing regulation, the AI Act, the Data Act, the Cyber Resilience Act, eIDAS, the electricity market regulation and directive, the electricity cyber security network code and the metering-data regulation. "Taikomas nuo D" on an EU article: the act is in force, that article applies from D. A directive binds the Member States: read the Lithuanian act that transposes it (its page lists them; `related` shows the Lithuanian articles citing an EU article).
 - Rules approved by the Government, a minister or the regulator are made of points: "KET 3.2" is point 3, sub-point 3.2.
-- Every answer carries `status_day` and `data_checked`: the labels are recomputed at least every third day and for every day a label changes; `status_day` is the day they are for.
+- Every answer carries `status_day` and `data_checked`: the labels are recomputed every night; `status_day` is the day they are for.
 - The regulator's price tables are annexes on e-tar.lt only; the decisions here link to them.
 - For official statistics and other Lithuanian open data, use the Lithuanian Data Portal's own MCP server (https://api.dataportal.gov.lt/mcp, no key). Its legal-register documents are the texts as published (an amending order, a code as adopted), not the consolidated text in force: for that, use this site.

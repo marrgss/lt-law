@@ -1,12 +1,12 @@
 # Architecture
 
-How the site is built today (2026-12-22). The rule behind each choice is in [DECISIONS.md](DECISIONS.md) (D-xxx).
+How the site is built. The rule behind each choice is in [DECISIONS.md](DECISIONS.md) (D-xxx).
 
 ## Goals, in priority order
 1. **Correct and honest.** Every page says the text is unofficial, links to the official text on e-tar.lt, gives the version dates and when the data were last checked. An article is called "in force today" only when that can be established (D-010).
 2. **Readable by any machine.** Static HTML, one URL per article, the full text in the HTML, JavaScript optional (D-001, D-017).
-3. **Small enough to be right.** 3,249 acts (2026-12-16), each checked before it goes in (`bin/add_acts.py`; against e-tar until 2026-12-22, D-092).
-4. **Survives neglect.** No server of our own; a scheduled job; pages say when their data are old.
+3. **Every act checked before it goes in** (`bin/add_acts.py`).
+4. **Runs unattended.** No server to maintain; a scheduled job; pages say when their data are old.
 5. **No sign-up, no keys, free to read** (D-005).
 
 ## Overview
@@ -37,8 +37,8 @@ How the site is built today (2026-12-22). The rule behind each choice is in [DEC
 - **The energy regulator's decisions** (D-034): metadata in `data/state/decisions.jsonl` (the regulator's newest 300 merged nightly), each decision's text fetched once into `data/decisions/` (its price annexes are not in the open data).
 - **EU acts** (D-037): EUR-Lex's XHTML of the newest consolidation (`eurlex.py`, converted to the same plain text the
   parser reads; `CONVERTER` versions the conversion), fetched when an act is added and when EUR-Lex lists a newer version.
-- **e-tar.lt** is not requested by any program of ours (D-092). The validators read only the pages fetched before 2026-12-22; their dated results are in [`validation/`](../validation/).
-- **Seimas votes** (D-054, in the MCP tools since 2026-11-15): the Chancellery's
+- **e-tar.lt** is not requested by any program of ours (D-092). The dated results of earlier comparisons are in [`validation/`](../validation/).
+- **Seimas votes** (D-054): the Chancellery's
   `datasets/gov/lrsk/balsavimai` (`Balsavimas`, `IndividualusBalsavimai`) on the same open-data portal; section 8.
 
 The pipeline runs in GitHub Actions only (D-006). data.gov.lt refuses requests from outside Europe, so the build job fetches through a small Cloudflare Worker pinned to Stockholm (`worker/`, D-018/D-019). It forwards only read requests for the Chancellery's two datasets (acts and votes), and only with a shared key.
@@ -46,9 +46,9 @@ The pipeline runs in GitHub Actions only (D-006). data.gov.lt refuses requests f
 ## 2. Parsing (`src/ltlaw/parse.py`, `numbers.py`)
 Plain text from the open data becomes a tree: segments (approval law, annexed code), headings (knyga, dalis, skyrius, skirsnis), articles with parts and points, amendment notes with references to amending laws, dated variants ("N straipsnio redakcija nuo …"), annexes and signatures. Flattened superscripts ("211" = 21¹, "6.2281" = 6.228¹) are decoded by a monotonic-sequence rule. The header gives the version period, whole-act rewrites ("Nauja redakcija nuo …") and a whole-act repeal ("Įstatymas netenka galios …").
 
-Check: `bin/validate_scope.py` compares every article with e-tar's text of the same version (319 of 319 identical, 2026-10-27).
+Check: `bin/validate_scope.py` compares every article with e-tar's text of the same version.
 
-**Rules made of points (D-025, D-033, D-034).** Rules approved by a Government resolution (KET), a minister's order or the energy regulator's resolution have no articles: `points.py` reads the approving act, the approved rules (top-level points as units, sub-points as anchors, chapters) and their annexes into the same structures. The scope says which kind and issuer (`kind: Įsakymas`, `issuer`, from the register via `bin/resolve_scope.py`). Their numbers restart every year, so references to amending acts are keyed `number/adoption date` (B58); `currency.parse_amending_resolution` reads their items ("šio nutarimo / šio įsakymo") and entry clauses. Some rule sets are written in articles (VERT's TSO methodologies: `unit: straipsnis`, D-052). Older rule sets head their chapters "II. SĄVOKOS" and may number sections from I again inside a chapter: read as chapters and sections (D-053). A point printed out of place (the amended 191 after 118) is kept where printed and flagged; the numbering goes on from the point before it.
+**Rules made of points (D-025, D-033, D-034).** Rules approved by a Government resolution (KET), a minister's order or the energy regulator's resolution have no articles: `points.py` reads the approving act, the approved rules (top-level points as units, sub-points as anchors, chapters) and their annexes into the same structures. The scope says which kind and issuer (`kind: Įsakymas`, `issuer`, from the register via `bin/resolve_scope.py`). Their numbers restart every year, so references to amending acts are keyed `number/adoption date`; `currency.parse_amending_resolution` reads their items ("šio nutarimo / šio įsakymo") and entry clauses. Some rule sets are written in articles (VERT's TSO methodologies: `unit: straipsnis`, D-052). Older rule sets head their chapters "II. SĄVOKOS" and may number sections from I again inside a chapter: read as chapters and sections (D-053). A point printed out of place (the amended 191 after 118) is kept where printed and flagged; the numbering goes on from the point before it.
 
 ## 3. Which text applies today (`currency.py`, `today.py`)
 Each article gets one state for the build day (Europe/Vilnius):
@@ -58,7 +58,7 @@ Each article gets one state for the build day (Europe/Vilnius):
 | current | Galioja šiandien | every amendment in its notes is in force for it by today, and no law already in force is missing from the text |
 | pending | Įsigalios D | the text shown is adopted but applies only from D; today's text is not in the open data |
 | outdated | Gali būti pasenęs | a law already in force changes this article, but the stored text doesn't include it yet |
-| unknown | Nepatikrinta | could not be established (conditional entry into force, re-dated laws, duplicated article…) |
+| unknown | Neaišku, ar galioja | could not be established (conditional entry into force, re-dated laws, duplicated article…) |
 | repealed | Neteko galios D | the article, or the whole act, is no longer in force |
 
 Entry dates come from each amending law's own entry provisions ("įsigaliojimas", "baigiamosios/pereinamosios nuostatos"), including staged, part-level and conditional dates ("…, jeigu …"), ranges, the next-day default and laws that re-date other laws. A law later amended by another law is refetched. The Chancellery's **TAR notes** inside an article are read as well: a part with its own later date, a conditional start, or two wordings printed side by side (D-023). Anything uncertain is flagged, never shown as current (D-010).
@@ -72,8 +72,8 @@ The look-back for candidate laws is anchored on the day the stored version was f
 When the stored text is a future version, today's text is looked for in older official consolidations (our archive, then Suvestine). One is used only if every law it lacks takes effect after today (D-016). The page then shows today's text first and the future text in its own section, verbatim.
 
 Checks:
-- `bin/validate_currency.py` compares every "current" label with e-tar's version in force, and counts any in-force article without a page (0 silent errors on 21,834, 2026-10-27).
-- `bin/validate_today_text.py` checks every recovered text (705 of 705 correct).
+- `bin/validate_currency.py` compares every "current" label with e-tar's version in force, and counts any in-force article without a page.
+- `bin/validate_today_text.py` checks every recovered text.
 - The nightly job also reports version dates that no detected law explains (`health.unexplained_version_dates` in `status.json`).
 
 ## 4. Output (`render.py`, `templates/`)
@@ -105,7 +105,7 @@ Checks:
 - The footer of every page gives the status day and the date the data were last checked.
 - A label that changes on a known date says so on the page; `data-changes-on` lets app.js flip it on that day, and `index.json` lists the changes due in the next 30 days.
 - If the data are more than 2 days old at build time, every page carries a red banner.
-- `app.js` adds a warning when a page's status day is more than 2 days before today. This covers a stopped pipeline or a cached copy.
+- `app.js` adds a warning when a page's status day is more than 3 days before today. This covers a stopped pipeline or a cached copy.
 - An act whose new text fails the checks keeps its previous text, and `status.json` says so.
 
 ## 6. The nightly job (`bin/nightly.py`, `.github/workflows/nightly.yml`)
@@ -160,35 +160,16 @@ Running it yourself: [OPERATIONS.md](OPERATIONS.md).
 All of `data/` is kept between builds in the `state` release asset, with weekly copies; it is not in git.
 
 - A Worker version holds 100,000 static files, 25 MiB each, and 2,000 redirect rules: hence several Workers (D-051). The build fails before the host would refuse it.
-- Static files are served without running any code. The Worker's own requests (MCP, REST, dated pages, unmatched addresses) are capped at 50 ms of CPU, and an address may make 50 of them in 10 seconds.
-- Crawlers are kept off `/kaip-buvo/` (D-030), and requests from Russia and Belarus are blocked.
+- Static files are served without running any code. The Worker's own requests (MCP, REST, dated pages) are rate-limited.
+- Crawlers are kept off `/kaip-buvo/` (D-030).
 
-## 8. Seimas votes (D-054; MCP tools, released 2026-11-15)
-A second part next to the acts: how the Seimas voted, from the Chancellery's open data on data.gov.lt.
-- **Data:** `Balsavimas` (one row per vote: term, sitting, agenda item with the draft number "Nr. XVP-1885" and the law it
-  amends "Nr. XIV-1381", what was voted on, for/against/abstain, the result, the lrs.lt record) and
-  `IndividualusBalsavimai` (one row per MP and vote: 1 for, 2 against, 3 abstained; MPs who didn't vote have no row). The
-  totals are a day behind, the individual votes a few days.
-- **Sync** (`bin/fetch_votes.py`): one term at a time into `data/seimas/<term>/`, the whole term each run (~25 requests,
-  pages of 20,000 rows); the votes the open data hold without a term (no agenda item, no totals) taken in by date. A short
-  answer (fewer votes or individual votes than the last fetch, beyond 0.5%) never replaces a full one.
-- **Nightly** (released 2026-11-15): the newest term with the other fetches, through the relay (its
-  allowed paths: the acts' and the votes' datasets); the vote files built into the site after the acts' pages
-  (`bin/build_votes.py`). Either failing is a warning, never a stop: the acts' build doesn't wait on the votes, and the
-  tools say what is missing. On-switch: `data/seimas` in the state asset (earlier terms are closed and kept there; the
-  nightly fetches only when it finds the folder).
-- **Terms:** the POC has terms 10 (2024–2028) and 9 (2020–2024). A tool without `term` takes the term of its dates, else
-  the current one; an MP not in the current term is answered from the newest term they voted in, said so. An MP's id
-  (`seimo_nario_id`) is the term's own; `asmens_id` is the same person in every term (`persons.json`, `person`).
-- **Votes without an agenda item** (12% of each term: no item, no record link, in term 10 no totals either): found only by
-  date; a search by words, draft or act says how many such votes its dates hold (the partnership bill's first vote,
-  2021-05-25, 63/58/7, is one). The result "P" is not explained by the source: the answer gives the arithmetic only.
-- **Served** as JSON by the Worker (`api/v1/seimas/`), not as HTML pages: per-vote pages would add 76,000 files. MCP tools
-  `search_votes` (words, draft number, law number or name), `get_vote` (every MP's choice), `mp_votes` (an MP's votes,
-  optionally on matching items).
-- **Linked to the acts:** a vote names the law it amends ("Nr. XIV-1381"), matched to the act on the site by its number;
-  later, the adoption vote matched to the amending law (title and day), shown on the article pages it changed.
-- **Not in the data:** factions, individual votes for consensus decisions and secret ballots, presence. Said in every answer.
+## 8. Seimas votes (D-054)
+How the Seimas voted, from the Chancellery's open data on data.gov.lt.
+- **Data:** `Balsavimas` (one row per vote: sitting, agenda item with the draft number and the law it amends, what was voted on, for, against, abstained, the result, the lrs.lt record) and `IndividualusBalsavimai` (one row per MP and vote; MPs who didn't vote have none).
+- **Sync** (`bin/fetch_votes.py`): the newest term every night, whole. A shorter answer than the last one never replaces it. A failure is a warning: the acts' build doesn't wait for the votes.
+- **Served** as JSON by the Worker (`api/v1/seimas/`) through `search_votes`, `get_vote` and `mp_votes`, for the terms since 2020. A vote names the law it amends, matched to the act on the site by its number; an amending law shows its adoption vote (D-059).
+- **Votes without an agenda item** (about 12%) are found only by date, and a search says how many such votes its dates hold.
+- **Not in the data:** factions, individual votes for consensus decisions and secret ballots, presence. Every answer says so.
 
 ## 9. Repository map
 ```
@@ -200,7 +181,7 @@ bin/            nightly.py, build_site.py, split_site.py (several Workers), add_
                 rank_candidates.py, fetch_new_acts.py, snapshot_scope.py, fetch_meta.py, resolve_scope.py,
                 validate_scope.py, validate_currency.py, validate_today_text.py, diagnose_silent.py,
                 state_asset.py (the nightly's data), cf_redirects.py, check_mcp.mjs, check_search_ranking.mjs,
-                checkup.py, mcp_registry.py, export_history.py / upload_history.py (R2), compact_state.py,
+                mcp_registry.py, export_history.py / upload_history.py (R2), compact_state.py,
                 research tools (analyze_staleness, crosscheck_versions, backtest_history, etar_*)
 scope/          v1_seed.yaml (edit this) → v1.yaml (generated)
 tests/          unit and golden tests (pytest)
@@ -208,5 +189,4 @@ validation/     dated results of the e-tar checks
 worker/         the fetch relay (Cloudflare Worker)
 worker-mcp/     the site's Worker: static assets, MCP/REST, dated pages (wrangler.site.toml; wrangler.toml = without the site)
 deploy/         pinned deploy tooling (wrangler)
-research/       dated research notes with sources
 ```

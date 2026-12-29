@@ -17,7 +17,7 @@
 <ul>{% for i in a.entries %}<li><a href="{{ i.url }}{% if i.change == 'new_text' %}#nuo{% endif %}">{{ i.article }} {{ a.short }}{% if i.title %} {{ i.title }}{% endif %}</a> – {{ words[i.change] }}</li>{% endfor %}</ul></details>
 {% endfor %}{% endfor %}
 {% if d.same %}<p class="aka">Dar {{ d.same | lt_count('straipsnis ar punktas', 'straipsniai ar punktai', 'straipsnių ar punktų') }} šią dieną gauna naują redakciją, bet jų tekstas toks pat, todėl čia nerodomi.</p>{% endif %}
-{% else %}<p>Per šį laikotarpį numatytų pakeitimų nežinome.</p>
+{% else %}<p>Per šį laikotarpį numatytų pakeitimų duomenyse nėra.</p>
 {% endfor %}
 {% if adopted %}<h2 id="priimta">Seimo priimti, bet atviruose duomenyse dar nepaskelbti įstatymai</h2>
 <p>Seimas šiuos įstatymus jau priėmė, bet registro atviri duomenys (naujausia publikacija – {{ watermark_day }}) jų teksto dar neturi. Todėl čia nematyti, kas ir nuo kada keičiasi{% if lagging %}, o dalis jų jau gali galioti{% endif %} – tikrinkite <a href="https://www.e-tar.lt">e-tar.lt ↗</a>. Straipsniai nurodyti pagal įstatymo pavadinimą.</p>

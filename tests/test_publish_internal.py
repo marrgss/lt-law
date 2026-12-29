@@ -8,7 +8,7 @@ import sys
 import pytest
 
 SCRIPT = pathlib.Path(__file__).resolve().parents[1] / "bin/publish_code.py"
-EXCLUDE = ', "--", ".", f":(exclude){UNPUBLISHED}"'
+EXCLUDE = ' f":(exclude){UNPUBLISHED}",'
 
 
 def git(cwd, *args):
@@ -50,6 +50,16 @@ def test_internal_is_left_out(publish):
     code, log, files = publish(FILES)
     assert code == 0, log
     assert files == [".gitignore", "README.md", "bin/publish_code.py", "docs/DECISIONS.md", "src/internal_links.py"]
+
+
+def test_files_on_the_list_are_left_out_and_a_wrong_name_stops(publish):
+    code, log, files = publish({**FILES, "bin/count.py": "x = 1\n", "internal/unpublished.txt": "# ours\nbin/count.py\n"})
+    assert code == 0 and "bin/count.py" not in files and "docs/DECISIONS.md" in files, log
+
+
+def test_a_listed_file_that_is_gone_stops_the_run(publish):
+    code, log, _ = publish({**FILES, "internal/unpublished.txt": "bin/renamed.py\n"})
+    assert code != 0 and "bin/renamed.py" in log
 
 
 def test_refused_when_the_exclusion_is_gone(publish):

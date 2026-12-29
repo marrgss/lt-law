@@ -80,7 +80,7 @@ def diff(old: list[list[str]], new: list[list[str]]) -> list[str]:
 def fetch_reads(days: int) -> dict:
     """Page reads by assistants fetching for a person (user agents "…-User"), per path, from Cloudflare. Asked in
     six-hour windows and refused when one is cut at the row limit: whole days asked without the agent filter were cut
-    at 5,000–10,000 rows and showed 648 of a week's 12,499 ChatGPT reads (2026-12-22)."""
+    at 5,000–10,000 rows."""
     import collections
     from concurrent.futures import ThreadPoolExecutor
     sys.path.insert(0, str(ROOT / "bin"))
