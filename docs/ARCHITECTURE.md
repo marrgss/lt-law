@@ -174,10 +174,10 @@ How the Seimas voted, from the Chancellery's open data on data.gov.lt.
 ## 9. Repository map
 ```
 src/ltlaw/      source, parse, points, numbers, currency, today, decisions, eu, eurlex (EUR-Lex), transposition, xref, definitions,
-                starts, pointed, moved, fulltext, ledger, feeds, render, api (the static API), scopecheck (a new act's name and document),
+                starts, pointed, moved, fulltext, ledger, feeds, render, api (the static API), scopecheck (a new act's name and document), crosscheck (its reading and labels),
                 validate, etar (validation only)
 src/ltlaw/templates/   Jinja2 pages and app.js
-bin/            nightly.py, build_site.py, split_site.py (several Workers), add_acts.py (the procedure for new acts),
+bin/            nightly.py, build_site.py, split_site.py (several Workers), add_acts.py (the procedure for new acts), check_new_acts.py,
                 rank_candidates.py, fetch_new_acts.py, snapshot_scope.py, fetch_meta.py, resolve_scope.py,
                 validate_scope.py, validate_currency.py, validate_today_text.py, diagnose_silent.py,
                 state_asset.py (the nightly's data), cf_redirects.py, check_mcp.mjs, check_search_ranking.mjs,

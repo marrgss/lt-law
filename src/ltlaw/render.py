@@ -1706,6 +1706,10 @@ class Site:
                 items.append({"kind": "art", "depth": len(a.path), "url": self.base + url[a.label],
                               "pretty": a.num.pretty(), "title": list_title(front[a.label], room), "state": eff[a.label],
                               "state_label": self.label("unknown" if eff[a.label] == "unknown" else s.state, s.applies_from)})
+                for h in a.gone_after:  # a repealed chapter or section, where the text has it
+                    if h.title[-10:] <= self.day:
+                        depth = max((k + 1 for k, x in enumerate(a.path) if x.rank < h.rank), default=0)
+                        items.append({"kind": "heading", "depth": depth, "title": h.title, "label": f"{h.num} {h.kind}", "id": ""})
             return items
 
         eff = {x["label"]: x["status"]["state"] for x in art_json}

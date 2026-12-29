@@ -48,6 +48,24 @@ def test_article_repealed_titles():
     assert _article_repealed(A("Galiojimo terminas"))[0] is False
 
 
+def test_article_repealed_with_lines_left_after_the_note():
+    from ltlaw.parse import Article, Block
+
+    def gone(title, *blocks):
+        return _article_repealed(Article(None, title, [Block(k, None, t) for k, t in blocks]))
+    # its old list of amendments, an approval stamp, the next chapter's heading: read into the provision, not its text (B106)
+    assert gone("Neteko galios nuo 2002-10-23.", ("para", "Straipsnio pakeitimai:"),
+                ("para", "Nr. IX-1110, 2002-10-01, Žin., 2002, Nr. 101-4490 (2002-10-23)")) == (True, "2002-10-23")   # SSĮ 39
+    assert gone("Neteko galios nuo 2000 m. spalio 1 d.", ("para", "Straipsnio pakeitimai:")) == (True, "2000-10-01")  # PLĮ 53
+    assert gone("Neteko galios nuo 2016-03-08", ("para", "SUDERINTA")) == (True, "2016-03-08")                        # CTSNDPPA 48
+    # numbered text after the note is text: no claim that it is gone
+    assert gone("Neteko galios nuo 2016-03-08", ("part", "1. Darbuotojas turi teisę …"))[0] is False
+    assert gone("Neteko galios nuo 2016-03-08", ("para", "SUDERINTA"), ("point", "1) prašymą;"))[0] is False
+    # a heading that only ends with the note, or a text with a title of its own: lines after it still count
+    assert gone("Gynybos štabas (neteko galios)", ("para", "Gynybos štabas veikia …"))[0] is False
+    assert gone("Galiojimo terminas", ("para", "Neteko galios nuo 2016-03-08"))[0] is False
+
+
 def test_check_act_gate():
     b = {"abbr": "X", "n": 90, "consolidation_valid_from": "2026-11-20", "rewrites": [], "labels": []}
     prev = {"articles": 100, "version_from": "2026-06-01"}

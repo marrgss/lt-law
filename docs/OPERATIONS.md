@@ -43,9 +43,9 @@ The addresses in `worker-mcp/*.toml` and `worker/wrangler.toml` are this site's:
 
 ## Adding acts
 1. **Candidates:** `uv run bin/rank_candidates.py laws|rules --seeds` lists acts in force that the site lacks and prints seed lines. Put them in a batch file, each with `area: <slug>` (`scope/areas.yaml`).
-2. **The procedure:** `uv run bin/add_acts.py <batch.yaml>` resolves the seeds against the register, fetches the texts and their amending acts, checks names, documents and areas, runs the validators and the full build. An act that fails goes to `scope/queued_seed.yaml` with the reason. A rerun goes on where the last one stopped (`--from STEP`).
+2. **The procedure:** `uv run bin/add_acts.py <batch.yaml>` resolves the seeds against the register, fetches the texts and their amending acts, checks names, documents and areas, checks each act against the register's own data (`bin/check_new_acts.py`, D-114) and runs the full build. An act that fails goes to `scope/queued_seed.yaml` with the reason. A rerun goes on where the last one stopped (`--from STEP`).
    - Amending orders of rules made of points are fetched first: without them an old text would read as current.
-   - The validators read only e-tar.lt pages fetched before 2026-12-22 (D-092); an act without them can't be compared and is held.
+   - `bin/check_new_acts.py` makes no request. It prints why an act is held and which of the others to compare with e-tar.lt by hand. An act compared by hand and found right: move its line from `scope/queued_seed.yaml` to a new batch file and run that with `--opened ABBR`.
 3. **Review** the report, then propose the batch file and the changed `scope/` files.
 4. **After the release:** `uv run bin/cf_redirects.py --apply`, then `--check`, for the short addresses.
 
@@ -67,6 +67,7 @@ Then run `nightly`. What was published since that copy is fetched again; only th
 uv run bin/validate_scope.py scope/v1.yaml        # our text = e-tar's same version
 uv run bin/validate_currency.py scope/v1.yaml     # "current" labels against e-tar's version in force: must be 0 silent
 uv run bin/validate_today_text.py scope/v1.yaml   # texts recovered from older consolidations
+uv run bin/check_new_acts.py scope/v1.yaml        # reading and labels against the register's own data
 uv run bin/backtest_history.py                    # the label rules on past consolidations, without e-tar
 ```
 The first three read only e-tar.lt pages fetched before 2026-12-22 and stop at the first one they lack (D-092). Results go to `validation/`, are committed, and are shown on the site.

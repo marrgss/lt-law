@@ -380,3 +380,6 @@ Replaced by D-092.
 
 ### D-112
 **Public texts say what a reader needs to use the site or to judge it**: the source, what a label means, how it is established and checked, current results and known limits. Figures are given with their date, or computed when the site is built.
+
+### D-114
+**An act is added only after it has been checked against the register's own open data.** Every line of its source text must be read, its numbering must go on without unexplained gaps, and its labels must agree with the register's list of amendments and its consolidations. An act that fails waits until a person has compared it with e-tar.lt; a sample of those that pass is compared by hand too.

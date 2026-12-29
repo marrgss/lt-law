@@ -81,6 +81,9 @@ class Article:
     variants: list["Article"] = field(default_factory=list)
     # the same article printed again with no dates (a source defect, e.g. VTAĮ 48): which applies is unknown
     duplicates: list["Article"] = field(default_factory=list)
+    # repealed chapters and sections printed after it ("4 skirsnis. Neteko galios nuo 2017-07-01" after DK 84): no text of
+    # this article, and no articles of their own; the contents page lists them
+    gone_after: list["Heading"] = field(default_factory=list)
 
     @property
     def label(self) -> str:
@@ -96,6 +99,10 @@ class Article:
     @property
     def repealed(self) -> bool:
         return self.title.lower().startswith("neteko galios")
+
+    def refs_after(self) -> list[Ref]:
+        """The amendment references of the repealed chapters printed after it: in the act's text, but not this article's."""
+        return [r for h in self.gone_after for n in h.notes for r in n.refs]
 
     def all_refs(self) -> list[Ref]:
         """Every amendment reference that touches this article, including its headings'."""
@@ -166,6 +173,7 @@ class Act:
             (self.segments[-1] if self.segments else Segment("main", self.title))
 
 
+RE_GONE_HEAD = re.compile(r"^(\d+|[IVXLC]+) (skyrius|skirsnis|dalis)\. (Neteko galios nuo \d{4}-\d\d-\d\d)\.?$", re.I)
 RANK = {"knyga": 1, "dalis": 2, "antraštinė dalis": 3, "skyrius": 4, "skirsnis": 5, "poskirsnis": 6}
 ORD = {w: i for i, ws in enumerate([
     (), ("PIRMASIS", "PIRMOJI"), ("ANTRASIS", "ANTROJI"), ("TREČIASIS", "TREČIOJI"), ("KETVIRTASIS", "KETVIRTOJI"),
@@ -663,7 +671,9 @@ def parse(text: str, document: str | None = None) -> Act:
                 note.refs.append(Ref(m.group(1), m.group(2).replace(" ", "-"), m.group(3), m.group(4)))  # "2000 10 10" (1990s)
                 i += 1
             target = last_target
-            if note.level == "heading" and (stack or art is not None):
+            if art is not None and any(target is h for h in art.gone_after):
+                pass
+            elif note.level == "heading" and (stack or art is not None):
                 # "Skyriaus pakeitimai" belongs to the chapter, even after an article with no text
                 want = next((kd for key, kd in (("skyri", "skyrius"), ("skirsn", "skirsnis"), ("knyg", "knyga"))
                              if key in note.label.lower()), None)
@@ -843,6 +853,16 @@ def parse(text: str, document: str | None = None) -> Act:
             continue
 
         # --- headings ---------------------------------------------------------------------
+        # a repealed chapter, one line after the last article before it. The articles after it keep the chapter they had
+        # (the next chapter's heading always follows). "8 dalis" may also be an article's part: only where the act has parts
+        if (gone := RE_GONE_HEAD.match(l)) and seg is not None and seg.articles and art is not None and annex is None \
+                and not signing and (gone.group(2).lower() != "dalis" or any(x.kind == "dalis" for x in seg.headings)):
+            hd = Heading(gone.group(2).lower(), gone.group(1), gone.group(3))
+            seg.articles[-1].gone_after.append(hd)
+            seg.headings.append(hd)
+            last_target = hd  # "Skirsnio naikinimas:" below it is its own note, not the section's before it
+            i += 1
+            continue
         h = _heading(l)
         if h and seg is None and title_lines:  # laws (not codes): the first chapter comes before any article
             seg = new_segment("main", " ".join(t for t in title_lines if _titleish(t)))

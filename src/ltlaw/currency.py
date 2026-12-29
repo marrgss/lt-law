@@ -1130,7 +1130,7 @@ def _rulings(act: Act, scope_act: dict, laws: Laws, day: str, seen: str | None =
         return []
     anchor = min(act.version_from, seen) if seen else min(act.version_from, day)
     lag_from = (dt.date.fromisoformat(anchor) - dt.timedelta(days=365)).isoformat()
-    noted = {r.nr for a in act.main.articles for v in [a, *a.variants] for r in v.all_refs()}
+    noted = {r.nr for a in act.main.articles for v in [a, *a.variants] for r in v.all_refs() + v.refs_after()}
     out = []
     for nr, d in laws.meta.items():
         if not source.is_ruling(d) or nr in noted:
@@ -1231,7 +1231,7 @@ def _unexplained_boundaries(act: Act, cands: list, laws: Laws, day: str) -> list
     for law, d in cands:
         dates |= set(law.all_dates) | ({d["isigalioja"]} if d.get("isigalioja") else set())
     for a in act.main.articles:
-        for r in a.all_refs():
+        for r in a.all_refs() + a.refs_after():
             law = laws.get(r.nr)
             dates |= law.all_dates if law else ({r.published} if r.published else set())
     out = []
@@ -1250,11 +1250,14 @@ RE_ART_REPEALED = re.compile(r"^Nete(?:ko|nka) galios(?: nuo)?\s*(?:(\d{4}-\d{2}
 
 
 def _article_repealed(art) -> tuple[bool, str | None]:
-    """An article left in the text only as 'N straipsnis. Neteko galios nuo 2021-02-01' (no body)."""
+    """An article left in the text only as 'N straipsnis. Neteko galios nuo 2021-02-01' (no body). Unnumbered lines after such
+    a note aren't its text but what the register left there or the parser read into it: its old list of amendments (SSĮ 39),
+    "SUDERINTA" (CTSNDPPA 48), the next chapter's heading (NBVGDĮPA 25; B106). Numbered text always is."""
     title = (art.title or "").strip()
-    if any(b.kind in ("part", "para", "point", "sub") and b.text.strip() for b in art.blocks):
-        return False, None
+    text = {b.kind for b in art.blocks if b.text.strip()} & {"part", "para", "point", "sub"}
     m = RE_ART_REPEALED.match(title)
+    if text - ({"para"} if m else set()):
+        return False, None
     if not m:
         # "Neteko galios nuo Šengeno konvencijos įsigaliojimo Lietuvos Respublikai dienos." (UTPĮ 7): repealed
         # from an event; the past tense says it happened, the date isn't given
@@ -1623,7 +1626,7 @@ def assess(act: Act, scope_act: dict, laws: Laws, day: str, seen: str | None = N
         if law.redates or law.preamble_only or law.other_doc or law.final_of:
             continue  # it changes another resolution, only the preamble, another of its documents, or another law's
             # final provisions (XIV-2838 re-dating XIV-2241): not this text
-        refs_anywhere = any(law.nr == r.nr for a in act.main.articles for r in a.all_refs())
+        refs_anywhere = any(law.nr == r.nr for a in act.main.articles for r in a.all_refs() + a.refs_after())
         toks = [t for ts in law.targets.values() for t in ts] or list(law.title_targets)
         new = [t for t in toks if not any(_matches(t, l) for l in labels)]
         if refs_anywhere and not new and toks:

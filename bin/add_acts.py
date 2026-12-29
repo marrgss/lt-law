@@ -14,8 +14,8 @@ redo from there). Steps:
             500/429 spells
   check     per act: articles parsed, the name is the text's heading and the document is the first one the order
             approves (ltlaw.scopecheck), the act is in an area
-  validate  validate_scope, validate_currency, validate_today_text on the batch only, one after the other (two at once
-            meet 429s); validation/*.json, the full scope's record, is put back afterwards
+  validate  bin/check_new_acts.py on the batch: is each act read and labelled right, by the register's own open data (D-114);
+            it names the acts a person should open on e-tar.lt by hand
   hold      every act that failed a step goes to scope/queued_seed.yaml with its reason; resolve again
   areas     the kept acts into scope/areas.yaml
   gate      bin/nightly.py --no-fetch on the whole scope into out/gate (data/state is copied before and put back:
@@ -131,9 +131,8 @@ def main() -> None:
     ap.add_argument("--area", help="area slug for acts whose seed line has no `area:`")
     ap.add_argument("--from", dest="start", choices=STEPS, help="redo from this step")
     ap.add_argument("--no-gate", action="store_true", help="stop before the gate (another batch follows)")
-    ap.add_argument("--accept-unverified", action="store_true",
-                    help="add acts whose labels e-tar can't confirm (today's version only as files) when the parser check "
-                         "passed: their labels are the engine's, uncertain ones flagged as everywhere (D-010)")
+    ap.add_argument("--opened", default="", help="validate: comma-separated acts a person has compared with e-tar.lt by hand and "
+                    "found right: the check's findings don't hold them (a held act: its line from the queue into a new batch)")
     ap.add_argument("--accept", default="", help="gate: comma-separated live acts whose lost articles are expected (a parser "
                     "fix: IASESASA's annex read as points 9–51 until 2026-11-11); the state then needs their new labels")
     a = ap.parse_args()
@@ -219,35 +218,19 @@ def main() -> None:
                     print(f"  {act['abbr']}: {why}")
         elif step == "validate":
             write_subset()
-            vdir = ROOT / "validation"
-            keep = {p.name: p.read_bytes() for p in vdir.glob("*.json")}
-            try:
-                for tool in ("validate_scope", "validate_currency", "validate_today_text"):
-                    code, out = run([f"bin/{tool}.py", str(sub)], work / f"{tool}.log", tries=4, wait=180)
-                    res = json.loads((vdir / {"validate_scope": "scope.json", "validate_currency": "currency.json",
-                                              "validate_today_text": "today_text.json"}[tool]).read_text())
-                    for ab in sorted(live()):
-                        r = res.get("acts", {}).get(ab)
-                        if tool == "validate_scope":
-                            if r is None and re.search(rf"^SKIP {re.escape(ab)}: e-tar has no version", out, re.M):
-                                held[ab] = "validate_scope: e-tar has no version matching our text"
-                            elif r is not None and (r.get("ok") is False or r.get("unverified")):
-                                held[ab] = (f"validate_scope: parser vs e-tar differ (missing {r.get('missing')}, extra "
-                                            f"{r.get('extra')}, text {r.get('text_diff')})" if not r.get("unverified")
-                                            else "validate_scope: e-tar has the version only as files")
-                        elif tool == "validate_currency" and r is not None:
-                            if r.get("silent_errors"):
-                                held[ab] = f"validate_currency: {r['silent_errors']} articles labelled current with another wording than e-tar's today"
-                            elif r.get("unverified") and not a.accept_unverified:
-                                held[ab] = "validate_currency: e-tar gives today's version only as files: labels unverifiable"
-                        elif tool == "validate_today_text" and r is not None and r.get("wrong"):
-                            held[ab] = f"validate_today_text: {r['wrong']} recovered texts differ from e-tar's"
-                    if "Traceback" in out:
-                        raise SystemExit(f"{tool} kept crashing: see {work / (tool + '.log')}; rerun with --from validate")
-                    print(f"  {tool}: exit {code}; held so far {len(held)}", flush=True)
-            finally:
-                for name, b in keep.items():
-                    (vdir / name).write_bytes(b)
+            report = work / "check.json"
+            report.unlink(missing_ok=True)
+            code, out = run(["bin/check_new_acts.py", str(sub), "--out", str(report)], work / "check_new_acts.log")
+            if not report.exists():
+                raise SystemExit(f"bin/check_new_acts.py failed: see {work / 'check_new_acts.log'}; rerun with --from validate")
+            res = json.loads(report.read_text())
+            opened = {x.strip() for x in a.opened.split(",") if x.strip()}
+            for ab in sorted(live()):
+                r = res["acts"].get(ab)  # an EU act has none: its text is compared with EUR-Lex when fetched (D-037)
+                if r and not r["ok"] and ab not in opened:
+                    held[ab] = "check_new_acts: " + "; ".join(f"{f['code']}: {f['why']}" for f in r["findings"] if f["hold"])[:300]
+                    print(f"  {ab}: {held[ab]}")
+            prog["by_hand"] = [ab for ab in res["by_hand"] if ab in live()]
         elif step == "hold":
             mine = {ab: why for ab, why in held.items() if ab in abbrs}
             if mine:
@@ -295,6 +278,8 @@ def main() -> None:
     for ab, why in sorted(held.items()):
         if ab in abbrs:
             print(f"  held {ab}: {why}")
+    if look := [ab for ab in prog.get("by_hand", []) if ab in kept]:
+        print(f"open by hand on e-tar.lt before releasing ({len(look)}; links in {work / 'check_new_acts.log'}): {', '.join(look)}")
     print("next: review, commit, then bin/state_asset.py pack && bin/state_asset.py upload (not while a nightly runs)")
 
 
