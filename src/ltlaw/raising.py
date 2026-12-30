@@ -104,6 +104,8 @@ class Raiser:
             for m in RE_OWN_ITEMS.finditer(text):
                 self._list(m, 1, {a.split("-p", 1)[1] for a in anchors if a.startswith(f"d{part}-p")}, out)
         for m in RE_ACT.finditer(text):
+            if self.link.kind(m):
+                continue  # "šio reglamento 5 straipsnio 21 dalyje" in a law: another act's parts
             lab = self.link.label(m.group(1), m.group(2), m.group(3))
             end = re.compile(r"straipsn\w+").search(text, m.end(1)).end()
             if lab and (p := RE_PARTS.match(text, end)):

@@ -15,7 +15,7 @@ import re
 
 from markupsafe import Markup, escape
 
-from . import citerole
+from . import citerole, eu as eu_refs
 from .numbers import SUPERSCRIPT, candidates, explicit, split_roman
 
 _SUP = rf"(?:-\d+|[{SUPERSCRIPT}]+)"  # "21-1" (amending acts' titles), "21¹" (as the source prints it, rarely)
@@ -25,10 +25,11 @@ POINT = rf"(\d+{_SUP}?) punkt(?:as|o|ą|u|e)\b"
 # "šio straipsnio 2 dalyje", "šio straipsnio 3 dalies 1 punkte"
 RE_HERE = re.compile(rf"\bšio straipsnio {PART}(?: {POINT})?", re.I)
 # "šio kodekso 52 straipsnio 2 dalyje", "šio Įstatymo 21-1 straipsnyje" (a flattened "211" is resolved below)
-RE_ACT = re.compile(rf"\bšio (?:kodekso|įstatymo|statuto|reglamento|direktyvos|sprendimo) (\d+(?:\.\d+)?{_SUPX}?[a-z]{{0,2}}) straipsn(?:is|io|į|iu|yje)\b(?: {PART})?(?: {POINT})?", re.I)
+_THIS = r"\b(?:šio (?:kodekso|įstatymo|statuto|reglamento|sprendimo)|šios direktyvos) "
+RE_ACT = re.compile(rf"{_THIS}(\d+(?:\.\d+)?{_SUPX}?[a-z]{{0,2}}) straipsn(?:is|io|į|iu|yje)\b(?: {PART})?(?: {POINT})?", re.I)
 # lists and ranges: "šio kodekso 52 ir 53 straipsniuose", "šio įstatymo 5–7, 9 straipsnių" (each number is linked)
 _NUM = rf"\d+(?:\.\d+)?{_SUPX}?"
-RE_ACT_LIST = re.compile(rf"\bšio (?:kodekso|įstatymo|statuto|reglamento|direktyvos|sprendimo) ({_NUM}(?:(?:, | ir | bei |\s?–\s?){_NUM})+) "
+RE_ACT_LIST = re.compile(rf"{_THIS}({_NUM}(?:(?:, | ir | bei |\s?–\s?){_NUM})+) "
                          r"straipsn(?:iai|ių|iams|ius|iais|iuose)\b", re.I)
 # lists of parts: "šio straipsnio 1 ir 2 dalyse", "… 52 straipsnio 2–4 dalių" (plural forms only)
 _PN = rf"\d+{_SUP}?"
@@ -41,6 +42,11 @@ RE_PARTS_AFTER = re.compile(rf" {_PLIST}")
 RE_EU_SELF = re.compile(rf"(?:(?<=\s)|^)(\d+[a-z]{{0,2}}) straipsn(?:is|io|į|iu|yje)\b(?: {PART})?")
 OTHER_DOC = re.compile(r"(?i:reglament|direktyv|sprendim|sutart|veikim|konvencij|chartij|protokol|susitarim|kodeks|įstatym|"
                        r"nutarim|akt)\w*$|[)\d/]|^[A-ZĄČĘĖĮŠŲŪŽ]{2,}$")  # the last: an abbreviation ("SESV")
+# what kind of act "šio …" names; in a law "šio reglamento 9 straipsnio" is the EU regulation just named, not the law (B115)
+RE_KIND = re.compile(r"šios?\s+(kodeks|įstatym|statut|reglament|direktyv|sprendim)", re.I)
+# "… mokesčio įstatymo 13 straipsnio papildymo įstatymas (Žin., 2001, Nr. 43-1491)": the name of an old amending law, often
+# to an earlier law of the same name, not a reference to today's article 13 (B115)
+RE_OLD_LAW = re.compile(r" (?:pakeitimo|papildymo|pripažinimo netekusi\w+ galios)\b[^;„“]{0,200}?\bįstatym\w+ \(Žin\.")
 # rules approved by a resolution (KET): "Taisyklių 66 punkte", "šių Taisyklių 3.21 papunktyje"
 RE_RULES = re.compile(rf"\b(?:šių )?Taisyklių (\d+{_SUP}?(?:\.\d+{_SUP}?)*) (?:punkt|papunkt)\w*")
 
@@ -101,6 +107,24 @@ class Others:
         self.re = re.compile(r"(?:\b(?i:Lietuvos Respublikos) (?i:(" + full + r"))|(?<![Rr]espublikos )\b(" + bare + r"))"
                              rf"(?: \(?Nr\. [^\s)]+\)?)? (\d+(?:\.\d+)?{_SUPX}?) straipsn(?:is|io|į|iu|yje)\b") if names else None
 
+    def meant(self, head: str, kind: str) -> dict | None:
+        """The act "šio reglamento" ("šio kodekso") means in an act of another kind: the one of that kind the sentence
+        named last, by its number (a code by its full name). None when it isn't here, or another one of the kind stands
+        in between without a number ("Audito reglamentas"): then no link, never a guess."""
+        if kind == "kodeks":
+            m = list(re.finditer(r"(?<!šio )\b(?i:kodeks)\w*", head))
+            low = head[:m[-1].end()].lower() if m else ""
+            hits = [g for g in self.by_gen if g.endswith("kodekso") and re.search(rf"(?:^|[\s(„]){re.escape(g)}$", low)]
+            return self.by_gen[max(hits, key=len)] if hits else None
+        if kind not in ("reglament", "direktyv", "sprendim"):
+            return None
+        named = [m for m in eu_refs.RE_EU.finditer(head) if m.group("type").lower().startswith(kind)]
+        if not named or re.search(rf"(?<!šio )(?<!šiame )\b{kind}", head[named[-1].end():], re.I):
+            return None
+        word = {"reglament": "reglamento", "direktyv": "direktyvos", "sprendim": "sprendimo"}[kind]
+        ident = " ".join(named[-1].group(0)[len(named[-1].group("type")):].split()).lower()
+        return self.by_eu.get(f"{word} {ident}") or self.by_eu.get(f"{word} {ident.replace('nr. ', '')}")
+
     def find(self, text: str):
         if self.re_eu is not None:
             for m in self.re_eu.finditer(text):
@@ -113,19 +137,55 @@ class Others:
         for m in self.re.finditer(text):
             act = self.by_gen.get((m.group(1) or m.group(2)).lower())
             lab = resolve(m.group(3), act["labels"]) if act else None
-            if lab:
+            if lab and not RE_OLD_LAW.match(text, m.end()):
                 yield m.start(), m.end(), f"{act['url']}str/{lab}/"
+
+
+def _open(text: str) -> int:
+    return text.count("„") - text.count("“") - text.count("”")
+
+
+RE_REWRITES = re.compile(r"pakeičiam|keičiam|papildom|įterpiam|įrašom|pridedam|išdėstom", re.I)
+
+
+def quoted_blocks(texts: list[str]) -> dict[str, int]:
+    """The paragraphs of one article that hold wording an EU act gives another act, and how many quotations are open
+    where each begins: such wording runs over many paragraphs, and "šio reglamento 4 straipsnio" there is that act's
+    article. Only a quotation opened after words of amendment counts: the source has stray marks that never close."""
+    out, depth, before = {}, 0, ""
+    for t in texts:
+        if depth > 0 or "„" in t and RE_REWRITES.search(before + " " + t):
+            out[t] = depth
+            depth = max(0, depth + _open(t))
+        before = t
+    return out
 
 
 class Linker:
     """Links for one act. `anchors`: article label -> the anchors on its page ("d2", "d3-p1", "p3.2")."""
 
     def __init__(self, base: str, seg: str, anchors: dict[str, set[str]], points: bool = False, others: Others | None = None,
-                 sink: list | None = None, eu: bool = False):
+                 sink: list | None = None, eu: bool = False, name: str | None = None, quoted: dict[str, int] | None = None):
         self.base, self.seg, self.anchors, self.points, self.others = base, seg, anchors, points, others
         self.eu = eu  # an EU act: its own articles are named bare (RE_EU_SELF)
+        self.name = name and name.lower()  # the act's own name, by which "šio reglamento" is told from "šio įstatymo"
+        self.quoted = quoted or {}  # an EU act's paragraphs with wording it gives another act (quoted_blocks)
         self.made = 0
         self.sink = sink  # (from URL, to URL) of every link to another article, for the agents' `related` (D-036)
+
+    def kind(self, m: re.Match) -> str | None:
+        """The kind of act "šio …" names when this act is not of that kind (then it means another act), else None."""
+        k = (r := RE_KIND.match(m.group(0))) and r.group(1).lower()
+        return k if k and self.name and k not in self.name else None
+
+    def _quoted(self, text: str, m: re.Match) -> bool:
+        """Inside the wording an EU act gives another act: "šio reglamento 4 straipsnio" is that act's article."""
+        head = text[:m.start()]
+        return self.eu and text in self.quoted and self.quoted[text] + _open(head) > 0
+
+    def _elsewhere(self, text: str, m: re.Match, kind: str, numbers: list[tuple[int, int, str]]) -> list[tuple[int, int, str]]:
+        act = self.others.meant(text[:m.start()], kind) if self.others is not None else None
+        return [(s, e, f"{act['url']}{act['seg']}/{lab}/") for s, e, n in numbers if (lab := resolve(n, act["labels"]))] if act else []
 
     def label(self, token: str, part: str | None = None, point: str | None = None) -> str | None:
         """The article `token` names; a flattened superscript ("42": 42 or 4²) both of whose readings are articles is
@@ -167,11 +227,21 @@ class Linker:
             spans += self._part_list(here, m, "")
         if not self.points:
             for m in RE_ACT_LIST.finditer(text):
+                if self._quoted(text, m):
+                    continue
+                if k := self.kind(m):
+                    spans += self._elsewhere(text, m, k, [(m.start(1) + n.start(), m.start(1) + n.end(), n.group(0)) for n in re.finditer(_NUM, m.group(1))])
+                    continue
                 for n in re.finditer(_NUM, m.group(1)):
                     lab = self.label(n.group(0))
                     if lab:
                         spans.append((m.start(1) + n.start(), m.start(1) + n.end(), f"{self.base}{self.seg}/{lab}/"))
             for m in RE_ACT.finditer(text):
+                if self._quoted(text, m):
+                    continue
+                if k := self.kind(m):
+                    spans += self._elsewhere(text, m, k, [(m.start(), m.end(), m.group(1))])
+                    continue
                 lab = self.label(m.group(1), m.group(2), m.group(3))
                 if lab:
                     url = f"{self.base}{self.seg}/{lab}/"

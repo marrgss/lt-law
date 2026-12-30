@@ -158,3 +158,42 @@ def test_flattened_superscript_in_a_resolved_link_is_raised():
     assert sup("Šio kodekso 5651 straipsnio 1 punkte", "https://x/ta/A/str/565-1/") == "Šio kodekso 565<sup>1</sup> straipsnio 1 punkte"
     assert sup("Šio kodekso 5651 straipsnio", "https://x/ta/A/str/5651/") == "Šio kodekso 5651 straipsnio"  # really 5651
     assert sup("21 straipsnio 2 dalyje", "https://x/ta/A/str/21-1/#d2") == "21 straipsnio 2 dalyje"            # shown unflattened
+
+
+def test_this_regulation_in_a_law_is_the_eu_act_just_named():
+    """B115: "šio reglamento 22 straipsnio" in the Election Code led to the code's own article 22."""
+    from ltlaw.xref import Others
+    others = Others([{"url": "/es/R/", "seg": "str", "labels": {"9", "22"}, "eu_names": ["reglamento (ES) 2016/679"]},
+                     {"url": "/ta/BK/", "seg": "str", "labels": {"38", "40", "75"}, "genitive": "baudžiamojo kodekso"}])
+    law = Linker("/ta/X/", "str", {"9": {"d2"}, "22": set(), "38": set(), "75": set()}, others=others, name="Reklamos įstatymas")
+    hrefs = lambda t: [h for *_, h in sorted(law.spans(t, "1"))]  # noqa: E731
+    assert hrefs("pagal Reglamento (ES) 2016/679 6 straipsnį ir šio reglamento 9 straipsnio 2 dalį") == ["/es/R/str/9/"]
+    assert hrefs("Reglamente (ES) 2024/900 nurodyta; pagal šio reglamento 22 straipsnį") == []  # not on the site
+    assert hrefs("pagal Reglamentą (ES) 2016/679 ir Audito reglamentą, šio reglamento 9 straipsnį") == []  # which one?
+    assert hrefs("pagal šio reglamento 9 straipsnį") == []
+    assert hrefs("Baudžiamojo kodekso 7 straipsnyje, šio kodekso 38 ir 40 straipsniuose") == ["/ta/BK/str/38/", "/ta/BK/str/40/"]
+    assert hrefs("Sąjungos muitinės kodekso 5 straipsnyje, šio kodekso 75 straipsnyje") == []
+    assert hrefs("šio įstatymo 9 straipsnio 2 dalyje") == ["/ta/X/str/9/#d2"]
+
+
+def test_a_directive_names_its_own_articles_and_an_amended_acts():
+    """B115: "šios direktyvos 5 straipsnyje" had no link; in an article that rewrites another act "šio reglamento" is that act's."""
+    from ltlaw.xref import quoted_blocks
+    rewritten = ["2 straipsnis pakeičiamas taip:", "„2 straipsnis. Dydžiai", "1. Pagal šios direktyvos 5 straipsnį.“;", "Nuorodos laikomos nuorodomis į šios direktyvos 5 straipsnį.",
+                 "įterpiama: „2a. Pagal šios direktyvos 5 straipsnį"]
+    d = Linker("/es/D/", "str", {"5": {"d1"}, "59": set(), "71": set()}, eu=True, name="Direktyva direktyvos (ES) 2019/944",
+               quoted=quoted_blocks(rewritten))
+    hrefs = lambda t, here="1": [h for *_, h in sorted(d.spans(t, here))]  # noqa: E731
+    assert hrefs("turi atitikti šios direktyvos 5 straipsnio 1 dalį") == ["/es/D/str/5/#d1"]
+    assert hrefs("šios direktyvos 5 ir 59 straipsniuose") == ["/es/D/str/5/", "/es/D/str/59/"]
+    assert [hrefs(x, "71") for x in rewritten] == [[], [], [], ["/es/D/str/5/"], []]
+    # a stray mark that never closes is no quotation: the article's own references keep their links
+    assert quoted_blocks(["Leidžia tiems asmenims„ tęsti veiklą", "Pagal šios direktyvos 5 straipsnį."]) == {}
+
+
+def test_the_name_of_an_old_amending_law_is_no_reference():
+    from ltlaw.xref import Others
+    l = Linker("/ta/X/", "str", {"1": set()}, others=Others([{"url": "/ta/P/", "seg": "str", "labels": {"13"}, "genitive": "pridėtinės vertės mokesčio įstatymo"}]))
+    t = "Lietuvos Respublikos pridėtinės vertės mokesčio įstatymo 13 straipsnio"
+    assert [h for *_, h in l.spans(f"laikantis {t} nuostatų", "1")] == ["/ta/P/str/13/"]
+    assert l.spans(f"38) {t} papildymo įstatymas (Žin., 2001, Nr. 43-1491);", "1") == []

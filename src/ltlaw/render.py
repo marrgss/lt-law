@@ -34,7 +34,7 @@ from . import coming, eu
 from .currency import ActStatus, Laws, _article_repealed, _pretty, apply_register_state, assess
 from .today import _suvestine_valid_on, _with_header, find_today, find_today_only, mark_new
 from .validate import dropped_lines
-from .xref import Linker, Others, raised
+from .xref import Linker, Others, quoted_blocks, raised
 from . import eurlex, moved, nearby, newwording, pointed, purpose, starts, transposition
 from . import api, applies, caselaw, definitions, explain, feeds, fulltext, questions, seimas, signposts, thirdparty, unpublished, valuetest
 from .parse import Act, Article, Block, Note, parse
@@ -1283,7 +1283,9 @@ class Site:
         url = {a.label: f"{base_path}{u['seg']}/{a.label}/" for a in arts}
         # cross-reference links within this act: every article (point) and the anchors its page can carry
         link = Linker(self.base + base_path, u["seg"], {}, points=u["seg"] == "p",  # anchors: after today_map below
-                      others=getattr(self, "others", None), sink=self.refs, eu=eurlex.is_eu(scope_act["dokumento_id"]))
+                      others=getattr(self, "others", None), sink=self.refs, eu=eurlex.is_eu(scope_act["dokumento_id"]),
+                      name=" ".join([str(scope_act.get(k) or "") for k in ("name", "genitive", "kind")] + (eurlex.cited_names(scope_act) if is_eu else [])),
+                      quoted={t: n for a in arts for t, n in quoted_blocks([b.text for b in a.blocks]).items()} if is_eu else None)
 
         # today's text from older consolidations (Suvestine): the register's only (D-037)
         today_map = {} if is_eu else find_today(act, st, scope_act["dokumento_id"], scope_act, self.laws, self.day)
