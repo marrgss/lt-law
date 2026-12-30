@@ -82,6 +82,15 @@ def test_a_heading_inside_a_point(line):
     assert found and found[0].hold and found[0].where == ["3"]
 
 
+def test_a_text_cut_short_by_a_false_stamp():  # LRKPKA: "patvirtinta Lietuvos Respublikos Seimo 1996 m. …" hid points 14 to 32 (B113)
+    text = RULES.replace("\nPakeitimai:\n", "\nPatvirtinta Seimo nutarimu, kaip numatyta apraše.\n7. Septintas punktas eina toliau.\n8. Aštuntas punktas.\nPakeitimai:\n")
+    found = {f.code: f for f in cc.reading(text, parse(text))}
+    assert found["cut-short"].hold and "point 7" in found["cut-short"].why
+    other = RULES.replace("\nPakeitimai:\n", "\nPATVIRTINTA\nministro 2020 m. sausio 9 d. įsakymu Nr. V-10\nKITOS TAISYKLĖS\n1. Pirmas punktas.\n2. Antras punktas.\nPakeitimai:\n")
+    found = {f.code: f for f in cc.reading(other, parse(other))}
+    assert "cut-short" not in found and not found["other-document"].hold and "KITOS TAISYKLĖS" in found["other-document"].why
+
+
 def test_an_article_inside_the_one_before():  # BK 257(1), CPK 393, ABĮ 26¹ (B110): no page of their own until 2026-12-30
     law = """Suvestinė redakcija nuo 2026-01-01
 LIETUVOS RESPUBLIKOS

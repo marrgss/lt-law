@@ -27,13 +27,23 @@ RE_GONE_HEAD = re.compile(r"^(\d+|[IVXLC]+) (skyrius|skirsnis)\. (Neteko galios 
 RE_SUBPT = re.compile(r"^(\d+(?:-\d+)?(?:\.\d+(?:-\d+)?)+)\.\s+(.*)$")  # "52.1. Text", "77.1.2. Text"
 # "Kelių eismo taisyklių 1 priedas", a lone "priedas"; e-tar's "5<sup>1</sup> priedas" reads "5-1 priedas" (EĮAT)
 _DOC_GEN = r"(?:aprašo|taisyklių|metodikos|nuostatų|reikalavimų|tvarkos|sąlygų|plano|programos)"
-RE_PANNEX = re.compile(r"^(?P<pre>[A-ZĄČĘĖĮŠŲŪŽ][^\d]{0,80}? |(?:[A-ZĄČĘĖĮŠŲŪŽ]|(?P<cont>[a-ząčęėįšųūž]))[^\d.;:]{0,300}?"
-                       + _DOC_GEN + r" )?(?:(?P<num>\d+(?:-\d+)?) )?priedas$")
+RE_PANNEX = re.compile(r"^(?P<pre>[A-ZĄČĘĖĮŠŲŪŽ][^\d]{0,80}? |(?:[A-ZĄČĘĖĮŠŲŪŽ]|(?P<cont>[a-ząčęėįšųūž]))(?:[^\d.;:]|[A-Z]{2}\d{4}[A-Z]?\b){0,300}?"
+                       + _DOC_GEN + r" |(?P<alone>(?:" + _DOC_GEN + r"|taisyklės) ))?(?:(?P<num>\d+(?:-\d+)?) )?priedas$")
+# (`alone`: the header's last line when it is split just before the document's own word, "… tvarkos" / "aprašo 1 priedas":
+# 26 rule sets' annexes had no page until 2026-12-30; "FR0471" in a form's name is no number of an annex)
 # (a long header on one line: "Atskirų … nustatymo bei taikymo metodikos 1 priedas", AEKRSNBM; its last line only, in
 # lower case, when the header is split over several: "Energijos išteklių … / … / parengimo tvarkos aprašo 1 priedas", EIEEVSIA)
 # an older rule set's chapter: "II. SĄVOKOS, SANTRUMPOS", "XI. SIURBLINIŲ REIKALAVIMAI" (DSPĮT, ŠTTŠPĮT, EETEKT: 197 rule
 # sets); until 2026-11-11 read as the last line of the point before it, the act without chapters
 RE_RHEAD = re.compile(r"^([IVXLC]+)\.\s+(\S.{1,320})$")  # (a long chapter title in capitals: AIPŽNGLT III, 200+ letters)
+
+
+def _annex_line(lines: list[str], i: int) -> re.Match | None:
+    """The line that ends an annex's header; also "Priedas" alone, with a capital, under a header's line ("… licencijavimo
+    taisyklių" / "Priedas", KTVLT). Alone after anything else it names an attached file or a field of a form."""
+    if lines[i] == "Priedas" and i and re.search(_DOC_GEN + r"$", lines[i - 1]):
+        return RE_PANNEX.match("priedas")
+    return RE_PANNEX.match(lines[i])
 
 
 def _upperish(t: str) -> bool:
@@ -76,7 +86,7 @@ def _wrapped(lines: list[str], i: int) -> int:
 
 
 # "27.ŽŪA, nustačiusi …", "561 . Elektros …", "15..Jeigu …": a point whose number is written with a slip
-RE_SLIPPED_PT = re.compile(r"^(\d+)(?: \.\s*|\.\.\s*|\.)([A-ZĄČĘĖĮŠŲŪŽ][^\s.].*)$")
+RE_SLIPPED_PT = re.compile(r"^(\d+)(?:(?: \.\s*|\.\.\s*|\.|\.\*\s*)(?=[A-ZĄČĘĖĮŠŲŪŽ][^\s.])| \.\s+(?=\d+[A-Z] ))(.*)$")  # and "80 . 12A laukelis …", "14.* Namo …"
 
 
 def _tidy_headings(lines: list[str]) -> tuple[list[str], dict[str, str]]:
@@ -95,7 +105,7 @@ def _tidy_headings(lines: list[str]) -> tuple[list[str], dict[str, str]]:
         if skip:
             skip = False
             continue
-        document = bool(RE_APPROVED_DOC.match(l)) or document and not RE_PANNEX.match(l)
+        document = bool(RE_APPROVED_DOC.match(l)) or document and not _annex_line(lines, i)
         if not document:
             out.append(l)
             continue
@@ -279,7 +289,7 @@ _STAMP_LINE = re.compile(r"(?:nutarimu|įsakymu|sprendimu|nutarimo|įsakymo|spre
 # the line before a document's first point: its title (ends with its type, any case) or a chapter line "I. Bendrosios nuostatos"
 _DOC_START = re.compile(r"\b(?:aprašas|taisyklės|nuostatai|metodika|reglamentas|tvarka|sąlygos|reikalavimai|norma|planas|programa|"
                         r"sąrašas|statutas|instrukcija|kodeksas|aprašai|nuostatos)\W*$|^[IVXLC]+\.\s+\S", re.I)
-RE_APPROVED_DOC = re.compile(r"^PATVIRTINTA\b", re.I)  # also "Patvirtinta" (No. 260/1999), not the verb "Patvirtinti"
+RE_APPROVED_DOC = re.compile(r"^(?!patvirtinta )(?i:patvirtinta)\b")  # also "Patvirtinta" (No. 260/1999), not the verb "Patvirtinti"
 
 
 def is_points(lines: list[str]) -> bool:
@@ -587,12 +597,13 @@ def parse_points(text: str, document: str | None = None):
             art, last_target, after_sep = None, None, True
             i += 1
             continue
-        if seg is main and main is not None and (ma := RE_PANNEX.match(l)) \
+        if seg is main and main is not None and (ma := _annex_line(lines, i)) \
                 and not (not ma.group("pre") and i and re.search(r"\b(?:LST|EN|ISO|IEC)\b.*\s[A-Z]$", lines[i - 1])):
             # (not "LST EN 1775 C" / "1 priedas": a standard's annex C.1 in a table cell, e-tar's copy of DSPĮT)
             src = annex.blocks if annex is not None else art.blocks if art is not None else main.tail
             last = (src[-1] if isinstance(src[-1], str) else src[-1].text if src[-1].kind == "para" else "") if src else ""
-            if ma.group("cont") or (not ma.group("pre") and re.search(_DOC_GEN + r"$", last)):
+            split = ma.group("cont") or ma.group("alone")
+            if split or (not ma.group("pre") and re.search(_DOC_GEN + r"$", last)):
                 # the header's earlier lines were read as the last point's or annex's text or the tail: "Energijos
                 # išteklių … / … / parengimo tvarkos aprašo 1 priedas" (EIEEVSIA); e-tar: "Kelių eismo taisyklių /
                 # 3 priedas" (KET), "Atskirų … taikymo metodikos / 2 priedas" (AEKRSNBM)
@@ -600,7 +611,7 @@ def parse_points(text: str, document: str | None = None):
                 while src and len(head) < 16:
                     t = src[-1] if isinstance(src[-1], str) else src[-1].text if src[-1].kind == "para" else ""
                     # header lines are short; only the one ending in "… taisyklių" may hold the whole header
-                    if not t or len(t) > (300 if not head and not ma.group("cont") else 150) \
+                    if not t or len(t) > (300 if not head and not split else 150) \
                             or t.rstrip().endswith((".", ";", ":")) or RE_PT.match(t) or RE_SUBPT.match(t):
                         break
                     head.insert(0, src.pop() if isinstance(src[-1], str) else src.pop().text)

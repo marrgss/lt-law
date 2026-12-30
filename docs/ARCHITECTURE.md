@@ -46,7 +46,22 @@ The pipeline runs in GitHub Actions only (D-006). data.gov.lt refuses requests f
 ## 2. Parsing (`src/ltlaw/parse.py`, `numbers.py`)
 Plain text from the open data becomes a tree: segments (approval law, annexed code), headings (knyga, dalis, skyrius, skirsnis), articles with parts and points, amendment notes with references to amending laws, dated variants ("N straipsnio redakcija nuo …"), annexes and signatures. Flattened superscripts ("211" = 21¹, "6.2281" = 6.228¹) are decoded by a monotonic-sequence rule. The header gives the version period, whole-act rewrites ("Nauja redakcija nuo …") and a whole-act repeal ("Įstatymas netenka galios …").
 
-Check: `bin/validate_scope.py` compares every article with e-tar's text of the same version.
+**How the reading is checked (D-119).** The source marks nothing as an article, a point or a chapter: the parser knows them by
+their form. A form it does not know would stand, silently, in the text of the provision before it. So what the parser finds is
+compared with readings it has no part in:
+
+```
+ source text (plain lines) ──► parser (one for all acts) ──► labels ──► pages, one per provision
+        │                            ▲
+        ├──► second reading, every act, every night (ltlaw/crosscheck.py): numbering that must go on, lines on no page,
+        │    headings, articles or points inside another, a text cut short. What the two don't agree on is in
+        │    status.json, health.second_reading; what is new since the last night is a warning
+        └──► the numbers in the official pages kept from the earlier comparisons, and in the titles of amending laws
+             (by hand after a change of the parser)
+```
+
+`bin/validate_scope.py` compares the words of every article with e-tar's text of the same version, for the pages already kept. It
+reads both sides with the parser, so it shows a wrong text, not a provision that both sides lose in the same way.
 
 **Rules made of points (D-025, D-033, D-034).** Rules approved by a Government resolution (KET), a minister's order or the energy regulator's resolution have no articles: `points.py` reads the approving act, the approved rules (top-level points as units, sub-points as anchors, chapters) and their annexes into the same structures. The scope says which kind and issuer (`kind: Įsakymas`, `issuer`, from the register via `bin/resolve_scope.py`). Their numbers restart every year, so references to amending acts are keyed `number/adoption date`; `currency.parse_amending_resolution` reads their items ("šio nutarimo / šio įsakymo") and entry clauses. Some rule sets are written in articles (VERT's TSO methodologies: `unit: straipsnis`, D-052). Older rule sets head their chapters "II. SĄVOKOS" and may number sections from I again inside a chapter: read as chapters and sections (D-053). A point printed out of place (the amended 191 after 118) is kept where printed and flagged; the numbering goes on from the point before it.
 

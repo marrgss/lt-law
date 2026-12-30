@@ -386,3 +386,6 @@ Replaced by D-092.
 
 ### D-118
 **The two cautious labels say different things.** "Gali būti pasenęs": a change that already applies was not found in the text, and the page names it. "Neaišku, ar galioja": it can't be established whether the text applies, and the page says why. The page of changes lists what changed in the law by day and area; corrections of the site's own reading of a text are listed apart, because the law did not change.
+
+### D-119
+**Every act's text is read twice each night, by two separate programs.** The source has no marks for articles, points or chapters, so an unusual form could be taken for the text of the provision before it. The second reading checks that the numbering goes on, that no line is lost and that no heading or provision stands inside another. What the two readings don't agree on is listed in `status.json`.

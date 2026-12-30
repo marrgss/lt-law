@@ -88,3 +88,15 @@ def test_an_act_adopted_under_the_article_is_named_once_and_every_sentence_stays
         shown = [x["url"] for x in by if x["url"] in top], [x["url"] for x in by[:-1] if x["url"] in low]
         assert set(shown[0]) | set(shown[1]) == {x["url"] for x in by[:-1]}
         assert (shown[1] == [f"{ROOT}/ta/R2/"] and "(neteko galios nuo 2026-01-01)" in low) if n == 2 else shown[1] == [f"{ROOT}/ta/R6/", f"{ROOT}/ta/R7/"]
+
+
+def test_the_notice_that_the_register_is_silent_is_no_change_of_a_page():
+    # 2026-12-30: "patikrinti 2026-12-27" on a site built that day puzzled a reader, and it marked every act's page as changed
+    from ltlaw.render import env, said_hash
+    page = '<main id="turinys">{}<h1>Aktas</h1><p>Turinys</p></main>'
+    src = env.loader.get_source(env, "base.html")[0]
+    box = src[src.index('<div class="box box-stale"'):].split("{% endif %}")[0]
+    assert "Svetainė atnaujinta {{ day }}, bet registro duomenis" in box
+    shown = box.replace("{{ day }}", "2026-12-30").replace("{{ stale }}", "2026-12-27")
+    assert said_hash("act.html", page.format(shown), {}, []) == said_hash("act.html", page.format(""), {}, [])
+    assert said_hash("act.html", page.format("<p>Kitas</p>"), {}, []) != said_hash("act.html", page.format(""), {}, [])

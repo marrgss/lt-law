@@ -167,7 +167,9 @@ env = Environment(loader=FileSystemLoader(pathlib.Path(__file__).parent / "templ
 
 SAID = "2:"  # a hash made by said_hash
 RE_MAIN = re.compile(r"<main\b.*?</main>", re.S)
-RE_LAG_BOX = re.compile(r'<div class="box box-unknown"><strong>Atviruose duomenyse naujausi.*?</div>', re.S)  # comes and goes on every page
+# the two notices that the register's data are late: they come and go on every page (until 2026-12-30 the second made every act's
+# contents page "changed" on the day it appeared)
+RE_LAG_BOX = re.compile(r'<div class="box box-unknown"><strong>Atviruose duomenyse naujausi.*?</div>|<div class="box box-stale".*?</div>', re.S)
 
 
 def said_hash(tpl: str, html: str, ctx: dict, moving: list[str]) -> str:

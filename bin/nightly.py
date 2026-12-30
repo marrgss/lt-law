@@ -114,6 +114,38 @@ def backtest_changed(scope: list[dict], changed: list[str], led: Ledger, day: st
     return out
 
 
+def _read_twice(act: dict) -> tuple[str, dict[str, str]]:
+    from ltlaw import crosscheck
+    try:
+        text = source.act_text(act["dokumento_id"])[0]
+        return act["abbr"], {f.code: f.why for f in crosscheck.reading(text, parse(text, act.get("document"))) if f.hold}
+    except Exception as e:  # noqa: BLE001  a report, never a reason to stop
+        return act["abbr"], {"not-read": f"{type(e).__name__}: {e}"[:200]}
+
+
+def second_reading(scope: list[dict], day: str, simulated: bool, warnings: list[str]) -> dict:
+    """Every Lithuanian act's text read a second time, apart from the parser (ltlaw.crosscheck, D-119): what the two readings
+    don't agree on, by kind. What the parser does not know is reported, not left as the text of the provision before. A
+    warning names what is new since the last night; it never stops a build (the page is no worse than the night before)."""
+    import multiprocessing as mp
+    t0, path = time.time(), source.STATE / "reading.json"
+    last = json.loads(path.read_text())["acts"] if path.exists() else None
+    jobs = int(os.environ.get("BUILD_WORKERS") or 0) or os.cpu_count() or 1
+    with mp.get_context("fork").Pool(jobs) as p:
+        found = {k: v for k, v in p.imap_unordered(_read_twice, [a for a in scope if not a["dokumento_id"].startswith("EU.")], 8) if v}
+    new = {k: v for k, v in found.items() if last is not None and set(v) - set(last.get(k, []))}
+    if new:
+        warnings.append(f"the second reading of the texts disagrees in a new way (ltlaw.crosscheck): "
+                        f"{ {k: v for k, v in list(new.items())[:10]} }")
+    if not simulated:
+        path.write_text(json.dumps({"day": day, "acts": {k: sorted(v) for k, v in sorted(found.items())}}, ensure_ascii=False))
+    kinds: dict[str, dict[str, str]] = {}
+    for k in sorted(found):
+        for code, why in found[k].items():
+            kinds.setdefault(code, {})[k] = why
+    return {"acts": len(found), "new": sorted(new), "seconds": round(time.time() - t0), "kinds": kinds}
+
+
 def refresh_texts(scope: list[dict], day: str, log: dict, warnings: list[str]) -> list[str]:
     """Step 2: every scope act's text checked, the changed ones fetched. Returns the acts whose fetch failed."""
     changed, failed, t_texts, late = [], [], time.time(), []
@@ -318,6 +350,7 @@ def main() -> None:
         led.save()
     if backtests and any(r["silent"] for r in backtests.values()):
         warnings.append(f"back-test found labels that were wrong: {[f for f in led.findings[-10:]]}")
+    second = second_reading(scope, day, bool(a.day), warnings)
 
     if a.out.exists():
         shutil.rmtree(a.out)
@@ -514,7 +547,7 @@ def main() -> None:
     if _today._FETCH["skipped"]:
         warnings.append(f"today's-text versions not fetched tonight (time budget or errors): {_today._FETCH['skipped']}; next night continues")
     log["warnings"] = warnings + fallbacks
-    log["health"] = {"laws": n_laws, "fallbacks": fallbacks, "xref_unlinked": xref_unlinked,
+    log["health"] = {"laws": n_laws, "fallbacks": fallbacks, "xref_unlinked": xref_unlinked, "second_reading": second,
                      "unexplained_version_dates": {b["abbr"]: b["unexplained"] for b in built if b["unexplained"]},
                      "repealed_or_expiring": {b["abbr"]: b["expires"] for b in built if b["expires"]},
                      "corrupt_characters": {b["abbr"]: b["corrupt_chars"][:20] for b in built if b["corrupt_chars"]},

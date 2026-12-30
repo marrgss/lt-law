@@ -233,3 +233,31 @@ def test_a_hard_wrapped_title_ends_where_the_text_begins():  # VGTDĮ 4(1), a pa
             "4(1)\nstraipsnis. Pažymų parengimas ir\nišdavimas\nBankai, kitos\nkredito įstaigos\nišduoda pažymas.\n")
     assert _lines(text) == ["1 straipsnis. Paskirtis", "Šis įstatymas nustato turto deklaravimą ir kitą.", "4 straipsnis. Deklaracija",
                             "Deklaraciją pateikia gyventojas.", "4-1 straipsnis. Pažymų parengimas ir išdavimas", "Bankai, kitos kredito įstaigos išduoda pažymas."]
+
+
+def test_more_slips_in_a_points_number():  # PVMDKŠMA 80, STR 2.02.09 14 and 70
+    _, _, arts = rules("1. Vienas.\n2. Du.\n3 . 12A laukelis „PVM suma“.\n4.* Patalpų aukščiai.\n5. Penki.\n")
+    assert list(arts) == ["1", "2", "3", "4", "5"] and arts["4"] == ["4.* Patalpų aukščiai."]
+
+
+def test_a_sentence_going_on_with_patvirtinta_is_no_stamp():  # LRKPKA: everything after point 13 was lost (points 14 to 31)
+    _, _, arts = rules("1. Vienas.\n2. Stiprybės:\n2.1. Valstybinė strategija,\npatvirtinta Lietuvos Respublikos Seimo 1996 m. rugsėjo 25 d.\nnutarimu Nr. I-1550.\n3. Silpnybės.\n4. Galimybės.\n")
+    assert list(arts) == ["1", "2", "3", "4"]
+
+
+def test_an_annex_header_split_before_the_documents_own_word():  # 23 rule sets; their annexes had no page, 21 points read "Neaišku"
+    body = "1. Vienas.\n2. Du.\n__________\nGeriamojo vandens tiekimo grandinės\nrizikos vertinimo ir valdymo reikalavimų\naprašo 1 priedas\nPASTATŲ SISTEMOS\n1. Ataskaita.\nTekstas.\n"
+    main, _, arts = rules(body + "Geriamojo vandens tiekimo grandinės\nrizikos vertinimo ir valdymo reikalavimų\naprašo 2 priedas\nKITOS SISTEMOS\nEilutė.\n")
+    assert arts == {"1": ["1. Vienas."], "2": ["2. Du."]} and not any(a.duplicates for a in main.articles)
+    assert [(x.num, x.header, x.title) for x in main.annexes] == [
+        ("1", "Geriamojo vandens tiekimo grandinės rizikos vertinimo ir valdymo reikalavimų aprašo 1 priedas", "PASTATŲ SISTEMOS"),
+        ("2", "Geriamojo vandens tiekimo grandinės rizikos vertinimo ir valdymo reikalavimų aprašo 2 priedas", "KITOS SISTEMOS")]
+
+
+def test_the_word_priedas_alone_is_an_annex_only_under_its_header():  # KTVLT; not an attached file's name or a form's field
+    main, _, _ = rules("1. Vienas.\n2. Du.\n3. Trys.\nKelių transporto veiklos licencijavimo taisyklių\nPriedas\n(Ataskaitos forma)\nEilutė.\n")
+    assert [x.header for x in main.annexes] == ["Kelių transporto veiklos licencijavimo taisyklių Priedas"]
+    main, _, _ = rules("1. Vienas.\n2. Du.\n3. Trys.\nPridedama\nPriedas\nTeikiamas\n")
+    assert main.annexes == [] and len(main.articles) == 3
+    main, _, _ = rules("1. Vienas.\n2. Du.\n3. Trys.\nGyventojams išmokėtų išmokų, pažymos FR0471 formos užpildymo ir pateikimo taisyklių 2 priedas\nVALSTYBIŲ KODAI\nLT\n")
+    assert [x.num for x in main.annexes] == ["2"]

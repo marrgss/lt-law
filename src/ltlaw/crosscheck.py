@@ -349,6 +349,22 @@ def _annexes(text: str, act) -> list[Finding]:
 SHORT = 60  # a shorter line without a number is a form's label or a header's part
 
 
+def _cut_short(lines: list[str], act) -> list[Finding]:
+    """What stands after the line where our document ends because another one seems to begin there. If its first number is the
+    one after our last, it is no other document but the rest of ours (LRKPKA: "patvirtinta Lietuvos Respublikos Seimo 1996 m. …",
+    a line of a sentence, hid points 14 to 32; this reading believed the same stamp, B113). Otherwise another document of the
+    same order, which the site has under its own name or not at all: named, not held."""
+    begin, end = _document(lines, act)
+    if not begin or end >= len(lines) or not RE_APPROVED.match(lines[end]):
+        return []
+    last = _base(act.main.articles[-1].label)
+    first = next((int(m[1]) for l in lines[end:end + 400] if (m := re.match(rf"^(\d+)\s?\.\s*[{_UP}]", l))), None)
+    if last and first == last[0] + 1:
+        return [Finding("cut-short", f"the text goes on after “{lines[end][:50]}” with point {first}, and ours ends with {act.main.articles[-1].label}")]
+    title = next((l for l in lines[end + 1:end + 12] if len(l) > 12 and _capitals(l)), lines[end])
+    return [Finding("other-document", f"the order approves another document too: “{title[:90]}”", hold=False)]
+
+
 def reading(text: str, act) -> list[Finding]:
     """Everything a second reading of the source finds wrong with the parse."""
     if not act.main.articles:
@@ -360,6 +376,7 @@ def reading(text: str, act) -> list[Finding]:
         marks = [k for k, l in enumerate(lines) if RE_APPROVED.match(l)]
         if marks and begin < marks[0]:
             out.append(Finding("order-read", "the order's own points are read, not the rules it approves"))
+        out += _cut_short(lines, act)
     among, after = lost_lines(text, act)
     among = _before(text, act) + among
     heavy = [l for l in among if len(l) >= SHORT or re.match(rf"^\d+(?:[.-]\d+)*\s?\.\s*[{_UP}]", l)]
