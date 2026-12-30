@@ -45,6 +45,7 @@ The addresses in `worker-mcp/*.toml` and `worker/wrangler.toml` are this site's:
 1. **Candidates:** `uv run bin/rank_candidates.py laws|rules --seeds` lists acts in force that the site lacks and prints seed lines. Put them in a batch file, each with `area: <slug>` (`scope/areas.yaml`).
 2. **The procedure:** `uv run bin/add_acts.py <batch.yaml>` resolves the seeds against the register, fetches the texts and their amending acts, checks names, documents and areas, checks each act against the register's own data (`bin/check_new_acts.py`, D-114) and runs the full build. An act that fails goes to `scope/queued_seed.yaml` with the reason. A rerun goes on where the last one stopped (`--from STEP`).
    - Amending orders of rules made of points are fetched first: without them an old text would read as current.
+   - `--no-fetch` when the texts are here already. Amendments adopted since a text was fetched are looked for in the register's list of all acts (`--register`, by default the newest in `out/universe/raw`; `bin/fetch_meta.py` fetches one).
    - `bin/check_new_acts.py` makes no request. It prints why an act is held and which of the others to compare with e-tar.lt by hand. An act compared by hand and found right: move its line from `scope/queued_seed.yaml` to a new batch file and run that with `--opened ABBR`.
 3. **Review** the report, then propose the batch file and the changed `scope/` files.
 4. **After the release:** `uv run bin/cf_redirects.py --apply`, then `--check`, for the short addresses.

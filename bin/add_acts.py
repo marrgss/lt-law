@@ -131,6 +131,8 @@ def main() -> None:
     ap.add_argument("--area", help="area slug for acts whose seed line has no `area:`")
     ap.add_argument("--from", dest="start", choices=STEPS, help="redo from this step")
     ap.add_argument("--no-gate", action="store_true", help="stop before the gate (another batch follows)")
+    ap.add_argument("--no-fetch", action="store_true", help="the batch's texts and version lists are on this computer already (acts from the queue, "
+                    "while data.gov.lt is silent): fetch nothing; validate then says what was amended since")
     ap.add_argument("--opened", default="", help="validate: comma-separated acts a person has compared with e-tar.lt by hand and "
                     "found right: the check's findings don't hold them (a held act: its line from the queue into a new batch)")
     ap.add_argument("--accept", default="", help="gate: comma-separated live acts whose lost articles are expected (a parser "
@@ -178,6 +180,12 @@ def main() -> None:
             for m in re.finditer(r"UNRESOLVED (\S+): (.*)", out):
                 if m.group(1) in abbrs:
                     held[m.group(1)] = f"not resolved ({m.group(2)[:120]})"
+            write_subset()
+        elif step == "fetch" and a.no_fetch:
+            for x in write_subset():
+                if not x["dokumento_id"].startswith("EU.") and not source.snapshots(x["dokumento_id"]):
+                    held[x["abbr"]] = "no text on this computer: add again when data.gov.lt answers"
+                    print(f"  {x['abbr']}: {held[x['abbr']]}")
             write_subset()
         elif step == "fetch":
             acts = write_subset()

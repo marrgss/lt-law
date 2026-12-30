@@ -377,6 +377,8 @@ def reading(text: str, act) -> list[Finding]:
         if marks and begin < marks[0]:
             out.append(Finding("order-read", "the order's own points are read, not the rules it approves"))
         out += _cut_short(lines, act)
+        if (first := act.main.articles[0].label).split("-")[0] != "1":
+            out.append(Finding("start", f"the first point read is {first}: what stands before it is on no page", [first]))
     among, after = lost_lines(text, act)
     among = _before(text, act) + among
     heavy = [l for l in among if len(l) >= SHORT or re.match(rf"^\d+(?:[.-]\d+)*\s?\.\s*[{_UP}]", l)]
@@ -550,6 +552,39 @@ def labels(text: str, act, st, row: dict, versions: list[dict], official, orders
     return out
 
 
+def ended(row: dict, day: str, soon: int = 14) -> list[Finding]:
+    """The register's own last day of the act: gone already, or within days (the row's status may still say "galioja")."""
+    end = (row.get("negalioja") or "")[:10]
+    if end and end <= (dt.date.fromisoformat(day) + dt.timedelta(days=soon)).isoformat():
+        return [Finding("ended", f"the register says the act {'ended' if end <= day else 'ends'} on {end}")]
+    return []
+
+
+def changed_since(rows: dict[str, dict], register) -> dict[str, list[Finding]]:
+    """Amendments our stored texts can't know of: adopted since each was fetched. `rows`: document id -> its snapshot ({"fetched",
+    "row"}); `register`: rows of the register's newest list of all acts. An amending act names the act it changes by day and
+    number ("… 2016 m. gruodžio 12 d. įsakymo Nr. D1-880 … pakeitimo"): of 253 known amendments 248 are found so."""
+    from .coming import MONTHS
+    by, out = collections.defaultdict(list), collections.defaultdict(list)
+    for doc, s in rows.items():
+        d = dt.date.fromisoformat(s["row"]["priimtas"][:10])
+        by[f"{d.year} m. {MONTHS[d.month - 1]} {d.day} d."].append(doc)
+    if not by:
+        return {}
+    days = re.compile("|".join(map(re.escape, by)))
+    for r in register:
+        title = " ".join((r.get("pavadinimas") or "").split())
+        for doc in {x for day in days.findall(title) for x in by[day]}:
+            s = rows[doc]
+            nr, listed = s["row"]["atv_dok_nr"].strip(), re.findall(r"\d{4}-\d\d-\d\d", s["row"].get("pakeista") or "")
+            when = (r.get("priimtas") or "")[:10]
+            # from a month before: the register lists some amendments weeks late, and one adopted then may be missing in the text
+            if when not in listed and when >= (dt.date.fromisoformat(s["fetched"][:10]) - dt.timedelta(days=31)).isoformat() \
+                    and re.search(rf"\bNr\. ?{re.escape(nr)}(?![\w/-])", title):
+                out[doc].append(Finding("changed-since", f"No. {r.get('atv_dok_nr')} of {when} names this act, and our text was fetched on {s['fetched'][:10]}"))
+    return dict(out)
+
+
 # --- one act, one batch ------------------------------------------------------------------------------
 
 @dataclass
@@ -606,6 +641,7 @@ def check(scope_act: dict, laws, day: str) -> Report:
     official, at_hand = _official(doc, day, scope_act.get("document"))
     recovered = {x.article.label for x in today.find_today_only(act, doc, scope_act, laws, day)} | {n["label"] for n in st.added}
     named = {(d.get("priimtas") or "")[:10] for d in laws.meta.values() if not source.is_ruling(d) and currency._names_act(d, scope_act)}
+    found += ended(row, day)
     found += labels(text, act, st, row, source._suvestine_rows(doc), official, orders, recovered, day, named)
     weak = []
     if orders:

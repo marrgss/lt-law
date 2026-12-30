@@ -43,6 +43,8 @@ def _annex_line(lines: list[str], i: int) -> re.Match | None:
     taisyklių" / "Priedas", KTVLT). Alone after anything else it names an attached file or a field of a form."""
     if lines[i] == "Priedas" and i and re.search(_DOC_GEN + r"$", lines[i - 1]):
         return RE_PANNEX.match("priedas")
+    if lines[i].startswith("TAR pastaba"):  # "TAR pastaba. priedas" among an annex's notes: the register's remark, no header
+        return None
     return RE_PANNEX.match(lines[i])
 
 
@@ -88,6 +90,8 @@ def _wrapped(lines: list[str], i: int) -> int:
 # "27.ŽŪA, nustačiusi …", "561 . Elektros …", "15..Jeigu …": a point whose number is written with a slip
 RE_SLIPPED_PT = re.compile(r"^(\d+)(?:(?: \.\s*|\.\.\s*|\.|\.\*\s*)(?=[A-ZĄČĘĖĮŠŲŪŽ][^\s.])| \.\s+(?=\d+[A-Z] ))(.*)$")  # and "80 . 12A laukelis …", "14.* Namo …"
 
+RE_FIRST_PT = re.compile(r"^1[. ](?=[A-ZĄČĘĖĮŠŲŪŽ][a-ząčęėįšųūž])(.*)$")  # "1 Fiziniai asmenys …", "1.Pasėlių …": the document's first point
+
 
 def _tidy_headings(lines: list[str]) -> tuple[list[str], dict[str, str]]:
     """Chapter and section lines written oddly, put into the forms read below: only the figure ("Viii." -> "VIII.") and the
@@ -116,6 +120,11 @@ def _tidy_headings(lines: list[str]) -> tuple[list[str], dict[str, str]]:
             last = ms.group(1)  # only the next number in turn, or the point's own with a raised figure (B110)
             base = last if int(last) == int(base) + 1 else base
             out.append(f"{last}. {ms.group(2)}")
+            was[out[-1]] = l
+            continue
+        if not last and (mf := RE_FIRST_PT.match(l)) and next((m.group(1) for x in lines[i + 1:i + 200] if (m := RE_PT.match(x))), "") == "2":
+            last = base = "1"  # only as the first number of the document, and point 2 is the next one (B116)
+            out.append(f"1. {mf.group(1)}")
             was[out[-1]] = l
             continue
         two = lines[i + 1:i + 3]

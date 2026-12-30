@@ -25,6 +25,7 @@ from ltlaw.currency import Laws  # noqa: E402
 
 SAMPLE = 30  # drawn acts opened by hand a batch: with none wrong, fewer than 1 in 10 of the batch is (95 %)
 LAWS: list = []
+REGISTER = pathlib.Path(__file__).resolve().parents[1] / "out" / "universe" / "raw"
 
 
 def one(job: tuple[dict, str]) -> dict:
@@ -49,6 +50,29 @@ def run(acts: list[dict], day: str, jobs: int) -> list[dict]:
         return pool.map(one, todo, chunksize=1)
 
 
+def changed_since(acts: list[dict], register: pathlib.Path) -> tuple[dict[str, list], str]:
+    """({abbr: findings}, the list's newest publication day): amendments adopted after each stored text was fetched."""
+    rows, abbr = {}, {}
+    for a in acts:
+        try:
+            s = source.latest_snapshot(a["dokumento_id"])
+        except FileNotFoundError:
+            continue  # held as not checked
+        if not a["dokumento_id"].startswith("EU.") and s["row"].get("priimtas") and s["row"].get("atv_dok_nr"):
+            rows[a["dokumento_id"]], abbr[a["dokumento_id"]] = s, a["abbr"]
+    newest = ""
+
+    def every():
+        nonlocal newest
+        with open(register) as f:
+            for line in f:
+                r = json.loads(line)
+                newest = max(newest, (r.get("paskelbta_tar") or "")[:10])
+                yield r
+    found = crosscheck.changed_since(rows, every())
+    return {abbr[d]: v for d, v in found.items()}, newest
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("scope")
@@ -57,9 +81,21 @@ def main() -> None:
     ap.add_argument("--out", type=pathlib.Path)
     ap.add_argument("--sample", type=int, default=SAMPLE)
     ap.add_argument("--jobs", type=int, default=min(8, os.cpu_count() or 1))
+    ap.add_argument("--register", type=pathlib.Path, help="the register's list of all acts (JSON lines, bin/fetch_meta.py fetches it): holds an act "
+                    "amended after our text of it was fetched; by default the newest one in out/universe/raw")
     a = ap.parse_args()
+    register = a.register or max(REGISTER.glob("dokumentas-*.jsonl"), default=None)
     acts = [x for x in yaml.safe_load(open(a.scope))["acts"] if not a.abbr or x["abbr"] in a.abbr]
     got = run(acts, a.day, a.jobs)
+    if register:
+        late, newest = changed_since(acts, register)
+        print(f"amendments after our texts were fetched: looked for in the register's list up to {newest}")
+        for r in got:
+            if fs := late.get(r["abbr"]):
+                r["findings"] += [{"code": f.code, "why": f.why, "where": f.where, "hold": f.hold} for f in fs]
+                r["ok"] = False
+    else:
+        print("amendments after our texts were fetched: NOT looked for (no list of the register's acts here)")
     reports = [crosscheck.Report(r["abbr"], [crosscheck.Finding(**f) for f in r["findings"]], r["weak"]) for r in got]
     weakest, drawn = crosscheck.sample(reports, a.sample)
     held = [r for r in reports if not r.ok]

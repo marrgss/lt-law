@@ -263,6 +263,38 @@ def test_a_text_that_applies_only_later():
     assert labelled(act, status(act, p1="unknown", p2="unknown"), text=text) == []
 
 
+def test_a_document_that_does_not_start_at_point_1():
+    act = parse(RULES)
+    del act.main.articles[0]
+    assert "start" in codes(cc.reading(RULES, act))
+    # "1 Aprašas nustato …", "1.Aprašas …": the first point without its dot or space, when point 2 is the next one (B116)
+    for slip in ("1 Aprašas", "1.Aprašas"):
+        t = RULES.replace("1. Aprašas", slip).replace("tvarka.\nPakeitimai", "tvarka.\n7. Ginčus sprendžia teismas.\n8. Įstaiga saugo dokumentus.\nPakeitimai")
+        assert [a.label for a in parse(t).main.articles] == [str(n) for n in range(1, 9)] and codes(cc.reading(t, parse(t))) == []
+    gap = parse(t.replace("1.Aprašas", "1 Aprašas").replace("2. Leidimą", "3. Leidimą"))
+    assert gap.main.articles[0].label == "3"  # no proof that it is point 1: held, not guessed
+
+
+def test_a_remark_that_ends_in_priedas_is_no_annex():
+    t = RULES.replace("Pakeitimai:\n1.\n", "Leidimų išdavimo tvarkos aprašo\npriedas\nFORMA\nLeidimo forma.\n______________\nPriedo pakeitimai:\nTAR pastaba. priedas\n"
+                      "Nr. V-744, 2021-09-15, paskelbta TAR 2021-09-20, i. k. 2021-19691\nPakeitimai:\n1.\n")
+    assert [x.header for x in parse(t).main.annexes] == ["Leidimų išdavimo tvarkos aprašo priedas"]
+
+
+def test_an_act_that_ended_or_ends_within_days():
+    assert codes(cc.ended({"negalioja": "2024-08-30"}, "2026-12-30")) == ["ended"]
+    assert codes(cc.ended({"negalioja": "2027-01-01"}, "2026-12-30")) == ["ended"]
+    assert cc.ended({"negalioja": "2027-06-01"}, "2026-12-30") == cc.ended({"negalioja": None}, "2026-12-30") == []
+
+
+def test_an_amendment_adopted_after_the_text_was_fetched():
+    ours = {"D": {"fetched": "2026-12-15T10:00:00", "row": {"priimtas": "2020-01-09", "atv_dok_nr": "V-10", "pakeista": "2026-12-02"}}}
+    title = "Dėl Lietuvos Respublikos sveikatos apsaugos ministro 2020 m. sausio 9 d. įsakymo Nr. V-10{} „Dėl …“ pakeitimo"
+    row = lambda day, end="": {"pavadinimas": title.format(end), "priimtas": day, "atv_dok_nr": "V-900"}  # noqa: E731
+    assert codes(cc.changed_since(ours, [row("2026-12-14")]).get("D", [])) == ["changed-since"]
+    assert cc.changed_since(ours, [row("2026-12-02"), row("2021-03-01"), row("2026-12-16", "5")]) == {}  # listed; long before; No. V-105
+
+
 # --- a batch ---
 
 def test_the_sample_takes_the_weakest_and_draws_the_rest():
@@ -287,6 +319,7 @@ def test_the_command_reads_only_local_files_and_an_unread_act_is_held(tool, tmp_
         monkeypatch.setattr(source, name, getattr(source, name))
     monkeypatch.setattr(source.urllib.request, "urlopen", lambda *a, **k: pytest.fail("a request was made"))
     monkeypatch.setattr(tool, "Laws", lambda fetch: types.SimpleNamespace(meta={}))
+    monkeypatch.setattr(tool, "REGISTER", tmp_path)
     scope, out = tmp_path / "batch.yaml", tmp_path / "check.json"
     scope.write_text("acts:\n- {abbr: X, dokumento_id: TAR.NOSUCHACT}\n- {abbr: EU, dokumento_id: EU.32016R0679}\n")
     monkeypatch.setattr("sys.argv", ["check_new_acts.py", str(scope), "--out", str(out)])
