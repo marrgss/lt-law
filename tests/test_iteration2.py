@@ -775,3 +775,20 @@ def test_an_alias_holds_no_character_a_file_name_cant():
     a = act_alias(None, "Lietuvos Respublikos teritorijos M 1:5 000 kontrolinių žemės sklypų aprašas", "X", None)
     assert a == "lietuvos-respublikos-teritorijos-m-1-5-000-kontroliniu-zemes-sklypu-aprasas"
     assert act_alias(None, "Tvarkos aprašas, AB „Operatorius“ – 2014–2020", "X", None) == "tvarkos-aprasas,-ab-„operatorius“-–-2014–2020"  # others as before
+
+
+def test_a_rejected_act_leaves_the_orders_other_documents(tmp_path):  # /ta/X/ is the first document's, /ta/X/kitas/ another's (D-027)
+    from ltlaw.render import Site
+    site = Site(tmp_path / "out", "https://x.lt", "2026-12-31", False, None)
+    site.order_docs = {"ta/X/": [{"path": "ta/X/", "name": "a", "url": ""}, {"path": "ta/X/kitas/", "name": "b", "url": ""}]}
+    for p in ("ta/X/p/1", "ta/X/kitas/p/1", "ta/Y/p/1"):
+        (site.out / p).mkdir(parents=True)
+        (site.out / p / "index.html").write_text("x")
+    (site.out / "ta/X/index.html").write_text("x")
+    cp = site.checkpoint()
+    site.rollback(cp, site.out / "ta/X")
+    assert (site.out / "ta/X/kitas/p/1/index.html").exists() and not (site.out / "ta/X/p").exists() and not (site.out / "ta/X/index.html").exists()
+    site.rollback(cp, site.out / "ta/X/kitas")
+    assert not (site.out / "ta/X/kitas").exists()
+    site.rollback(cp, site.out / "ta/Y")
+    assert not (site.out / "ta/Y").exists()

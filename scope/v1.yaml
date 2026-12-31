@@ -4659,6 +4659,7 @@ acts:
   adopted: '2004-05-27'
   dokumento_id: TAR.FCC9EA4B4DE0
   unit: punktas
+  document: medicinos praktikos licencijavimo taisyklės
   kind: Įsakymas
   issuer: Lietuvos Respublikos sveikatos apsaugos ministro
   issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
@@ -11253,6 +11254,7 @@ acts:
   adopted: '2023-06-09'
   dokumento_id: 7f4c62e006af11ee9978886e85107ab2
   unit: punktas
+  document: nuotekų tvarkymo informacinės sistemos nuostatai
   kind: Įsakymas
   issuer: Lietuvos Respublikos aplinkos ministro
   issuer_nom: Lietuvos Respublikos aplinkos ministerija
@@ -13818,6 +13820,7 @@ acts:
   adopted: '2009-12-30'
   dokumento_id: TAR.7D1E25244ABA
   unit: punktas
+  document: slaugos praktikos licencijavimo taisyklės
   kind: Įsakymas
   issuer: Lietuvos Respublikos sveikatos apsaugos ministro
   issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
@@ -14196,6 +14199,7 @@ acts:
   adopted: '2009-12-30'
   dokumento_id: TAR.938091EB5DB7
   unit: punktas
+  document: akušerijos praktikos licencijavimo taisyklės
   kind: Įsakymas
   issuer: Lietuvos Respublikos sveikatos apsaugos ministro
   issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
@@ -14621,6 +14625,7 @@ acts:
   adopted: '2003-01-28'
   dokumento_id: TAR.DAAEC3C59FCE
   unit: punktas
+  document: komandiruočių sąnaudų atskaitymo iš pajamų taisyklės
 - abbr: ŽŪNGAABA
   no_abbr: true
   name: Žemės ūkio naudmenų geros agrarinės ir aplinkosaugos būklės reikalavimų, taikomų
@@ -16032,6 +16037,9 @@ acts:
   adopted: '2002-06-21'
   dokumento_id: TAR.64118A1AF90C
   unit: punktas
+  document: prašymų grąžinti kitose valstybėse narėse įsikūrusiems apmokestinamiesiems
+    asmenims jų Lietuvos Respublikoje sumokėtą PVM pateikimo ir nagrinėjimo bei PVM
+    grąžinimo taisyklės
   kind: Įsakymas
   issuer: Lietuvos Respublikos finansų ministro
   issuer_nom: Lietuvos Respublikos finansų ministerija
@@ -16118,6 +16126,7 @@ acts:
   adopted: '2009-05-05'
   dokumento_id: TAR.C0C549D3FD45
   unit: punktas
+  document: ūkinių gyvūnų sėklinimo duomenų įvedimo ir naudojimo taisyklės
   kind: Įsakymas
   issuer: Lietuvos Respublikos žemės ūkio ministro
   issuer_nom: Lietuvos Respublikos žemės ūkio ministerija
@@ -17252,6 +17261,8 @@ acts:
   adopted: '2020-11-23'
   dokumento_id: 9e44e1d02e5e11eb932eb1ed7f923910
   unit: punktas
+  document: papildomosios ir alternatyviosios sveikatos priežiūros specialistų veiklos
+    licencijavimo taisyklės
   kind: Įsakymas
   issuer: Lietuvos Respublikos sveikatos apsaugos ministro
   issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
@@ -17549,6 +17560,10 @@ acts:
   adopted: '2002-03-08'
   dokumento_id: TAR.8268A928D936
   unit: punktas
+  document: receptų rašymo ir vaistinių preparatų, medicinos priemonių ir kompensuojamųjų
+    medicinos pagalbos priemonių išdavimo (pardavimo) vaistinėse gyventojams ir popierinių
+    receptų saugojimo, išdavus (pardavus) vaistinius preparatus, medicinos priemones
+    ir kompensuojamąsias medicinos pagalbos priemones vaistinėje, taisyklės
   kind: Įsakymas
   issuer: Lietuvos Respublikos sveikatos apsaugos ministro
   issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
@@ -17869,6 +17884,8 @@ acts:
   adopted: '2012-05-28'
   dokumento_id: TAR.A26E8A25CE44
   unit: punktas
+  document: gydytojo odontologo ir gydytojo odontologo specialisto konsultacijos teikimo
+    organizavimo ir apmokėjimo už ją tvarkos aprašas
   kind: Įsakymas
   issuer: Lietuvos Respublikos sveikatos apsaugos ministro
   issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
@@ -18039,6 +18056,7 @@ acts:
   adopted: '2008-01-16'
   dokumento_id: TAR.6E00BC1A0C96
   unit: punktas
+  document: skubios konsultacinės pagalbos organizavimo ir apmokėjimo tvarkos aprašas
   kind: Įsakymas
   issuer: Lietuvos Respublikos sveikatos apsaugos ministro
   issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
@@ -18090,6 +18108,8 @@ acts:
   adopted: '2002-03-18'
   dokumento_id: TAR.5E0A0662E5CB
   unit: punktas
+  document: sveikatos priežiūros ir farmacijos specialistų profesinės kvalifikacijos
+    tobulinimo ir jo finansavimo tvarkos aprašas
   kind: Įsakymas
   issuer: Lietuvos Respublikos sveikatos apsaugos ministro
   issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
@@ -21237,6 +21257,9 @@ acts:
   adopted: '2013-07-17'
   dokumento_id: TAR.CBD45211AE29
   unit: punktas
+  document: studijų kainos ar jos dalies apmokėjimo arba paramos teikimo asmenims,
+    studijuojantiems aukštosiose mokyklose pagal krašto apsaugos sistemai reikalingų
+    specialybių studijų programas, tvarkos aprašas
 - abbr: SVUVTOŠA
   no_abbr: true
   name: Sutikimo vykdyti užsienio valstybių ir tarptautinių organizacijų švietimo
@@ -27020,6 +27043,7 @@ acts:
   adopted: '2018-09-07'
   dokumento_id: 9a33ffe0b4cb11e88f64a5ecc703f89b
   unit: punktas
+  document: priklausomybių konsultavimo paslaugų teikimo tvarkos aprašas
   kind: Įsakymas
   issuer: Lietuvos Respublikos sveikatos apsaugos ministro
   issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
@@ -31430,6 +31454,8 @@ acts:
   adopted: '2004-11-22'
   dokumento_id: TAR.4BE5F9D8037A
   unit: punktas
+  document: pelno nesiekiančių juridinių asmenų buhalterinės apskaitos ir finansinių
+    ataskaitų sudarymo ir pateikimo taisyklės
   kind: Įsakymas
   issuer: Lietuvos Respublikos finansų ministro
   issuer_nom: Lietuvos Respublikos finansų ministerija
@@ -32945,16 +32971,16 @@ acts:
   issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
 - abbr: KMAMSVTA
   no_abbr: true
-  name: Kovos su manipuliavimu aukšto meistriškumo sporto varžybomis taisyklių ir
-    kovos su manipuliavimu aukšto meistriškumo sporto varžybomis taisyklių laikymosi
+  name: Kovos su manipuliavimu aukšto meistriškumo sporto varžybomis taisyklių laikymosi
     vertinimo tvarkos aprašas
   genitive: kovos su manipuliavimu aukšto meistriškumo sporto varžybomis taisyklių
-    ir kovos su manipuliavimu aukšto meistriškumo sporto varžybomis taisyklių laikymosi
-    vertinimo tvarkos aprašo
+    laikymosi vertinimo tvarkos aprašo
   number: V-281
   adopted: '2026-04-16'
   dokumento_id: eb088606394f11f180c9c618618421ed
   unit: punktas
+  document: kovos su manipuliavimu aukšto meistriškumo sporto varžybomis taisyklių
+    laikymosi vertinimo tvarkos aprašas
   kind: Įsakymas
   issuer: Lietuvos Respublikos švietimo, mokslo ir sporto ministro
   issuer_nom: Lietuvos Respublikos švietimo, mokslo ir sporto ministerija
@@ -33228,6 +33254,8 @@ acts:
   adopted: '2015-12-30'
   dokumento_id: 4db55820afc011e5b12fbb7dc920ee2c
   unit: punktas
+  document: sprendimų dėl labai retų žmogaus sveikatos būklių gydymo išlaidų kompensavimo
+    priėmimo tvarkos aprašas
   kind: Įsakymas
   issuer: Lietuvos Respublikos sveikatos apsaugos ministro
   issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
@@ -33460,16 +33488,16 @@ acts:
   issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
 - abbr: PSPVMDTT
   no_abbr: true
-  name: Pasirinkimo skaičiuoti pridėtinės vertės mokestį deklaravimo taisyklių ir
-    pasirinkimo skaičiuoti pridėtinės vertės mokestį, taikant investicinio aukso apmokestinimo
-    pridėtinės vertės mokesčiu schemą, deklaravimo taisyklės
-  genitive: pasirinkimo skaičiuoti pridėtinės vertės mokestį deklaravimo taisyklių
-    ir pasirinkimo skaičiuoti pridėtinės vertės mokestį, taikant investicinio aukso
-    apmokestinimo pridėtinės vertės mokesčiu schemą, deklaravimo taisyklių
+  name: Pasirinkimo skaičiuoti pridėtinės vertės mokestį, taikant investicinio aukso
+    apmokestinimo pridėtinės vertės mokesčiu schemą, deklaravimo taisyklės
+  genitive: pasirinkimo skaičiuoti pridėtinės vertės mokestį, taikant investicinio
+    aukso apmokestinimo pridėtinės vertės mokesčiu schemą, deklaravimo taisyklių
   number: VA-26
   adopted: '2004-03-01'
   dokumento_id: TAR.BADEA34E8D0C
   unit: punktas
+  document: pasirinkimo skaičiuoti pridėtinės vertės mokestį, taikant investicinio
+    aukso apmokestinimo pridėtinės vertės mokesčiu schemą, deklaravimo taisyklės
   kind: Įsakymas
   issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
     viršininko
@@ -36310,6 +36338,7 @@ acts:
   adopted: '2020-04-09'
   dokumento_id: d7c063e07ae911eab005936df725feed
   unit: punktas
+  document: odontologijos praktikos ir burnos priežiūros praktikos licencijavimo taisyklės
   kind: Įsakymas
   issuer: Lietuvos Respublikos sveikatos apsaugos ministro
   issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
@@ -36607,3 +36636,1116 @@ acts:
   adopted: '2004-12-02'
   dokumento_id: TAR.3A2A5677EBCC
   unit: punktas
+- abbr: SRNA
+  no_abbr: true
+  name: Saugomų rūšių naudojimo tvarkos aprašas
+  genitive: saugomų rūšių naudojimo tvarkos aprašo
+  number: D1-622
+  adopted: '2010-07-15'
+  dokumento_id: TAR.47ED1C2412E4
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos aplinkos ministro
+  issuer_nom: Lietuvos Respublikos aplinkos ministerija
+- abbr: LRMVKISN
+  no_abbr: true
+  name: Lietuvos Respublikos miškų valstybės kadastro informacinės sistemos nuostatai
+  genitive: Lietuvos Respublikos miškų valstybės kadastro informacinės sistemos nuostatų
+  number: D1-124
+  adopted: '2026-07-01'
+  dokumento_id: 60719d76755311f1b53dfa020e517810
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos aplinkos ministro
+  issuer_nom: Lietuvos Respublikos aplinkos ministerija
+- abbr: HN22
+  slug: hn-22-2003
+  no_abbr: true
+  name: Lietuvos higienos norma HN 22:2003 „Mokykliniai vadovėliai“
+  genitive: Lietuvos higienos normos HN 22:2003
+  number: V-345
+  adopted: '2003-06-11'
+  dokumento_id: TAR.2D42874234F8
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: ANRISN
+  no_abbr: true
+  name: Administracinių nusižengimų registro informacinės sistemos nuostatai
+  genitive: administracinių nusižengimų registro informacinės sistemos nuostatų
+  number: '1278'
+  adopted: '2016-12-28'
+  dokumento_id: 8c5bad70cdb211e68d5e8b3a36d1fab2
+  unit: punktas
+- abbr: JSGEBT
+  no_abbr: true
+  name: Jonizuojančiosios spinduliuotės generatorių eksploatacijos baigimo tvarka
+  genitive: jonizuojančiosios spinduliuotės generatorių eksploatacijos baigimo tvarkos
+  number: '102'
+  adopted: '1999-03-05'
+  dokumento_id: TAR.8262D9012F5D
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: GDRKNM
+  slug: duju-reguliuojamu-kainu-metodika
+  no_abbr: true
+  name: Valstybės reguliuojamų kainų gamtinių dujų sektoriuje nustatymo metodika
+  genitive: valstybės reguliuojamų kainų gamtinių dujų sektoriuje nustatymo metodikos
+  number: O3-367
+  adopted: '2013-09-13'
+  dokumento_id: TAR.C2E0D7C4509C
+  unit: punktas
+  issuer: Valstybinės kainų ir energetikos kontrolės komisijos
+  issuer_nom: Valstybinė kainų ir energetikos kontrolės komisija
+- abbr: PVT
+  no_abbr: true
+  name: Pagalbos veislininkystei taisyklės
+  genitive: pagalbos veislininkystei taisyklių
+  number: 3D-290
+  adopted: '2010-03-30'
+  dokumento_id: TAR.C78E1A540892
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos žemės ūkio ministro
+  issuer_nom: Lietuvos Respublikos žemės ūkio ministerija
+- abbr: VPSĮBIVT
+  no_abbr: true
+  name: Vietos plėtros strategijų, įgyvendinamų bendruomenių inicijuotos vietos plėtros
+    būdu, administravimo taisyklės
+  genitive: vietos plėtros strategijų, įgyvendinamų bendruomenių inicijuotos vietos
+    plėtros būdu, administravimo taisyklių
+  number: 3D-8
+  adopted: '2016-01-08'
+  dokumento_id: 3626c9e0b5e811e5a6588fb85a3cc84b
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos žemės ūkio ministro
+  issuer_nom: Lietuvos Respublikos žemės ūkio ministerija
+- abbr: BSVSSN
+  no_abbr: true
+  name: Bendrųjų savivaldybių visuomenės sveikatos stebėsenos nuostatai
+  genitive: bendrųjų savivaldybių visuomenės sveikatos stebėsenos nuostatų
+  number: V-488
+  adopted: '2003-08-11'
+  dokumento_id: TAR.1B7239FBDAB7
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: PSDFBLFA
+  no_abbr: true
+  name: Privalomojo sveikatos draudimo fondo biudžeto lėšomis finansuojamo pozitronų
+    emisijos tomografijos tyrimo reikalavimų aprašas
+  genitive: privalomojo sveikatos draudimo fondo biudžeto lėšomis finansuojamo pozitronų
+    emisijos tomografijos tyrimo reikalavimų aprašo
+  number: V-158
+  adopted: '2012-02-27'
+  dokumento_id: TAR.3562B5BCDFF6
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: DPPIKIPA
+  no_abbr: true
+  name: Dantų protezavimo paslaugų kompensavimo iš privalomojo sveikatos draudimo
+    fondo biudžeto tvarkos aprašas
+  genitive: dantų protezavimo paslaugų kompensavimo iš privalomojo sveikatos draudimo
+    fondo biudžeto tvarkos aprašo
+  number: V-890
+  adopted: '2005-11-21'
+  dokumento_id: TAR.01E20DFB16B4
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: SVPĮ22MT
+  no_abbr: true
+  name: Socialinio verslo paramos, įgyvendinant 2021–2027 metų Europos Sąjungos fondų
+    investicijų programą, taisyklės
+  genitive: socialinio verslo paramos, įgyvendinant 2021–2027 metų Europos Sąjungos
+    fondų investicijų programą, taisyklių
+  number: 1V-756
+  adopted: '2023-11-27'
+  dokumento_id: 5edb33a08d2e11eea5a28c81c82193a8
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos vidaus reikalų ministro
+  issuer_nom: Lietuvos Respublikos vidaus reikalų ministerija
+- abbr: AGPPIAAA
+  no_abbr: true
+  name: Antstolio gautų pajamų ir patirtų išlaidų atliekant antstolio funkcijas ir
+    teikiant paslaugas ataskaitos pateikimo tvarkos aprašas
+  genitive: antstolio gautų pajamų ir patirtų išlaidų atliekant antstolio funkcijas
+    ir teikiant paslaugas ataskaitos pateikimo tvarkos aprašo
+  number: 1R-200
+  adopted: '2009-06-26'
+  dokumento_id: TAR.037FA92E213C
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos teisingumo ministro
+  issuer_nom: Lietuvos Respublikos teisingumo ministerija
+- abbr: ASKTRA
+  no_abbr: true
+  name: Ambulatorinių slaugytojo konsultacijų teikimo reikalavimų aprašas
+  genitive: ambulatorinių slaugytojo konsultacijų teikimo reikalavimų aprašo
+  number: V-891
+  adopted: '2023-08-02'
+  dokumento_id: d45b1430311f11ee9de9e7e0fd363afc
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: KRSAŠPVA
+  no_abbr: true
+  name: Kvalifikacinių reikalavimų savivaldybių administracijų švietimo padalinių
+    vadovams ir specialistams aprašas
+  genitive: kvalifikacinių reikalavimų savivaldybių administracijų švietimo padalinių
+    vadovams ir specialistams aprašo
+  number: ISAK-1717
+  adopted: '2004-11-03'
+  dokumento_id: TAR.7CF8CCEDDD55
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos švietimo ir mokslo ministro
+  issuer_nom: Lietuvos Respublikos švietimo ir mokslo ministerija
+- abbr: IAKJPFPA
+  no_abbr: true
+  name: Informacijos apie karinės jėgos panaudojimo faktą ir padarinius administravimo
+    ir teikimo kitoms institucijoms tvarkos aprašas
+  genitive: informacijos apie karinės jėgos panaudojimo faktą ir padarinius administravimo
+    ir teikimo kitoms institucijoms tvarkos aprašo
+  number: V-382
+  adopted: '2015-04-16'
+  dokumento_id: bca8eb60e42411e4a4809231b4b55019
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos krašto apsaugos ministro
+  issuer_nom: Lietuvos Respublikos krašto apsaugos ministerija
+- abbr: SKPOUIKT
+  no_abbr: true
+  name: Saugomų kultūros paveldo objektų užkonservavimo išlaidų kompensavimo jų valdytojams
+    taisyklės
+  genitive: saugomų kultūros paveldo objektų užkonservavimo išlaidų kompensavimo jų
+    valdytojams taisyklių
+  number: ĮV-239
+  adopted: '2005-06-09'
+  dokumento_id: TAR.44CB209DD713
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos kultūros ministro
+  issuer_nom: Lietuvos Respublikos kultūros ministerija
+- abbr: KŽSVKŽVA
+  no_abbr: true
+  name: Kompensacijų žemės savininkams ir valdytojams, kurių žemės valdose steigiama
+    nauja saugoma teritorija, keičiamas esamos saugomos teritorijos statusas arba
+    nustatyti veiklos apribojimai realiai sumažina gaunamą naudą arba uždraudžia anksčiau
+    vykdytą veiklą, apskaičiavimo ir išmokėjimo tvarkos aprašas
+  genitive: kompensacijų žemės savininkams ir valdytojams, kurių žemės valdose steigiama
+    nauja saugoma teritorija, keičiamas esamos saugomos teritorijos statusas arba
+    nustatyti veiklos apribojimai realiai sumažina gaunamą naudą arba uždraudžia anksčiau
+    vykdytą veiklą, apskaičiavimo ir išmokėjimo tvarkos aprašo
+  number: '1100'
+  adopted: '2006-11-10'
+  dokumento_id: TAR.D378B0772AA4
+  unit: punktas
+- abbr: VGIONA
+  no_abbr: true
+  name: Viešosios geležinkelių infrastruktūros objektų nuomos tvarkos aprašas
+  genitive: viešosios geležinkelių infrastruktūros objektų nuomos tvarkos aprašo
+  number: '525'
+  adopted: '2014-06-11'
+  dokumento_id: 6541ba10f30111e3bb22becb572235f5
+  unit: punktas
+- abbr: ŽPGOAPGT
+  no_abbr: true
+  name: Žvejybos produktų gamintojų organizacijų ir akvakultūros produktų gamintojų
+    organizacijų pripažinimo ir pripažinimo panaikinimo taisyklės
+  genitive: žvejybos produktų gamintojų organizacijų ir akvakultūros produktų gamintojų
+    organizacijų pripažinimo ir pripažinimo panaikinimo taisyklių
+  number: 3D-298
+  adopted: '2004-05-07'
+  dokumento_id: TAR.2A3DBC07D7B0
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos žemės ūkio ministro
+  issuer_nom: Lietuvos Respublikos žemės ūkio ministerija
+- abbr: PBNAVSPA
+  no_abbr: true
+  name: Patogeninių bakterijų, nustatytų asmens ir visuomenės sveikatos priežiūros
+    įstaigų laboratorijose, identifikavimo ir tipavimo tvarkos aprašas
+  genitive: patogeninių bakterijų, nustatytų asmens ir visuomenės sveikatos priežiūros
+    įstaigų laboratorijose, identifikavimo ir tipavimo tvarkos aprašo
+  number: V-385
+  adopted: '2009-05-21'
+  dokumento_id: TAR.98E4D26C6E05
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: RBTEKNSA
+  no_abbr: true
+  name: Regioninių biomedicininių tyrimų etikos komitetų narių skyrimo tvarkos aprašas
+  genitive: regioninių biomedicininių tyrimų etikos komitetų narių skyrimo tvarkos
+    aprašo
+  number: V-563
+  adopted: '2008-06-11'
+  dokumento_id: TAR.68FF4E664340
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: LRJLRĮLT
+  no_abbr: true
+  name: Lietuvos Respublikos jūrų laivų registre įregistruotų laivų valstybinės vėliavos
+    kontrolės Lietuvos Respublikos ir užsienio valstybių jūrų uostuose vykdymo taisyklės
+  genitive: Lietuvos Respublikos jūrų laivų registre įregistruotų laivų valstybinės
+    vėliavos kontrolės Lietuvos Respublikos ir užsienio valstybių jūrų uostuose vykdymo
+    taisyklių
+  number: 3-06
+  adopted: '2004-01-08'
+  dokumento_id: TAR.DAB0096873AF
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos susisiekimo ministro
+  issuer_nom: Lietuvos Respublikos susisiekimo ministerija
+- abbr: EIDPPKET
+  no_abbr: true
+  name: Elektroninės importo deklaracijos pateikimo, priėmimo ir kitos elektroninės
+    informacijos, susijusios su importo procedūrų vykdymu, mainų taisyklės
+  genitive: elektroninės importo deklaracijos pateikimo, priėmimo ir kitos elektroninės
+    informacijos, susijusios su importo procedūrų vykdymu, mainų taisyklių
+  number: 1B-360
+  adopted: '2009-06-26'
+  dokumento_id: TAR.FB9C021CF344
+  unit: punktas
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: PTPTAMKM
+  no_abbr: true
+  name: Privalomosios transporto priemonių techninės apžiūros maksimalių kainų nustatymo
+    metodika
+  genitive: privalomosios transporto priemonių techninės apžiūros maksimalių kainų
+    nustatymo metodikos
+  number: 2BE-243
+  adopted: '2020-07-31'
+  dokumento_id: 080f8300d2fb11eaabd5b5599dd4eebe
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos transporto saugos administracijos direktoriaus
+  issuer_nom: Lietuvos transporto saugos administracija
+- abbr: BOSNPIDA
+  no_abbr: true
+  name: Bepiločio orlaivio sistemos nuotoliniam pilotui išduodamų dokumentų, patvirtinančių
+    jo kvalifikaciją, tvarkos aprašas
+  genitive: bepiločio orlaivio sistemos nuotoliniam pilotui išduodamų dokumentų, patvirtinančių
+    jo kvalifikaciją, tvarkos aprašo
+  number: 2-308
+  adopted: '2020-12-30'
+  dokumento_id: 8da573c04aa211eb8d9fe110e148c770
+  unit: punktas
+  kind: Įsakymas
+  issuer: viešosios įstaigos Transporto kompetencijų agentūros direktoriaus
+  issuer_nom: Viešoji įstaiga Transporto kompetencijų agentūra
+- abbr: PTPTAPA
+  no_abbr: true
+  name: Privalomosios transporto priemonių techninės apžiūros pripažinimo tvarkos
+    aprašas
+  genitive: privalomosios transporto priemonių techninės apžiūros pripažinimo tvarkos
+    aprašo
+  number: 2BE-155
+  adopted: '2018-05-04'
+  dokumento_id: 7c5899004f7111e8bfc4ce79f90502d4
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos transporto saugos administracijos direktoriaus
+  issuer_nom: Lietuvos transporto saugos administracija
+- abbr: NOKTPKIR
+  no_abbr: true
+  name: N ir O kategorijų transporto priemonėse krovinio išdėstymo ir (ar) jo pritvirtinimo
+    reikalavimai
+  genitive: N ir O kategorijų transporto priemonėse krovinio išdėstymo ir (ar) jo
+    pritvirtinimo reikalavimų
+  number: 2BE-35
+  adopted: '2018-02-02'
+  dokumento_id: 42eaae4007ed11e8a5fc9d9b3a58917b
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos transporto saugos administracijos direktoriaus
+  issuer_nom: Lietuvos transporto saugos administracija
+- abbr: VVTSKEMA
+  no_abbr: true
+  name: Vidaus vandenų transporto specialistų kvalifikacijos egzaminų ir motorinių
+    pramoginių laivų laivavedžių kompetencijos egzaminų organizavimo ir vykdymo tvarkos
+    aprašas
+  genitive: vidaus vandenų transporto specialistų kvalifikacijos egzaminų ir motorinių
+    pramoginių laivų laivavedžių kompetencijos egzaminų organizavimo ir vykdymo tvarkos
+    aprašo
+  number: 2BE-108
+  adopted: '2021-04-16'
+  dokumento_id: d4b902809e7c11eb9fecb5ecd3bd711c
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos transporto saugos administracijos direktoriaus
+  issuer_nom: Lietuvos transporto saugos administracija
+- abbr: RVMA
+  no_abbr: true
+  name: Reikalavimų vairavimo mokykloms aprašas
+  genitive: reikalavimų vairavimo mokykloms aprašo
+  number: 2BE-307
+  adopted: '2021-11-15'
+  dokumento_id: 639d3b00461c11ec992fe4cdfceb5666
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos transporto saugos administracijos direktoriaus
+  issuer_nom: Lietuvos transporto saugos administracija
+- abbr: STR10201
+  slug: str-1-02-01-2017
+  no_abbr: true
+  name: Statybos techninis reglamentas STR 1.02.01:2017 „Statybos dalyvių atestavimo
+    ir teisės pripažinimo tvarkos aprašas“
+  genitive: statybos techninio reglamento STR 1.02.01:2017
+  number: D1-880
+  adopted: '2016-12-12'
+  dokumento_id: 0b841ee0c05511e688d0ed775a2e782a
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos aplinkos ministro
+  issuer_nom: Lietuvos Respublikos aplinkos ministerija
+- abbr: STR20205
+  slug: str-2-02-05-2004
+  no_abbr: true
+  name: Statybos techninis reglamentas STR 2.02.05:2004 „Nuotekų valyklos. Pagrindinės
+    nuostatos“
+  genitive: statybos techninio reglamento STR 2.02.05:2004
+  number: D1-376
+  adopted: '2004-07-08'
+  dokumento_id: TAR.C11DD7347AC0
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos aplinkos ministro
+  issuer_nom: Lietuvos Respublikos aplinkos ministerija
+- abbr: STR20508
+  slug: str-2-05-08-2005
+  no_abbr: true
+  name: Statybos techninis reglamentas STR 2.05.08:2005 „Plieninių konstrukcijų projektavimas.
+    Pagrindinės nuostatos“
+  genitive: statybos techninio reglamento STR 2.05.08:2005
+  number: D1-101
+  adopted: '2005-02-18'
+  dokumento_id: TAR.3B040391D530
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos aplinkos ministro
+  issuer_nom: Lietuvos Respublikos aplinkos ministerija
+- abbr: VSGPNAŠA
+  no_abbr: true
+  name: Valstybės ir savivaldybių gyvenamųjų patalpų nuomininkų atsiskaitymo už šaltą
+    ir karštą vandenį, elektros energiją, dujas, šiluminę energiją ir komunalines
+    paslaugas tvarka
+  genitive: valstybės ir savivaldybių gyvenamųjų patalpų nuomininkų atsiskaitymo už
+    šaltą ir karštą vandenį, elektros energiją, dujas, šiluminę energiją ir komunalines
+    paslaugas tvarkos
+  number: '876'
+  adopted: '2001-07-11'
+  dokumento_id: TAR.EDDE3D0FB137
+  unit: punktas
+- abbr: KRBKSYVA
+  no_abbr: true
+  name: Specialieji kvalifikaciniai reikalavimai Lietuvos nacionalinės Martyno Mažvydo
+    bibliotekos, apskričių, savivaldybių viešųjų ir valstybinės reikšmės bibliotekų
+    vadovams
+  genitive: specialiųjų kvalifikacinių reikalavimų Lietuvos nacionalinės Martyno Mažvydo
+    bibliotekos, apskričių, savivaldybių viešųjų ir valstybinės reikšmės bibliotekų
+    vadovams
+  number: ĮV-258
+  adopted: '2014-04-11'
+  dokumento_id: 7331f590caa711e3abbadadc93da7b71
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos kultūros ministro
+  issuer_nom: Lietuvos Respublikos kultūros ministerija
+- abbr: MPTGĮVT
+  no_abbr: true
+  name: Mokymo pajėgumų teikimo taisyklės
+  genitive: mokymo pajėgumų teikimo taisyklių
+  number: 3-237
+  adopted: '2006-06-12'
+  dokumento_id: TAR.9BBFF8BF9607
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos susisiekimo ministro
+  issuer_nom: Lietuvos Respublikos susisiekimo ministerija
+- abbr: FAIVDĮMT
+  no_abbr: true
+  name: Fizinių asmenų individualios veiklos duomenų įregistravimo į Mokesčių mokėtojo
+    registrą ir išregistravimo iš Mokesčių mokėtojų registro taisyklės
+  genitive: fizinių asmenų individualios veiklos duomenų įregistravimo į Mokesčių
+    mokėtojo registrą ir išregistravimo iš Mokesčių mokėtojų registro taisyklių
+  number: VA-36
+  adopted: '2013-06-25'
+  dokumento_id: TAR.F820F4F7EA14
+  unit: punktas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: STR20521
+  slug: str-2-05-21-2016
+  no_abbr: true
+  name: Statybos techninis reglamentas STR 2.05.21:2016 „Geotechninis projektavimas.
+    Bendrieji reikalavimai“
+  genitive: statybos techninio reglamento STR 2.05.21:2016
+  number: D1-468
+  adopted: '2016-07-04'
+  dokumento_id: f701a690440311e6bd3bfefc575ccac4
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos aplinkos ministro
+  issuer_nom: Lietuvos Respublikos aplinkos ministerija
+- abbr: KKTT
+  no_abbr: true
+  name: Krovinių krovimo ir tvirtinimo taisyklės
+  genitive: krovinių krovimo ir tvirtinimo taisyklių
+  number: 3-611
+  adopted: '2003-11-05'
+  dokumento_id: TAR.DE6ACB8B513E
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos susisiekimo ministro
+  issuer_nom: Lietuvos Respublikos susisiekimo ministerija
+- abbr: LKTKPLKĮ
+  no_abbr: true
+  name: Lietuvos kariuomenės Tauragės karinio poligono ir Lietuvos kariuomenės Šilalės
+    karinio poligono įstatymas
+  genitive: lietuvos kariuomenės tauragės karinio poligono ir lietuvos kariuomenės
+    šilalės karinio poligono įstatymo
+  number: XIV-3051
+  dokumento_id: 8020cab2a58911ef90b5ee8931e5ce5e
+- abbr: SAVGTPTPA
+  no_abbr: true
+  name: Sprendimų dėl antrinės valstybės garantuojamos teisinės pagalbos teikimo priėmimo,
+    įvertinus individualią pareiškėjo situaciją, tvarkos aprašas
+  genitive: sprendimų dėl antrinės valstybės garantuojamos teisinės pagalbos teikimo
+    priėmimo, įvertinus individualią pareiškėjo situaciją, tvarkos aprašo
+  number: 1R-220
+  adopted: '2020-07-16'
+  dokumento_id: aba5d390c76411ea997c9ee767e856b4
+  unit: punktas
+  document: sprendimų dėl antrinės valstybės garantuojamos teisinės pagalbos teikimo
+    priėmimo, įvertinus individualią pareiškėjo situaciją, tvarkos aprašas
+  docslug: sprendimu-priemimas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos teisingumo ministro
+  issuer_nom: Lietuvos Respublikos teisingumo ministerija
+- abbr: VSPSAULA
+  no_abbr: true
+  name: Visuomenės sveikatos priežiūros specialistų, atliekančių užkrečiamųjų ligų
+    epidemiologinę priežiūrą ir kontrolę, kvalifikacinių reikalavimų aprašas
+  genitive: visuomenės sveikatos priežiūros specialistų, atliekančių užkrečiamųjų
+    ligų epidemiologinę priežiūrą ir kontrolę, kvalifikacinių reikalavimų aprašo
+  number: V-1029
+  adopted: '2010-11-30'
+  dokumento_id: TAR.80872F4F6F4F
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: NCAJABAT
+  no_abbr: true
+  name: Neribotos civilinės atsakomybės juridinių asmenų buhalterinės apskaitos taisyklės
+  genitive: neribotos civilinės atsakomybės juridinių asmenų buhalterinės apskaitos
+    taisyklių
+  number: 1K-040
+  adopted: '2005-02-04'
+  dokumento_id: TAR.2B8BB7BC8E99
+  unit: punktas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos finansų ministro
+  issuer_nom: Lietuvos Respublikos finansų ministerija
+- abbr: EGISSEIT
+  no_abbr: true
+  name: Energijos geografinės informacinės sistemos saugaus elektroninės informacijos
+    tvarkymo taisyklės
+  genitive: energijos geografinės informacinės sistemos saugaus elektroninės informacijos
+    tvarkymo taisyklių
+  number: 1-128
+  adopted: '2024-07-02'
+  dokumento_id: 7e426cb0387b11efbdaea558de59136c
+  unit: punktas
+  document: energijos geografinės informacinės sistemos saugaus elektroninės informacijos
+    tvarkymo taisyklės
+  docslug: saugus-tvarkymas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos energetikos ministro
+  issuer_nom: Lietuvos Respublikos energetikos ministerija
+- abbr: EGISVTVP
+  no_abbr: true
+  name: Energijos geografinės informacinės sistemos veiklos tęstinumo valdymo planas
+  genitive: energijos geografinės informacinės sistemos veiklos tęstinumo valdymo
+    plano
+  number: 1-128
+  adopted: '2024-07-02'
+  dokumento_id: 7e426cb0387b11efbdaea558de59136c
+  unit: punktas
+  document: energijos geografinės informacinės sistemos veiklos tęstinumo valdymo
+    planas
+  docslug: testinumo-planas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos energetikos ministro
+  issuer_nom: Lietuvos Respublikos energetikos ministerija
+- abbr: EGISNAT
+  no_abbr: true
+  name: Energijos geografinės informacinės sistemos naudotojų administravimo taisyklės
+  genitive: energijos geografinės informacinės sistemos naudotojų administravimo taisyklių
+  number: 1-128
+  adopted: '2024-07-02'
+  dokumento_id: 7e426cb0387b11efbdaea558de59136c
+  unit: punktas
+  document: energijos geografinės informacinės sistemos naudotojų administravimo taisyklės
+  docslug: naudotojai
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos energetikos ministro
+  issuer_nom: Lietuvos Respublikos energetikos ministerija
+- abbr: DLYPA
+  no_abbr: true
+  name: Darbo laiko ir poilsio laiko ypatumų ekonominės veiklos srityse aprašas
+  genitive: darbo laiko ir poilsio laiko ypatumų ekonominės veiklos srityse aprašo
+  number: '496'
+  adopted: '2017-06-21'
+  dokumento_id: 76731a705b4711e79198ffdb108a3753
+  unit: punktas
+  document: darbo laiko ir poilsio laiko ypatumų ekonominės veiklos srityse aprašas
+  docslug: darbo-ir-poilsio-laiko-ypatumai
+- abbr: SDLNA
+  no_abbr: true
+  name: Sutrumpinto darbo laiko normų ir apmokėjimo tvarkos aprašas
+  genitive: sutrumpinto darbo laiko normų ir apmokėjimo tvarkos aprašo
+  number: '496'
+  adopted: '2017-06-21'
+  dokumento_id: 76731a705b4711e79198ffdb108a3753
+  unit: punktas
+  document: sutrumpinto darbo laiko normų ir apmokėjimo tvarkos aprašas
+  docslug: sutrumpintas-darbo-laikas
+- abbr: SPTDDA
+  no_abbr: true
+  name: Specialių pertraukų trukmės per darbo dieną (pamainą) ir jų nustatymo sąlygų
+    aprašas
+  genitive: specialių pertraukų trukmės per darbo dieną (pamainą) ir jų nustatymo
+    sąlygų aprašo
+  number: '496'
+  adopted: '2017-06-21'
+  dokumento_id: 76731a705b4711e79198ffdb108a3753
+  unit: punktas
+  document: specialių pertraukų trukmės per darbo dieną
+  docslug: specialios-pertraukos
+- abbr: SDSYA
+  no_abbr: true
+  name: Sezoninio darbo sutarties sudarymo, pakeitimo ir nutraukimo, taip pat darbo
+    ir poilsio laiko ir darbo apmokėjimo ypatumų aprašas
+  genitive: sezoninio darbo sutarties sudarymo, pakeitimo ir nutraukimo, taip pat
+    darbo ir poilsio laiko ir darbo apmokėjimo ypatumų aprašo
+  number: '496'
+  adopted: '2017-06-21'
+  dokumento_id: 76731a705b4711e79198ffdb108a3753
+  unit: punktas
+  document: sezoninio darbo sutarties sudarymo, pakeitimo ir nutraukimo
+  docslug: sezoninio-darbo-sutartis
+- abbr: SEZDS
+  no_abbr: true
+  name: Sezoninių darbų sąrašas
+  genitive: sezoninių darbų sąrašo
+  number: '496'
+  adopted: '2017-06-21'
+  dokumento_id: 76731a705b4711e79198ffdb108a3753
+  unit: punktas
+  document: sezoninių darbų sąrašas
+  docslug: sezoniniu-darbu-sarasas
+- abbr: LĮĮAKA
+  no_abbr: true
+  name: Laikinojo įdarbinimo įmonių atitikties kriterijams, kuriuos turi atitikti
+    laikinojo įdarbinimo įmonė, nustatymo tvarkos aprašas
+  genitive: laikinojo įdarbinimo įmonių atitikties kriterijams, kuriuos turi atitikti
+    laikinojo įdarbinimo įmonė, nustatymo tvarkos aprašo
+  number: '496'
+  adopted: '2017-06-21'
+  dokumento_id: 76731a705b4711e79198ffdb108a3753
+  unit: punktas
+  document: laikinojo įdarbinimo įmonių atitikties kriterijams
+  docslug: laikinojo-idarbinimo-imones
+- abbr: DLRVSĮ
+  no_abbr: true
+  name: Darbo laiko režimo valstybės ir savivaldybių įmonėse, įstaigose ir organizacijose
+    nustatymo aprašas
+  genitive: darbo laiko režimo valstybės ir savivaldybių įmonėse, įstaigose ir organizacijose
+    nustatymo aprašo
+  number: '496'
+  adopted: '2017-06-21'
+  dokumento_id: 76731a705b4711e79198ffdb108a3753
+  unit: punktas
+  document: darbo laiko režimo valstybės ir savivaldybių įmonėse
+  docslug: darbo-laiko-rezimas-valstybes-istaigose
+- abbr: PDRKS
+  no_abbr: true
+  name: Pareigybių, dėl kurių rengiamas konkursas, sąrašas
+  genitive: pareigybių, dėl kurių rengiamas konkursas, sąrašo
+  number: '496'
+  adopted: '2017-06-21'
+  dokumento_id: 76731a705b4711e79198ffdb108a3753
+  unit: punktas
+  document: pareigybių, dėl kurių rengiamas konkursas, sąrašas
+  docslug: pareigybes-del-kuriu-rengiamas-konkursas
+- abbr: PŽPNATA
+  no_abbr: true
+  name: Priklausomųjų želdynų plotų normų apskaičiavimo tvarkos aprašas
+  genitive: priklausomųjų želdynų plotų normų apskaičiavimo tvarkos aprašo
+  number: D1-694
+  adopted: '2007-12-21'
+  dokumento_id: TAR.E4F23B006B83
+  unit: punktas
+  document: priklausomųjų želdynų plotų normų apskaičiavimo tvarkos aprašas
+  docslug: priklausomuju-zeldynu-plotu-normos
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos aplinkos ministro
+  issuer_nom: Lietuvos Respublikos aplinkos ministerija
+- abbr: POMSKA
+  no_abbr: true
+  name: Pavojinguosiuose objektuose esančių medžiagų, mišinių ar preparatų, priskiriamų
+    pavojingosioms medžiagoms, sąrašas ir šių medžiagų, mišinių ar preparatų priskyrimo
+    pavojingosioms medžiagoms kriterijų tvarkos aprašas
+  genitive: pavojinguosiuose objektuose esančių medžiagų, mišinių ar preparatų, priskiriamų
+    pavojingosioms medžiagoms, sąrašo ir šių medžiagų, mišinių ar preparatų priskyrimo
+    pavojingosioms medžiagoms kriterijų tvarkos aprašo
+  number: '966'
+  adopted: '2004-08-17'
+  dokumento_id: TAR.ADF584796A74
+  unit: punktas
+  document: pavojinguosiuose objektuose esančių medžiagų, mišinių ar preparatų
+  docslug: pavojinguju-medziagu-sarasas
+- abbr: GPKTRA
+  no_abbr: true
+  name: Gydytojų profesinės kvalifikacijos tobulinimo reikalavimų aprašas
+  genitive: gydytojų profesinės kvalifikacijos tobulinimo reikalavimų aprašo
+  number: V-396
+  adopted: '2004-05-27'
+  dokumento_id: TAR.FCC9EA4B4DE0
+  unit: punktas
+  document: gydytojų profesinės kvalifikacijos tobulinimo reikalavimų aprašas
+  docslug: kvalifikacijos-tobulinimas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: NTISDSN
+  no_abbr: true
+  name: Nuotekų tvarkymo informacinės sistemos duomenų saugos nuostatai
+  genitive: nuotekų tvarkymo informacinės sistemos duomenų saugos nuostatų
+  number: D1-188
+  adopted: '2023-06-09'
+  dokumento_id: 7f4c62e006af11ee9978886e85107ab2
+  unit: punktas
+  document: nuotekų tvarkymo informacinės sistemos duomenų saugos nuostatai
+  docslug: duomenu-saugos-nuostatai
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos aplinkos ministro
+  issuer_nom: Lietuvos Respublikos aplinkos ministerija
+- abbr: BPSPKTRA
+  no_abbr: true
+  name: Bendrosios praktikos slaugytojų profesinės kvalifikacijos tobulinimo reikalavimų
+    aprašas
+  genitive: bendrosios praktikos slaugytojų profesinės kvalifikacijos tobulinimo reikalavimų
+    aprašo
+  number: V-1088
+  adopted: '2009-12-30'
+  dokumento_id: TAR.7D1E25244ABA
+  unit: punktas
+  document: bendrosios praktikos slaugytojų profesinės kvalifikacijos tobulinimo reikalavimų
+    aprašas
+  docslug: kvalifikacijos-tobulinimas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: APKTRA
+  no_abbr: true
+  name: Akušerių profesinės kvalifikacijos tobulinimo reikalavimų aprašas
+  genitive: akušerių profesinės kvalifikacijos tobulinimo reikalavimų aprašo
+  number: V-1089
+  adopted: '2009-12-30'
+  dokumento_id: TAR.938091EB5DB7
+  unit: punktas
+  document: akušerių profesinės kvalifikacijos tobulinimo reikalavimų aprašas
+  docslug: kvalifikacijos-tobulinimas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: DMJT
+  no_abbr: true
+  name: Dienpinigių mokėjimo jūreiviams taisyklės
+  genitive: dienpinigių mokėjimo jūreiviams taisyklių
+  number: '99'
+  adopted: '2003-01-28'
+  dokumento_id: TAR.DAAEC3C59FCE
+  unit: punktas
+  document: dienpinigių mokėjimo jūreiviams taisyklės
+  docslug: dienpinigiai-jureiviams
+- abbr: PGUESTAA
+  no_abbr: true
+  name: Prašymų grąžinti už Europos Sąjungos teritorijos ribų įsikūrusiems apmokestinamiesiems
+    asmenims jų Lietuvos Respublikoje sumokėtą PVM pateikimo ir nagrinėjimo bei PVM
+    grąžinimo taisyklės
+  genitive: prašymų grąžinti už Europos Sąjungos teritorijos ribų įsikūrusiems apmokestinamiesiems
+    asmenims jų Lietuvos Respublikoje sumokėtą PVM pateikimo ir nagrinėjimo bei PVM
+    grąžinimo taisyklių
+  number: '189'
+  adopted: '2002-06-21'
+  dokumento_id: TAR.64118A1AF90C
+  unit: punktas
+  document: prašymų grąžinti už Europos Sąjungos teritorijos ribų įsikūrusiems apmokestinamiesiems
+    asmenims jų Lietuvos Respublikoje sumokėtą PVM pateikimo ir nagrinėjimo bei PVM
+    grąžinimo taisyklės
+  docslug: ne-es-asmenims
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos finansų ministro
+  issuer_nom: Lietuvos Respublikos finansų ministerija
+- abbr: ŪGGMPAT
+  no_abbr: true
+  name: Ūkinių gyvūnų genetinės medžiagos produktų apskaitos taisyklės
+  genitive: ūkinių gyvūnų genetinės medžiagos produktų apskaitos taisyklių
+  number: 3D-312
+  adopted: '2009-05-05'
+  dokumento_id: TAR.C0C549D3FD45
+  unit: punktas
+  document: ūkinių gyvūnų genetinės medžiagos produktų apskaitos taisyklės
+  docslug: genetines-medziagos-apskaita
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos žemės ūkio ministro
+  issuer_nom: Lietuvos Respublikos žemės ūkio ministerija
+- abbr: AŠŪGKPT
+  no_abbr: true
+  name: Arklinių šeimos ūkinių gyvūnų patelės kergimo (sėklinimo) pažymėjimo ir arklinių
+    šeimos ūkinių gyvūnų jauniklio atvedimo liudijimo pildymo ir naudojimo taisyklės
+  genitive: arklinių šeimos ūkinių gyvūnų patelės kergimo (sėklinimo) pažymėjimo ir
+    arklinių šeimos ūkinių gyvūnų jauniklio atvedimo liudijimo pildymo ir naudojimo
+    taisyklių
+  number: 3D-312
+  adopted: '2009-05-05'
+  dokumento_id: TAR.C0C549D3FD45
+  unit: punktas
+  document: arklinių šeimos ūkinių gyvūnų patelės kergimo (sėklinimo) pažymėjimo ir
+    arklinių šeimos ūkinių gyvūnų jauniklio atvedimo liudijimo pildymo ir naudojimo
+    taisyklės
+  docslug: arkliniu-seimos-gyvunu-pazymejimai
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos žemės ūkio ministro
+  issuer_nom: Lietuvos Respublikos žemės ūkio ministerija
+- abbr: PASPKTRA
+  no_abbr: true
+  name: Papildomosios ir alternatyviosios sveikatos priežiūros specialistų profesinės
+    kvalifikacijos tobulinimo reikalavimų aprašas
+  genitive: papildomosios ir alternatyviosios sveikatos priežiūros specialistų profesinės
+    kvalifikacijos tobulinimo reikalavimų aprašo
+  number: V-2701
+  adopted: '2020-11-23'
+  dokumento_id: 9e44e1d02e5e11eb932eb1ed7f923910
+  unit: punktas
+  document: papildomosios ir alternatyviosios sveikatos priežiūros specialistų profesinės
+    kvalifikacijos tobulinimo reikalavimų aprašas
+  docslug: kvalifikacijos-tobulinimas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: GOSKOPS
+  no_abbr: true
+  name: Gydytojo odontologo specialisto konsultacijos metu atliekamų odontologinių
+    procedūrų, apmokamų Privalomojo sveikatos draudimo fondo biudžeto lėšomis, sąrašas
+  genitive: gydytojo odontologo specialisto konsultacijos metu atliekamų odontologinių
+    procedūrų, apmokamų Privalomojo sveikatos draudimo fondo biudžeto lėšomis, sąrašo
+  number: V-462
+  adopted: '2012-05-28'
+  dokumento_id: TAR.A26E8A25CE44
+  unit: punktas
+  document: gydytojo odontologo specialisto konsultacijos metu atliekamų odontologinių
+    procedūrų, apmokamų Privalomojo sveikatos draudimo fondo biudžeto lėšomis, sąrašas
+  docslug: konsultacijos-metu-atliekamos-proceduros
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: SRARK
+  no_abbr: true
+  name: Specialieji reikalavimai anesteziologo-reanimatologo konsultacijai teikiant
+    skubią konsultacinę sveikatos priežiūros pagalbą
+  genitive: specialiųjų reikalavimų anesteziologo-reanimatologo konsultacijai teikiant
+    skubią konsultacinę sveikatos priežiūros pagalbą
+  number: V-39
+  adopted: '2008-01-16'
+  dokumento_id: TAR.6E00BC1A0C96
+  unit: punktas
+  document: specialieji reikalavimai anesteziologo-reanimatologo konsultacijai teikiant
+    skubią konsultacinę sveikatos priežiūros pagalbą
+  docslug: anesteziologo-reanimatologo-konsultacija
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: SRKARK
+  no_abbr: true
+  name: Specialieji reikalavimai kardiologo ar anesteziologo-reanimatologo konsultacijai
+    teikiant skubią konsultacinę sveikatos priežiūros pagalbą kardiologiniams pacientams
+  genitive: specialiųjų reikalavimų kardiologo ar anesteziologo-reanimatologo konsultacijai
+    teikiant skubią konsultacinę sveikatos priežiūros pagalbą kardiologiniams pacientams
+  number: V-39
+  adopted: '2008-01-16'
+  dokumento_id: TAR.6E00BC1A0C96
+  unit: punktas
+  document: specialieji reikalavimai kardiologo ar anesteziologo-reanimatologo konsultacijai
+    teikiant skubią konsultacinę sveikatos priežiūros pagalbą kardiologiniams pacientams
+  docslug: kardiologo-konsultacija
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: NPALPI
+  no_abbr: true
+  name: Naujagimių pervežimo į aukštesnio lygio paslaugas teikiančios ligoninės naujagimių
+    intensyviosios terapijos arba kitus specializuotos pagalbos skyrius indikacijos
+    teikiant skubią konsultacinę pagalbą
+  genitive: naujagimių pervežimo į aukštesnio lygio paslaugas teikiančios ligoninės
+    naujagimių intensyviosios terapijos arba kitus specializuotos pagalbos skyrius
+    indikacijų teikiant skubią konsultacinę pagalbą
+  number: V-39
+  adopted: '2008-01-16'
+  dokumento_id: TAR.6E00BC1A0C96
+  unit: punktas
+  document: naujagimių pervežimo į aukštesnio lygio paslaugas teikiančios ligoninės
+    naujagimių intensyviosios terapijos arba kitus specializuotos pagalbos skyrius
+    indikacijos teikiant skubią konsultacinę pagalbą
+  docslug: naujagimiu-pervezimas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: VTITSKP
+  no_abbr: true
+  name: Vaiko (nuo 1 mėn. iki 18 metų) transportavimo indikacijos teikiant skubią
+    konsultacinę pagalbą
+  genitive: vaiko (nuo 1 mėn. iki 18 metų) transportavimo indikacijų teikiant skubią
+    konsultacinę pagalbą
+  number: V-39
+  adopted: '2008-01-16'
+  dokumento_id: TAR.6E00BC1A0C96
+  unit: punktas
+  document: vaiko (nuo 1 mėn. iki 18 metų) transportavimo indikacijos teikiant skubią
+    konsultacinę pagalbą
+  docslug: vaiko-transportavimas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: SRSMGK
+  no_abbr: true
+  name: Specialieji reikalavimai skubiosios medicinos gydytojo konsultacijai teikiant
+    skubią konsultacinę sveikatos priežiūros pagalbą
+  genitive: specialiųjų reikalavimų skubiosios medicinos gydytojo konsultacijai teikiant
+    skubią konsultacinę sveikatos priežiūros pagalbą
+  number: V-39
+  adopted: '2008-01-16'
+  dokumento_id: TAR.6E00BC1A0C96
+  unit: punktas
+  document: specialieji reikalavimai skubiosios medicinos gydytojo konsultacijai teikiant
+    skubią konsultacinę sveikatos priežiūros pagalbą
+  docslug: skubiosios-medicinos-gydytojo-konsultacija
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: PKTIKTA
+  no_abbr: true
+  name: Profesinės kvalifikacijos tobulinimo išlaidų kompensavimo tvarkos aprašas
+  genitive: profesinės kvalifikacijos tobulinimo išlaidų kompensavimo tvarkos aprašo
+  number: '132'
+  adopted: '2002-03-18'
+  dokumento_id: TAR.5E0A0662E5CB
+  unit: punktas
+  document: profesinės kvalifikacijos tobulinimo išlaidų kompensavimo tvarkos aprašas
+  docslug: islaidu-kompensavimas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: KPKTBKN
+  no_abbr: true
+  name: Kompensuojamos profesinės kvalifikacijos tobulinimo bazinės kainos nustatymo
+    tvarkos aprašas
+  genitive: kompensuojamos profesinės kvalifikacijos tobulinimo bazinės kainos nustatymo
+    tvarkos aprašo
+  number: '132'
+  adopted: '2002-03-18'
+  dokumento_id: TAR.5E0A0662E5CB
+  unit: punktas
+  document: kompensuojamos profesinės kvalifikacijos tobulinimo bazinės kainos nustatymo
+    tvarkos aprašas
+  docslug: bazines-kainos
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: KSGJŽA
+  no_abbr: true
+  name: Kariūnų, studijuojančių Generolo Jono Žemaičio Lietuvos karo akademijoje valstybės
+    nefinansuojamose studijų vietose, studijų kainos arba jos dalies apmokėjimo valstybės
+    biudžeto lėšomis tvarkos aprašas
+  genitive: kariūnų, studijuojančių Generolo Jono Žemaičio Lietuvos karo akademijoje
+    valstybės nefinansuojamose studijų vietose, studijų kainos arba jos dalies apmokėjimo
+    valstybės biudžeto lėšomis tvarkos aprašo
+  number: '642'
+  adopted: '2013-07-17'
+  dokumento_id: TAR.CBD45211AE29
+  unit: punktas
+  document: kariūnų, studijuojančių Generolo Jono Žemaičio Lietuvos karo akademijoje
+    valstybės nefinansuojamose studijų vietose, studijų kainos arba jos dalies apmokėjimo
+    valstybės biudžeto lėšomis tvarkos aprašas
+  docslug: kariunu-studiju-kaina
+- abbr: PKNMPDA
+  no_abbr: true
+  name: Priklausomybių konsultanto neformaliojo mokymo programų derinimo ir kitų mokymų
+    atitikties nustatytiems reikalavimams vertinimo tvarkos aprašas
+  genitive: priklausomybių konsultanto neformaliojo mokymo programų derinimo ir kitų
+    mokymų atitikties nustatytiems reikalavimams vertinimo tvarkos aprašo
+  number: V-989
+  adopted: '2018-09-07'
+  dokumento_id: 9a33ffe0b4cb11e88f64a5ecc703f89b
+  unit: punktas
+  document: priklausomybių konsultanto neformaliojo mokymo programų derinimo ir kitų
+    mokymų atitikties nustatytiems reikalavimams vertinimo tvarkos aprašas
+  docslug: konsultanto-mokymo-programos
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: SBATA
+  no_abbr: true
+  name: Supaprastintos buhalterinės apskaitos tvarkos aprašas
+  genitive: supaprastintos buhalterinės apskaitos tvarkos aprašo
+  number: 1K-372
+  adopted: '2004-11-22'
+  dokumento_id: TAR.4BE5F9D8037A
+  unit: punktas
+  document: supaprastintos buhalterinės apskaitos tvarkos aprašas
+  docslug: supaprastinta-buhalterine-apskaita
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos finansų ministro
+  issuer_nom: Lietuvos Respublikos finansų ministerija
+- abbr: KMAMSVT
+  no_abbr: true
+  name: Kovos su manipuliavimu aukšto meistriškumo sporto varžybomis taisyklės
+  genitive: kovos su manipuliavimu aukšto meistriškumo sporto varžybomis taisyklių
+  number: V-281
+  adopted: '2026-04-16'
+  dokumento_id: eb088606394f11f180c9c618618421ed
+  unit: punktas
+  document: kovos su manipuliavimu aukšto meistriškumo sporto varžybomis taisyklės
+  docslug: kovos-su-manipuliavimu-taisykles
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos švietimo, mokslo ir sporto ministro
+  issuer_nom: Lietuvos Respublikos švietimo, mokslo ir sporto ministerija
+- abbr: LRŽSBKDR
+  no_abbr: true
+  name: Labai retų žmogaus sveikatos būklių gydymo išlaidų kompensavimo komisijos
+    darbo reglamentas
+  genitive: labai retų žmogaus sveikatos būklių gydymo išlaidų kompensavimo komisijos
+    darbo reglamento
+  number: V-1566
+  adopted: '2015-12-30'
+  dokumento_id: 4db55820afc011e5b12fbb7dc920ee2c
+  unit: punktas
+  document: labai retų žmogaus sveikatos būklių gydymo išlaidų kompensavimo komisijos
+    darbo reglamentas
+  docslug: komisijos-darbo-reglamentas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: PSPVMDT
+  no_abbr: true
+  name: Pasirinkimo skaičiuoti pridėtinės vertės mokestį deklaravimo taisyklės
+  genitive: pasirinkimo skaičiuoti pridėtinės vertės mokestį deklaravimo taisyklių
+  number: VA-26
+  adopted: '2004-03-01'
+  dokumento_id: TAR.BADEA34E8D0C
+  unit: punktas
+  document: pasirinkimo skaičiuoti pridėtinės vertės mokestį deklaravimo taisyklės
+  docslug: pasirinkimo-skaiciuoti-pvm-deklaravimas
+  kind: Įsakymas
+  issuer: Valstybinės mokesčių inspekcijos prie Lietuvos Respublikos finansų ministerijos
+    viršininko
+  issuer_nom: Valstybinė mokesčių inspekcija prie Lietuvos Respublikos finansų ministerijos
+- abbr: ATRJSPT
+  no_abbr: true
+  name: A.TR. judėjimo sertifikatų pildymo ir išdavimo taisyklės
+  genitive: A.TR. judėjimo sertifikatų pildymo ir išdavimo taisyklių
+  number: 1B-877
+  adopted: '2016-10-25'
+  dokumento_id: 468c71b09b5a11e69ad4c8713b612d0f
+  unit: punktas
+  document: A.TR. judėjimo sertifikatų pildymo ir išdavimo taisyklės
+  docslug: atr-sertifikatai
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: PAFKSPT
+  no_abbr: true
+  name: Pakaitinių A formos kilmės sertifikatų pildymo ir išdavimo taisyklės
+  genitive: pakaitinių A formos kilmės sertifikatų pildymo ir išdavimo taisyklių
+  number: 1B-877
+  adopted: '2016-10-25'
+  dokumento_id: 468c71b09b5a11e69ad4c8713b612d0f
+  unit: punktas
+  document: pakaitinių A formos kilmės sertifikatų pildymo ir išdavimo taisyklės
+  docslug: pakaitiniai-a-formos-sertifikatai
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: MMNPIAM
+  no_abbr: true
+  name: Mokesčių mokėtojo mokestinės nepriemokos priverstinio išieškojimo išlaidų
+    apskaičiavimo metodika
+  genitive: mokesčių mokėtojo mokestinės nepriemokos priverstinio išieškojimo išlaidų
+    apskaičiavimo metodikos
+  number: 1B-569
+  adopted: '2004-05-27'
+  dokumento_id: TAR.9E0AF9B06581
+  unit: punktas
+  document: mokesčių mokėtojo mokestinės nepriemokos priverstinio išieškojimo išlaidų
+    apskaičiavimo metodika
+  docslug: isieskojimo-islaidos
+  kind: Įsakymas
+  issuer: Muitinės departamento prie Lietuvos Respublikos finansų ministerijos generalinio
+    direktoriaus
+  issuer_nom: Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos
+- abbr: OBPSKTRA
+  no_abbr: true
+  name: Odontologų ir burnos priežiūros specialistų profesinės kvalifikacijos tobulinimo
+    reikalavimų aprašas
+  genitive: odontologų ir burnos priežiūros specialistų profesinės kvalifikacijos
+    tobulinimo reikalavimų aprašo
+  number: V-791
+  adopted: '2020-04-09'
+  dokumento_id: d7c063e07ae911eab005936df725feed
+  unit: punktas
+  document: odontologų ir burnos priežiūros specialistų profesinės kvalifikacijos
+    tobulinimo reikalavimų aprašas
+  docslug: kvalifikacijos-tobulinimas
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija
+- abbr: HN121
+  no_abbr: true
+  name: Lietuvos higienos norma HN 121:2010 „Kvapo koncentracijos ribinė vertė gyvenamosios
+    aplinkos ore“
+  genitive: Lietuvos higienos normos HN 121:2010 „Kvapo koncentracijos ribinė vertė
+    gyvenamosios aplinkos ore“
+  number: V-885
+  adopted: '2010-10-04'
+  dokumento_id: TAR.2FCC47953F78
+  unit: punktas
+  document: Lietuvos higienos norma HN 121:2010
+  docslug: hn-121
+  kind: Įsakymas
+  issuer: Lietuvos Respublikos sveikatos apsaugos ministro
+  issuer_nom: Lietuvos Respublikos sveikatos apsaugos ministerija

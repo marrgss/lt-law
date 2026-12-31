@@ -38,6 +38,18 @@ RE_PANNEX = re.compile(r"^(?P<pre>[A-ZĄČĘĖĮŠŲŪŽ][^\d]{0,80}? |(?:[A-ZĄ
 RE_RHEAD = re.compile(r"^([IVXLC]+)\.\s+(\S.{1,320})$")  # (a long chapter title in capitals: AIPŽNGLT III, 200+ letters)
 
 
+def _annex_cell(m: re.Match, annex: Annex | None, before: list[Annex], after_sep: bool, prev: str, nxt: str) -> bool:
+    """"2 priedas" in a table of annex 7 (RVMA: which rule was broken): a cell that names an annex, no annex's header. It
+    repeats the number of an earlier annex, with no document's name and no dividing line before it, and the next cell
+    follows ("X", "13."), not a title: an annex's own annexes have one (VVSFOA: the contract of annex 4 has two). Also
+    "Reglamento 8 priedas" beside each worked example of annex 8 itself (STR 2.05.08)."""
+    if annex is not None and not after_sep and m.group("num") and annex.num == m.group("num") \
+            and re.fullmatch(r"(?:Reglamento|Aprašo|Taisyklių|Nuostatų|Metodikos) ", m.group("pre") or ""):
+        return True
+    return bool(annex is not None and not after_sep and re.fullmatch(r"\S{1,3}|\d{1,3}\.", nxt) and m.group("num") and not m.group("pre") and not re.search(_DOC_GEN + r"$", prev)
+                and annex.num != m.group("num") and any(x.num == m.group("num") for x in before))
+
+
 def _annex_line(lines: list[str], i: int) -> re.Match | None:
     """The line that ends an annex's header; also "Priedas" alone, with a capital, under a header's line ("… licencijavimo
     taisyklių" / "Priedas", KTVLT). Alone after anything else it names an attached file or a field of a form."""
@@ -90,7 +102,20 @@ def _wrapped(lines: list[str], i: int) -> int:
 # "27.ŽŪA, nustačiusi …", "561 . Elektros …", "15..Jeigu …": a point whose number is written with a slip
 RE_SLIPPED_PT = re.compile(r"^(\d+)(?:(?: \.\s*|\.\.\s*|\.|\.\*\s*)(?=[A-ZĄČĘĖĮŠŲŪŽ][^\s.])| \.\s+(?=\d+[A-Z] ))(.*)$")  # and "80 . 12A laukelis …", "14.* Namo …"
 
+# "KETVIRTASIS SKIRSNIS. PROJEKTAVIMO METODAI …", "trečiasis SKIRSNIS PROJEKTINIAI …": a section among "TREČIASIS SKIRSNIS TITLE" (STR 2.05.21)
+RE_ORDINAL_SECTION = re.compile(r"^([A-Za-zĄČĘĖĮŠŲŪŽąčęėįšųūž]+(?:is|IS)) SKIRSNIS\.?\s+(\S.{1,320})$")
 RE_FIRST_PT = re.compile(r"^1[. ](?=[A-ZĄČĘĖĮŠŲŪŽ][a-ząčęėįšųūž])(.*)$")  # "1 Fiziniai asmenys …", "1.Pasėlių …": the document's first point
+
+
+def _without_contents(lines: list[str]) -> list[str]:
+    """The lines without a printed table of contents: "TURINYS" before the document's first point, up to where its first entry
+    comes back as the first heading (KKTT: 157 lines, read as 116 more chapters without a point)."""
+    k = next((i for i, l in enumerate(lines) if l == "TURINYS"), None)
+    if k is None or k + 1 >= len(lines) or not any(RE_APPROVED_DOC.match(l) for l in lines[:k]) \
+            or any(RE_PT.match(l) for l in lines[next(i for i, l in enumerate(lines) if RE_APPROVED_DOC.match(l)):k]):
+        return lines
+    back = next((j for j in range(k + 6, len(lines)) if lines[j] == lines[k + 1]), None)
+    return lines if back is None or any(RE_PT.match(l) for l in lines[k:back]) else lines[:k] + lines[back:]
 
 
 def _tidy_headings(lines: list[str]) -> tuple[list[str], dict[str, str]]:
@@ -100,10 +125,12 @@ def _tidy_headings(lines: list[str]) -> tuple[list[str], dict[str, str]]:
     Only with evidence below it: the next point, another heading or the register's note on its title; only in the approved
     document itself, not in its annexes. Also returns the rewritten lines with what they were: one that turns out to be
     no heading is shown as printed (D-002)."""
-    from .parse import _heading
+    from .parse import _heading, ordinal_number
+    lines = _without_contents(lines)
     out: list[str] = []
     was: dict[str, str] = {}
     skip = document = False
+    section = 0  # the last "XX SKIRSNIS"
     last = base = ""  # the point before, as its number is printed; and without its raised figure ("322" is 32²: next 33)
     for i, l in enumerate(lines):
         if skip:
@@ -133,6 +160,18 @@ def _tidy_headings(lines: list[str]) -> tuple[list[str], dict[str, str]]:
             was[out[-1]] = f"{l}\n{two[0]}"
             skip = True
             continue
+        if (mo := RE_ORDINAL_SECTION.match(l)) and not _heading(l) and ordinal_number(mo.group(1).upper()) \
+                and not mo.group(2).endswith((".", ";", ",", ":")) \
+                and i + 1 < len(lines) and RE_PT.match(lines[i + 1]):
+            out += [f"{mo.group(1).upper()} SKIRSNIS", mo.group(2)]
+            continue
+        if ms := re.match(r"^([IVXLC]+) SKIRSNIS\b", l):
+            section = from_roman(ms.group(1))
+        elif (mr := RE_RHEAD.match(l)) and section and from_roman(mr.group(1)) == section + 1 and _upperish(mr.group(2)) \
+                and any(re.match(rf"^{to_roman(section + 2)} SKIRSNIS\b", x) for x in lines[i + 1:i + 1500]):
+            section += 1  # "XXI. JUNGTYS …" between "XX SKIRSNIS." and "XXII SKIRSNIS.": the word left out (STR 2.05.08)
+            out += [f"{mr.group(1)} SKIRSNIS", mr.group(2)]
+            continue
         m = RE_ODD_HEAD.match(l)
         if not m or _heading(l) or (out and out[-1].endswith(":")) or l.endswith((";", ":")):
             out.append(l)
@@ -140,7 +179,9 @@ def _tidy_headings(lines: list[str]) -> tuple[list[str], dict[str, str]]:
         figure, sup, sep, word, stop, title = m.groups()
         n = from_roman(figure.upper())
         nxt, note = _after(lines, i)
-        if n > 40 or to_roman(n) != figure.upper() or re.match(r"E\.", title) or title[:1].isdigit() or not (word or "." in sep):
+        named = word and stop and figure.isupper()  # "XLII skirsnis. Kilnojamųjų …", "XXX skirsnis. 1420 mm skersmens …" (KKTT)
+        if n > (199 if named else 40) or to_roman(n) != figure.upper() or re.match(r"E\.", title) or title[:1].isdigit() and not named \
+                or not (word or "." in sep):
             out.append(l)
             continue
         point = (mp := RE_PT.match(nxt)) and (n == 1 or mp.group(1) != "1")  # not a list numbered from 1 under it
@@ -221,6 +262,14 @@ def _roman_heading(lines: list[str], i: int) -> tuple[int, str, str] | None:
     return None
 
 
+def _next_chapter(lines: list[str], i: int, rh: tuple[int, str, str], top: int, art) -> bool:
+    """A chapter right after a line that ends with a colon (the text before it lost its formula: ĮSEEBTDM IV and V, read as
+    points 6 and 7 until 2026-12-31): in capitals, in turn (one may be repealed), and the next point in turn right under it."""
+    mp = RE_PT.match(lines[i + 1]) if i + 1 < len(lines) else None
+    return bool(mp and art is not None and top and rh[0] in (top + 1, top + 2) and _upperish(rh[2]) and str(art.label).isdigit()
+                and mp.group(1) == str(int(art.label) + 1))
+
+
 def _restarting(lines: list[str]) -> bool:
     """Points numbered from 1 again after a chapter line "II. KVIEČIAI" (GAAPT: a standard per chapter): such chapters
     can't be told apart by point numbers yet, so none of the act's "N. TITLE" lines is read as a chapter (as before
@@ -281,7 +330,8 @@ def _late_chapter(lines: list[str], i: int, rh: tuple[int, str, str], top: int, 
     if not (note or ((m := RE_PT.match(nxt)) and m.group(1) != "1") or _wrapped(lines, i) or title.endswith(",")
             or ((h := RE_RHEAD.match(nxt)) and h.group(1) == "I")):
         return None
-    if not top and chap and n == chap + 1 or (note == "skyrius" and not top):
+    # (one chapter may be repealed: "V. …" / "VII. SAUGOMŲ RŪŠIŲ …" in capitals after "I SKYRIUS", SRNA)
+    if not top and chap and (n == chap + 1 or n == chap + 2 and _upperish(title)) or (note == "skyrius" and not top):
         return "skyrius"
     if note:
         return "top"
@@ -315,7 +365,10 @@ def is_points(lines: list[str]) -> bool:
     if sum(1 for l in lines if RE_PT.match(l)) >= 8:  # VDAI's DPIA list has 10
         return True
     pts = [i for i, l in enumerate(lines[first:], first) if RE_PT.match(l)]
-    return len(pts) >= 3 and RE_PT.match(lines[pts[0]]).group(1) == "1" and pts[0] - first <= 10
+    # counted from the stamp's end: one that names the edition too ("(… 2016 m. spalio 11 d. įsakymo Nr. 1B-822 / redakcija)")
+    # takes ten lines itself (EIDPPKET, KRSAŠPVA: read as no rules until 2026-12-31)
+    end = next((i for i, l in enumerate(lines[first:first + 14], first) if re.search(r"redakcija\)$", l)), first)
+    return len(pts) >= 3 and RE_PT.match(lines[pts[0]]).group(1) == "1" and pts[0] - end <= 10
 
 
 def implied_stamp(lines: list[str]) -> list[str] | None:
@@ -423,7 +476,7 @@ def _undotted_point(lines: list[str], i: int, prev, art) -> str | None:
 
 
 def parse_points(text: str, document: str | None = None):
-    from .parse import (MONTHS, REF, RE_HEAD, RE_VERSION, Act, Annex, Article, Block, Heading, Note, Ref, Segment, _heading, ref_day, stub_number,
+    from .parse import (MONTHS, REF, RE_HEAD, _asides, RE_VERSION, Act, Annex, Article, Block, Heading, Note, Ref, Segment, _heading, ref_day, stub_number,
                         _annex_num, _lines, _parse_amendment_list, _titleish, added_anew)
     # a point numbered with a real superscript ("22¹. Daugiabučio …", PŠKVSPA) reads as e-tar's "22-1." (B60)
     sup = "⁰¹²³⁴⁵⁶⁷⁸⁹"
@@ -472,6 +525,7 @@ def parse_points(text: str, document: str | None = None):
     copies: set[int] = set()            # points printed again further on (ids): a run of them may follow
     roman_top = roman_sub = 0           # older rule sets' chapters "II. SĄVOKOS" and their sections: the last numbers
     roman: set[int] = set()             # those headings (ids)
+    full_title = ""                     # the document's title with all its lines, to tell the documents of one order apart
     chap = 0                            # the last chapter's number when no "N." series is open: the next may be "N+1. TITLE"
     restarting = _restarting(lines)
     approved_last = ""                  # the last line read after a "PATVIRTINTA" stamp (a title in lower case)
@@ -483,12 +537,24 @@ def parse_points(text: str, document: str | None = None):
         nxt = lines[i + 1] if i + 1 < len(lines) else ""
 
         # notes: a label line followed by "Nr." references
-        if l.endswith(":") and REF.match(nxt) and not RE_PT.match(l) and not RE_SUBPT.match(l):
+        noted = lambda k: _asides(lines, k) if k + 1 < len(lines) and (  # noqa: E731 — a register's note only between its list's lines
+            not lines[k].startswith("TAR pastaba") or REF.match(lines[k + 1])) else 0
+        aside = noted(i + 1)
+        if l.endswith(":") and (REF.match(nxt) or aside) and not RE_PT.match(l) and not RE_SUBPT.match(l):
             note = Note(l.rstrip(": ").strip())
             i += 1
-            while i < len(lines) and (m := REF.match(lines[i])):
-                note.refs.append(Ref(ref_key(m.group(1), ref_day(m.group(2))), ref_day(m.group(2)), m.group(3), m.group(4)))
-                i += 1
+            while i < len(lines):
+                if m := REF.match(lines[i]):
+                    note.refs.append(Ref(ref_key(m.group(1), ref_day(m.group(2))), ref_day(m.group(2)), m.group(3), m.group(4)))
+                    i += 1
+                elif n := noted(i):  # a ruling or a register's note in the list (B121)
+                    if art is not None and mode != "annex":
+                        art.blocks.append(Block("editorial", None, " ".join(lines[i:i + n])))
+                    i += n
+                else:
+                    break
+            if not note.refs:
+                continue
             low = note.label.lower()
             if "pried" in low and (after_sep or annex is None):
                 annex_notes.append(note)  # after a separator line: the next annex's (KET 1 priedas)
@@ -560,7 +626,7 @@ def parse_points(text: str, document: str | None = None):
             continue
 
         if RE_APPROVED_DOC.match(l):
-            if main is not None and (document is None or doc_matches(main.title, document)):
+            if main is not None and (document is None or doc_matches(main.title, document) or doc_matches(full_title, document)):
                 if document is None:  # several documents, none chosen (scope `document:`): the first, and say so
                     main.warnings.append("more than one approved document; only the first is read")
                 break  # the chosen document ends here
@@ -578,6 +644,11 @@ def parse_points(text: str, document: str | None = None):
                 continue  # re-read as the first chapter
             if _titleish(l) and not _heading(l):
                 main = Segment("main", l)
+                full_title = l  # with the lines it goes on over: "ENERGIJOS GEOGRAFINĖS INFORMACINĖS SISTEMOS" / "NAUDOTOJŲ
+                for x in lines[i + 1:i + 5]:  # ADMINISTRAVIMO TAISYKLĖS": three documents of one order begin alike (1-128)
+                    if not _titleish(x) or _heading(x) or RE_RHEAD.match(x) or RE_PT.match(x) or RE_APPROVED_DOC.match(x):
+                        break
+                    full_title += " " + x
                 mode, seg, seq, subseqs = "main", main, Sequence(), {}
             elif _heading(l) or (RE_PT.match(l) and _DOC_START.search(approved_last)):
                 # (a point only after a title or a chapter line: SPĮDAAPT opens with a table whose rows are numbered
@@ -607,7 +678,9 @@ def parse_points(text: str, document: str | None = None):
             i += 1
             continue
         if seg is main and main is not None and (ma := _annex_line(lines, i)) \
-                and not (not ma.group("pre") and i and re.search(r"\b(?:LST|EN|ISO|IEC)\b.*\s[A-Z]$", lines[i - 1])):
+                and not (not ma.group("pre") and i and re.search(r"\b(?:LST|EN|ISO|IEC)\b.*\s[A-Z]$", lines[i - 1])) \
+                and not _annex_cell(ma, annex, main.annexes, after_sep, lines[i - 1] if i else "",
+                                    lines[i + 1] if i + 1 < len(lines) else ""):
             # (not "LST EN 1775 C" / "1 priedas": a standard's annex C.1 in a table cell, e-tar's copy of DSPĮT)
             src = annex.blocks if annex is not None else art.blocks if art is not None else main.tail
             last = (src[-1] if isinstance(src[-1], str) else src[-1].text if src[-1].kind == "para" else "") if src else ""
@@ -659,7 +732,7 @@ def parse_points(text: str, document: str | None = None):
             if not level and (late := _late_chapter(lines, i, rh, roman_top, chap, bool(main.headings))):
                 level = "top"
         if rh and level and (roman_top or said or late or not main.articles or isinstance(last_target, Heading)) \
-                and not (i and lines[i - 1].endswith(":")):
+                and not (i and lines[i - 1].endswith(":") and not _next_chapter(lines, i, rh, roman_top, art)):
             # ("III. SKYRIUS SĄVOKOS …" says it is a chapter, in turn or not: HN 117 writes "II SKYRIUS / NUORODOS." between)
             # (chapter I comes before the first point or right after a part's heading, "ANTRA DALIS" (ŠTVT): else a
             # table's row, "I. GYVENAMOSIOS PASKIRTIES PASTATAI" in a point's table, STR 1.01.03; never right after
@@ -878,7 +951,7 @@ def parse_points(text: str, document: str | None = None):
             seg.tail.append(l)
         i += 1
 
-    if document is not None and main is not None and not doc_matches(main.title, document):
+    if document is not None and main is not None and not (doc_matches(main.title, document) or doc_matches(full_title, document)):
         main = None  # the chosen document isn't in this text
     segments = [s for s in (approval, main) if s is not None]
     _as_printed(segments, was)

@@ -6,6 +6,7 @@ snapshot becomes part of our own version history (D-009).
 from __future__ import annotations
 
 import datetime as dt
+import functools
 import json
 import os
 import pathlib
@@ -404,12 +405,43 @@ def lt_date(iso: str) -> str:
     return f"{y} m. {_GEN_MONTHS[int(m) - 1]} {int(d)} d."
 
 
+RE_TITLE_DATE = re.compile(r"(\d{4})\s*m\s*\.?\s*(" + "|".join(_GEN_MONTHS) + r")\s*(\d{1,2})\s*d\b")
+# "Nr. V-396", and as titles misprint it: "Nr. V- 396", "Nr. 3D – 483", "Nr.V-429", "įsakymoNr. V-1218", "Nr. d1-1038"
+RE_TITLE_NUMBER = re.compile(r"nr(?:\s*\.\s*|\s+)((?:[^\W_]*[^\W\d_][^\W_]*\s*[-–—]\s*(?=\d))?[^\W_]+(?:[-–—/][^\W_]+)*)")
+RE_TITLE_KIND = re.compile(r"(nutarim|įsakym)(\w*)")
+
+
+@functools.lru_cache(maxsize=65536)
+def cited_orders(title: str) -> frozenset[tuple[str, str, str | None]]:
+    """The resolutions and orders a title cites: (number in small letters, adoption date, "nutarim"/"įsakym" or None when
+    the title doesn't say which). The number belongs to the date before it, with nothing cited between them: "2025 m.
+    liepos 31 d. … ministro įsakymo Nr. 3-273", "ministro įsakymo 2007 m. kovo 30 d. Nr. V-228". The register's titles
+    misprint both (B120): 230 amending orders had not been recognised by the exact form alone. Not an order quoted in another
+    one's name: "… direktoriaus … įsakymo Nr. AV-83 „Dėl … aprašo, patvirtinto … įsakymu Nr. D1-1038 …“ pakeitimo" amends AV-83."""
+    t = " ".join((title or "").lower().split())
+    out, dates = set(), list(RE_TITLE_DATE.finditer(t))
+    last = 0
+    for n in RE_TITLE_NUMBER.finditer(t):
+        d = next((x for x in reversed(dates) if x.end() <= n.start()), None)
+        if d is not None and d.end() >= last and n.start() - d.end() <= 160:
+            kinds = RE_TITLE_KIND.findall(t[d.end():n.start()]) or RE_TITLE_KIND.findall(t[max(last, d.start() - 60):d.start()])
+            between = t[last:d.start()]
+            if out and kinds and kinds[-1][1] == "u" and (between.count("„") > len(re.findall("[“”]", between)) or between.count('"') % 2):
+                last = n.end()
+                continue
+            out.add((re.sub(r"\s+", "", n.group(1)).replace("–", "-").replace("—", "-"),
+                     f"{d.group(1)}-{_GEN_MONTHS.index(d.group(2)) + 1:02d}-{int(d.group(3)):02d}", kinds[-1][0] if kinds else None))
+        last = n.end()
+    return frozenset(out)
+
+
 def names_points_act(title: str, number: str, adopted: str, kind: str | None = None) -> bool:
     """"Dėl Lietuvos Respublikos Vyriausybės 2002 m. gruodžio 11 d. nutarimo Nr. 1950 „…“ pakeitimo"; an order:
     "Dėl Lietuvos Respublikos energetikos ministro 2010 m. vasario 11 d. įsakymo Nr. 1-38 „…“ pakeitimo"."""
-    gen = POINT_TYPES[kind or POINT_KIND.get((number, adopted), "Nutarimas")]
-    t = " ".join((title or "").lower().split()) + " "
-    return any(f"{lt_date(adopted)} {gen} nr. {n.lower()} " in t for n in number_forms(number))
+    stem = POINT_TYPES[kind or POINT_KIND.get((number, adopted), "Nutarimas")][:-1]
+    cited, exact = cited_orders(title or ""), f"{lt_date(adopted)} {stem}o nr. "
+    return any((n.lower(), adopted, k) in cited for n in number_forms(number) for k in (stem, None)) or \
+        any(exact + n.lower() + " " in " ".join((title or "").lower().split()) + " " for n in number_forms(number))  # "1T-72(1.12.E)"
 
 
 def number_forms(number: str) -> list[str]:
@@ -430,12 +462,13 @@ def keep_meta(r: dict) -> bool:
         return bool(r.get("atv_dok_nr"))
     if is_ruling(r):
         return True
-    return r.get("rusis") in POINT_TYPES and bool(r.get("atv_dok_nr")) and \
-        any(names_points_act(r.get("pavadinimas"), n, a) for n, a in POINT_ACTS)
+    if r.get("rusis") not in POINT_TYPES or not r.get("atv_dok_nr"):
+        return False
+    dates = {d for _, d, _ in cited_orders(r.get("pavadinimas") or "")}
+    return bool(dates) and any(names_points_act(r.get("pavadinimas"), n, a) for n, a in POINT_ACTS if a in dates)
 
 
-AMENDER_SEARCH_SINCE = "2026-11-02"  # searched before: by the exact cited form, missing titles with non-breaking spaces
-AMENDER_SEARCH_SINCE_VERT = "2026-11-12"  # VERT's searched before by one number form only (B84)
+AMENDER_SEARCH_SINCE = "2026-11-12"  # searched before: by the exact cited form only (B84); B120's misprints come with the weekly round
 
 
 def update_point_amenders(refresh_days: int = 7, budget_s: int = 600) -> int:
@@ -448,23 +481,23 @@ def update_point_amenders(refresh_days: int = 7, budget_s: int = 600) -> int:
     seen_path = STATE / "point_amenders_checked.json"
     seen = json.loads(seen_path.read_text()) if seen_path.exists() else {}
     today = dt.date.today()
-    due = [(n, a) for n, a in POINT_ACTS
-           if seen.get(f"{n}/{a}", "") < (AMENDER_SEARCH_SINCE_VERT if number_forms(n) != [n] else AMENDER_SEARCH_SINCE) or (today - dt.date.fromisoformat(seen[f"{n}/{a}"])).days >= refresh_days]
+    due = [(n, a) for n, a in POINT_ACTS if seen.get(f"{n}/{a}", "") < AMENDER_SEARCH_SINCE or (today - dt.date.fromisoformat(seen[f"{n}/{a}"])).days >= refresh_days]
     due.sort(key=lambda x: seen.get(f"{x[0]}/{x[1]}", ""))
     added, t0 = [], time.time()
     for number, adopted in due:
         if time.time() - t0 > budget_s:
             break
-        kind = POINT_KIND.get((number, adopted), "Nutarimas")
         # the number, month and year (no spaces: titles have non-breaking ones, "22\xa0d.", NPKR's amenders missed);
         # then the cited form ("2001 m. sausio 25 d. nutarimo Nr. 86 ") by keep_meta, whitespace-normalised
         y, m, _ = adopted.split("-")
-        # VERT's numbers: by the digits, as amenders cite "O3E-296" as "O3-296" too (number_forms)
-        key = number if number_forms(number) == [number] else f"-{number.split('-')[1]}"
+        # by the number's last digits: amenders cite "O3E-296" as "O3-296" too (number_forms), and titles misprint the
+        # letters and the dash ("V- 396", "3D – 483", "d1-1038"; B120). Of either type: an order may amend a resolution
+        key = re.search(r"(\d+)\D*$", number)
+        key = key.group(1) if key else number
         try:
             rows = query("Dokumentas", f'select(_id,{META_FIELDS})&pavadinimas.contains("{key}")'
                                        f'&pavadinimas.contains("{_GEN_MONTHS[int(m) - 1]}")&pavadinimas.contains("{y}")'
-                                       f'&rusis="{kind}"&limit(2000)', tries=2, timeout=90)
+                                       f'&limit(2000)', tries=2, timeout=90)
         except Exception:  # noqa: BLE001  next night
             continue
         added += [r for r in rows if keep_meta(r) and r["dokumento_id"] not in have]

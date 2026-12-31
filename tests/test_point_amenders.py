@@ -16,8 +16,8 @@ def test_rotation(tmp_path, monkeypatch):
     asked = []
     monkeypatch.setattr(source, "query", lambda model, q, **kw: asked.append(q) or [])
     assert source.update_point_amenders() == 0
-    # VERT's "O3-75" by its digits: amenders cite it as O3E-75 or O3-75 (B84)
-    assert len(asked) == 2 and 'contains("-75")' in asked[0] and 'contains("1-22")' in asked[1]
+    # by the last digits: VERT's "O3-75" is cited as O3E-75 too (B84), and titles misprint the letters and the dash (B120)
+    assert len(asked) == 2 and 'contains("75")' in asked[0] and 'contains("22")' in asked[1] and "&rusis=" not in asked[0]
     assert 'contains("gegužės")' in asked[0] and 'contains("2009")' in asked[0]  # no spaces: titles have \xa0
     seen = json.loads((tmp_path / "point_amenders_checked.json").read_text())
     assert seen["O3-75/2009-05-28"] == seen["1-22/2012-02-03"] == today.isoformat()
@@ -69,3 +69,31 @@ def test_chapters_named_by_their_new_numbers_after_a_renumbering():  # D1-188/20
 """, "2026-10-20")
     assert sorted(x for v in law.chapters.values() for x in v) == sorted(["VI", "III/2", "X", "II"])
 
+
+
+def test_misprinted_citations_are_recognised():  # B120: as the register's titles print them
+    names = source.names_points_act
+    for title, number, adopted in (
+            ("Dėl … ministro 2004 m. gegužės 27 d. įsakymo Nr. V- 396 „Dėl …“ pakeitimo", "V-396", "2004-05-27"),
+            ("Dėl … ministro 2014 m. gruodžio 16 d. įsakymo Nr. d1-1038 „Dėl …“ pakeitimo", "D1-1038", "2014-12-16"),
+            ("Dėl … ministro 2018 m. balandžio 18 d. įsakymo Nr.V-429 „Dėl …“ pakeitimo", "V-429", "2018-04-18"),
+            ("Dėl … ministro 2023 m. liepos 25 d. įsakymo Nr. 3D – 483 „Dėl …“ pakeitimo", "3D-483", "2023-07-25"),
+            ("Dėl … ministro 2023 m. liepos 25 d. įsakymo Nr. 3D–483 „Dėl …“ pakeitimo", "3D-483", "2023-07-25"),
+            ("Dėl … ministro 2023 m. rugsėjo 18 d. įsakymoNr. V-1218 „Dėl …“ pakeitimo", "V-1218", "2023-09-18"),
+            ("Dėl … ministro 2000 m gruodžio 29 d. įsakymo Nr. 382 „Dėl …“ pakeitimo", "382", "2000-12-29"),
+            ("Dėl … ministro 2016 m. gruodžio 12d. įsakymo Nr. D1-880 „Dėl …“ pakeitimo", "D1-880", "2016-12-12"),
+            ("Dėl … ministro įsakymo 2007 m. kovo 30 d. Nr. V-228 „Dėl …“ pakeitimo", "V-228", "2007-03-30"),
+            ("Dėl … ministro 2025 m. liepos 31 d. Lietuvos Respublikos susisiekimo ministro įsakymo Nr. 3-273 „Dėl …“ pakeitimo", "3-273", "2025-07-31"),
+            ("Dėl … 2018 m. liepos 27 d. įsakymo Nr. 1T-72(1.12.E) „Dėl …“ pakeitimo", "1T-72(1.12.E)", "2018-07-27")):
+        assert names(title, number, adopted, "Įsakymas"), title
+    two = "Dėl … ministro 2010 m. kovo 1 d. įsakymo Nr. V-5 „Dėl … nutarimo Nr. 994 nuostatų“ pakeitimo"
+    assert names(two, "V-5", "2010-03-01", "Įsakymas") and not names(two, "994", "2010-03-01", "Nutarimas")  # that number has no date of its own
+    # an agency's order about ours, amended: the text of ours stays as it is (PVTTRA, KĮPNIPVT)
+    for a, b in ("„“", '""'):
+        t = f"Dėl … direktoriaus 2015 m. balandžio 1 d. įsakymo Nr. AV-83 {a}Dėl Rekomendacijų … aprašo, patvirtinto … ministro 2014 m. gruodžio 16 d. įsakymu Nr. D1-1038, 2 priede … patvirtinimo{b} pakeitimo"
+        assert names(t, "AV-83", "2015-04-01", "Įsakymas") and not names(t, "D1-1038", "2014-12-16", "Įsakymas")
+    for t in ("Dėl … tvarkos, patvirtintos 1999 m. gruodžio 20 d. aplinkos ministro įsakymu Nr. 408, pakeitimo",
+              "Dėl … 2001 m. kovo 1 d. įsakymo Nr. 5 „Dėl … patvirtinimo“ ir 1999 m. gruodžio 20 d. įsakymu Nr. 408 patvirtintos tvarkos pakeitimo"):
+        assert names(t, "408", "1999-12-20", "Įsakymas"), t
+    assert not names("Dėl 2010 m. kovo 1 d. įsakymo Nr. V-51 „…“ pakeitimo", "V-5", "2010-03-01", "Įsakymas")
+    assert not names("Dėl Vyriausybės 2010 m. kovo 1 d. nutarimo Nr. 5 „…“ pakeitimo", "5", "2010-03-01", "Įsakymas")

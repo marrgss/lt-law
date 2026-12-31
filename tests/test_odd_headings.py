@@ -261,3 +261,47 @@ def test_the_word_priedas_alone_is_an_annex_only_under_its_header():  # KTVLT; n
     assert main.annexes == [] and len(main.articles) == 3
     main, _, _ = rules("1. Vienas.\n2. Du.\n3. Trys.\nGyventojams išmokėtų išmokų, pažymos FR0471 formos užpildymo ir pateikimo taisyklių 2 priedas\nVALSTYBIŲ KODAI\nLT\n")
     assert [x.num for x in main.annexes] == ["2"]
+
+
+def test_slips_in_a_series_of_sections():  # STR 2.05.21, STR 2.05.08: read as the text of the point before until 2026-12-31
+    _, heads, arts = rules("I SKYRIUS\nBENDROSIOS NUOSTATOS\nPIRMASIS SKIRSNIS TIKSLAS\n1. Pirmas.\nantrasis SKIRSNIS TAIKYMO SRITIs\n2. Antras.\n"
+                           "TREČIASIS SKIRSNIS. PROJEKTAVIMO METODAI\n3. Trečias.\nketvirtasis SKIRSNIS aplinkybės, kurios turi būti įvertintos\n4. Ketvirtas.\n5. Penktas.\n6. Šeštas.\n7. Septintas.\n8. Aštuntas.\n")
+    assert [h[:2] for h in heads if h[0] == "skirsnis"] == [("skirsnis", "1"), ("skirsnis", "2"), ("skirsnis", "3"), ("skirsnis", "4")]
+    assert arts["1"] == ["1. Pirmas."] and arts["2"] == ["2. Antras."]
+    _, heads, arts = rules("I SKYRIUS. NUOSTATOS\nI SKIRSNIS. PLIENAS\n1. Pirmas.\n2. Antras.\nII. JUNGTYS SIJOSE\n3. Trečias.\nIII SKIRSNIS. KOLONOS\n4. Ketvirtas.\n"
+                           "5. Penktas.\n6. Šeštas.\n7. Septintas.\n8. Aštuntas.\n")
+    assert [h[1] for h in heads if h[0] == "skirsnis"] == ["I", "II", "III"] and arts["2"] == ["2. Antras."]
+
+
+def test_a_chapter_after_a_repealed_one_or_after_a_colon():  # SRNA VII after V; ĮSEEBTDM IV after a line that lost its formula
+    body = "I SKYRIUS\nBENDROSIOS NUOSTATOS\n1. Pirmas.\nII. SĄVOKOS\n2. Antras.\nIV. MOKSLO DARBAI\n3. Trečias.\n4. Ketvirtas.\n5. Penktas.\n6. Šeštas.\n7. Septintas.\n8. Aštuntas.\n"
+    _, heads, arts = rules(body)
+    assert [h[1] for h in heads] == ["I", "II", "IV"] and arts["2"] == ["2. Antras."]
+    _, heads, arts = rules("I. BENDROSIOS NUOSTATOS\n1. Pirmas.\nII. ĮMOKOS\n2. Įmoka apskaičiuojama taip:\nIII. LIFTAI\n3. Trečias.\n4. Ketvirtas.\n5. Penktas.\n"
+                           "6. Šeštas.\n7. Septintas.\n8. Aštuntas.\n")
+    assert [h[1] for h in heads] == ["I", "II", "III"] and arts["2"] == ["2. Įmoka apskaičiuojama taip:"]
+
+
+def test_a_stamp_with_its_edition_takes_ten_lines():  # EIDPPKET, KRSAŠPVA: short rules read as none
+    stamp = "(Lietuvos Respublikos\naplinkos ministro\n2016 m. spalio 11 d.\nįsakymo Nr. D1-822\nredakcija)\n"
+    text = HEAD.replace("BANDYMO TAISYKLĖS\n", stamp + "BANDYMO TAISYKLIŲ, TAIKOMŲ\nVISOMS ĮSTAIGOMS,\nREIKALAVIMAI\n") + "I SKYRIUS\nBENDROSIOS NUOSTATOS\n1. Pirmas.\n2. Antras.\n3. Trečias.\n"
+    assert [a.label for a in parse(text).main.articles] == ["1", "2", "3"]
+
+
+def test_a_printed_table_of_contents_is_no_list_of_chapters():  # KKTT: 157 lines, 116 chapters without a point
+    entries = "I SKYRIUS. NUOSTATOS\nI skirsnis. Bendrosios sąlygos\nII skirsnis. 1420 mm vamzdžiai\nXLI skirsnis. Namelių krovimas\nII SKYRIUS. MEDIENA\nLiteratūra\nPakeitimų lapas\n"
+    body = "I SKYRIUS. NUOSTATOS\nI skirsnis. Bendrosios sąlygos\n1. Pirmas.\n2. Antras.\nII skirsnis. 1420 mm vamzdžiai\nRąstai\n3. Trečias.\n" \
+           "XLI skirsnis. Namelių krovimas\n4. Ketvirtas.\nII SKYRIUS. MEDIENA\n5. Penktas.\n6. Šeštas.\n7. Septintas.\n8. Aštuntas.\n"
+    _, heads, arts = rules("TURINYS\n" + entries + body)
+    assert [h[:2] for h in heads] == [("skyrius", "I"), ("skirsnis", "I"), ("skirsnis", "II"), ("skirsnis", "XLI"), ("skyrius", "II")]
+    assert arts["2"] == ["2. Antras."] and list(arts) == [str(n) for n in range(1, 9)]
+
+
+def test_documents_of_one_order_whose_titles_begin_alike():  # 1-128 (three), 1B-877: the order's own points were read instead
+    stamp = "PATVIRTINTA\nLietuvos Respublikos energetikos ministro\n2024 m. liepos 2 d. įsakymu Nr. 1-128\nENERGIJOS GEOGRAFINĖS INFORMACINĖS SISTEMOS\n"
+    pts = "I SKYRIUS\nBENDROSIOS NUOSTATOS\n" + "".join(f"{n}. {{0}} {n}.\n" for n in range(1, 10))
+    text = HEAD.split("PATVIRTINTA")[0] + stamp + "SAUGAUS TVARKYMO TAISYKLĖS\n" + pts.format("Saugus") + stamp + "VEIKLOS TĘSTINUMO PLANAS\n" + pts.format("Planas") + \
+        stamp + "NAUDOTOJŲ ADMINISTRAVIMO TAISYKLĖS\n" + pts.format("Naudotojas")
+    for name, word in (("saugaus tvarkymo taisyklės", "Saugus"), ("veiklos tęstinumo planas", "Planas"), ("naudotojų administravimo taisyklės", "Naudotojas")):
+        main = parse(text, "energijos geografinės informacinės sistemos " + name).main
+        assert len(main.articles) == 9 and main.articles[0].blocks[0].text == f"1. {word} 1."

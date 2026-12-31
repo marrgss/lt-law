@@ -27,6 +27,23 @@ REF = re.compile(r"^(?:Nr\.\s*|(?=[IVXL]+-\d+,\s*\d{4}-))([^,]+?)\s*,\s*(\d{4}[-
                  r"(?:,\s*i\.\s*k\.\s*(\S+))?")
 
 
+# a Constitutional Court ruling among an article's amendments, on two lines: "Lietuvos Respublikos Konstitucinis Teismas, Nutarimas" /
+# "2006-09-21, Žin., 2006, Nr. 102-3957 (2006-09-26)" (CPK 268); it stopped the list, and the rest was read as the law's text (B121)
+RULING = re.compile(r"^Lietuvos Respublikos Konstitucin\w+ Teism\w+,\s*(?:Nutarim|Sprendim|Išvad)\w+[.,]?$")
+RULING_DAY = re.compile(r"^(?:Nr\.\s*[^,]+,\s*)?(?:\d{4}|\d\d)[- .]\d{2}[- .]\d{2}\.?,\s*(?:Žin\.|paskelbta TAR)")
+
+BARE_DAY = re.compile(r"^\d{4}[- .]\d{2}[- .]\d{2}\.?,\s*Žin\., \d{4}, Nr\. ?\d+-\d+ ?\(")
+
+def _asides(lines: list[str], i: int) -> int:
+    """How many lines from this one are an aside inside a list of amendments: a register's note, or a ruling with its day."""
+    if i < len(lines) and lines[i].startswith("TAR pastaba"):
+        return 1
+    if i + 1 < len(lines) and RULING.match(lines[i]) and RULING_DAY.match(lines[i + 1]):
+        return 2
+    # an act without a number between two references: "2013-11-13, Žin., 2013, Nr. 118-5946 (2013-11-16), i. k. …" (Constitution 125)
+    return 1 if i < len(lines) and i and BARE_DAY.match(lines[i]) and (REF.match(lines[i - 1]) or lines[i - 1].endswith(":")) else 0
+
+
 def ref_day(s: str) -> str:
     """A reference's date as we keep it: "2000 10 10", "1998.12.01", and "94.09.22", "00.08.29" (the laws of 1990-2000)."""
     d = re.sub(r"[ .]", "-", s)
@@ -375,7 +392,31 @@ def _lines(text: str) -> list[str]:
         if l:
             out.append(l)
     # "9(1) straipsnis", "4(1). …": the register's own way of writing 9¹ where the act has a 91 too: 9-1, as on e-tar
-    return [RE_BRACKETED.sub(r"\1-\2", l) for l in _unwrap(out)]
+    return [RE_BRACKETED.sub(r"\1-\2", l) for l in _whole_notes(_unwrap(out))]
+
+
+_DAY = r"\d{4}[-. ]\d\d[-. ]\d\d\.?,"
+_CUT_REF = [(r"Nr\.", rf"\S+,(?: {_DAY}.*)?"), (r"Nr\. \S+,", rf"{_DAY}.*"), (rf"Nr\. \S+, {_DAY}", r"(?:Žin\.|paskelbta TAR ).*")]
+_CUT_LABEL = re.compile(r"(?:Straipsnio|Dalies|Punkto|Papunkčio|Priedo|Skyriaus|Skirsnio)(?: (?:dalies|punkto|papunkčio|pavadinimo|numeracijos)){0,2}")
+
+_BARE_LABEL = re.compile(r"^(?=.{8,90}$)(?:(?:\d+(?:-\d+)? )?\w+ ){0,5}(?:pakeitim(?:as|ai)|papildym(?:as|ai)|naikinimas|[Pp]apildyt(?:a|as) (?:\w+ ){0,2}\w+)[ \\.;:]*$")
+
+
+def _whole_notes(lines: list[str]) -> list[str]:
+    """An amendment's note cut over several lines in a text that is otherwise whole: "Punkto" / "pakeitimai:" / "Nr." /
+    "D1-734," / "2020-12-03, paskelbta TAR …" (PRVVA, RBTINTAĮ 11): its lines were read as the rule's text (B121)."""
+    out: list[str] = []
+    for l in lines:
+        if out and any(re.fullmatch(x, out[-1]) and re.fullmatch(y, l) for x, y in _CUT_REF):
+            out[-1] += " " + l
+        elif out and re.fullmatch(r"(?:pakeitim|papildym)(?:ai|as):", l) and _CUT_LABEL.fullmatch(out[-1]):
+            out[-1] += " " + l
+        elif out and REF.match(l) and _BARE_LABEL.match(out[-1]):  # "Papildyta punktu" / "Nr. 1165, 2014-10-22, …"
+            out[-1] = out[-1].rstrip(" \\.;:") + ":"
+            out.append(l)
+        else:
+            out.append(l)
+    return out
 
 
 _WRAPPED_REF = [(r"Nr\.", r"[IVXLC]+-\d+,"), (r"Nr\. [IVXLC]+-\d+,", r"\d{2,4}[-. ]\d\d[-. ]\d\d\.?,"),
@@ -455,6 +496,16 @@ def _header_line(l: str) -> bool:
     whole title in the nominative ("… įstatymo pakeitimo įstatymas") or a person's name."""
     l = l.strip()
     return bool(_HEADER_LINE.match(l)) and not re.search(r"(įstatymas|kodeksas|nutarimas|įsakymas|statutas)$", l)
+
+
+def _named_header(texts: list[str]) -> int:
+    """How many of the last lines are the header of an annex to a law with a name of its own in its title: from "Lietuvos
+    Respublikos" to "… įstatymo", all short and without punctuation at the end ("Lietuvos Respublikos / Lietuvos kariuomenės /
+    Tauragės karinio poligono ir Lietuvos / kariuomenės Šilalės karinio poligono įstatymo", LKTKPLKĮ). 0 if they are not."""
+    at = next((k for k in range(len(texts) - 1, -1, -1) if texts[k].strip() == "Lietuvos Respublikos"), None)
+    if at is None or not re.search(r"(?:įstatymo|kodekso|statuto)$", texts[-1].strip()):
+        return 0
+    return len(texts) - at if all(len(x) < 60 and not re.search(r"[.;:,\d]$", x.strip()) for x in texts[at:]) else 0
 
 
 def _titleish(l: str) -> bool:
@@ -744,17 +795,24 @@ def parse(text: str, document: str | None = None) -> Act:
         # --- notes: a label line followed by "Nr." references --------------------------------
         # (a "TAR pastaba" may sit between the label and its references: keep it as text, keep the refs)
         k = i + 1
-        while k < len(lines) and lines[k].startswith("TAR pastaba") and k - i <= 3:
-            k += 1
-        if l.endswith(":") and k < len(lines) and REF.match(lines[k]):
+        while (n := _asides(lines, k)) and k - i <= 4:
+            k += n
+        if l.endswith(":") and k < len(lines) and (REF.match(lines[k]) or k > i + 1 and not lines[k - 1].startswith("TAR pastaba")):
             note = Note(l.rstrip(": ").strip())
-            for j in range(i + 1, k):  # the TAR notes in between belong to the article text
-                if art is not None:
-                    art.blocks.append(Block("editorial", None, lines[j]))
-            i = k
-            while i < len(lines) and (m := REF.match(lines[i])):
-                note.refs.append(Ref(m.group(1), ref_day(m.group(2)), m.group(3), m.group(4)))  # "2000 10 10" (1990s)
-                i += 1
+            asides, i = [], i + 1
+            while i < len(lines):
+                if n := _asides(lines, i):  # the TAR notes and rulings in between belong to the article text
+                    asides.append(" ".join(lines[i:i + n]))
+                    i += n
+                elif m := REF.match(lines[i]):
+                    note.refs.append(Ref(m.group(1), ref_day(m.group(2)), m.group(3), m.group(4)))  # "2000 10 10" (1990s)
+                    i += 1
+                else:
+                    break
+            if art is not None:
+                art.blocks += [Block("editorial", None, x) for x in asides]
+            if not note.refs:
+                continue
             target = last_target
             if art is not None and any(target is h for h in art.gone_after):
                 pass
@@ -774,10 +832,9 @@ def parse(text: str, document: str | None = None) -> Act:
             stack[-1].remarks.append(l)  # a note for the whole chapter/section, before its first article
             i += 1
             continue
-        if l.startswith("TAR pastaba") and art is not None:
-            b = Block("editorial", None, l)
-            art.blocks.append(b)
-            i += 1
+        if art is not None and (n := _asides(lines, i)):
+            art.blocks.append(Block("editorial", None, " ".join(lines[i:i + n])))
+            i += n
             continue
 
         # --- segments ---------------------------------------------------------------------
@@ -875,6 +932,10 @@ def parse(text: str, document: str | None = None) -> Act:
             if signing:  # the annex header lines were read as signature lines; take them back
                 while seg.signature and len(head) < 4 and _header_line(seg.signature[-1]):
                     head.insert(0, seg.signature.pop())
+                k = _named_header(seg.signature[-5:] + head) - len(head)
+                if k > 0:
+                    head = seg.signature[-k:] + head
+                    del seg.signature[-k:]
                 signing = False
             elif art is None and annex is None:  # after the articles, outside any article (CPK): from the tail
                 while seg.tail and len(seg.tail[-1]) < 80 and not seg.tail[-1].endswith((".", ":")) \
@@ -892,6 +953,10 @@ def parse(text: str, document: str | None = None) -> Act:
                         (_HEADER_SPECIFIC.match(owner.blocks[-1].text.strip())
                          or head and head[0][:1].islower()):  # a bare lowercase phrase only as a continuation
                     head.insert(0, owner.blocks.pop().text)  # (a header split mid-phrase: "… ir gretutinių / teisių įstatymo")
+                k = _named_header([b.text for b in owner.blocks[-5:]] + head) - len(head)
+                if k > 0:
+                    head = [b.text for b in owner.blocks[-k:]] + head
+                    del owner.blocks[-k:]
             ttl = ""
             if nxt and not RE_PART.match(nxt) and not RE_ANNEX.match(nxt) and not nxt.endswith(":"):
                 ttl = nxt

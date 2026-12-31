@@ -1027,6 +1027,7 @@ class Site:
         self.by_tar: dict[str, list[dict]] = {}  # register code -> the acts in scope with it (ended_by)
         self.redirects: list[str] = []
         self.acts_index: list[dict] = []
+        self.order_docs: dict[str, list[dict]] = {}  # "ta/<TAR>/" -> the documents of that order in scope (D-027)
         self.nav_acts: dict[str, dict] = {}  # abbr -> the act's sidebar entry (see prepare())
         # the sidebar lists the areas, not every act: 897 acts on each page were 90 % of its bytes (2026-11-03), and
         # one added act changed every page of the site
@@ -1063,6 +1064,8 @@ class Site:
                           if g.get("slug") and abbrs & set(g["acts"])]
         for sa in scope_acts:
             row = source.latest_snapshot(sa["dokumento_id"])["row"]
+            path = source.act_path(sa, row["tar_kodas"])
+            self.order_docs.setdefault("/".join(path.split("/")[:2]) + "/", []).append({"path": path, "name": sa["name"], "url": f"{self.base}/{path}"})
             if eurlex.is_eu(sa["dokumento_id"]):
                 self.eu_on_site[eurlex.celex_of(sa["dokumento_id"])] = f"{self.base}/{source.act_path(sa, row['tar_kodas'])}"
             self.nav_acts[sa["abbr"]] = {"abbr": sa["abbr"], "tag": "" if sa.get("no_abbr") else sa["abbr"], "name": sa["name"],
@@ -1179,7 +1182,12 @@ class Site:
         self.lastmod.undo(cp["lastmod"])
         if act_dir and act_dir.exists():
             import shutil
-            shutil.rmtree(act_dir)
+            inner = {pathlib.Path(self.out / d["path"]) for d in self.order_docs.get(act_dir.relative_to(self.out).as_posix() + "/", [])} - {act_dir}
+            for p in list(act_dir.iterdir()) if inner else ():  # the order's other documents have their folders in here
+                if p not in inner:
+                    shutil.rmtree(p) if p.is_dir() else p.unlink()
+            if not inner:
+                shutil.rmtree(act_dir)
 
     def label(self, state: str, applies_from: str | None) -> str:
         if state == "pending" and getattr(self, "eu_act", False):  # an EU act in force, this article applies later (D-037)
@@ -1760,13 +1768,14 @@ class Site:
             blocks = [b for b in now[first.label].blocks if b.kind in ("part", "para", "point", "sub") and b.text]
             says = purpose.says([_after_number(b) if i == 0 else display_text(b) for i, b in enumerate(blocks)])
         purpose_of = {"text": says, "url": self.base + url[first.label], "pretty": first.num.pretty()} if says else None
+        order_docs = [d for d in self.order_docs.get("/".join(base_path.strip("/").split("/")[:2]) + "/", []) if "/" + d["path"] != base_path]
         transposed = self.transposition.directive(info.tar) if is_eu else None
         common["eu_checked"] = min((x["transposition"]["checked"] for x in eu_list if x.get("transposition")), default=None)
         if len(page_list) == 1:
             self.page("act.html", base_path, page_title=f"{info.name}{info.paren} – aktuali redakcija {u['ins_pl']}", jsonld=None,
                       description=act_description(info, u, says), purpose=purpose_of,
                       part_title=None, parts=None, toc=toc_items(arts), counts=counts, act_flags=flags, annexes=annexes, expires=st.expires,
-                      preamble=act.main.preamble, header_notes=act.header_notes, approval=self._approval(act), notices=st.notices, implemented_by=self.eu_implemented_by.get(info.tar) if is_eu else None, transposed=transposed, today_only=[{"url": self.base + f"{base_path}{u['seg']}/{x.article.label}/", "pretty": x.article.num.pretty(),
+                      preamble=act.main.preamble, header_notes=act.header_notes, approval=self._approval(act), order_docs=order_docs, notices=st.notices, implemented_by=self.eu_implemented_by.get(info.tar) if is_eu else None, transposed=transposed, today_only=[{"url": self.base + f"{base_path}{u['seg']}/{x.article.label}/", "pretty": x.article.num.pretty(),
                                                        "title": x.article.title} for x in today_only]
                       + [{"url": self.base + f"{base_path}{u['seg']}/{n['label']}/", "pretty": n["label"].replace("-", "^"),
                           "title": "(teksto dar nėra)"} for n in stubs], future_from=act.version_from,
@@ -1786,7 +1795,7 @@ class Site:
             self.page("act.html", base_path, page_title=f"{info.name}{info.paren} – aktuali redakcija {u['ins_pl']}", jsonld=None,
                       description=act_description(info, u, says), purpose=purpose_of,
                       part_title=None, parts=parts, toc=None, counts=counts, act_flags=flags, annexes=annexes, expires=st.expires,
-                      preamble=act.main.preamble, header_notes=act.header_notes, approval=self._approval(act), notices=st.notices, implemented_by=self.eu_implemented_by.get(info.tar) if is_eu else None, transposed=transposed, today_only=[{"url": self.base + f"{base_path}{u['seg']}/{x.article.label}/", "pretty": x.article.num.pretty(),
+                      preamble=act.main.preamble, header_notes=act.header_notes, approval=self._approval(act), order_docs=order_docs, notices=st.notices, implemented_by=self.eu_implemented_by.get(info.tar) if is_eu else None, transposed=transposed, today_only=[{"url": self.base + f"{base_path}{u['seg']}/{x.article.label}/", "pretty": x.article.num.pretty(),
                                                        "title": x.article.title} for x in today_only]
                       + [{"url": self.base + f"{base_path}{u['seg']}/{n['label']}/", "pretty": n["label"].replace("-", "^"),
                           "title": "(teksto dar nėra)"} for n in stubs], future_from=act.version_from,
@@ -2194,7 +2203,10 @@ class Site:
         for a in acts:
             if a["path"].count("/") > 2:  # "ta/<TAR>/<docslug>/"
                 by_res.setdefault("/".join(a["path"].split("/")[:2]) + "/", []).append(a)
+        at = {a["path"] for a in acts}
         for path, docs in by_res.items():
+            if path in at:  # the first document has the order's address: its page lists the others (`order_docs`)
+                continue
             what = f"{docs[0].get('issuer') or 'Vyriausybės'} {'įsakymas' if docs[0].get('kind') == 'Įsakymas' else 'nutarimas'}"
             title = (f"{what} Nr. {docs[0]['number']}" if docs[0].get("number") else what)
             title = title[:1].upper() + title[1:]

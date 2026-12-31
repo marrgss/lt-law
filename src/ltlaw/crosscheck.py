@@ -60,13 +60,14 @@ def _base(label: str) -> tuple[int, int] | None:
 
 # "VI SKYRIUS …", "iII. SKYRIUS …", "ketvirtasis SKIRSNIS …", "II skyrius. Nuorodos"; not "2 skyrius, 4 tomas" (a book), nor a
 # sentence that begins with one ("III skyrius taikomas …"), nor a repealed one's stub, which e-tar prints in the same place
-RE_HEADING = re.compile(rf"^(?:[IVXLCivxlc]{{1,7}}[\d-]*\.?|\d{{1,2}}(?:-\d+)?\.?|(?:[{_UP}{_LO}]+ )?[{_UP}{_LO}]+(?:asis|oji|ASIS|OJI)[\d()-]*\.?) "
+RE_HEADING = re.compile(rf"^(?:[IVXLCivxlc]{{1,9}}[\d-]*\.?|\d{{1,2}}(?:-\d+)?\.?|(?:[{_UP}{_LO}]+ )?[{_UP}{_LO}]+(?:asis|oji|ASIS|OJI)[\d()-]*\.?) "
                         rf"(SKYRIUS|SKIRSNIS|[Ss]kyrius|[Ss]kirsnis)(?=$|\.|\s+[{_UP}]|\s+[{_LO}]+\W+[{_UP}])")
+RE_SECTION_LINE = re.compile(rf"^[{_UP}{_LO}]+(?:is|IS) SKIRSNIS\.?\s+(\S.+)$")
 RE_APPROVED = re.compile(r"^PATVIRTINTA\b", re.I)
 RE_GONE = re.compile(r"\bNete(?:ko|nka) galios\b", re.I)
 RE_ANNEX_LINE = re.compile(r"^(?:(?:.{0,250}\s)?(\d+(?:-\d+)?)\s+|.{0,250}\s)?(?:priedas|PRIEDAS|Priedas)$")
 RE_NUMBERED = re.compile(r"^(\d+)(?:([.-])(\d{1,2}))?(\.*)(\s*)(.*)$")
-_NOTE_LINE = re.compile(r"^(?:Nr\.\s|TAR pastaba|[\w ]*pakeitimai:|\(?pak\.|[IVXL]+-\d+, \d{4}-)|\(pak\. |^Papildyta |^Pakeistas? ", re.I)
+_NOTE_LINE = re.compile(r"^(?:Nr\.\s|TAR pastaba|[\w ]*pakeitimai:|\(?pak\.|[IVXL]+-\d+, \d{4}-|\d{4}-\d\d-\d\d, (?:Žin\.|paskelbta TAR ))|\(pak\. |^Papildyta |^Pakeistas? ", re.I)
 _STAMP = re.compile(r"^(?:PATVIRTINT|Forma patvirtinta|Lietuvos Respublikos [\w ,]*(?:ministro|ministerijos|Vyriausybės|tarybos|direktoriaus|viršininko)?$)|"
                     r"(?:įsakym|nutarim|sprendim)\w+\s+Nr\.|redakcija\)?$|^\(.*\)$|^\d{4} m\. \w+ \d+ d\.", re.I)
 RE_DATED = re.compile(r"^(?:Straipsni|Straipsnio dali|Dali|Punkt|Papunkči|Pastraip)\w*(?: \w+)? redakcija nuo (\d{4}-\d\d-\d\d)")
@@ -146,6 +147,8 @@ def lost_lines(text: str, act) -> tuple[list[str], list[str]]:
             continue  # shown in their own form; whether each was found: headings_inside, annexes, numbering
         if (m := RE_ROMAN_LINE.match(l) or RE_WRAPPED.match(l)) and _key(m[2]) in titles:
             continue  # "II. SĄVOKOS", "straipsnis. Atsakomybė" under its number: the title is shown, its figure apart
+        if (m := RE_SECTION_LINE.match(l)) and any(_key(m[1]) == _key(h.title) for h in main.headings):
+            continue  # "ketvirtasis SKIRSNIS aplinkybės, kurios …": a title in small letters (STR 2.05.21), shown as a heading
         if RE_FILE.search(l) or RE_GROUP_NOTE.match(l) or RE_LATER.search(l):
             continue  # the names of attached files under the text ("3 priedas (pagal V-1569)"), a note without its act
         if l.endswith(":") and k + 1 < len(lines) and _NOTE_LINE.search(lines[k + 1]):
@@ -174,10 +177,15 @@ def _before(text: str, act) -> list[str]:
 RE_ARTICLE_LINE = re.compile(r"^\d[\d.\-¹²³⁴⁵⁶⁷⁸⁹]{0,8}(?: ?\(?\d+\)?)? straipsnis\.? [A-ZĄČĘĖĮŠŲŪŽ]")
 
 
+RE_NOTE_LINE = re.compile(r"^(?:Nr\. ?\S+, ?\d{2,4}[- .]\d\d[- .]\d\d\.?,|\d{4}[- .]\d\d[- .]\d\d\.?, ?Žin\.|Nr\. ?[^\s)]+,$|"
+                          r"Lietuvos Respublikos Konstitucin\w+ Teism\w+, ?Nutarimas$|"
+                          r"(?:Straipsnio|Dalies|Punkto|Papunkčio|Skyriaus|Skirsnio)(?: \w+){0,2} pakeitim(?:as|ai):?$)")
+
+
 def _inside(act) -> list[Finding]:
     """A heading, a point or an annex header standing inside a provision: the parser took it for the text's own words."""
     main, points = act.main, getattr(act, "unit", None) == "punktas"
-    heads, pts, stamps, dated, arts = [], [], [], [], []
+    heads, pts, stamps, dated, arts, notes = [], [], [], [], [], []
     labels = {a.label for a in main.articles}
     for a in main.articles:
         b0 = _base(a.label)
@@ -195,6 +203,8 @@ def _inside(act) -> list[Finding]:
                     dated.append((a.label, t))
                 elif re.match(r"^PATVIRTINTA\b", t):
                     stamps.append((a.label, t))
+                elif RE_NOTE_LINE.match(t):
+                    notes.append((a.label, t))
                 elif points and b.kind == "para" and b0 and (why := _swallowed(t, b0, labels, texts[j + 1:])):
                     pts.append((a.label, why))
     out = []
@@ -209,6 +219,9 @@ def _inside(act) -> list[Finding]:
                            [x[0] for x in pts]))
     if dated:
         out.append(Finding("wordings-mixed", f"a later wording read as a further part of the text: in {dated[0][0]}: “{dated[0][1][:70]}”", [x[0] for x in dated]))
+    if notes:  # the law's words are whole, but an amendment listed there may be missing from the provision's history (B121)
+        out.append(Finding("note-inside", f"{len(notes)} line(s) of a list of amendments shown as the text: in {notes[0][0]}: “{notes[0][1][:70]}”",
+                           [x[0] for x in notes], hold=False))
     if stamps:
         out.append(Finding("document-inside", f"another approved document read as the text of {stamps[0][0]}", [x[0] for x in stamps]))
     return out
@@ -365,6 +378,41 @@ def _cut_short(lines: list[str], act) -> list[Finding]:
     return [Finding("other-document", f"the order approves another document too: “{title[:90]}”", hold=False)]
 
 
+def _stems(s: str) -> set[str]:
+    return {w[:6] for w in re.findall(rf"[{_LO}]{{4,}}", s.lower())} - {"lietuv", "respub", "prieda"}
+
+
+def _alike(a: set[str], b: set[str]) -> float:
+    return len(a & b) / len(a | b) if a and b else 0.0
+
+
+def _foreign_annexes(text: str, act) -> list[Finding]:
+    """Annexes whose header names another document of the same order ("Reikalavimų profesinio mokymo(si) vadovėliui 2 priedas",
+    printed after the order's third document and read as that one's: ISAK-517, 2026-12-31)."""
+    lines = raw_lines(text)
+    marks = [k for k, l in enumerate(lines) if RE_APPROVED.match(l)]
+    if len(marks) < 2 or not act.main.annexes:
+        return []
+    begin, _ = _document(lines, act)
+    titles = {}
+    for k in marks:  # the lines in capitals between the stamp and the first chapter or point
+        stop = next((j for j in range(k + 1, min(k + 14, len(lines))) if RE_HEADING.match(lines[j]) or RE_ROMAN_LINE.match(lines[j])
+                     or re.match(r"^1\.\s", lines[j])), k + 14)
+        titles[k] = _stems(" ".join(l for l in lines[k + 1:stop] if _capitals(l)))
+    # ours by its title, and by its place (two stamps over one document: PDRNPPA)
+    own = [_stems(act.main.title), titles[max((k for k in marks if k <= begin), default=marks[0])]]
+    others = [s for s in titles.values() if s not in own]
+    out = []
+    for x in act.main.annexes:
+        head = _stems(x.header)
+        if len(head) < 2:  # the header's first lines may stand at the end of the text before it: "vadovėliui" / "2 priedas"
+            at = next((k for k, l in enumerate(lines) if k > marks[0] and x.title and _key(l) == _key(x.header) and _key(x.title) in _key(" ".join(lines[k + 1:k + 4]))), None)
+            head = _stems(" ".join(l for l in lines[max(0, at - 3):at] if len(l) < 60)) if at else head
+        if len(head) >= 2 and any(_alike(head, s) > max(0.6, *(_alike(head, o) + 0.2 for o in own)) for s in others):
+            out.append(x.num or "")
+    return [Finding("annex-foreign", f"annex(es) {', '.join(out)} name another document of the same order in their header")] if out else []
+
+
 def reading(text: str, act) -> list[Finding]:
     """Everything a second reading of the source finds wrong with the parse."""
     if not act.main.articles:
@@ -376,7 +424,7 @@ def reading(text: str, act) -> list[Finding]:
         marks = [k for k, l in enumerate(lines) if RE_APPROVED.match(l)]
         if marks and begin < marks[0]:
             out.append(Finding("order-read", "the order's own points are read, not the rules it approves"))
-        out += _cut_short(lines, act)
+        out += _cut_short(lines, act) + _foreign_annexes(text, act)
         if (first := act.main.articles[0].label).split("-")[0] != "1":
             out.append(Finding("start", f"the first point read is {first}: what stands before it is on no page", [first]))
     among, after = lost_lines(text, act)

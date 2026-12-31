@@ -40,6 +40,10 @@ RE_CONDITION = re.compile(r"\bjeigu\b|\bjei\b|\barba praėjus\b|\bdieną,? kai\b
                           r"su sąlyga,? kad|ne anksčiau kaip")
 
 
+# what another act says, only told of: "nuostata, numatanti, kad … draudimas įsigalioja tik sumokėjus …, netaikoma asmenims" is
+# no condition of this law's own entry (SDĮ 8, XV-824; B123)
+RE_TOLD = re.compile(r"\b(?:numatan|nustatan)\w+,? kad\b[^.;]*?(?=,\s*(?:ne)?taikom\w+)")
+
 # a later wording of an article that one of the law's own articles sets out: "2028 m. sausio 1 d. įsigalioja tokia šio
 # įstatymo 22 straipsnyje išdėstyto … įstatymo 31¹ straipsnio 3 dalies redakcija: „…“" (KVCSĮ, XV-1002)
 RE_LATER_WORDING = re.compile(RE_DATE.pattern + r" įsigalioja tokia šio įstatymo (\d+) straipsn(?:yje|io \d+ (?:dalyje|punkte)) išdėstyt\w+ "
@@ -718,7 +722,7 @@ def parse_amending(nr: str, text: str, meta_date: str | None, title: str = "", p
         law.all_dates |= {d for ds in law.staged.values() for d in ds}
     later: dict[int, set[str]] = {}  # own article -> dates of later wordings of the one article it changes
     for sent in re.split(r"(?<=\.)\s+(?=\d+\.\s|Šis|Šio)|(?<=\.“)\s+(?=\d+\.\s)", body):  # also after a quoted wording: "… skaičiaus.“ 4. 2029 m. …"
-        sent = re.sub(r"^\d+\.\s*", "", sent.strip())
+        sent = RE_TOLD.sub("", re.sub(r"^\d+\.\s*", "", sent.strip()))
         if law.rewrite_own is not None and "išdėstyto" in sent and not sent.startswith("Šis įstatymas"):
             continue  # a target article's staged date (law.staged above), not one of this law's own articles
         if not RE_VERB.search(sent):  # the verb, not the participle "įsigaliojantį"
@@ -1812,6 +1816,12 @@ def assess(act: Act, scope_act: dict, laws: Laws, day: str, seen: str | None = N
                 continue  # entry date unread, but the law lapsed by S, so it took effect before the text (GPMĮ 17, X-1543)
             if not dates:
                 reasons.append(f"{r.nr}: nežinoma įsigaliojimo data")
+            if not T and r.nr in own_nrs and len(dates) == 1 and S < min(dates) <= day and not (law and law.conditional_for(a.label)) \
+                    and S < ((laws.meta.get(r.nr) or {}).get("isigalioja") or "")[:10] <= day \
+                    and not any(f"redakcija nuo {x}" in b.text for b in art.blocks for x in dates):
+                continue  # the register's last text, dated by the amendment's adoption or publication: the provision's own list
+                # names it though nothing of it applied by S, so the text was issued with it (RBTINTAĮ 11, VGTDĮ 4¹; B122).
+                # Not a later stage of an amendment that already applied by S (AntĮ 2, HN 75)
             for x in dates:
                 if S > day and day < x <= S:
                     pending.append(x)

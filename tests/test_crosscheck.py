@@ -281,6 +281,15 @@ def test_a_remark_that_ends_in_priedas_is_no_annex():
     assert [x.header for x in parse(t).main.annexes] == ["Leidimų išdavimo tvarkos aprašo priedas"]
 
 
+def test_an_annex_named_in_a_table_cell_is_no_annex():
+    head = "Leidimų išdavimo tvarkos aprašo\n{} priedas\n{}\n"
+    cell = "Eil. Nr.\nPažeidimas\nPunktas\n1.\nAikštelė neįrengta\n1 priedas\nX\n2.\nAikštelės nėra\n5 p.\n"
+    own = "Sutarties\n1 priedas\nAPRAŠYMAS\nStovyklos aprašymas.\n"
+    t = RULES.replace("Pakeitimai:\n1.\n", "______________\n" + head.format(1, "FORMA") + "Leidimo forma.\n______________\n" + head.format(2, "PAŽEIDIMAI") + "{}______________\nPakeitimai:\n1.\n")
+    assert [x.num for x in parse(t.replace("{}", cell)).main.annexes] == ["1", "2"]
+    assert [x.num for x in parse(t.replace("{}", own)).main.annexes] == ["1", "2", "1"]  # an annex's own annex keeps its page
+
+
 def test_an_act_that_ended_or_ends_within_days():
     assert codes(cc.ended({"negalioja": "2024-08-30"}, "2026-12-30")) == ["ended"]
     assert codes(cc.ended({"negalioja": "2027-01-01"}, "2026-12-30")) == ["ended"]
@@ -329,3 +338,27 @@ def test_the_command_reads_only_local_files_and_an_unread_act_is_held(tool, tmp_
     assert e.value.code == 1 and list(got["acts"]) == ["X"]  # an EU act is compared with EUR-Lex when it is fetched
     assert got["acts"]["X"]["findings"][0]["code"] == "not-checked" and got["by_hand"] == []
     assert "HOLD X: not-checked" in capsys.readouterr().out
+
+
+def test_a_section_title_in_small_letters_is_on_its_page():  # STR 2.05.21, before point 566
+    body = "I SKYRIUS\nINKARAI\nPIRMASIS SKIRSNIS BENDROSIOS NUOSTATOS\n1. Pirmas punktas.\nantrasis SKIRSNIS aplinkybės, kurios turi būti įvertintos projektuojant ir statant\n" \
+           "2. Antras punktas.\n3. Trečias punktas.\n4. Ketvirtas punktas.\n5. Penktas punktas.\n"
+    text = "ĮSAKYMAS\nDĖL TAISYKLIŲ PATVIRTINIMO\n2010 m. sausio 31 d. Nr. D1-1\n1. Tvirtinu taisykles (pridedama).\nPATVIRTINTA\n" \
+           "Lietuvos Respublikos aplinkos ministro\n2010 m. sausio 31 d. įsakymu Nr. D1-1\nBANDYMO TAISYKLĖS\n" + body
+    act = parse(text)
+    assert [h.num for h in act.main.headings if h.kind == "skirsnis"] == ["1", "2"]
+    assert "lost-text" not in {f.code for f in cc.reading(text, act)}
+
+
+def test_an_annex_of_another_document_of_the_order():  # ISAK-517: the first document's annex 2 printed after the third
+    stamp = "PATVIRTINTA\nLietuvos Respublikos švietimo ir mokslo\nministro 2004 m. balandžio 7 d.\nįsakymu Nr. ISAK-517\n"
+    pts = "".join(f"{n}. Punkto tekstas apie vadovėlius ir jų vertinimą.\n" for n in range(1, 10))
+    text = "ĮSAKYMAS\nDĖL REIKALAVIMŲ PATVIRTINIMO\n2004 m. balandžio 7 d. Nr. ISAK-517\nTvirtinu pridedamus dokumentus.\n" + \
+           stamp + "REIKALAVIMAI PROFESINIO MOKYMO VADOVĖLIUI\nI. BENDROSIOS NUOSTATOS\n" + pts + \
+           stamp + "PROFESINIO MOKYMO VADOVĖLIO VERTINIMO EKSPERTŲ KOMISIJOS NUOSTATAI\nI. BENDROSIOS NUOSTATOS\n" + pts.replace("tekstas", "žodžiai") + \
+           "______________\n{}2 priedas\nVADOVĖLIO VERTINIMO ANKETA\nKlausimas ir atsakymas.\n"
+    ours = "profesinio mokymo vadovėlio vertinimo ekspertų komisijos nuostatai"
+    for header, held in (("Reikalavimų profesinio mokymo\nvadovėliui\n", True), ("Profesinio mokymo vadovėlio vertinimo\nekspertų komisijos nuostatų\n", False)):
+        act = parse(text.format(header), ours)
+        assert act.main.annexes and act.main.articles[0].label == "1"
+        assert ("annex-foreign" in {f.code for f in cc.reading(text.format(header), act)}) is held

@@ -6,9 +6,9 @@ entries account-wide, and one entry per act covers every article (subpath matchi
 Nothing runs per request: no Worker, no cost, static traffic stays free.
 
 Usage:
-  uv run bin/nightly.py --no-fetch          # first: a local build writes out/site/index.json (the aliases)
-  uv run bin/cf_redirects.py                # show what the list would contain and what changes
-  uv run bin/cf_redirects.py --apply        # write the list and the account redirect rule
+  uv run bin/cf_redirects.py                # show what the list would contain and what changes (the acts of the live site)
+  uv run bin/cf_redirects.py --apply        # write the list and the account redirect rule; refuses to remove aliases
+  uv run bin/cf_redirects.py --apply --remove   # also when aliases go away (an act left the site)
   uv run bin/cf_redirects.py --check        # from outside: does /dk/52/ land on the article?
 
 Run it whenever an act is added or an alias changes (docs/OPERATIONS.md, "Adding acts").
@@ -30,9 +30,15 @@ LIST = "lt_law_aliases"
 RULE = "lt-law: act aliases (/dk/52/ → article)"
 
 
-def wanted(index: pathlib.Path) -> list[dict]:
-    """One redirect per act: https://DOMAIN/<alias>/… → https://DOMAIN/ta/<TAR>/<str|p>/…"""
-    acts = json.loads(index.read_text())["acts"]
+def wanted(index: pathlib.Path | None) -> list[dict]:
+    """One redirect per act: https://DOMAIN/<alias>/… → https://DOMAIN/ta/<TAR>/<str|p>/… The acts are the live site's,
+    unless a build's index.json is named: an old local one would have removed 2,400 aliases (2026-12-31)."""
+    if index:
+        text = index.read_text()
+    else:
+        with urllib.request.urlopen(urllib.request.Request(f"https://{DOMAIN}/index.json", headers={"User-Agent": "lt-law check"}), timeout=60) as r:
+            text = r.read().decode()
+    acts = json.loads(text)["acts"]
     out = []
     for a in acts:
         alias = urlparse(a["alias"]).path          # "/dk/"
@@ -55,7 +61,7 @@ def current(acc: str) -> tuple[dict | None, list[dict]]:
         return None, []
     items, cursor = [], None
     while True:
-        r = cf("GET", f"/accounts/{acc}/rules/lists/{lst['id']}/items" + (f"?cursor={cursor}" if cursor else ""))
+        r = cf("GET", f"/accounts/{acc}/rules/lists/{lst['id']}/items?per_page=500" + (f"&cursor={cursor}" if cursor else ""))
         items += ok(r, "list items")
         cursor = ((r.get("result_info") or {}).get("cursors") or {}).get("after")
         if not cursor:
@@ -68,8 +74,7 @@ def key(item: dict) -> tuple:
             bool(r.get("preserve_path_suffix", True)), bool(r.get("include_subdomains")))
 
 
-def apply(acc: str, want: list[dict]) -> None:
-    lst, _ = current(acc)
+def apply(acc: str, want: list[dict], lst: dict | None) -> None:
     if not lst:
         lst = ok(cf("POST", f"/accounts/{acc}/rules/lists",
                     {"name": LIST, "kind": "redirect", "description": "lt-law short act aliases (bin/cf_redirects.py)"}),
@@ -118,8 +123,9 @@ def check(want: list[dict]) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--index", type=pathlib.Path, default=pathlib.Path("out/site/index.json"))
+    ap.add_argument("--index", type=pathlib.Path, help="a build's index.json (default: the live site's)")
     ap.add_argument("--apply", action="store_true", help="write the list and the rule")
+    ap.add_argument("--remove", action="store_true", help="with --apply: also remove aliases the list of acts lacks")
     ap.add_argument("--check", action="store_true", help="test a few aliases from outside")
     a = ap.parse_args()
     want = wanted(a.index)
@@ -129,13 +135,15 @@ def main() -> None:
     lst, have = current(acc)
     add = {key(x) for x in want} - {key(x) for x in have}
     drop = {key(x) for x in have} - {key(x) for x in want}
-    print(f"aliases in the site: {len(want)}; in Cloudflare: {len(have)}; to add/change {len(add)}, to remove {len(drop)}")
+    print(f"aliases in the site: {len(want)}; in Cloudflare: {len(have)}; to add/change {len(add)}, to remove {len(drop)}", flush=True)
     for k in sorted(add)[:5]:
         print("  +", k[0], "->", k[1])
     for k in sorted(drop)[:5]:
         print("  -", k[0], "->", k[1])
+    if a.apply and drop and not a.remove:
+        sys.exit("refused: aliases would be removed; read the list above, then add --remove")
     if a.apply:
-        apply(acc, want)
+        apply(acc, want, lst)
     elif add or drop:
         print("dry run: add --apply to write")
 
