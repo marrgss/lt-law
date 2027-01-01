@@ -116,9 +116,12 @@ V1 = {"AKĮ": ("TAR.B9E1D301256F", "akcizų įstatymo", "IX-569"), "CPK": ("TAR.
 def v1_status(abbr, laws):
     from ltlaw import source
     doc, g, n = V1[abbr]
-    if not (DATA / "dokumentas" / doc / f"{DAY}.json").exists():
+    p = DATA / "dokumentas" / doc / f"{DAY}.json"
+    if not p.exists():
         pytest.skip(f"no {DAY} snapshot for {abbr}")
-    act = parse(source.act_text(doc)[0])
+    text = json.loads(p.read_text())["row"]["tekstas_lt"]
+    newer = source.suvestine_newer_today(doc, text, DAY)  # the version of DAY, not of the day the test runs (it failed on 2027-01-01)
+    act = parse(newer[0] if newer else text)
     return act, assess(act, {"abbr": abbr, "genitive": g, "number": n}, laws, DAY)
 
 
