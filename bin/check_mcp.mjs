@@ -469,5 +469,32 @@ if (fs.existsSync(path.join(root, "api/v1/seimas/meta.json"))) {
   check("tools/list has the vote tools", (await mcp({ jsonrpc: "2.0", id: 3, method: "tools/list" })).result.tools.some((x) => x.name === "mp_votes"));
 }
 
+{  // a label whose day has passed while the site is still the old one (2027-01-01: no build passed that night)
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b), real = Date.now, day = (await call("list_acts", { limit: 1 })).status_day;
+  const u = JSON.parse(fs.readFileSync(path.join(root, "api/v1/upcoming.json"), "utf8")).label_changes_next_30_days;
+  const at = (d) => { Date.now = () => Date.parse(d + "T10:00:00Z"); }, nr = (v) => v.url.match(/\/([^/]+)\/$/)[1];
+  const ask = (v) => call("get_article", { act: v.act, article: nr(v) });
+  at(day);
+  let x, own;
+  for (const v of u.filter((w) => w.on > day && w.state_now === "current" && /\/str\/[^/]+\/$/.test(w.url)).slice(0, 20)) {
+    own = await ask(v);
+    if (own.status && own.status.label === "Galioja šiandien") { x = v; break; }  // (one may be doubted for another reason)
+  }
+  if (x) {
+    const n = nr(x);
+    check("a label is given as worked out on its own day", own.status.label === "Galioja šiandien" && !own.status.note, own.status);
+    at(x.on);
+    const late = await ask(x), byRest = await rest(`/api/article?act=${encodeURIComponent(x.act)}&n=${n}`);
+    const list = (await call("get_act_contents", { act: x.act, limit: 300 })).items, item = list.find((v) => v.url === x.url);
+    check(`a label that ended before today (${x.act} ${n}) is no longer given`, late.status.state === "unknown" && late.status.label === "Neaišku, ar galioja" &&
+          late.status.note.includes(x.on) && same(late.text, own.text) && same(byRest.status, late.status), late.status);
+    check("…nor in the act's list, where the other labels stay", (!item || item.status_label === "Neaišku, ar galioja") &&
+          list.some((v) => v.status_label === "Galioja šiandien" && !v.status_note), item);
+    at(day);
+    check("…and the files kept between requests are not changed by it", same((await ask(x)).status, own.status));
+  }
+  Date.now = real;
+}
+
 console.log(`${failed ? "FAILED " + failed : "all OK"} in ${Date.now() - t0} ms`);
 process.exit(failed ? 1 : 0);

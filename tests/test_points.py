@@ -457,3 +457,12 @@ def test_a_chapter_heading_with_a_stray_full_stop():
     assert _heading("IX. skyrius") == _heading("IX skyrius") != None  # noqa: E711
     assert _heading("VI.SKYRIUS") == _heading("VI SKYRIUS")
     assert _heading("IX. skyrius taikomas nuo 2026 m.") is None and _heading("IX. Skyriaus nuostatos") is None
+
+
+def test_every_annex_has_its_own_number_in_its_address():
+    from ltlaw.render import annex_keys
+    assert annex_keys(["1", "2", "3"]) == ["1", "2", "3"] and annex_keys(["", ""]) == ["1", "2"]  # CPK: as before
+    assert annex_keys(["1", "1", "2", "3"]) == ["1", "4", "2", "3"]                 # RPKPĮ: 2 and 3 stood at 3 and 4
+    assert annex_keys(["1", "3", "1", "2", "4"]) == ["1", "3", "5", "2", "4"]       # EPLSAFPT: the form's own annexes
+    assert annex_keys(["1", "2", "3", "4", "1", "2"]) == ["1", "2", "3", "4", "5", "6"]  # VVSFOA: as before
+    assert annex_keys(["", "1", "2", "", "I", "2-1"]) == ["3", "1", "2", "4", "I", "2-1"]

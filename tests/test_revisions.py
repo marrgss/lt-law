@@ -6,6 +6,8 @@ import json
 import pathlib
 import urllib.parse
 
+import pytest
+
 from ltlaw import source
 
 spec = importlib.util.spec_from_file_location("nightly", pathlib.Path(__file__).resolve().parents[1] / "bin" / "nightly.py")
@@ -134,8 +136,50 @@ def test_upcoming_versions_are_fetched_soonest_first_and_paced(tmp_path, monkeyp
         return [{"suvestines_id": sid, "tekstas_lt": "1 straipsnis. A"}]
     monkeypatch.setattr(source, "query", q)
     got = today.prefetch_upcoming(["X1"], "2026-11-02", horizon_days=45, gap_s=0)
-    assert asked == ["soon", "later"] and got == {"fetched": 2, "left": 0}   # not today's, not beyond 45 days
-    assert today.prefetch_upcoming(["X1"], "2026-11-02", gap_s=0) == {"fetched": 0, "left": 0}  # cached now
+    assert asked == ["soon", "later"] and got == {"fetched": 2, "left": 0, "soon": []}   # not today's, not beyond 45 days
+    assert today.prefetch_upcoming(["X1"], "2026-11-02", gap_s=0) == {"fetched": 0, "left": 0, "soon": []}  # cached now
+
+
+def test_upcoming_versions_after_the_runs_own_budget_and_after_a_failure(tmp_path, monkeypatch):
+    """2026-12-31: the step came after the run's 30 minutes, every query was refused unasked and called a failed table; 113 texts of
+    01-01 were not stored, and nothing said so."""
+    from ltlaw import today
+    monkeypatch.setattr(source, "STATE", tmp_path)
+    monkeypatch.setattr(source, "DATA", tmp_path)
+    monkeypatch.setattr(source, "SUVESTINE_DOWN", "TimeoutError asking for X0")  # it failed earlier in the run
+    monkeypatch.setattr(source, "DOWN", False)
+    monkeypatch.setattr(source, "DEADLINE", 1.0)  # long past
+    rows = [{"dokumento_id": f"X{n}", "suvestines_id": f"s{n}", "galioja_nuo": d, "galioja_iki": None}
+            for n, d in ((1, "2026-12-29"), (2, "2027-01-01"), (3, "2027-01-02"), (4, "2027-02-01"), (5, "2026-12-01"))]
+    (tmp_path / "suvestine_scope.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    asked = []
+
+    def get(url, tries=4, timeout=120):
+        sid = url.split("suvestines_id")[-1].split("%22")[1] if "%22" in url else url.split('suvestines_id="')[1].split('"')[0]
+        assert source.DEADLINE > 1.0  # the step has its own time
+        asked.append(sid)
+        if sid == "s2":
+            raise TimeoutError("one slow answer")
+        return {"_data": [{"suvestines_id": sid, "tekstas_lt": "1 straipsnis. A"}]}
+
+    monkeypatch.setattr(source, "_get", get)
+    got = today.prefetch_upcoming([f"X{n}" for n in range(1, 6)], "2026-12-31", gap_s=0)
+    assert asked == ["s1", "s2", "s3", "s4"]  # one that started this week first; a failure stops only its own text
+    assert got == {"fetched": 3, "left": 1, "soon": ["X2"]} and not source.SUVESTINE_DOWN
+
+
+def test_our_own_budget_is_not_a_failed_table(monkeypatch):
+    monkeypatch.setattr(source, "SUVESTINE_DOWN", False)
+    monkeypatch.setattr(source, "DOWN", False)
+    monkeypatch.setattr(source, "DEADLINE", 1.0)
+    with pytest.raises(source.BudgetSpent):
+        source.query("Suvestine", 'dokumento_id="X1"&limit(1)')
+    assert not source.SUVESTINE_DOWN
+    source.more_time(60)
+    assert source.DEADLINE > 1.0
+    monkeypatch.setattr(source, "DEADLINE", None)  # a run without limits stays without
+    source.more_time(60)
+    assert source.DEADLINE is None
 
 
 def test_a_full_fetch_ignores_the_revision_and_todays_check(tmp_path, monkeypatch):
@@ -371,6 +415,18 @@ def test_an_act_repealed_by_another_acts_provision_is_labelled_repealed():
     assert apply_register_state(st2, row, "2012-12-01", act) == (False, False) and st2.articles["1"].state == "current"
 
 
+def test_an_act_replaced_but_never_repealed_is_uncertain():
+    # EĮASTAN (1998): the same minister approved rules of the same name from 2002-01-01; the register still says "galioja" (B129)
+    from ltlaw.currency import ActStatus, Status, apply_register_state
+    act = {"replaced": {"from": "2002-01-01", "by": "to paties pavadinimo nuostatai, patvirtinti įsakymu Nr. 380"}}
+    st = ActStatus("2026-12-31", "current")
+    st.articles = {"1": Status("current", []), "2": Status("repealed", ["neteko galios"])}
+    assert apply_register_state(st, {"galioj_busena": "galioja"}, "2026-12-31", act) == (False, True)
+    why = "uo 2002-01-01 tą patį reglamentuoja ar reglamentavo to paties pavadinimo nuostatai, patvirtinti įsakymu Nr. 380; pripažinimo netekusiu galios nerasta"
+    assert st.articles["1"].state == "unknown" and st.articles["1"].reasons == ["n" + why] and st.notices == ["N" + why]
+    assert st.articles["2"].state == "repealed" and st.expires is None
+
+
 def test_a_future_end_in_the_register_says_netenka_galios():  # STR 2.02.02:2004 from 2027-01-01, 2026-12-15
     from ltlaw.currency import ActStatus, Status, apply_register_state
     st = ActStatus("2026-12-15", "current")
@@ -383,3 +439,16 @@ def test_a_future_end_in_the_register_says_netenka_galios():  # STR 2.02.02:2004
         st2.articles = {"1": Status("current", [])}
         apply_register_state(st2, row, "2026-12-15")
         assert st2.expires is None
+
+
+def test_a_build_for_another_day_takes_that_days_consolidation(tmp_path, monkeypatch):
+    monkeypatch.setattr(source, "DATA", tmp_path)
+    monkeypatch.setattr(source, "_suvestine_rows", lambda d: [
+        {"dokumento_id": "X1", "suvestines_id": "new", "galioja_nuo": "2027-01-01T00:00:00", "galioja_iki": None}])
+    (tmp_path / "suvestine" / "X1").mkdir(parents=True)
+    (tmp_path / "suvestine" / "X1" / "new.json").write_text(json.dumps({"suvestines_id": "new", "tekstas_lt": "1 straipsnis. Nauja"}))
+    stored = "Suvestinė redakcija nuo 2026-11-01 iki 2026-12-31\n1 straipsnis. Sena"
+    monkeypatch.setattr(source, "BUILD_DAY", "2026-12-31")
+    assert source.suvestine_newer_today("X1", stored) is None
+    monkeypatch.setattr(source, "BUILD_DAY", "2027-01-01")
+    assert "Nauja" in source.suvestine_newer_today("X1", stored)[0]

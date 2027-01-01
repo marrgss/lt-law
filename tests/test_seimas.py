@@ -34,7 +34,9 @@ def test_votes_linked_to_acts_with_every_mps_choice(tmp_path):
     (d / "fetched.json").write_text(json.dumps({"newest_individual": "2026-11-06T09:00:00", "fetched": "2026-11-11"}))
     acts = [{"key": "gpmi", "abbr": "GPMĮ", "genitive": "gyventojų pajamų mokesčio įstatymo"},
             {"key": "dk", "abbr": "DK", "genitive": "darbo kodekso"}]
-    scope = [{"abbr": "GPMĮ", "number": "IX-1007", "dokumento_id": "TAR.1"}, {"abbr": "DK", "number": "XII-2603", "dokumento_id": "TAR.2"}]
+    acts.append({"key": "order", "abbr": "ĮS", "genitive": "kito dalyko tvarkos aprašo"})
+    scope = [{"abbr": "ĮS", "number": "IX-1007", "dokumento_id": "TAR.3", "unit": "punktas"},  # an order with a law's number (B131)
+             {"abbr": "GPMĮ", "number": "IX-1007", "dokumento_id": "TAR.1"}, {"abbr": "DK", "number": "XII-2603", "dokumento_id": "TAR.2"}]
     rep = seimas.build(tmp_path / "data", tmp_path / "out", scope, acts)
     assert rep[10]["votes"] == 5 and rep[10]["with_individual"] == 2 and rep[10]["counts_differ_n"] == 0
     root = tmp_path / "out" / "api" / "v1" / "seimas" / "10"

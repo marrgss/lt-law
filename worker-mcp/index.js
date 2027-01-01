@@ -180,6 +180,36 @@ function envelope(m) {
   };
 }
 
+// --- a label whose day has passed -------------------------------------------------------------------------------
+// Labels are worked out at night for that day. From midnight until the new build is up, and all day when a build fails (2027-01-01),
+// a provision that changed since must not be given as "Galioja šiandien": its label becomes "Neaišku, ar galioja" with the reason
+// (the pages say it to people in app.js). The build's own list of coming label changes says which provisions: one place for every tool.
+const PASSED = "Neaišku, ar galioja";
+export const vilniusDay = (ms) => new Date(ms).toLocaleDateString("sv-SE", { timeZone: "Europe/Vilnius" });
+
+export async function onlyTodaysLabels(env, out) {
+  const m = await meta(env), today = vilniusDay(Date.now());
+  if (!out || !m || !m.status_day || today <= m.status_day) return out;
+  const page = (u) => u.split("#")[0], passed = new Map();
+  for (const x of ((await getJSON(env, "/api/v1/upcoming.json", { keep: true })) || {}).label_changes_next_30_days || [])
+    if (x.on <= today && !(passed.get(page(x.url)) <= x.on)) passed.set(page(x.url), x.on);
+  if (!passed.size) return out;
+  const walk = (v) => {  // a copy: the files read are kept between requests
+    if (Array.isArray(v)) return v.map(walk);
+    if (!v || typeof v !== "object") return v;
+    const o = Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)]));
+    const on = typeof o.url === "string" && passed.get(page(o.url));
+    const s = o.status, was = s && typeof s === "object" ? s.label : s || o.status_label;
+    if (!on || !was || (s && s.state === "as_of_date")) return o;
+    const note = `Žyma „${was}“ nustatyta ${m.status_day}; nuo ${on} ši nuostata keičiasi, o svetainė dar neperskaičiuota – tikrinkite e-tar.lt. ` +
+      `(The label was worked out on ${m.status_day}; this provision changes from ${on} and the site has not been rebuilt yet: check e-tar.lt.)`;
+    if (s && typeof s === "object") o.status = { ...s, state: "unknown", label: PASSED, note };
+    else { if (s) o.status = PASSED; else o.status_label = PASSED; if (o.state) o.state = "unknown"; o.status_note = note; }
+    return o;
+  };
+  return walk(out);
+}
+
 // --- dated answers (D-029): the official consolidations since 2020, in the R2 bucket HISTORY ---------------
 async function r2json(env, key) {
   const o = await env.HISTORY.get(key);
@@ -1911,7 +1941,7 @@ async function rpc(env, msg) {
       const tool = TOOLS.find((t) => t.name === (params && params.name));
       if (!tool) return fail(-32602, `unknown tool ${params && params.name}`);
       try {
-        const result = await tool.run(env, (params && params.arguments) || {});
+        const result = await onlyTodaysLabels(env, await tool.run(env, (params && params.arguments) || {}));
         return reply({ content: [{ type: "text", text: asText(result) }], structuredContent: result, isError: Boolean(result.error) });
       } catch (e) {
         return reply({ content: [{ type: "text", text: busy(e) }], isError: true });
@@ -1951,17 +1981,18 @@ export default {
         return await datedPage(env, url, { acts: () => acts(env), meta: () => meta(env),
                                            shell: () => getJSON(env, "/api/v1/dated.html", { keep: true, text: true }) });
       const p = Object.fromEntries(url.searchParams);
-      if (url.pathname === "/api/search") return rest(await searchAndRead(env, { query: p.q, act: p.act, limit: p.limit, read: p.read }));
-      if (url.pathname === "/api/article") return rest(await getArticle(env, { act: p.act, article: p.article ?? p.n, part: p.part, date: p.date, find: p.find, offset: p.offset }));
+      const answer = async (found) => rest(await onlyTodaysLabels(env, await found));
+      if (url.pathname === "/api/search") return await answer(searchAndRead(env, { query: p.q, act: p.act, limit: p.limit, read: p.read }));
+      if (url.pathname === "/api/article") return await answer(getArticle(env, { act: p.act, article: p.article ?? p.n, part: p.part, date: p.date, find: p.find, offset: p.offset }));
       if (url.pathname === "/api" || url.pathname === "/api/") return json(API_INDEX);
-      if (url.pathname === "/api/definition") return rest(await findDefinition(env, { term: p.term ?? p.q, act: p.act, limit: p.limit }));
-      if (url.pathname === "/api/articles") return rest(await getArticles(env, { refs: url.searchParams.getAll("ref").length ? url.searchParams.getAll("ref") : p.refs, date: p.date }));
-      if (url.pathname === "/api/related") return rest(await related(env, { act: p.act, article: p.article ?? p.n, part: p.part, limit: p.limit }));
-      if (url.pathname === "/api/acts") return rest(await listActs(env, { query: p.q ?? p.query, limit: p.limit, offset: p.offset }));
-      if (url.pathname === "/api/contents") return rest(await getActContents(env, { act: p.act, offset: p.offset, limit: p.limit }));
-      if (url.pathname === "/api/upcoming") return rest(await upcomingChanges(env, { days: p.days, act: p.act }));
-      if (url.pathname === "/api/what-changed") return rest(await whatChanged(env, { act: p.act, from: p.from, to: p.to, article: p.article ?? p.n, limit: p.limit, offset: p.offset }));
-      if (url.pathname === "/api/still-valid") return rest(await checkStillValid(env, { act: p.act, article: p.article ?? p.n, part: p.part, date: p.date }));
+      if (url.pathname === "/api/definition") return await answer(findDefinition(env, { term: p.term ?? p.q, act: p.act, limit: p.limit }));
+      if (url.pathname === "/api/articles") return await answer(getArticles(env, { refs: url.searchParams.getAll("ref").length ? url.searchParams.getAll("ref") : p.refs, date: p.date }));
+      if (url.pathname === "/api/related") return await answer(related(env, { act: p.act, article: p.article ?? p.n, part: p.part, limit: p.limit }));
+      if (url.pathname === "/api/acts") return await answer(listActs(env, { query: p.q ?? p.query, limit: p.limit, offset: p.offset }));
+      if (url.pathname === "/api/contents") return await answer(getActContents(env, { act: p.act, offset: p.offset, limit: p.limit }));
+      if (url.pathname === "/api/upcoming") return await answer(upcomingChanges(env, { days: p.days, act: p.act }));
+      if (url.pathname === "/api/what-changed") return await answer(whatChanged(env, { act: p.act, from: p.from, to: p.to, article: p.article ?? p.n, limit: p.limit, offset: p.offset }));
+      if (url.pathname === "/api/still-valid") return await answer(checkStillValid(env, { act: p.act, article: p.article ?? p.n, part: p.part, date: p.date }));
       if (env.ASSETS) return env.ASSETS.fetch(request);  // any other path: the site's own answer (its 404 page)
       return json({ ...SERVER, mcp: "/mcp", rest: ["/api/search?q=", "/api/article?act=&n=", "/api/acts", "/api/contents?act=", "/api/upcoming",
                                                     "/api/what-changed?act=&from=", "/api/still-valid?act=&article=&date="],

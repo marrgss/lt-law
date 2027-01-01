@@ -71,10 +71,11 @@ jobs:
           out() { echo "build=$1" >> "$GITHUB_OUTPUT"; echo "plan: build=$1 ($2)"; }
           if [ "$EVENT" != schedule ] && [ "$SCHEDULED_INPUT" != true ]; then out true "started by hand"; exit 0; fi
           if [ "$DAYTIME" = true ]; then
-            # data retry (D-084): the live build's warnings say data.gov.lt didn't answer it, and two new queries are
+            # data retry (D-084): the live build's warnings say data.gov.lt didn't answer it, or that a version starting within
+            # days has no stored text (the first days of a year: a hundred acts at once), and two new queries are
             # answered now (a new filter each: a repeated query gets nginx's old copy even while the service is down)
             missed=$(curl -fsS -m 30 --retry 2 "$SITE_URL/status.json" \
-                     | jq -r '[.warnings[]? | select(startswith("data.gov.lt not answering ("))] | length' 2>/dev/null || true)
+                     | jq -r '[.warnings[]? | select(startswith("data.gov.lt not answering (") or startswith("versions about to start have no stored text ("))] | length' 2>/dev/null || true)
             if [ "${missed:-0}" = 0 ]; then out false "daytime: the live build had its data"; exit 0; fi
             K=$(printf %s "$RELAY_KEY" | tr -d '[:space:]'); url=$(printf %s "$RELAY_URL" | tr -d '[:space:]')
             [ -n "$url" ] || { out false "daytime: no relay to ask through"; exit 0; }

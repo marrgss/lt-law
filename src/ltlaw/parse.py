@@ -303,6 +303,8 @@ def settle_part_variants(text: str) -> str:
     return "\n".join(l for i, l in enumerate(lines) if i not in drop) if drop else text
 RE_APPROVED = re.compile(r"^PATVIRTINT(A|AS|I|OS)$")
 RE_ANNEX = re.compile(r"^(?:(?:įstatymo|kodekso|statuto) )?(?:(\d+(?:-\d+)?|[IVXLC]+(?:\.?[A-Z])?|[A-Z]) )?(?:priedas|priedėlis)$", re.I)  # "I PRIEDAS": EU  # GPMĮ: "… įstatymo priedas"
+# after the signature, the header's last line with a word of the law's name: "Lietuvos Respublikos augalų veislių / apsaugos įstatymo priedas" (AVAĮ)
+RE_ANNEX_SIGNED = re.compile(r"^[a-ząčęėįšųūž][^\d.,;:]{0,80} (?:įstatymo|kodekso|statuto) (?:(\d+(?:-\d+)?) )?priedas$")
 
 
 def _day_before(day: str) -> str:
@@ -920,13 +922,13 @@ def parse(text: str, document: str | None = None) -> Act:
             signing = False
             i += 1
             continue
-        if signing and not (RE_ANNEX.match(l) or RE_APPROVED.match(l) or RE_ART.match(l) or _heading(l)):
+        if signing and not (RE_ANNEX.match(l) or RE_ANNEX_SIGNED.match(l) or RE_APPROVED.match(l) or RE_ART.match(l) or _heading(l)):
             seg.signature.append(l)
             i += 1
             continue
 
         # --- annexes ("Lietuvos Respublikos / darbo kodekso / priedas") ----------------------
-        if (ma := RE_ANNEX.match(l)) and seg is not None and (art is not None or annex is not None or signing
+        if (ma := RE_ANNEX.match(l) or signing and RE_ANNEX_SIGNED.match(l)) and seg is not None and (art is not None or annex is not None or signing
                                                               or seg.articles):
             head = []
             if signing:  # the annex header lines were read as signature lines; take them back

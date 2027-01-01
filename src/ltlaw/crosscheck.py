@@ -386,6 +386,16 @@ def _alike(a: set[str], b: set[str]) -> float:
     return len(a & b) / len(a | b) if a and b else 0.0
 
 
+def _titles(lines: list[str]) -> dict[int, set[str]]:
+    """The stems of every approved document's title: the lines in capitals between its stamp and its first chapter or point."""
+    out = {}
+    for k in [k for k, l in enumerate(lines) if RE_APPROVED.match(l)]:
+        stop = next((j for j in range(k + 1, min(k + 14, len(lines))) if RE_HEADING.match(lines[j]) or RE_ROMAN_LINE.match(lines[j])
+                     or re.match(r"^1\.\s", lines[j])), k + 14)
+        out[k] = _stems(" ".join(l for l in lines[k + 1:stop] if _capitals(l)))
+    return out
+
+
 def _foreign_annexes(text: str, act) -> list[Finding]:
     """Annexes whose header names another document of the same order ("Reikalavimų profesinio mokymo(si) vadovėliui 2 priedas",
     printed after the order's third document and read as that one's: ISAK-517, 2026-12-31)."""
@@ -394,11 +404,7 @@ def _foreign_annexes(text: str, act) -> list[Finding]:
     if len(marks) < 2 or not act.main.annexes:
         return []
     begin, _ = _document(lines, act)
-    titles = {}
-    for k in marks:  # the lines in capitals between the stamp and the first chapter or point
-        stop = next((j for j in range(k + 1, min(k + 14, len(lines))) if RE_HEADING.match(lines[j]) or RE_ROMAN_LINE.match(lines[j])
-                     or re.match(r"^1\.\s", lines[j])), k + 14)
-        titles[k] = _stems(" ".join(l for l in lines[k + 1:stop] if _capitals(l)))
+    titles = _titles(lines)
     # ours by its title, and by its place (two stamps over one document: PDRNPPA)
     own = [_stems(act.main.title), titles[max((k for k in marks if k <= begin), default=marks[0])]]
     others = [s for s in titles.values() if s not in own]
@@ -478,6 +484,56 @@ def crude_targets(text: str, points: bool = True) -> tuple[list[str], list[str],
     return changed, added, printed
 
 
+def our_part(text: str, order: str, act) -> tuple[str, bool]:
+    """Of an amending order's lines those that may be about our document, when its order approved several, and whether any command
+    among them may be (an annex of ours replaced names no point, and still is one). Each command that
+    fits another one's title better than ours takes its sub-items and new wordings with it. A point of the order itself
+    ("2. Pakeisti 2 punktą" beside "3. Pakeisti nurodytu nutarimu patvirtintas … taisykles") goes too. In doubt a line stays.
+    Written apart from currency.for_document, and cruder (B130)."""
+    lines = raw_lines(text)
+    stamps = _titles(lines)
+    titles = [t for t in stamps.values() if t]
+    if len(stamps) < 2 or not titles:
+        return order, True
+    head = _stems(act.main.title or "") if act.main else set()  # may be only its first line
+    begin, _ = _document(lines, act)
+    placed = [t for k, t in stamps.items() if t and k <= begin][-1:]
+    ours = max(titles, key=lambda t: (len(head & t) / len(head) if head else 0, t in placed, -len(t)))
+    if head and len(head & ours) < 0.8 * len(head):  # ours is not printed in capitals (VTPAVM): never take another's for it
+        ours = head
+    others = [t for t in titles if _alike(t, ours) < 0.95]
+    own_points = {a.label for x in act.segments if x is not act.main for a in x.articles}
+    fit = lambda t, said: len(t & said) / len(t) if t else 0.0
+    rows, whose = [], {}
+    for l in raw_lines(order):  # whose each command is: True another document's, False ours, None not said
+        num, body = re.match(r"((?:\d+(?:\.\d+)*(?=\.?\s))?)\.?\s*(.*)", l).groups()
+        if not _VERB.match(body) or len(l) >= 1500:
+            rows.append((l, None, body))
+            continue
+        said = _stems(re.split(r",\s*patvirtint", re.sub(r"„[^“]*“", " ", body))[0])
+        best = max(others, key=lambda t: (fit(t, said), len(t)), default=set())
+        u, o = fit(ours, said), fit(best, said)
+        now, up = None if max(u, o) < 0.6 else o == 1 > u or o == u == 1 and ours < best or o >= u + 0.2, num
+        while now is None and up:  # what the item above it is about
+            up = up.rpartition(".")[0]
+            now = whose.get(up)
+        whose[num] = now
+        rows.append((l, num, body))
+    some = any(x is not None for x in whose.values())
+    out, touched, now = [], False, None
+    for l, num, body in rows:
+        if num is not None:
+            now = whose[num]
+            own = re.match(r"\S+(?: netekusi\w+ galios)? (\d+)(?:\.\d+)* (?:punkt|papunkt)", body)
+            if now is None and some and own and own[1] in own_points:
+                now = True
+            opening = re.match(r"[^„:]*\b(?:nutarimą|įsakymą|sprendimą)\b[^„:]*(?:„[^“]*“[^„:]*)?:$", body)  # "Pakeičiu … įsakymą Nr. 5 „…“:"
+            touched |= now is False or now is None and not opening
+        if now is not True:
+            out.append(l)
+    return "\n".join(out), touched
+
+
 # "… įstatymo Nr. I-1 nauja redakcija", "Pakeičiu … taisykles … ir jas išdėstau nauja redakcija": no provision is named, the whole act is
 RE_ANEW = re.compile(r"\b(?:išdėst\w*|dėst\w*)[^„“]{0,40}nauja redakcija|\bnauj[aąo]s? redakcij[aąo]s?\s*$", re.I)
 
@@ -546,6 +602,10 @@ def labels(text: str, act, st, row: dict, versions: list[dict], official, orders
                            f"{', '.join(twice[:6])}", twice))
     # a consolidation later than the text that applies already
     newer = sorted(v for r in versions if start < (v := (r.get("galioja_nuo") or "")[:10]) <= day)
+    parts = {o.nr: our_part(text, o.text, act) for o in orders if o.text}
+    if newer:  # a consolidation made for another document of the same order
+        theirs = {d for o in orders if o.nr in parts and not parts[o.nr][1] for d in o.dates}
+        newer = [v for v in newer if v not in theirs]
     if newer and len(current) == len(st.articles):
         out.append(Finding("later-version", f"the register has a consolidation from {newer[-1]}, our text is from {start or 'the adoption'} "
                            "and every label says it applies today", newer[-2:]))
@@ -576,7 +636,8 @@ def labels(text: str, act, st, row: dict, versions: list[dict], official, orders
     for o in orders:
         if not o.text or not any(d <= day for d in o.dates):
             continue
-        changed, added, printed = crude_targets(o.text, points)
+        part = parts[o.nr][0]
+        changed, added, printed = crude_targets(part, points)
         if o.listed:
             stage = [d for d in o.dates if start < d <= day]
             ours = [x for x in dict.fromkeys(changed) if _key(x) in have]
@@ -591,7 +652,7 @@ def labels(text: str, act, st, row: dict, versions: list[dict], official, orders
         absent = [x for x in dict.fromkeys(added) if _key(x) not in shown]
         if points and top + 1 in printed and str(top + 1) not in shown and str(top + 1) not in absent:
             absent.append(str(top + 1))
-        if len(current) > 0.9 * len(st.articles) and min(o.dates) <= day and sets_out_anew(o.text):
+        if len(current) > 0.9 * len(st.articles) and min(o.dates) <= day and sets_out_anew(part):
             out.append(Finding("order-anew", f"No. {o.nr} seems to set a whole document out anew from {min(o.dates)}, and the labels say the old text applies"))
         if still:
             out.append(Finding("order-unread", f"No. {o.nr} changes {', '.join(still[:6])}, and the label says the old text applies", still))

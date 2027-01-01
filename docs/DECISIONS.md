@@ -389,3 +389,6 @@ Replaced by D-092.
 
 ### D-119
 **Every act's text is read twice each night, by two separate programs.** The source has no marks for articles, points or chapters, so an unusual form could be taken for the text of the provision before it. The second reading checks that the numbering goes on, that no line is lost and that no heading or provision stands inside another. What the two readings don't agree on is listed in `status.json`.
+
+### D-120
+**An act replaced by newer rules that nobody repealed is "Neaišku, ar galioja".** The register can say "galioja" for an act whose issuer has long approved new rules on the same matter under the same name. Its page says since when the newer rules apply and that no repeal was found. "Neteko galios" is used only when a text states the repeal.

@@ -74,6 +74,14 @@ def key(item: dict) -> tuple:
             bool(r.get("preserve_path_suffix", True)), bool(r.get("include_subdomains")))
 
 
+def still_good(have: list[dict], want: list[dict]) -> list[dict]:
+    """Aliases the site no longer gives but whose target it still has: an order split into its documents gets new names, and
+    the address once published goes on working (two on 2026-12-31)."""
+    given, targets = {x["redirect"]["source_url"] for x in want}, {x["redirect"]["target_url"] for x in want}
+    return [{"redirect": {k: x["redirect"][k] for k in want[0]["redirect"] if k in x["redirect"]}} for x in have
+            if x["redirect"]["source_url"] not in given and x["redirect"]["target_url"] in targets]
+
+
 def apply(acc: str, want: list[dict], lst: dict | None) -> None:
     if not lst:
         lst = ok(cf("POST", f"/accounts/{acc}/rules/lists",
@@ -133,6 +141,9 @@ def main() -> None:
         return check(want)
     acc, _ = ids()
     lst, have = current(acc)
+    if kept := still_good(have, want):
+        print(f"kept though the site gives another name now: {len(kept)}")
+        want = sorted(want + kept, key=lambda x: x["redirect"]["source_url"])
     add = {key(x) for x in want} - {key(x) for x in have}
     drop = {key(x) for x in have} - {key(x) for x in want}
     print(f"aliases in the site: {len(want)}; in Cloudflare: {len(have)}; to add/change {len(add)}, to remove {len(drop)}", flush=True)

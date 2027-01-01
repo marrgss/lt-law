@@ -136,6 +136,9 @@ class AmendingLaw:
     redate_points: set[str] = field(default_factory=set)         # … its staged points, whose dates it may have moved
     entry_only: set[str] = field(default_factory=set)            # the dates in it, for an order whose only new wordings are another order's entry sentences
     preamble_only: bool = False                                  # it changes only the resolution's preamble, not the approved rules
+    rewrites: list[int] = field(default_factory=list)            # every such item: an order may set out several documents anew
+    intro: str = ""                                              # the sentence its items stand under ("Pakeisti … aprašą, patvirtintą …:")
+    not_anew: dict[int, str] = field(default_factory=dict)       # own item setting the order out anew -> the documents it leaves as they were
     item_lead: dict[int, list[str]] = field(default_factory=dict)  # own item -> its and its parents' openings, nearest first
     other_doc: bool = False                                      # (per document) it changes only other documents of the resolution
     new_points: dict[int, list[str]] = field(default_factory=dict)  # own item -> whole points it adds ("Papildyti 31 punktu")
@@ -307,38 +310,84 @@ def _ordinal(word: str) -> int | None:
     return tens + unit if unit is not None else None
 
 
+LEAD_CUT = 700  # an item's opening is kept up to here
+# "… ir jį išdėstau nauja redakcija (Vekselių ir čekių protestavimo taisyklės nauja redakcija nedėstomos)", "(… tvarka nekeičiama)":
+# the order's own wording is new, the document named in the brackets is not. Not "(1 priedas nekeičiamas)": a part of one.
+RE_NOT_ANEW = re.compile(r"\(((?:(?!\bpried|\blentel|\bpunkt|\bskyri)[^()]){0,600}?)\s*\b(?:nauja redakcija nedėstom|nekeičiam)\w*\)?")
+
+
 RE_PTLIST = re.compile(r"(\d+(?:\.\d+)*(?:\s*(?:,|ir|bei|–|-)\s*\d+(?:\.\d+)*)*)\s+(?:punkt|papunk)\w*")
 
 
-def _names_document(lead: str, title: str) -> bool:
-    """Does an item's opening ("1. Pakeisti Vidutinio darbo užmokesčio skaičiavimo tvarkos aprašą, patvirtintą …") name
-    this approved document? Its first four words of 4+ letters, each matching a word of the opening by its first 5 letters."""
-    words = [w[:5] for w in re.findall(r"[a-ząčęėįšųūž]{4,}", (title or "").lower())][:4]
-    have = {w[:5] for w in re.findall(r"[a-ząčęėįšųūž]{4,}", (lead or "").lower())}
-    return bool(words) and all(w in have for w in words)
+def _title_words(s: str) -> list[str]:
+    """Its words by their first five letters, and its codes whole ("E027", "E027-ats"); names in quotes are not in an
+    instruction's opening as we keep it."""
+    s = re.sub(r"„[^“]*“", " ", (s or "").lower())
+    return [w if re.search(r"\d", w) else w[:5] for w in re.findall(r"[a-ząčęėįšųūž]*\d[\w/-]*|[a-ząčęėįšųūž]{4,}", s)]
 
 
-def for_document(law: AmendingLaw, documents: list[str], ours: str) -> AmendingLaw:
+def _others_document(lead: str, documents: list[str], mine: list[str]) -> bool | None:
+    """Whose document an instruction's opening names ("1. Pakeisti Vidutinio darbo užmokesčio skaičiavimo tvarkos aprašą,
+    patvirtintą …"): another one's (True), ours (False), nobody's (None). By how much of each title stands in it, compared:
+    titles change over the years, and the first words of two may be the same ("Žemės paėmimo visuomenės poreikiams taisykles",
+    "… poreikiams projektų rengimo ir įgyvendinimo taisykles", No. 924). Another's only when it fits clearly better."""
+    if not RE_COMMAND.match(lead):
+        return None  # a table's or a form's line numbered like an item (V-1379/2024)
+    said = _title_words(re.split(r",\s*patvirtint", RE_NOT_ANEW.sub(" ", lead))[0])
+    def fit(t: str) -> float:
+        return len(set(_title_words(t)) & set(said)) / max(1, len(set(_title_words(t))))
+    ours, theirs = max(map(fit, mine)), [t for t in documents if t not in mine]
+    best = max(theirs, key=lambda t: (fit(t), len(set(_title_words(t)))), default=None)
+    if best is None or max(ours, fit(best)) < 0.6:
+        return None
+    if ours == 1 == fit(best):  # both in full: the longer title holds the shorter one's words, unless they are said twice
+        longer = any(set(_title_words(t)) < set(_title_words(best)) for t in mine)
+        return longer and len(lead) < LEAD_CUT and not all(said.count(w) > 1 for w in _title_words(mine[0])[:2])
+    return fit(best) == 1 > ours or fit(best) >= max(0.6, ours + 0.2)
+
+
+def for_document(law: AmendingLaw, documents: list[str], ours: str, own_points: frozenset[str] | set[str] = frozenset()) -> AmendingLaw:
     """An amending resolution seen from one of several approved documents (D-027): items whose opening names only another
-    document are dropped; items naming none, or ours, stay (fail safe)."""
+    document are dropped; items naming none, or ours, stay (fail safe). So does everything when our own title is not among the
+    titles we read: then nothing can be called another document's (B130). `own_points`: the resolution's own points; an item
+    that names no document, in an order that names them elsewhere and says "Pakeisti … nutarimą Nr. …", changes those."""
     from dataclasses import replace
     from .points import doc_matches
-    def _named(chain: list[str]) -> list[str]:  # the nearest opening that names a document decides
-        for lead in chain:
-            if hits := [t for t in documents if _names_document(lead, t)]:
-                return hits
-        return []
-    named = {own: _named(chain) for own, chain in law.item_lead.items()}
-    any_named = {t for ts in named.values() for t in ts}
-    if any_named and not any(doc_matches(t, ours) for t in any_named):
-        # it names only other documents (No. 1049/2024: the temporary-employment rules): nothing here
-        return replace(law, targets={}, rewrite_own=None, staged={}, chapters={}, other_doc=True)
+    mine = [t for t in documents if doc_matches(t, ours)]
+    if not mine:
+        return law
+    chains = {own: chain + [law.intro] for own, chain in law.item_lead.items()} or {0: [law.intro]}
+    # the nearest opening that names a document decides
+    named = {own: next((x for lead in chain if (x := _others_document(lead, documents, mine)) is not None), None) for own, chain in chains.items()}
+    before = None
+    for own in sorted(named):  # a numbered line that is no instruction stands in the wording of the one before it (No. 1049/2024, item 5)
+        if chains[own][0].strip() and not RE_COMMAND.match(chains[own][0]):
+            named[own] = before if named[own] is None else named[own]
+        else:
+            before = named[own]
+    some = any(x is not None for x in named.values())
     def other(own: int) -> bool:
-        hits = named.get(own, [])
-        return bool(hits) and not any(doc_matches(t, ours) for t in hits)
-    keep = {o: t for o, t in law.targets.items() if not other(o)}
-    rewrite = None if law.rewrite_own is not None and other(law.rewrite_own) else law.rewrite_own
-    return replace(law, targets=keep, rewrite_own=rewrite, other_doc=bool(law.targets) and not keep and rewrite is None)
+        return named.get(own) is True
+    def the_orders(own: int) -> bool:
+        chain = [x for x in chains.get(own, []) if x.strip()]
+        return some and named.get(own) is None and all(RE_COMMAND.match(x) for x in chain) \
+            and any(re.search(r"\b(?:nutarimą|įsakymą|sprendimą)\s+Nr\.", x) for x in chain[1:])
+    # an order set out anew "(X nauja redakcija nedėstomas)": X stays as it was, and a document not named there is new
+    rewrites = [o for o in (law.rewrites or [law.rewrite_own]) if o is not None and not other(o)]
+    for own, kept in law.not_anew.items():
+        said = set(_title_words(kept))
+        stay = [t for t in documents if _title_words(t) and set(_title_words(t)) <= said]
+        known = {w for t in stay for w in _title_words(t)}  # what the titles named in full explain: "Žemės paėmimo visuomenės poreikiams"
+        if stay and not any(t in stay or len(w & said) >= 0.6 * len(w) and w & said - known for t in mine for w in [set(_title_words(t))]):
+            rewrites.append(own)
+    rewrite = next((o for o in rewrites if named.get(o) is False), rewrites[0] if rewrites else None)
+    keep = {o: left for o, t in law.targets.items() if not other(o)
+            and (left := [x for x in t if x not in own_points] if the_orders(o) else t)}
+    chapters = {o: c for o, c in law.chapters.items() if not other(o)}
+    if some and rewrite is None and not keep and not chapters:
+        # it changes only other documents (No. 1049/2024: the temporary-employment rules), or its own points
+        return replace(law, targets={}, rewrite_own=None, staged={}, chapters={}, other_doc=True)
+    return replace(law, targets=keep, rewrite_own=rewrite, chapters=chapters, other_doc=bool(law.targets) and not keep and rewrite is None and not chapters)
 
 
 def read_added_points(law: AmendingLaw, arts: list) -> AmendingLaw:
@@ -398,6 +447,7 @@ def _with_subitems(labels: list[str], own_of: dict[str, int]) -> list[int]:
 _CHANGE = r"(?:Pakeisti|Pakeičiu|Pakeičiame)"  # a resolution's infinitive, a minister's order's first person, a joint order's plural
 _REPEAL = r"(?:Pripažinti|Pripažįstu|Pripažįstame) netekusi(?:u|ais) galios"
 _ADD = r"(?:Papildyti|Papildau|Papildome)"
+RE_COMMAND = re.compile(rf"\s*(?i:{_CHANGE}|{_REPEAL}|{_ADD})\b")
 # another act ended as a whole: "Pripažinti netekusiu galios … 2002 m. kovo 5 d. nutarimą Nr. 314 „…“ su visais pakeitimais ir
 # papildymais." (No. 901/2026); not a part of it ("… nutarimo Nr. 314 2 punktą"), nor the rules it approves
 # ("… aprašą, patvirtintą … įsakymu Nr. 5"). In an order with no items the signature follows (1-292/2026)
@@ -530,12 +580,17 @@ def parse_amending_resolution(key: str, text: str, meta_date: str | None, publis
             continue
         # (an order: "Pakeičiu … aprašą ir jį išdėstau nauja redakcija"; on an order approving several documents only
         # the scope's `document:` tells which one it rewrote: D1-434/2024 rewrote ARPŽPNPA's second document, B69)
-        if re.search(rf"\b{_CHANGE}\b[^;]{{0,300}}?\b(?:nuostatus|taisykles|aprašą|tvarką|reglamentą|metodiką|nutarimą|įsakymą)\b[^;]{{0,400}}?"
+        if re.search(rf"\b{_CHANGE}\b[^;]{{0,300}}?\b(?:nuostatus|taisykles|aprašą|tvarką|reglamentą|metodiką|sąraš(?:ą|us)|normas|normatyvus|programą|planą|nutarimą|įsakymą|sprendimą)\b[^;]{{0,400}}?"
                      r"ir (?:juos|jas|jį|ją) (?:išdėstyti|išdėstau|išdėstome) nauja redakcija", t):  # one item: dates' full stops are inside
             # "Pakeisti nurodytą nutarimą ir jį išdėstyti nauja redakcija (… aprašas nauja redakcija nedėstomas)": the
             # resolution's own wording, the approved document is not set out anew (No. 813/2026 for No. 916)
-            if not re.search(r"nauja redakcija nedėstom", t):
+            whole_order = re.search(r"\b(?:nutarimą|įsakymą|sprendimą)\b[^;]{0,400}?ir jį (?:išdėstyti|išdėstau|išdėstome) nauja redakcija", t)
+            kept = RE_NOT_ANEW.search(t) if whole_order else None
+            if kept:
+                law.not_anew[own] = kept.group(1)
+            elif not re.search(r"nauja redakcija nedėstom", t):
                 law.rewrite_own = own  # the whole approved document set out anew
+                law.rewrites.append(own)
             continue
         # the instruction names the targets; numbers inside the quoted new wording are that wording's own references
         # ("Pakeisti 59 punktą ir jį išdėstyti taip: „59. … Nuostatų 54 ir 56 punktuose …“", No. 52/2026; B43)
@@ -555,7 +610,7 @@ def parse_amending_resolution(key: str, text: str, meta_date: str | None, publis
         # (a minister's order says it in the first person: "Pakeičiu VI skyrių ir jį išdėstau taip", 1-144/2025 for
         # NGDSTVBA's 28–36; "Pripažįstu netekusiu galios", "Papildau")
         for mc in re.finditer(rf"\b(?:(?:{_CHANGE}|{_REPEAL})\s+([IVXLC]+\d*)\s+skyri(?:ų|us)"
-                              rf"|{_ADD}\s+([IVXLC]+\d*)\s+skyriumi)\b", t):  # or a chapter added ("Papildyti VIII1 skyriumi")
+                              rf"|(?i:{_ADD})\s+([IVXLC]+\d*)\s+skyriumi)\b", t):  # or a chapter added ("Papildyti VIII1 skyriumi")
             ch = split_roman(mc.group(1) or mc.group(2))
             law.chapters.setdefault(own, []).append(renumbered.get(ch, ch))
             if ch in renumbered:
@@ -607,7 +662,10 @@ def parse_amending_resolution(key: str, text: str, meta_date: str | None, publis
     if not law.has_default and not law.all_dates:
         law.default = meta_date or _next_day(published)  # the day after publication (Teisėkūros pagrindų įstatymas)
     law.item_points = _item_points(own_of, law.targets)
-    leads = {lab: t.split(":")[0][:300] for lab, t in items}
+    head = body[:marks[0].start()] if marks else body
+    if verbs := list(re.finditer(rf"\b(?i:{_CHANGE})\b", head)):
+        law.intro = head[verbs[-1].start():].split(":")[0][:LEAD_CUT]
+    leads = {lab: t.split(":")[0][:LEAD_CUT] for lab, t in items}
     law.item_lead = {own: [leads.get(".".join(lab.split(".")[:k]), "") for k in range(lab.count(".") + 1, 0, -1)]
                      for lab, own in own_of.items()}  # "1.1.3" -> openings of 1.1.3, 1.1, 1
     # "Pakeisti … nutarimą Nr. 309 … ir preambulę išdėstyti taip: „…“" (No. 22/2024): the rules are untouched
@@ -1042,7 +1100,8 @@ def _names_act(d: dict, scope_act: dict) -> bool:
     """An amending law's title names this act (_candidate_laws; the nightly's prefetch of recent amending texts)."""
     gen, num = scope_act["genitive"], scope_act.get("number") or ""
     tl, tn, amending = _title_forms(d.get("pavadinimas") or "")
-    if not amending:
+    if not amending or not scope_act.get("adopted") and d.get("rusis") in source.POINT_TYPES:
+        # only a law changes a law: order I-12 of 2026 amends the Prosecutor General's order No. I-67 of 2019, not law No. I-67 (KTĮ, B131)
         return False
     # "Lietuvos Respublikos energetikos įstatymo", not "... elektros energetikos įstatymo"
     # by number only if the number isn't that of the approval law ("… kodekso patvirtinimo, įsigaliojimo
@@ -1623,7 +1682,8 @@ def assess(act: Act, scope_act: dict, laws: Laws, day: str, seen: str | None = N
     consolidated = {ref_key(x["nr"], x.get("adopted") or "") for x in act.amendments if x.get("nr")}
     st.own_start = _own_start(act, cands + later, consolidated)
     if scope_act.get("document") and len(act.documents) > 1:  # one of several documents of a resolution (D-027)
-        cands, later = ([(for_document(law, act.documents, scope_act["document"]), d) for law, d in x] for x in (cands, later))
+        own_points = {a.label for x in act.segments if x is not act.main for a in x.articles}
+        cands, later = ([(for_document(law, act.documents, scope_act["document"], own_points), d) for law, d in x] for x in (cands, later))
     cands, later = ([(read_added_points(law, act.main.articles), d) for law, d in x] for x in (cands, later))
     labels = [a.label for a in act.main.articles]
     rulings = _rulings(act, scope_act, laws, day, seen)
@@ -1964,7 +2024,8 @@ def apply_register_state(st: ActStatus, row: dict, day: str, scope_act: dict | N
       is "Įsigalios D"; for START_DAYS from D, while the open data do not reach past D: the usual labels and a line saying so;
     - otherwise not "galioja" (and no repeal date in the text): nothing on its pages is "current";
     - repealed as a whole by another act's provision that neither the register's state nor any consolidation shows
-      (the scope's `repealed: {from: D, by: "… papunktį"}`, read from the repealing act's text): every article "Neteko galios D".
+      (the scope's `repealed: {from: D, by: "… papunktį"}`, read from the repealing act's text): every article "Neteko galios D";
+    - replaced by newer rules on the same matter, and nobody repealed it (the scope's `replaced: {from: D, by: "…"}`): nothing is "current".
     Returns (not_yet, register_bad)."""
     rep = (scope_act or {}).get("repealed")
     if rep and str(rep["from"]) <= day and not (st.expires and st.expires <= day):
@@ -1976,6 +2037,14 @@ def apply_register_state(st: ActStatus, row: dict, day: str, scope_act: dict | N
         st.notices.append(f"Šis teisės aktas neteko galios {gone} pagal {rep['by']}")  # by: "… įsakymo Nr. D1-416 5.3 papunktį"
         for k in st.articles:
             st.articles[k] = Status("repealed", [f"visas teisės aktas neteko galios {gone}"], applies_from=gone)
+        return False, True
+    if (new := (scope_act or {}).get("replaced")) and str(new["from"]) <= day:
+        # EĮASTAN (1998): the same minister approved rules of the same name from 2002-01-01; no act repeals the old ones (B129)
+        why = f"nuo {new['from']} tą patį reglamentuoja ar reglamentavo {new['by']}; pripažinimo netekusiu galios nerasta"
+        st.notices.append(why[0].upper() + why[1:])
+        for k, v in st.articles.items():
+            if v.state in ("current", "pending"):
+                st.articles[k] = Status("unknown", [why])
         return False, True
     not_yet = row.get("galioj_busena") == "neįsigaliojęs" and (row.get("isigalioja") or "") > day
     st.started = _started_by_date(st, row, day, (scope_act or {}).get("dokumento_id") or "?") if not not_yet else None

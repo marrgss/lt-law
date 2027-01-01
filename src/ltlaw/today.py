@@ -177,26 +177,31 @@ def _suvestine_text(doc: str, r: dict) -> dict | None:
 
 
 def prefetch_upcoming(doc_ids: list[str], day: str, horizon_days: int = 45, budget_s: int = 300, gap_s: float = 10) -> dict:
-    """Texts of the versions that take effect within `horizon_days`, soonest first, a few a night: the Chancellery
+    """Texts of the versions that take effect within `horizon_days` or did in the last week, soonest first, a few a night: the Chancellery
     prepares them weeks ahead (110 of 117 versions from 2026-10 over 30 days ahead), so the day they take effect needs
     no burst of downloads. data.gov.lt answers 429 for minutes after a few big texts (2026-11-02: all 51 of 11-01's
-    texts skipped): paced, a 429 waited out within the budget."""
+    texts skipped): paced, a 429 waited out within the budget. The step has its own time and asks again after a failure: at
+    the end of the build, past the run's budget, it was refused every time (2026-12-31: 113 texts of 01-01 not stored).
+    `soon`: the acts whose version starts within 3 days, or has started, still without its text."""
     meta = source.STATE / "suvestine_scope.jsonl"
     if not meta.exists():
-        return {"fetched": 0, "left": 0}
-    end = (dt.date.fromisoformat(day) + dt.timedelta(days=horizon_days)).isoformat()
+        return {"fetched": 0, "left": 0, "soon": []}
+    at = lambda n: (dt.date.fromisoformat(day) + dt.timedelta(days=n)).isoformat()  # noqa: E731
+    end = at(horizon_days)
     ids = set(doc_ids)
     by_doc: dict[str, list[dict]] = {}
     for l in meta.open():
         r = json.loads(l)
-        if r["dokumento_id"] in ids and day < (r["galioja_nuo"] or "")[:10] <= end:
+        if r["dokumento_id"] in ids and at(-7) <= (r["galioja_nuo"] or "")[:10] <= end:
             by_doc.setdefault(r["dokumento_id"], []).append(r)
     todo = sorted((r for rows in by_doc.values() for r in source.dedupe_versions(rows, "latest")
                    if not (source.DATA / "suvestine" / r["dokumento_id"] / f"{r['suvestines_id']}.json").exists()),
                   key=lambda r: r["galioja_nuo"])
-    fetched, t0 = 0, time.time()
+    fetched, failed, t0 = [], 0, time.time()
+    source.more_time(budget_s)
+    source.SUVESTINE_DOWN = False  # what failed earlier in the run is asked anew
     for r in todo:
-        if source.SUVESTINE_DOWN or time.time() - t0 > budget_s:
+        if source.DOWN or failed == 3 or time.time() - t0 > budget_s:
             break
         try:
             got = source.query("Suvestine", f'select(suvestines_id,galioja_nuo,galioja_iki,suv_duom_atnaujinimas,tekstas_lt)'
@@ -207,13 +212,18 @@ def prefetch_upcoming(doc_ids: list[str], day: str, horizon_days: int = 45, budg
             time.sleep(RATE_WAIT_S)
             continue  # this one again next night (or later in the list)
         except Exception:
-            break
+            failed += 1
+            if failed < 3:
+                source.SUVESTINE_DOWN = False
+                time.sleep(gap_s)
+            continue
         path = source.DATA / "suvestine" / r["dokumento_id"] / f"{r['suvestines_id']}.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         source.write_atomic(path, json.dumps(got[0] if got else None, ensure_ascii=False))
-        fetched += 1
+        fetched.append(r["suvestines_id"])
         time.sleep(gap_s)
-    return {"fetched": fetched, "left": len(todo) - fetched}
+    soon = sorted({r["dokumento_id"] for r in todo if r["galioja_nuo"][:10] <= at(3) and r["suvestines_id"] not in fetched})
+    return {"fetched": len(fetched), "left": len(todo) - len(fetched), "soon": soon}
 
 
 def _with_header(r: dict) -> str:

@@ -227,7 +227,9 @@ def main() -> None:
     accept = {x.strip() for x in a.accept.split(",") if x.strip()}
     if a.day and not a.no_fetch:
         ap.error("--day needs --no-fetch")
-    day = a.day or dt.date.today().isoformat()  # the workflow sets TZ=Europe/Vilnius
+    # the workflow sets TZ=Europe/Vilnius; the texts are chosen for the same day (a simulation of 2027-01-01 made the day before
+    # labelled the texts of 12-31 in 11 acts)
+    day = source.BUILD_DAY = a.day or dt.date.today().isoformat()
     t0 = time.time()
     scope = yaml.safe_load(open(a.scope))["acts"]
     source.use_scope(scope)  # keep resolutions amending points acts (KET) in the law metadata
@@ -242,7 +244,7 @@ def main() -> None:
         (pathlib.Path(".skip")).write_text(day)  # tells the workflow not to save or deploy again
         return
 
-    warnings, problems = [], []
+    warnings, problems, table_failed = [], [], False
     t_start = time.time()
     tick = lambda what: print(f"[{time.time() - t_start:6.0f} s] {what}", flush=True)  # noqa: E731  (where a slow night goes)
     source.REFRESH_SUVESTINE = not a.no_fetch
@@ -329,6 +331,19 @@ def main() -> None:
             tick("Seimas votes")
         failed = refresh_texts(scope, day, log, warnings)
         tick("act texts")
+        # next weeks' versions, a few a night, so their first day needs no burst of downloads; before the build, which uses
+        # them (at its end they came after the fetch budget, and none was asked for: 2026-12-31)
+        from ltlaw import today as _today
+        table_failed = source.SUVESTINE_DOWN  # (the step asks the table again: the reason is kept for the warning)
+        try:
+            up = log["steps"]["upcoming_texts"] = _today.prefetch_upcoming(
+                [x["dokumento_id"] for x in scope if not x["dokumento_id"].startswith("EU.")], day)
+            if up["soon"]:
+                names = [x["abbr"] for x in scope if x["dokumento_id"] in up["soon"]]
+                warnings.append(f"versions about to start have no stored text ({len(names)} acts): {names[:10]}")
+        except Exception as e:  # tonight's site doesn't depend on it
+            warnings.append(f"upcoming versions' texts not fetched: {type(e).__name__}: {e}")
+        tick("upcoming versions' texts")
         # a new act whose first text didn't come (slow or failing source) waits for the next night (STSRĮ, 2026-10-26)
         nosnap = [x["abbr"] for x in scope if not source.snapshots(x["dokumento_id"]) and x["dokumento_id"] not in source.PINNED]
         if nosnap:
@@ -419,14 +434,6 @@ def main() -> None:
     warnings += [w for r in results for w in r["warnings"]]
     problems += [p for r in results for p in r["problems"]]
     tick("all acts built")
-    if not a.no_fetch:  # next weeks' versions, a few a night, so their first day needs no burst of downloads
-        from ltlaw import today as _today
-        try:
-            log["steps"]["upcoming_texts"] = _today.prefetch_upcoming(
-                [x["dokumento_id"] for x in scope if not x["dokumento_id"].startswith("EU.")], day)
-        except Exception as e:  # tonight's site doesn't depend on it
-            warnings.append(f"upcoming versions' texts not fetched: {type(e).__name__}: {e}")
-        tick("upcoming versions' texts")
     xref_unlinked: list[str] = []
     if not problems:
         site.finish(built)
@@ -539,8 +546,8 @@ def main() -> None:
     log["register_newest_publication"] = source.register_watermark()  # acts published later are not visible yet (A19)
     if source.DOWN:
         warnings.append(f"data.gov.lt not answering ({source.DOWN}): nothing fetched after that, built from the last copies")
-    if source.SUVESTINE_DOWN:
-        warnings.append(f"data.gov.lt's Suvestine table failed ({source.SUVESTINE_DOWN}): version lists and today's texts from it skipped tonight")
+    if source.SUVESTINE_DOWN or table_failed:
+        warnings.append(f"data.gov.lt's Suvestine table failed ({source.SUVESTINE_DOWN or table_failed}): version lists and today's texts from it skipped tonight")
     if source.RATE_LIMITED[0]:
         warnings.append(f"data.gov.lt answered HTTP 429 (Too Many Requests) to {source.RATE_LIMITED[0]} Suvestine queries")
     from ltlaw import today as _today

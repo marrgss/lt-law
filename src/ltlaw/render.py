@@ -66,6 +66,26 @@ REGISTER_LAG_DAYS = 2  # article pages warn when more working days than this hav
 HOLIDAYS = {"01-01", "02-16", "03-11", "05-01", "06-24", "07-06", "08-15", "11-01", "11-02", "12-24", "12-25", "12-26"}
 
 
+def annex_keys(nums: list[str]) -> list[str]:
+    """The annexes' addresses ("priedas/<key>/", "priedas-<key>"): each number's first annex has its own number; then the ones
+    without a number (CPK has two) and a number's repeats (the annexes of a form that is annex 3 itself, EPLSAFPT) get their
+    place in the list, or the next number no annex has. (Until 2027-01-01 a repeat could take the number of a later annex: 80
+    annexes of 13 acts stood under another's number, RPKPĮ's annex 4 at priedas/5/.)"""
+    keys, used = [""] * len(nums), set()
+    for i, n in enumerate(nums):
+        if n and n not in used:
+            keys[i] = n
+            used.add(n)
+    for i, n in enumerate(nums):
+        if not keys[i]:
+            k = i + 1 if n or "1" in used else 1
+            while str(k) in used:
+                k += 1
+            keys[i] = str(k)
+            used.add(str(k))
+    return keys
+
+
 def annex_label(x) -> str:
     """How an annex is named in lists, the API and the MCP answers: "6¹ priedas", "V priedas"; an appendix "1 priedėlis"
     (REACH XVII), or with its annex where the letters repeat (_appendix_nums: "I-A" -> "I priedo A priedėlis",
@@ -365,6 +385,30 @@ def acts_count(n: int, prefix: str = "") -> str:
 env.filters["acts_count"] = acts_count
 
 
+def law_title(name: str, register_title: str) -> str:
+    """"Lietuvos Respublikos darbo kodeksas", but "Lietuvos Respublikos Lietuvos banko įstatymas", "… Seimo statutas":
+    the register's own title says whether the name begins with a capital there (49 laws, B127)."""
+    m = re.search(r"Lietuvos Respublikos (\w+)", " ".join((register_title or "").split()))
+    proper = name == "Konstitucija" or bool(m) and m.group(1) == name.split()[0]
+    return "Lietuvos Respublikos " + (name if proper else name[:1].lower() + name[1:])
+
+
+def capitals_of(genitive: str, name: str) -> str:
+    """The genitive (kept in small letters, it is matched in titles) with its first letter and the name's inner capitals:
+    "Lietuvos kariuomenės Rūdninkų karinio poligono įstatymo" (B127). The words before the head noun are the same in both."""
+    own, out = name.split(), genitive.split()
+    out = [o if o.lower() == g.lower() and i else g for i, (g, o) in enumerate(zip(out, own))] + out[len(own):]
+    g = " ".join(out)
+    return g[:1].upper() + g[1:]
+
+
+# a document's own word in the nominative; "taisyklės", "sąlygos", "formos" are not here: they are genitives too
+DOC_NOUN = {"patvirtintas": "aprašas sąrašas planas reglamentas statutas standartas klasifikatorius rinkinys modelis",
+            "patvirtinti": "reikalavimai nuostatai kriterijai įkainiai dydžiai normatyvai aprašai sąrašai rodikliai principai",
+            "patvirtinta": "metodika tvarka programa instrukcija koncepcija strategija"}
+DOC_NOUN = {w: form for form, ws in DOC_NOUN.items() for w in ws.split()}
+
+
 def approved_by(name: str) -> str:
     """"patvirtintas / patvirtinta / patvirtinti / patvirtintos", agreeing with the document's head noun: "aprašas,
     patvirtintas …", "metodika, patvirtinta …", "reikalavimai, patvirtinti …", "taisyklės, patvirtintos …"."""
@@ -373,8 +417,11 @@ def approved_by(name: str) -> str:
     # "… asmens duomenų tvarkymo sutartyse" -> "sąlygos" before it)
     words = [x.lower() for x in re.sub(r"„[^“]*“?", " ", name).replace(",", " ").split() if re.fullmatch(r"[^\W\d]+", x) and not x.isupper()]
     w = next((x for x in reversed(words) if x.endswith(("as", "is", "us", "ai", "a", "ė", "os", "ės"))), "")
-    if re.search(r"\w(?:as|is|us) ir ", re.sub(r"„[^“]*“?", " ", name)) and w.endswith(("as", "is", "us")):
+    nouns = [x for x in words if x in DOC_NOUN]
+    if len(nouns) > 1 and re.search(rf"\b{nouns[-2]}\b.* ir ", name, re.I):
         return "patvirtinti"  # two documents: "… sąrašas ir … aprašas" (PAILGA)
+    if nouns and w not in DOC_NOUN and words.index(nouns[-1]) < 6 and not re.search(r"(?:taisyklės|sąlygos|rekomendacijos|gairės)$", name):
+        return DOC_NOUN[nouns[-1]]  # "Kvalifikaciniai reikalavimai … bibliotekos … vadovams" (B127)
     if w.endswith(("as", "is", "us")):
         return "patvirtintas"
     if w.endswith("ai"):
@@ -1234,13 +1281,13 @@ class Site:
         not_yet, register_bad = apply_register_state(st, row, self.day, scope_act)
         meta = self.laws.meta
         # "Įstatymo „Dėl užsieniečių teisinės padėties“": the genitive is lower case (it is matched in titles)
-        gen_cap = re.sub(r"„(\w)", lambda m: "„" + m.group(1).upper(), scope_act["genitive"][:1].upper() + scope_act["genitive"][1:])
+        gen_cap = re.sub(r"„(\w)", lambda m: "„" + m.group(1).upper(), capitals_of(scope_act["genitive"], scope_act["name"]))
         is_eu = eurlex.is_eu(scope_act["dokumento_id"])
         info = ActInfo(scope_act["abbr"], scope_act["name"], gen_cap,
                        scope_act["number"], row["tar_kodas"], row["dokumento_id"],
                        eurlex.eurlex_url(row.get("eu_version") or row["tar_kodas"]) if is_eu else ETAR_ACT.format(row["dokumento_id"]),
                        re.sub(r"\s*\(?Tekstas svarbus EEE\.?\s*\)?\s*$", "", " ".join(row["pavadinimas"].split())) if is_eu else
-                       "Lietuvos Respublikos " + (scope_act["name"] if scope_act["name"] == "Konstitucija" else scope_act["name"][:1].lower() + scope_act["name"][1:]),
+                       law_title(scope_act["name"], row["pavadinimas"]),
                        dict(UNITS[scope_act.get("unit", "straipsnis")],
                             **({"amender": "įsakymas"} if scope_act.get("kind") == "Įsakymas" else {})))
         info.tag, info.cite = ("" if scope_act.get("no_abbr") else info.abbr), cite_of(scope_act)
@@ -1741,13 +1788,7 @@ class Site:
             if other and other.main.annexes:
                 annex_list, ann_from, ann_to, ann_src = other.main.annexes, other.version_from, other.version_to, "Suvestine"
         ann_version = version_words(ann_from, ann_to)
-        annex_key, used = {}, set()
-        for k, x in enumerate(annex_list, 1):  # unnumbered annexes (CPK has two) get distinct URLs
-            key = x.num or "1"
-            if key in used:
-                key = str(k)
-            used.add(key)
-            annex_key[id(x)] = key
+        annex_key = dict(zip(map(id, annex_list), annex_keys([x.num for x in annex_list])))
         annexes = [{"url": self.base + f"{base_path}priedas/{annex_key[id(x)]}/", "label": annex_label(x),
                     "heading": annex_heading(x), "title": x.title} for x in annex_list]
         flags = st.act_level_flags

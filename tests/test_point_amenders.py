@@ -97,3 +97,30 @@ def test_misprinted_citations_are_recognised():  # B120: as the register's title
         assert names(t, "408", "1999-12-20", "Įsakymas"), t
     assert not names("Dėl 2010 m. kovo 1 d. įsakymo Nr. V-51 „…“ pakeitimo", "V-5", "2010-03-01", "Įsakymas")
     assert not names("Dėl Vyriausybės 2010 m. kovo 1 d. nutarimo Nr. 5 „…“ pakeitimo", "5", "2010-03-01", "Įsakymas")
+
+
+def test_an_order_that_only_carries_ours_out_is_not_its_amendment():  # B126
+    names = source.names_points_act
+    v962 = ("DĖL ŠVIETIMO, MOKSLO IR SPORTO MINISTRO 2023 M. GRUODŽIO 7 D. ĮSAKYMO NR. v-1547 „DĖL LIETUVOS RESPUBLIKOS VYRIAUSYBĖS 2017 M. "
+            "KOVO 1 D. NUTARIMO NR. 149 „DĖL MOKSLO IR STUDIJŲ ĮSTATYMO ĮGYVENDINIMO“ 2.7 PAPUNKČIO ĮGYVENDINIMO“ PAKEITIMO")
+    assert names(v962, "V-1547", "2023-12-07", "Įsakymas") and not names(v962, "149", "2017-03-01", "Nutarimas")
+    v269 = 'Dėl … ministro 2010 m. kovo 30 d. įsakymo Nr. V-239 „Dėl … Vyriausybės 2005 m. rugsėjo 13 d. nutarimo Nr. 994 nuostatų įgyvendinimo" pakeitimo'
+    assert not names(v269, "994", "2005-09-13", "Nutarimas")
+    # an amendment of an amendment does concern ours, and a resolution whose own name says "įgyvendinimo" is amended by its name
+    r594 = "Dėl … 2026 m. liepos 29 d. nutarimo Nr. 566 „Dėl … 2018 m. liepos 11 d. nutarimo Nr. 679 „Dėl … aprašo patvirtinimo“ pakeitimo“ pakeitimo"
+    assert names(r594, "679", "2018-07-11", "Nutarimas")
+    r593 = "Dėl … 2020 m. rugsėjo 30 d. nutarimo Nr. 1064 „Dėl … 2017 m. birželio 21 d. nutarimo Nr. 496 „Dėl … darbo kodekso įgyvendinimo“ pakeitimo“ pakeitimo"
+    assert names(r593, "496", "2017-06-21", "Nutarimas")
+    assert names("Dėl … 2017 m. birželio 21 d. nutarimo Nr. 496 „Dėl … darbo kodekso įgyvendinimo“ pakeitimo", "496", "2017-06-21", "Nutarimas")
+
+
+def test_only_a_law_changes_a_law():
+    """Order I-12 of 2026 amends the Prosecutor General's order No. I-67 of 2019; law No. I-67 is the Constitutional Court's (B131)."""
+    from ltlaw.currency import _names_act
+    rows = {"I-12/2026-01-21": {"rusis": "Įsakymas", "pavadinimas": "Dėl Lietuvos Respublikos generalinio prokuroro 2019 m. vasario 14 d. įsakymo Nr. I-67 "
+                                                                     "„Dėl Dokumentų kopijų parengimo išlaidų“ pakeitimo"},
+            "XIII-2328": {"rusis": "Įstatymas", "pavadinimas": "Lietuvos Respublikos Konstitucinio Teismo įstatymo Nr. I-67 7 straipsnio pakeitimo įstatymas"}}
+    law = {"genitive": "konstitucinio teismo įstatymo", "number": "I-67"}
+    order = {"genitive": "dokumentų kopijų parengimo išlaidų aprašo", "number": "I-67", "adopted": "2019-02-14", "kind": "Įsakymas"}
+    assert [nr for nr, d in rows.items() if _names_act(d, law)] == ["XIII-2328"]
+    assert [nr for nr, d in rows.items() if _names_act(d, order)] == ["I-12/2026-01-21"]

@@ -14,6 +14,7 @@ Resolution numbers repeat every year, so references are keyed by number and adop
 """
 from __future__ import annotations
 
+import collections
 import itertools
 import re
 
@@ -28,9 +29,10 @@ RE_SUBPT = re.compile(r"^(\d+(?:-\d+)?(?:\.\d+(?:-\d+)?)+)\.\s+(.*)$")  # "52.1.
 # "Kelių eismo taisyklių 1 priedas", a lone "priedas"; e-tar's "5<sup>1</sup> priedas" reads "5-1 priedas" (EĮAT)
 _DOC_GEN = r"(?:aprašo|taisyklių|metodikos|nuostatų|reikalavimų|tvarkos|sąlygų|plano|programos)"
 RE_PANNEX = re.compile(r"^(?P<pre>[A-ZĄČĘĖĮŠŲŪŽ][^\d]{0,80}? |(?:[A-ZĄČĘĖĮŠŲŪŽ]|(?P<cont>[a-ząčęėįšųūž]))(?:[^\d.;:]|[A-Z]{2}\d{4}[A-Z]?\b){0,300}?"
-                       + _DOC_GEN + r" |(?P<alone>(?:" + _DOC_GEN + r"|taisyklės) ))?(?:(?P<num>\d+(?:-\d+)?) )?priedas$")
+                       + _DOC_GEN + r" |(?P<nom>[a-ząčęėįšųūž][^\d.;:]{0,60} taisyklės )|(?P<std>(?:STR|HN) \d[\d.]*:\d{4} )|(?P<alone>(?:" + _DOC_GEN + r"|taisyklės) ))?(?:(?P<num>\d+(?:-\d+)?) )?priedas$")
 # (`alone`: the header's last line when it is split just before the document's own word, "… tvarkos" / "aprašo 1 priedas":
 # 26 rule sets' annexes had no page until 2026-12-30; "FR0471" in a form's name is no number of an annex)
+# (`nom`: "Techninių tarnybų … jų veiklos / priežiūros taisyklės 1 priedas", TTSVPT; `std`: "STR 1.01.08:2002 2 priedas")
 # (a long header on one line: "Atskirų … nustatymo bei taikymo metodikos 1 priedas", AEKRSNBM; its last line only, in
 # lower case, when the header is split over several: "Energijos išteklių … / … / parengimo tvarkos aprašo 1 priedas", EIEEVSIA)
 # an older rule set's chapter: "II. SĄVOKOS, SANTRUMPOS", "XI. SIURBLINIŲ REIKALAVIMAI" (DSPĮT, ŠTTŠPĮT, EETEKT: 197 rule
@@ -116,6 +118,47 @@ def _without_contents(lines: list[str]) -> list[str]:
         return lines
     back = next((j for j in range(k + 6, len(lines)) if lines[j] == lines[k + 1]), None)
     return lines if back is None or any(RE_PT.match(l) for l in lines[k:back]) else lines[:k] + lines[back:]
+
+
+def _a_table_row(lines: list[str], i: int, n: int) -> bool:
+    """Whether the number alone on line `i` is a table's: see _numbers_alone."""
+    own = list(itertools.takewhile(lambda x: not re.match(r"\d{1,3}\.(?:\s|$)", x), lines[i + 1:]))
+    after = re.match(r"\d+", lines[i + 1 + len(own)]) if i + 1 + len(own) < len(lines) else None
+    sub = next((k for k, x in enumerate(own) if re.match(r"\d{1,3}\.\d{1,2}\.?(?:\s|$)", x)), 0)
+    alone = any(re.match(r"\d{1,3}\.\d{1,2}\.?$", x) for x in own)
+    return bool(alone and not own[max(sub - 1, 0)].rstrip().endswith(":") or after and 1 < int(after.group()) < n)
+
+
+def _numbers_alone(lines: list[str]) -> list[str]:
+    """A point's number alone on its line ("17." / "Fitosanitarijos punkto pareigūnas patikrina …") is put before its text, as
+    the register prints every other point: until 2026-12-31 such a point was the last paragraphs of the one before it (B125:
+    ĮLRVPJKT, VPDBBOŽT, PKVAGKPA …). Only the number that comes next, whose point stands nowhere else in the text, no row of a
+    numbered table (STR 1.12.06, SPPTASCA: "7.1." alone under a line that doesn't end with a colon, or a lower number next)
+    and nothing in a guide that counts anew under every heading (GAAPT). The entries of a list of amendments ("17." / "Lietuvos
+    Respublikos aplinkos ministerija, Įsakymas" / "Nr. D1-734, …") are no points: joined to their number they were lost from the
+    list, and the text looked as if it lacked them (55 acts; caught before the release)."""
+    entry = {i for i, l in enumerate(lines) if re.match(r"\d{1,3}\.$", l) and any(x.startswith("Nr.") for x in lines[i + 2:i + 4])}
+    points = [l for i, l in enumerate(lines) if i not in entry]
+    alone = collections.Counter(l for l in points if re.match(r"\d{1,3}\.$", l))
+    if not alone or max(alone.values()) > 5:
+        return lines
+    out: list[str] = []
+    firsts = collections.Counter(int(m.group(1)) for l in points if (m := re.match(r"(\d{1,3})\.(?:\s|$)", l)))
+    seen: set[int] = set()
+    for i, l in enumerate(lines):
+        if i not in entry and (m := re.match(r"(\d{1,3})\.$", l)) and firsts[n := int(m.group(1))] == 1 and n - 1 in seen and n + 1 not in seen \
+                and i + 1 < len(lines) and re.match(r"[„A-ZĄČĘĖĮŠŲŪŽ]\w*[^\d.]{8}", lines[i + 1]) \
+                and not _a_table_row(lines, i, n):
+            out.append(l + " ")
+            seen.add(n)
+            continue
+        if m := re.match(r"(\d{1,3})\.\s*\S", l):
+            seen.add(int(m.group(1)))
+        if out and out[-1].endswith(". ") and out[-1][:-2].isdigit():
+            out[-1] += l
+        else:
+            out.append(l)
+    return out
 
 
 def _tidy_headings(lines: list[str]) -> tuple[list[str], dict[str, str]]:
@@ -414,16 +457,38 @@ def _sub_label(token: str, seqs: dict) -> str:
     return f"{head}.{seq.next(last).label()}"
 
 
-def _document_titles(lines: list[str]) -> list[str]:
-    """Every approved document's title (the first title line after each "PATVIRTINTA"), in order."""
+def _full_title(lines: list[str], i: int) -> str:
+    """The title that starts on line i, with the lines it goes on over: "ENERGIJOS GEOGRAFINĖS INFORMACINĖS SISTEMOS" /
+    "NAUDOTOJŲ ADMINISTRAVIMO TAISYKLĖS" (three documents of one order begin alike, 1-128)."""
     from .parse import _heading, _titleish
-    out, waiting = [], False
-    for l in lines:
+    out = [lines[i]]
+    for x in lines[i + 1:i + 5]:
+        if not _titleish(x) or _heading(x) or RE_RHEAD.match(x) or RE_PT.match(x) or RE_APPROVED_DOC.match(x):
+            break
+        out.append(x)
+    return " ".join(out)
+
+
+def _document_titles(lines: list[str]) -> list[str]:
+    """Every approved document's title (after each "PATVIRTINTA"), whole and in order. Until 2026-12-31 only its first line
+    was kept, and a title cut before its 60th letter was not known for ours: amendments were taken for another document's (B130)."""
+    from .parse import _heading, _titleish
+    out, waiting, last = [], False, ""
+    for i, l in enumerate(lines):
         if RE_APPROVED_DOC.match(l):
-            waiting = True
+            waiting, last = True, ""
         elif waiting and _titleish(l) and not _heading(l):
-            out.append(l)
+            title = _full_title(lines, i)
+            if re.search(r"^DĖL\b|\b(?:ĮSAKYMAS|NUTARIMAS|SPRENDIMAS) DĖL\b", title, re.I):
+                continue  # the order's own title, under a stamp that is not its document's (SVVPFPP4T, NPNVVTA)
+            out.append(title)
             waiting = False
+        elif waiting and last and (_heading(l) or RE_PT.match(l) and _DOC_START.search(last)):
+            if not _STAMP_LINE.search(last):  # a title not in capitals: the line before the first chapter or point (as in parse_points)
+                out.append(last)
+            waiting = False
+        elif waiting:
+            last = l
     return out
 
 
@@ -481,7 +546,7 @@ def parse_points(text: str, document: str | None = None):
     # a point numbered with a real superscript ("22¹. Daugiabučio …", PŠKVSPA) reads as e-tar's "22-1." (B60)
     sup = "⁰¹²³⁴⁵⁶⁷⁸⁹"
     lines, was = _tidy_headings([re.sub(r"^(\d+(?:\.\d+)*)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)\.", lambda m: f"{m.group(1)}-{''.join(str(sup.index(c)) for c in m.group(2))}.", l)
-             for l in _lines(text)])
+             for l in _numbers_alone(_lines(text))])
     vfrom = vto = published = None
     for l in lines[:12]:
         if m := RE_VERSION.match(l):
@@ -531,6 +596,7 @@ def parse_points(text: str, document: str | None = None):
     approved_last = ""                  # the last line read after a "PATVIRTINTA" stamp (a title in lower case)
     mode = "head"                       # head | approval | signing | approved | main | annex
     after_sep = False                   # after a "––––" line, before the next annex header
+    filed: Block | None = None          # the register's list of the annexes' files, at the end
     i = 0
     while i < len(lines):
         l = lines[i]
@@ -573,9 +639,26 @@ def parse_points(text: str, document: str | None = None):
             elif seg is not None:
                 seg.warnings.append(f"note without a target: {note.label}")
             continue
-        if l.startswith("TAR pastaba") and art is not None:
-            art.blocks.append(Block("editorial", None, l))
+        if mode in ("main", "annex") and (annex or art) is not None and re.fullmatch(r"Priedų pakeitimai:?", l):
+            # the register's own list of the annexes' files, before the act's amendments: "1 priedas (nauja redakcija pagal V-1483)"
+            # (63 rule sets had it as the last point's or annex's text)
+            filed = Block("editorial", None, l)
+            (annex or art).blocks.append(filed)
             i += 1
+            continue
+        if filed is not None:
+            if RE_PANNEX.match(l) or RE_APPROVED_DOC.match(l):
+                filed = None
+            else:
+                filed.text += " " + l
+                i += 1
+                continue
+        if l.startswith("TAR pastaba") and art is not None:
+            k = i + 1  # "TAR pastaba. Nauja redakcija" / "Nr. V-786, 2024-07-31, paskelbta TAR …": the act it names is the note's, not the point's text
+            while k < len(lines) and REF.match(lines[k]):
+                k += 1
+            art.blocks.append(Block("editorial", None, " ".join(lines[i:k])))
+            i = k
             continue
 
         if mode == "head_signing":
@@ -644,11 +727,7 @@ def parse_points(text: str, document: str | None = None):
                 continue  # re-read as the first chapter
             if _titleish(l) and not _heading(l):
                 main = Segment("main", l)
-                full_title = l  # with the lines it goes on over: "ENERGIJOS GEOGRAFINĖS INFORMACINĖS SISTEMOS" / "NAUDOTOJŲ
-                for x in lines[i + 1:i + 5]:  # ADMINISTRAVIMO TAISYKLĖS": three documents of one order begin alike (1-128)
-                    if not _titleish(x) or _heading(x) or RE_RHEAD.match(x) or RE_PT.match(x) or RE_APPROVED_DOC.match(x):
-                        break
-                    full_title += " " + x
+                full_title = _full_title(lines, i)
                 mode, seg, seq, subseqs = "main", main, Sequence(), {}
             elif _heading(l) or (RE_PT.match(l) and _DOC_START.search(approved_last)):
                 # (a point only after a title or a chapter line: SPĮDAAPT opens with a table whose rows are numbered
@@ -684,8 +763,8 @@ def parse_points(text: str, document: str | None = None):
             # (not "LST EN 1775 C" / "1 priedas": a standard's annex C.1 in a table cell, e-tar's copy of DSPĮT)
             src = annex.blocks if annex is not None else art.blocks if art is not None else main.tail
             last = (src[-1] if isinstance(src[-1], str) else src[-1].text if src[-1].kind == "para" else "") if src else ""
-            split = ma.group("cont") or ma.group("alone")
-            if split or (not ma.group("pre") and re.search(_DOC_GEN + r"$", last)):
+            split = ma.group("cont") or ma.group("alone") or ma.group("nom")
+            if split or (not ma.group("pre") and re.search(_DOC_GEN + r"$", last)) or (ma.group("std") and re.search(r"\breglamento$", last)):
                 # the header's earlier lines were read as the last point's or annex's text or the tail: "Energijos
                 # išteklių … / … / parengimo tvarkos aprašo 1 priedas" (EIEEVSIA); e-tar: "Kelių eismo taisyklių /
                 # 3 priedas" (KET), "Atskirų … taikymo metodikos / 2 priedas" (AEKRSNBM)

@@ -5044,6 +5044,10 @@ acts:
   kind: Įsakymas
   issuer: Lietuvos Respublikos ūkio ministro
   issuer_nom: Lietuvos Respublikos ūkio ministerija
+  replaced:
+    from: '2002-01-01'
+    by: to paties pavadinimo nuostatai, patvirtinti Lietuvos Respublikos ūkio ministro
+      2001 m. gruodžio 18 d. įsakymu Nr. 380, ir vėlesni
 - abbr: VŽSPNAOT
   no_abbr: true
   name: Valstybinės žemės sklypų pardavimo ir nuomos aukcionų organizavimo taisyklės
@@ -11669,6 +11673,10 @@ acts:
   unit: punktas
   issuer: Valstybinės kainų ir energetikos kontrolės komisijos
   issuer_nom: Valstybinė kainų ir energetikos kontrolės komisija
+  repealed:
+    from: '2008-09-10'
+    by: Valstybinės kainų ir energetikos kontrolės komisijos 2008 m. rugpjūčio 8 d.
+      nutarimo Nr. O3-106 2 punktą (2008 m. rugpjūčio 29 d. nutarimo Nr. O3-107 redakcija)
 - abbr: PADPADKM
   no_abbr: true
   name: Pajėgumų aukciono dalyvių pasiūlymų ir aukciono didžiausių kainų nustatymo

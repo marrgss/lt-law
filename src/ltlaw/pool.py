@@ -24,7 +24,7 @@ import tempfile
 import time
 from typing import Callable
 
-from ltlaw import currency, eurlex, source
+from ltlaw import currency, eurlex, source, today
 
 LISTS = ("sitemap", "redirects", "search_items", "search_stems", "search_roots", "search_acts", "upcoming", "refs",
          "def_refs", "def_rows", "concepts", "soft_warnings", "sign_facts")
@@ -36,7 +36,7 @@ _GONE = "\0gone"  # a lastmod key the act removed (a rollback of a page it wrote
 def _health() -> dict:
     return {"suvestine_failed": list(source.SUVESTINE_FAILED), "fetch_failed": list(currency.FETCH_FAILED),
             "refreshed": list(currency.REFRESHED), "unknown_refs": set(currency.UNKNOWN_REFS), "net": list(source.NET),
-            "rate_limited": source.RATE_LIMITED[0], "down": source.DOWN, "suvestine_down": source.SUVESTINE_DOWN}
+            "rate_limited": source.RATE_LIMITED[0], "texts_skipped": today._FETCH["skipped"], "down": source.DOWN, "suvestine_down": source.SUVESTINE_DOWN}
 
 
 def _health_delta(before: dict) -> dict:
@@ -47,6 +47,7 @@ def _health_delta(before: dict) -> dict:
             "unknown_refs": now["unknown_refs"] - before["unknown_refs"],
             "net": [x - y for x, y in zip(now["net"], before["net"])],
             "rate_limited": now["rate_limited"] - before["rate_limited"],
+            "texts_skipped": now["texts_skipped"] - before["texts_skipped"],
             "down": now["down"] if now["down"] != before["down"] else None,
             "suvestine_down": now["suvestine_down"] if now["suvestine_down"] != before["suvestine_down"] else None}
 
@@ -58,6 +59,7 @@ def _merge_health(d: dict) -> None:
     currency.UNKNOWN_REFS.update(d["unknown_refs"])
     source.NET[:] = [x + y for x, y in zip(source.NET, d["net"])]
     source.RATE_LIMITED[0] += d["rate_limited"]
+    today._FETCH["skipped"] += d["texts_skipped"]  # (2026-12-31: the night's warning about them never appeared)
     if d["down"] and not source.DOWN:
         source.DOWN = d["down"]
     if d["suvestine_down"] and not source.SUVESTINE_DOWN:

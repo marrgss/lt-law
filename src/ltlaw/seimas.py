@@ -93,7 +93,8 @@ def build(data: pathlib.Path, out: pathlib.Path, scope: list[dict], acts: list[d
     by_number = {}
     for s in scope:
         a = by_abbr.get(s.get("abbr"))
-        if s.get("number") and a and not s["dokumento_id"].startswith("EU."):
+        # (an order can have a law's number: the Prosecutor General's I-67 and law I-67; the Seimas votes on laws, B131)
+        if s.get("number") and a and not s["dokumento_id"].startswith("EU.") and s.get("unit") != "punktas":
             by_number.setdefault(s["number"], a)
     # the acts named without a number ("Darbo kodekso 138 straipsnio pakeitimo …"): by the genitive the item starts with
     gens = sorted(((a["genitive"].lower(), a) for a in acts if a.get("genitive") and len(a["genitive"]) >= 10),

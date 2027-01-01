@@ -11,6 +11,7 @@ import yaml
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 WF = yaml.safe_load((ROOT / ".github/workflows/nightly.yml").read_text())
 MISSED = '{"day": "2026-12-22", "warnings": ["data.gov.lt not answering (5 attempts): nothing fetched after that"]}'
+SOON = '{"day": "2026-12-31", "warnings": ["versions about to start have no stored text (113 acts): [...]"]}'
 FINE = '{"day": "2026-12-22", "warnings": ["data.gov.lt slow: 3 acts"]}'
 
 
@@ -39,7 +40,8 @@ esac
 @pytest.mark.skipif(not shutil.which("jq"), reason="needs jq")
 def test_daytime_builds_only_for_missed_data_and_an_answering_source(tmp_path):
     assert plan(tmp_path, MISSED, ("200", "200")) == {"retry": "true", "build": "true"}
-    assert plan(tmp_path, MISSED, ("200", "000")) == {"build": "false"}
+    assert plan(tmp_path, SOON, ("200", "200")) == {"retry": "true", "build": "true"}
+    assert plan(tmp_path, SOON, ("200", "000")) == plan(tmp_path, MISSED, ("200", "000")) == {"build": "false"}
     assert plan(tmp_path, MISSED, ("504", "200")) == {"build": "false"}
     assert plan(tmp_path, FINE, ("200", "200")) == {"build": "false"}
     assert plan(tmp_path, "", ("200", "200")) == {"build": "false"}
@@ -51,3 +53,4 @@ def test_the_parts_agree():
     cron = next(c["cron"] for c in WF[True]["schedule"] if "/2" in c["cron"])
     assert f"github.event.schedule == '{cron}'" in text
     assert 'warnings.append(f"data.gov.lt not answering (' in (ROOT / "bin/nightly.py").read_text()  # what the step looks for
+    assert 'warnings.append(f"versions about to start have no stored text (' in (ROOT / "bin/nightly.py").read_text()

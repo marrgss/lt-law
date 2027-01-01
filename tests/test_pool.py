@@ -87,3 +87,18 @@ def test_state_the_pool_does_not_carry_is_reported():
 
     pool.build(site, SCOPE, one, workers=2, tick=lambda *_: None, note=notes.append)
     assert any("['extra']" in n for n in notes)
+
+
+def test_what_a_fork_could_not_fetch_is_counted(monkeypatch):  # the night's warnings: the texts given up on were lost with the fork
+    from ltlaw import source, today
+    monkeypatch.setattr(today, "_FETCH", {"spent": 0.0, "skipped": 0})
+    monkeypatch.setattr(source, "RATE_LIMITED", [0])
+    site = FakeSite()
+
+    def one(sa):
+        today._FETCH["skipped"] += 1
+        source.RATE_LIMITED[0] += 2
+        return site.act(sa)
+
+    pool.build(site, SCOPE, one, workers=2, tick=lambda *_: None)
+    assert today._FETCH["skipped"] == len(SCOPE) and source.RATE_LIMITED == [2 * len(SCOPE)]

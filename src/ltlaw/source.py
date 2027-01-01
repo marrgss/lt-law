@@ -37,6 +37,17 @@ _no_answer = [0]
 _limited = [False]
 
 
+class BudgetSpent(TimeoutError):
+    """Our own time for fetching is up: no request was made, so it says nothing about the source."""
+
+
+def more_time(seconds: int) -> None:
+    """A step with a budget of its own: it may ask for `seconds` from now, whatever is left of the run's (limit_run)."""
+    global DEADLINE
+    if DEADLINE:
+        DEADLINE = max(DEADLINE, time.time() + seconds)
+
+
 def limit_run(budget_s: int) -> None:
     """From now on this process stops asking after DOWN_AFTER attempts in a row with no answer, or after budget_s."""
     global DEADLINE
@@ -65,7 +76,7 @@ def _get(url: str, tries: int = 4, timeout: int = 120) -> dict:
         if DOWN:
             raise TimeoutError(f"data.gov.lt skipped for this run: {DOWN}")
         if DEADLINE and time.time() > DEADLINE:
-            raise TimeoutError("data.gov.lt skipped for this run: the fetching budget is spent")
+            raise BudgetSpent("data.gov.lt skipped for this run: the fetching budget is spent")
         try:
             headers = {"User-Agent": UA}
             if RELAY:
@@ -121,6 +132,8 @@ def query(model: str, q: str, tries: int = 4, timeout: int = 120) -> list[dict]:
                 if SUVESTINE_5XX[0] < SUVESTINE_5XX_LIMIT:
                     raise  # this query failed; the table is not given up on yet
             SUVESTINE_DOWN = f"HTTP {e.code}"
+            raise
+        except BudgetSpent:  # (until 2026-12-31 it was reported as a failed table, and every later query was refused for it)
             raise
         except Exception as e:
             doc = re.search(r'dokumento_id="([^"]+)"', q)  # the reason, for the night's warning
@@ -409,6 +422,7 @@ RE_TITLE_DATE = re.compile(r"(\d{4})\s*m\s*\.?\s*(" + "|".join(_GEN_MONTHS) + r"
 # "Nr. V-396", and as titles misprint it: "Nr. V- 396", "Nr. 3D – 483", "Nr.V-429", "įsakymoNr. V-1218", "Nr. d1-1038"
 RE_TITLE_NUMBER = re.compile(r"nr(?:\s*\.\s*|\s+)((?:[^\W_]*[^\W\d_][^\W_]*\s*[-–—]\s*(?=\d))?[^\W_]+(?:[-–—/][^\W_]+)*)")
 RE_TITLE_KIND = re.compile(r"(nutarim|įsakym)(\w*)")
+RE_TITLE_CARRIES_OUT = re.compile(r"įgyvendinimo\s*[“”\"]\s*(?:pakeitimo|papildymo|pripažinimo)[^„“”\"]*$")  # "… įgyvendinimo“ pakeitimo"
 
 
 @functools.lru_cache(maxsize=65536)
@@ -417,7 +431,9 @@ def cited_orders(title: str) -> frozenset[tuple[str, str, str | None]]:
     the title doesn't say which). The number belongs to the date before it, with nothing cited between them: "2025 m.
     liepos 31 d. … ministro įsakymo Nr. 3-273", "ministro įsakymo 2007 m. kovo 30 d. Nr. V-228". The register's titles
     misprint both (B120): 230 amending orders had not been recognised by the exact form alone. Not an order quoted in another
-    one's name: "… direktoriaus … įsakymo Nr. AV-83 „Dėl … aprašo, patvirtinto … įsakymu Nr. D1-1038 …“ pakeitimo" amends AV-83."""
+    one's name: "… direktoriaus … įsakymo Nr. AV-83 „Dėl … aprašo, patvirtinto … įsakymu Nr. D1-1038 …“ pakeitimo" amends AV-83,
+    "… įsakymo Nr. V-1547 „Dėl … nutarimo Nr. 149 „…“ 2.7 papunkčio įgyvendinimo“ pakeitimo" amends V-1547 (B126); but
+    "… nutarimo Nr. 566 „Dėl … nutarimo Nr. 679 „…“ pakeitimo“ pakeitimo" changes an amendment of 679, so 679 is cited."""
     t = " ".join((title or "").lower().split())
     out, dates = set(), list(RE_TITLE_DATE.finditer(t))
     last = 0
@@ -426,7 +442,8 @@ def cited_orders(title: str) -> frozenset[tuple[str, str, str | None]]:
         if d is not None and d.end() >= last and n.start() - d.end() <= 160:
             kinds = RE_TITLE_KIND.findall(t[d.end():n.start()]) or RE_TITLE_KIND.findall(t[max(last, d.start() - 60):d.start()])
             between = t[last:d.start()]
-            if out and kinds and kinds[-1][1] == "u" and (between.count("„") > len(re.findall("[“”]", between)) or between.count('"') % 2):
+            quoted = out and (between.count("„") > len(re.findall("[“”]", between)) or between.count('"') % 2)
+            if quoted and kinds and (kinds[-1][1] == "u" or RE_TITLE_CARRIES_OUT.search(t[n.end():])):
                 last = n.end()
                 continue
             out.add((re.sub(r"\s+", "", n.group(1)).replace("–", "-").replace("—", "-"),
@@ -441,7 +458,8 @@ def names_points_act(title: str, number: str, adopted: str, kind: str | None = N
     stem = POINT_TYPES[kind or POINT_KIND.get((number, adopted), "Nutarimas")][:-1]
     cited, exact = cited_orders(title or ""), f"{lt_date(adopted)} {stem}o nr. "
     return any((n.lower(), adopted, k) in cited for n in number_forms(number) for k in (stem, None)) or \
-        any(exact + n.lower() + " " in " ".join((title or "").lower().split()) + " " for n in number_forms(number))  # "1T-72(1.12.E)"
+        any(exact + n.lower() + " " in " ".join((title or "").lower().split()) + " " for n in number_forms(number)
+            if not RE_TITLE_NUMBER.fullmatch(f"nr. {n.lower()}"))  # "1T-72(1.12.E)", which cited_orders can't read
 
 
 def number_forms(number: str) -> list[str]:
@@ -856,6 +874,9 @@ def _suvestine_rows(doc: str) -> list[dict]:
     return _SCOPE_ROWS["by"].get(doc, [])
 
 
+BUILD_DAY: str | None = None  # the day a build is made for (`--day`); None: today
+
+
 def suvestine_newer_today(dokumento_id: str, text: str, day: str | None = None) -> tuple[str, dict] | None:
     """Today's official consolidation when Dokumentas lags behind it (D-058): the Dokumentas text is a version that has
     ended before `day` ("Suvestinė redakcija nuo 2015-10-31 iki 2024-10-31", ŠTLT), and Suvestine holds later versions
@@ -864,7 +885,7 @@ def suvestine_newer_today(dokumento_id: str, text: str, day: str | None = None) 
     once now; otherwise the newest cached later version, which is never older than the one used the night before
     (texts are never removed), so the act's version never moves back. None when Dokumentas is still running, or
     nothing later is at hand: then Dokumentas is used, as before."""
-    day = day or dt.date.today().isoformat()
+    day = day or BUILD_DAY or dt.date.today().isoformat()
     m = re.search(r"Suvestinė redakcija nuo (\d{4}-\d{2}-\d{2}) iki (\d{4}-\d{2}-\d{2})", "\n".join(text.split("\n")[:40]))
     if not m or m[2] >= day:
         return None
