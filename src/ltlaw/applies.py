@@ -12,7 +12,7 @@ import datetime as dt
 import json
 import re
 
-from . import currency, source
+from . import currency, reuse, source
 
 SINCE_YEARS = 3    # amendments adopted this long ago or later: older rules rarely decide a case today
 RULES, LONGEST = 8, 1500  # paragraphs an article shows, characters of one (a longer one is left out, never cut)
@@ -215,27 +215,43 @@ def _amends(d: dict, meta: dict[str, dict]) -> str | None:
 
 
 def recent(laws: "currency.Laws", day: str) -> dict[str, tuple[dict, "currency.AmendingLaw", list[dict]]]:
-    """Amending laws of the last SINCE_YEARS whose text we hold and that have such rules: read once a process."""
+    """Amending laws of the last SINCE_YEARS whose text we hold and that have such rules: read once a run."""
     if getattr(laws, "_applies", None) is None:
-        since = (dt.date.fromisoformat(day) - dt.timedelta(days=round(365.25 * SINCE_YEARS))).isoformat()
-        ours = {nr: d for nr, d in laws.meta.items() if (d.get("priimtas") or "") >= since and d.get("rusis") in source.LAW_TYPES
-                and re.search(r"pakeitimo|papildymo|pripažinimo", d.get("pavadinimas") or "")}
-        amended: dict[str, set[str]] = {}
-        for nr, d in ours.items():
-            if x := _amends(d, laws.meta):
-                amended.setdefault(x, set()).add(nr)
-        of_laws = set().union(*amended.values()) if amended else set()
-        laws._applies = {}
-        for nr, d in ours.items():
-            p = source.DATA / "amending" / d["dokumento_id"] / "fixed.json"
-            if nr in of_laws or not p.exists():
-                continue  # a law amending another amending law: its article numbers are that law's
-            text = json.loads(p.read_text())["row"].get("tekstas_lt") or ""
-            if any(x not in text for x in amended.get(nr, ())) or not (law := laws.get(nr)):
-                continue  # changed since our copy: its rules may be others now
-            if r := rules(text, law, d["pavadinimas"], day):
-                laws._applies[nr] = (d, law, r, text)
+        with reuse.unseen():
+            laws._applies = _recent(laws, day)
     return laws._applies
+
+
+def naming(laws: "currency.Laws", scope_act: dict, day: str) -> dict[str, tuple[dict, "currency.AmendingLaw", list[dict]]]:
+    """Those of them whose title names this act."""
+    reuse.saw("act:applies")
+    with reuse.unseen():
+        return {nr: x for nr, x in recent(laws, reuse.real(day)).items() if currency._names_act(x[0], scope_act)}
+
+
+reuse.READ["act:applies"] = lambda site, act: {nr: [d, rs, text] for nr, (d, _, rs, text) in naming(site.laws, act, site.day).items()}
+
+
+def _recent(laws: "currency.Laws", day: str) -> dict:
+    since = (dt.date.fromisoformat(day) - dt.timedelta(days=round(365.25 * SINCE_YEARS))).isoformat()
+    ours = {nr: d for nr, d in laws.meta.items() if (d.get("priimtas") or "") >= since and d.get("rusis") in source.LAW_TYPES
+            and re.search(r"pakeitimo|papildymo|pripažinimo", d.get("pavadinimas") or "")}
+    amended: dict[str, set[str]] = {}
+    for nr, d in ours.items():
+        if x := _amends(d, laws.meta):
+            amended.setdefault(x, set()).add(nr)
+    of_laws = set().union(*amended.values()) if amended else set()
+    out = {}
+    for nr, d in ours.items():
+        p = source.DATA / "amending" / d["dokumento_id"] / "fixed.json"
+        if nr in of_laws or not p.exists():
+            continue  # a law amending another amending law: its article numbers are that law's
+        text = json.loads(p.read_text())["row"].get("tekstas_lt") or ""
+        if any(x not in text for x in amended.get(nr, ())) or not (law := laws.get(nr)):
+            continue  # changed since our copy: its rules may be others now
+        if r := rules(text, law, d["pavadinimas"], day):
+            out[nr] = (d, law, r, text)
+    return out
 
 
 def for_act(laws: "currency.Laws", scope_act: dict, day: str, labels: set[str], anchors: dict[str, set[str]]) -> dict[str, list[dict]]:
@@ -243,9 +259,10 @@ def for_act(laws: "currency.Laws", scope_act: dict, day: str, labels: set[str], 
     `applies_from`: the first day of the change the rule speaks of."""
     out: dict[str, list[dict]] = {}
     born = str(scope_act.get("adopted") or (laws.meta.get(scope_act.get("number") or "") or {}).get("priimtas") or "")
-    for nr, (d, law, rs, text) in sorted(recent(laws, day).items(), key=lambda x: (x[1][0].get("priimtas") or "", x[0]), reverse=True):
-        if born > (d.get("priimtas") or "") or not currency._names_act(d, scope_act):
+    for nr, (d, _, rs, text) in sorted(naming(laws, scope_act, day).items(), key=lambda x: (x[1][0].get("priimtas") or "", x[0]), reverse=True):
+        if born > (d.get("priimtas") or ""):
             continue
+        law = laws.get(nr)  # the same one, with what it was read from
         on: dict[str, list[dict]] = {}
         for r in rs:
             for label in places(r, law, labels):

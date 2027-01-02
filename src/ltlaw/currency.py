@@ -21,7 +21,7 @@ import time
 import unicodedata
 from dataclasses import dataclass, field
 
-from . import source
+from . import reuse, source
 from .numbers import candidates, split_roman, from_roman, to_roman
 from .parse import Block, Act, spaces
 from .points import ref_key
@@ -864,27 +864,28 @@ class Laws:
     TEXT_SINCE = "2020-01-01"
 
     def __init__(self, fetch: bool = True):
-        self.meta = source.act_metadata()
+        self.meta = reuse.Watched("law", source.act_metadata())
         self.fetch = fetch
         self._cache: dict[str, AmendingLaw | None] = {}
 
-    def _amended_since(self, nr: str, path) -> bool:
-        """A law amending `nr`, published in the last 120 days, that our copy of `nr` doesn't mention yet
+    def _amended_since(self, nr: str, got: dict) -> bool:
+        """A law amending `nr`, published in the last 120 days, that our copy of `nr` (`got`) doesn't mention yet
         (its consolidated text lists its amenders); checked at most once a day."""
-        got = json.loads(path.read_text())
-        fetched = (got.get("fetched") or "0000-00-00")[:10]
-        if fetched >= dt.date.today().isoformat():
-            return False
         text = got["row"].get("tekstas_lt") or ""
         lo = (dt.date.today() - dt.timedelta(days=120)).isoformat()
-        return any((x.get("paskelbta_tar") or "") >= lo and (x.get("atv_dok_nr") or "?") not in text
-                   for x in self.amended_by(nr))
+        if not any((x.get("paskelbta_tar") or "") >= lo and (x.get("atv_dok_nr") or "?") not in text for x in self.amended_by(nr)):
+            return False
+        reuse.waits(f"{nr}: a later law changed it, its text here does not say so yet")
+        return (got.get("fetched") or "0000-00-00")[:10] < dt.date.today().isoformat()
 
     def amended_by(self, nr: str) -> list[dict]:
         """Laws amending the amending law `nr` ("... pakeitimo įstatymo Nr. XIV-3118 ... pakeitimo")."""
+        reuse.saw("amenders", nr)
         if not hasattr(self, "_amended_by"):
             idx: dict[str, list[dict]] = {}
-            for d in self.meta.values():
+            with reuse.unseen():
+                rows = list(self.meta.values())
+            for d in rows:
                 if source.is_ruling(d):
                     continue  # "Dėl … pakeitimo įstatymo Nr. XIV-2404 … atitikties Konstitucijai" reviews it, doesn't amend it
                 for m in re.findall(OF_LAW, (d.get("pavadinimas") or "").lower()):
@@ -894,9 +895,19 @@ class Laws:
 
     def get(self, nr: str) -> AmendingLaw | None:
         if nr in self._cache:
+            reuse.saw_all(self._reads().get(nr, ()))
             return self._cache[nr]
         if nr.startswith("KT"):  # a Constitutional Court ruling in the notes: dated by its publication (assess)
             return None
+        with reuse.reading() as self._reads()[nr]:
+            self._cache[nr] = law = self._parsed(nr)
+        return law
+
+    def _reads(self) -> dict[str, set]:
+        """What each law of `_cache` was read from (ltlaw.reuse)."""
+        return self.__dict__.setdefault("_read", {})
+
+    def _parsed(self, nr: str) -> AmendingLaw | None:
         d = self.meta.get(nr)
         law = None
         if d and (d.get("priimtas") or d.get("paskelbta_tar") or "") < self.TEXT_SINCE:
@@ -904,22 +915,24 @@ class Laws:
             law.title_targets = [n for m in RE_NUMLIST.finditer(_sup_parens(d.get("pavadinimas"))) for n in _nums(m.group(1))]
         elif d:
             path = source.DATA / "amending" / d["dokumento_id"] / "fixed.json"
+            got = json.loads(path.read_text()) if path.exists() else None
             try:
-                if not path.exists() and self.fetch:
+                if got is None and self.fetch:
                     source.snapshot(d["dokumento_id"], root=source.DATA / "amending", day="fixed")
-                elif path.exists() and self.fetch and self._amended_since(nr, path):
+                elif got is not None and self._amended_since(nr, got) and self.fetch:
                     # a later law re-dated or changed this law: its consolidated text has the new dates
                     row = source.fetch_dokumentas(d["dokumento_id"])
                     now = dt.datetime.now().astimezone().isoformat(timespec="seconds")
                     if row.get("tekstas_lt"):  # never replace a text with an empty one
                         source.write_atomic(path, json.dumps({"fetched": now, "row": row}, ensure_ascii=False))
+                        got = None  # read again below
                         REFRESHED.append(nr)
                     else:
                         FETCH_FAILED.append(f"{nr}: refetch returned no text, kept the old copy")
             except Exception as e:  # keep going: without its text the law is handled from metadata, flagged
                 FETCH_FAILED.append(f"{nr}: {e}")
-            if path.exists():
-                text = json.loads(path.read_text())["row"].get("tekstas_lt") or ""
+            if got is not None or path.exists():
+                text = (got or json.loads(path.read_text()))["row"].get("tekstas_lt") or ""
                 if d.get("rusis") in source.POINT_TYPES:  # a resolution or an order (D-033)
                     law = parse_amending_resolution(nr, text, d.get("isigalioja"), d.get("paskelbta_tar"))
                 else:
@@ -927,12 +940,13 @@ class Laws:
                 if d.get("galioj_busena") == "neįsigaliojęs" and not d.get("isigalioja"):
                     law.not_in_force = True  # the register says it hasn't taken effect, and gives no date
                     law.conditional |= set(law.targets) or {0}
+            else:
+                reuse.waits(f"{nr}: no text")
         if law is not None and d:
             if "/" in nr:
                 self._resolution_of_resolution(law, d.get("pavadinimas") or "")
             else:
                 self._remap_law_of_law(law, d.get("pavadinimas") or "")
-        self._cache[nr] = law
         return law
 
     def _resolution_of_resolution(self, law: AmendingLaw, title: str) -> None:
@@ -965,7 +979,7 @@ class Laws:
         amend it: which of its articles are entry articles, which change the act."""
         d = self.meta.get(nr) or {}
         path = source.DATA / "amending" / (d.get("dokumento_id") or "?") / "fixed.json"
-        if not path.exists() or d.get("rusis") in source.POINT_TYPES:
+        if reuse.absent(path) or d.get("rusis") in source.POINT_TYPES:
             return None
         text = json.loads(path.read_text())["row"].get("tekstas_lt") or ""
         return parse_amending(nr, text, d.get("isigalioja"), d.get("pavadinimas") or "", d.get("paskelbta_tar")) if text else None
@@ -1021,6 +1035,8 @@ class Laws:
                 source.snapshot(d["dokumento_id"], root=source.DATA / "amending", day="fixed")
         except Exception as e:
             FETCH_FAILED.append(f"{nr}: {e}")
+        if not path.exists():
+            reuse.waits(f"{nr}: no text")
         text = json.loads(path.read_text())["row"].get("tekstas_lt") or "" if path.exists() else ""
         text = unicodedata.normalize("NFC", text)
         return ruling_effective(text, d.get("paskelbta_tar")), ruling_operative(text)
@@ -1114,6 +1130,71 @@ def _names_act(d: dict, scope_act: dict) -> bool:
     return ((f"respublikos {gen}" in tn or tn.startswith(gen)) and ("patvirtinto" in tn or f"{gen} patvirtinimo" not in tn)) or by_num
 
 
+class _Titles:
+    """The amending laws of the metadata by the words their titles name an act with. `_names_act` read every law's title for
+    every act: a quarter of a full build with 3,249 acts and 28,000 laws, and it grows with both (D-113). It still decides; this
+    only leaves out the laws it must refuse: each of its three ways to say yes needs a given word at a given place."""
+
+    def __init__(self, meta: dict[str, dict]):
+        self.meta, self.size = meta, len(meta)
+        self.rows = list(meta.items())
+        self.rulings = [(nr, d) for nr, d in self.rows if source.is_ruling(d)]
+        self.after_nr: dict[str, set[int]] = {}   # the word after "nr. " -> rows (a law's number, a resolution's, an order's)
+        self.name: dict[str, set[int]] = {}       # the word after "respublikos ", or the title's first -> rows
+        for i, (_, d) in enumerate(self.rows):
+            tl, tn, amending = _title_forms(d.get("pavadinimas") or "")
+            if not amending or source.is_ruling(d):
+                continue
+            for t in {tl, " ".join(tl.split())}:  # as printed for a law's number, single spaces for a resolution's
+                for x in t.split("nr. ")[1:]:
+                    self.after_nr.setdefault(x.split(" ", 1)[0], set()).add(i)
+            for n, _, _ in source.cited_orders(tl):  # the number as the act has it, where the title misprints it ("Nr. V- 396", B120)
+                self.after_nr.setdefault(n, set()).add(i)
+            for x in [tn, *tn.split("respublikos ")[1:]]:
+                self.name.setdefault(x.split(" ", 1)[0], set()).add(i)
+
+    def naming(self, scope_act: dict) -> list[tuple[str, dict]]:
+        gen, num = scope_act["genitive"], scope_act.get("number") or ""
+        hits: set[int] = set()
+        for n in (source.number_forms(num) if scope_act.get("adopted") else [num]) if num else ():
+            hits |= self.after_nr.get(n.lower().split(" ", 1)[0], set())
+        first, space, _ = gen.partition(" ")
+        if space:
+            hits |= self.name.get(first, set())
+        else:  # one word: the title's word may go on ("konstitucijos", "konstitucijose")
+            hits = hits.union(*(v for k, v in self.name.items() if k.startswith(first)))
+        return [self.rows[i] for i in sorted(hits) if _names_act(self.rows[i][1], scope_act)]
+
+
+_BY_TITLE: list[_Titles] = []
+
+
+def _titles(meta: dict[str, dict]) -> _Titles:
+    """The index of this metadata, made once (before the build's workers fork, Site.prepare)."""
+    if not _BY_TITLE or _BY_TITLE[0].meta is not meta or _BY_TITLE[0].size != len(meta):
+        _BY_TITLE[:] = [_Titles(meta)]
+    return _BY_TITLE[0]
+
+
+def laws_naming(meta: dict[str, dict], scope_act: dict) -> list[tuple[str, dict]]:
+    """The laws, resolutions and orders whose title names this act (_names_act), rulings left out, in the metadata's order."""
+    reuse.saw("act:laws")
+    with reuse.unseen():
+        return _titles(meta).naming(scope_act)
+
+
+def rulings_naming(meta: dict[str, dict], gen: str) -> list[tuple[str, dict]]:
+    """The Constitutional Court's rulings whose title names an act of this genitive, in the metadata's order."""
+    reuse.saw("act:rulings")
+    with reuse.unseen():
+        return [(nr, d) for nr, d in _titles(meta).rulings if f"respublikos {gen.lower()}" in (d.get("pavadinimas") or "").lower()]
+
+
+reuse.READ["amenders"] = lambda site, act, nr: site.laws.amended_by(nr)
+reuse.READ["act:laws"] = lambda site, act: laws_naming(site.laws.meta, act)
+reuse.READ["act:rulings"] = lambda site, act: rulings_naming(site.laws.meta, act["genitive"])
+
+
 def prefetch_amending(scope: list[dict], days: int = 90, budget_s: int = 300) -> dict:
     """Fetch the texts of amending laws published in the last `days` that name a scope act and that we don't have, newest
     first, before the build. Without its text a law is known by its title only and flags its whole act "Neaišku": on
@@ -1154,18 +1235,14 @@ def _candidate_laws(act: Act, scope_act: dict, laws: Laws, day: str, seen: str |
     # the look-back is anchored on when this version was first seen, not on `day`: otherwise a law we
     # flag today drops out a year later and its articles silently turn "current" again
     anchor = min(S, seen) if seen else lo
-    lag_from = (dt.date.fromisoformat(anchor) - dt.timedelta(days=365)).isoformat() if act.version_from else "0000-00-00"
-    old_from = (dt.date.fromisoformat(anchor) - dt.timedelta(days=6 * 365)).isoformat() if act.version_from else "0000-00-00"
+    lag_from = reuse.back(anchor, 365) if act.version_from else "0000-00-00"
+    old_from = reuse.back(anchor, 6 * 365) if act.version_from else "0000-00-00"
     # a law adopted before this act cannot amend it: it amended an earlier act of the same name (tautinių mažumų
     # I-1007 of 1991 and the new law XIV-3079 of 2024, B52)
     born = (laws.meta.get(num) or {}).get("priimtas") or "" if not scope_act.get("adopted") else ""
     out = []
-    for nr, d in laws.meta.items():
-        if source.is_ruling(d):
-            continue  # rulings: _rulings
+    for nr, d in laws_naming(laws.meta, scope_act):  # rulings: _rulings
         if born and (d.get("priimtas") or "9999") < born:
-            continue
-        if not _names_act(d, scope_act):
             continue
         pub = d.get("paskelbta_tar") or ""
         ent = d.get("isigalioja") or ""
@@ -1192,14 +1269,12 @@ def _rulings(act: Act, scope_act: dict, laws: Laws, day: str, seen: str | None =
     if not gen or not act.version_from:
         return []
     anchor = min(act.version_from, seen) if seen else min(act.version_from, day)
-    lag_from = (dt.date.fromisoformat(anchor) - dt.timedelta(days=365)).isoformat()
+    lag_from = reuse.back(anchor, 365)
     noted = {r.nr for a in act.main.articles for v in [a, *a.variants] for r in v.all_refs() + v.refs_after()}
     out = []
-    for nr, d in laws.meta.items():
-        if not source.is_ruling(d) or nr in noted:
-            continue
+    for nr, d in rulings_naming(laws.meta, gen):
         pub = d.get("paskelbta_tar") or ""
-        if not (lag_from <= pub <= day) or f"respublikos {gen.lower()}" not in (d.get("pavadinimas") or "").lower():
+        if nr in noted or not lag_from <= pub <= day:
             continue
         eff, operative = laws.ruling(nr)
         eff = eff or pub
@@ -1667,7 +1742,7 @@ def assess(act: Act, scope_act: dict, laws: Laws, day: str, seen: str | None = N
                                           applies_from=act.expires)
         return st
     anchor = min(S, seen) if seen else min(S, day)  # stable over time (see _candidate_laws)
-    since = (dt.date.fromisoformat(anchor) - dt.timedelta(days=365)).isoformat() if act.version_from else "0000-00-00"
+    since = reuse.back(anchor, 365) if act.version_from else "0000-00-00"
     later: list = []
     cands = _candidate_laws(act, scope_act, laws, day, seen, later)
     if not act.expires and (ended := _repealed_by(cands + later, scope_act, S)):
@@ -1830,6 +1905,7 @@ def assess(act: Act, scope_act: dict, laws: Laws, day: str, seen: str | None = N
                 if re.fullmatch(r"[IVXL]+-\d+|[\w/-]+/\d{4}-\d{2}-\d{2}", r.nr):  # a law, resolution or order we don't know
                     reasons.append(f"{r.nr}: nežinoma įsigaliojimo data")
                     UNKNOWN_REFS.add(r.nr)
+                    reuse.saw("unknown", r.nr)
                     continue
                 dates = {r.published or r.adopted}  # e.g. Constitutional Court rulings: from publication
             else:

@@ -6,7 +6,7 @@ function el(tag) { return { tag, children: [], textContent: "", className: "", h
   appendChild(c) { this.children.push(c); return c; }, getAttribute(k) { return this.attrs[k]; },
   setAttribute(k, v) { this.attrs[k] = v; }, addEventListener() {}, querySelector() { return null; },
   querySelectorAll() { return []; }, classList: { add() {}, remove() {}, toggle() {} }, style: {} }; }
-const box = el("div"); box.attrs["data-index"] = "http://x/search-index.json";
+const box = el("div"); box.attrs["data-root"] = "http://x";
 global.document = { getElementById: (id) => (id === "search-results" ? box : null), querySelector: () => null,
   querySelectorAll: () => [], createElement: el, createTextNode: (t) => ({ tag: "#text", textContent: t }),
   body: el("body"), documentElement: el("html"), addEventListener() {} };
@@ -15,7 +15,7 @@ global.window = global; global.location = { search: "?q=" + encodeURIComponent(q
 global.localStorage = { getItem() { return null; }, setItem() {} }; global.navigator = { clipboard: null };
 global.URLSearchParams = URLSearchParams;
 global.fetch = (u) => { const p = path.join(site, u.replace(/^https?:\/\/[^/]+/, "")); const ok = fs.existsSync(p);
-  return Promise.resolve({ ok, json: () => Promise.resolve(ok ? JSON.parse(fs.readFileSync(p, "utf8")) : {}) }); };
+  return Promise.resolve({ ok, status: ok ? 200 : 404, json: () => Promise.resolve(ok ? JSON.parse(fs.readFileSync(p, "utf8")) : {}) }); };
 require(path.resolve(site, "app.js"));
 setTimeout(() => {
   const text = (n) => (n.textContent || "") + (n.children || []).map(text).join("");

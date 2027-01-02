@@ -279,7 +279,8 @@ def settle_part_variants(text: str) -> str:
         kind, day = m.groups()
         if kind == "nuo" and day <= start:
             new = next((x.strip() for x in lines[i + 1:i + 4] if not blank(x)), "")
-            num = re.match(r"^(\d+(?:\.\d+)*(?:-\d+)?)[.)]\s", new)
+            # (a sub-point's number may lack its last dot: "8.2 psichikos sveikatos slaugytojas", PESGBKPA, 2027-01-01)
+            num = re.match(r"^(\d+(?:\.\d+)*(?:-\d+)?)[.)]\s", new) or re.match(r"^(\d+(?:\.\d+)+(?:-\d+)?)\s", new)
             if not num:
                 continue
             # the old wording: the nearest line before that opens with the same number, with nothing but its own
@@ -288,7 +289,7 @@ def settle_part_variants(text: str) -> str:
             while j >= 0 and blank(lines[j]):
                 j -= 1
             k = j
-            while k >= 0 and not lines[k].strip().startswith(num.group(1) + new[len(num.group(1))]):
+            while k >= 0 and not re.match(re.escape(num.group(1)) + r"[.)]\s", lines[k].strip()):
                 if re.match(r"^(?:\d+(?:\.\d+)*(?:-\d+)?[.)]\s|\d+ straipsnis|[IVXLC]+ SKYRIUS)", lines[k].strip()) or i - k > 12:
                     k = -1
                     break

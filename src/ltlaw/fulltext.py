@@ -3,7 +3,8 @@
 A word is folded (lowercase, no diacritics) and cut to a rough Lithuanian stem: its first 6 letters, or for a
 short word all but its ending ("atostogų", "atostogos" → "atosto"; "šalmas", "šalmą" → "salm"). Words shorter than
 4 letters are not indexed; stems found in over a fifth of all articles are listed as common (the page ignores them). The index is split by the stem's first two letters (/paieska/t/<xx>.json), so a query downloads a few
-small files. Postings are positions in search-index.json's items. The search page (app.js) uses it.
+small files. Postings are positions among the search items (/api/v1/items/<n>.json, 500 a file). The search service and,
+without it, the search page (app.js) use it.
 """
 from __future__ import annotations
 
@@ -22,6 +23,17 @@ def stem(word: str) -> str:
 
 def stems(text: str) -> set[str]:
     return {stem(w) for w in re.findall(r"[a-ząčęėįšųūž]{4,}", (text or "").lower())}
+
+
+def acts_file(acts: list[list], items: list[list], common: list[str], per_file: int) -> dict:
+    """/paieska/aktai.json: every act with the places of its first and last search item (an act's items are consecutive;
+    one without items: 0 and -1)."""
+    span: dict[int, list[int]] = {}
+    for i, it in enumerate(items):
+        span.setdefault(it[0], [i, i])[1] = i
+    assert sum(b - a + 1 for a, b in span.values()) == len(items), "an act's search items are not consecutive"
+    return {"acts": [[*a, *span.get(k, (0, -1))] for k, a in enumerate(acts)], "items": len(items), "per_file": per_file,
+            "stem": STEM, "common": common}
 
 
 def write(out, items_stems: list[set[str]], max_share: float = 0.2, subdir: str = "paieska/t") -> dict:
@@ -44,7 +56,7 @@ def write(out, items_stems: list[set[str]], max_share: float = 0.2, subdir: str 
     d.mkdir(parents=True, exist_ok=True)
     size = 0
     for k, v in shards.items():
-        txt = json.dumps(v, separators=(",", ":"))
+        txt = json.dumps(v, separators=(",", ":"), sort_keys=True)  # not in the order of a set: the same words, the same file
         (d / f"{k}.json").write_text(txt)
         size += len(txt)
     return {"stems": len(post) - dropped, "common_dropped": dropped, "shards": len(shards), "bytes": size,

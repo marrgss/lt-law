@@ -7,6 +7,9 @@ shared state: the lists, the URL aliases, the ledger, the texts' sources (feeds)
 count. A new attribute act() fills must be added here (tests/test_pool.py). The parent applies the
 records in scope order, so the output is the one a single process gets building the acts in that order.
 
+With a Store (ltlaw.reuse, D-113) an act nothing has changed for is taken from an earlier build instead: the same record,
+the same files with tonight's days in them.
+
 Lithuanian acts are built first and EU acts after them. An EU act's page lists the Lithuanian acts that transpose it
 (Site.eu_implemented_by), and in one pass in scope order an EU act missed those built after it (8 links, 2026-12-15).
 
@@ -15,6 +18,8 @@ acts unrecorded: they are built once more in one fresh worker, and a second deat
 """
 from __future__ import annotations
 
+import collections
+import contextlib
 import gc
 import multiprocessing as mp
 import os
@@ -24,7 +29,7 @@ import tempfile
 import time
 from typing import Callable
 
-from ltlaw import currency, eurlex, source, today
+from ltlaw import currency, eurlex, reuse, source, today
 
 LISTS = ("sitemap", "redirects", "search_items", "search_stems", "search_roots", "search_acts", "upcoming", "refs",
          "def_refs", "def_rows", "concepts", "soft_warnings", "sign_facts")
@@ -72,7 +77,7 @@ def _shape(site) -> dict:
 
 
 def _mark(site) -> tuple:
-    site.lastmod.journal = set()
+    site.lastmod.journal = {}
     return (_shape(site),) + ({k: len(getattr(site, k)) for k in LISTS}, dict(site.aliases), dict(site.alias_of),
             {c: len(v) for c, v in site.eu_implemented_by.items()}, getattr(site, "terms_total", 0))
 
@@ -122,7 +127,89 @@ def _apply(site, rec: dict) -> None:
             dict.__setitem__(site.lastmod, k, v)
 
 
-def _worker(site, items: list, one: Callable, counter, path: str, tick: Callable) -> None:
+def _redate(site, kept: dict) -> tuple[dict, dict]:
+    """The sitemap days of a kept act's pages, given as if the pages had been rendered tonight; and what they were."""
+    from ltlaw import render
+    files, site.lastmod.journal = collections.defaultdict(list), {}
+    for name, data in kept["files"]:
+        files[name].append(data)
+    for path, said, eu_read in kept["pages"]:
+        mine = files[f"{path.strip('/')}/index.html"].pop(0)  # an address written twice is dated twice, each time by its own page
+        if said is None:  # any page but a provision's: read as it is tonight
+            said = render.page_said(mine.decode(), [*kept["days"].values(), *([eu_read] if eu_read else [])])
+        site.dated(path, said if said.startswith(render.SAID) else render.hashed(said))
+    was, site.lastmod.journal = site.lastmod.journal, None
+    return {k: site.lastmod.get(k, _GONE) for k in was}, was
+
+
+def _built(site, act: dict, one: Callable, recording) -> tuple[dict, dict, dict]:
+    """(record, result, the sitemap days before) of the act built now."""
+    mark, was = _mark(site), site.lastmod.journal
+    with recording:
+        result = one(act)
+    return _record(site, mark, act["abbr"]), result, was
+
+
+def _undo(site, was: dict, rec: dict | None) -> None:
+    """What one act changed in the worker's Site, taken back: it is built a second time, to be compared."""
+    for k, v in was.items():
+        dict.pop(site.lastmod, k, None) if v is type(site.lastmod)._GONE else dict.__setitem__(site.lastmod, k, v)
+    for alias in rec["aliases"] if rec else ():
+        site.aliases.pop(alias)
+    for abbr in rec["alias_of"] if rec else ():
+        site.alias_of.pop(abbr)
+    for c, new in rec["eu"].items() if rec else ():
+        del site.eu_implemented_by[c][-len(new):]
+
+
+def _differs(kept: dict, lastmod: dict, new: dict, result: dict, files: list) -> str | None:
+    """Where a kept act and the act built now differ: a file, or what the act adds to the Site."""
+    was, now = dict(kept["files"]), dict(files)
+    if bad := sorted(k for k in was.keys() | now.keys() if was.get(k) != now.get(k)):
+        return f"{len(bad)} files, first {bad[0]}"
+    if kept["result"] != result:
+        return "the act's result"
+    if lastmod != new["lastmod"]:
+        return "the sitemap's days"
+    level = lambda r: {**r["lists"], "search_items": [[x[0] - r["base"], *x[1:]] for x in r["lists"]["search_items"]]}  # noqa: E731
+    a, b = {**kept["record"], **level(kept["record"])}, {**new, **level(new)}
+    return next((k for k in b if k not in ("lists", "base", "lastmod", "unknown") and a.get(k) != b[k]), None)
+
+
+def _act(site, act: dict, one: Callable, store: "reuse.Store | None") -> dict:
+    """One act's record: from the kept build when nothing it was made from has changed, else built."""
+    if store is None or store.off or reuse.marked(act["dokumento_id"]):
+        rec, result, _ = _built(site, act, one, contextlib.nullcontext())
+        return {**rec, "result": result, "why": "never kept"}
+    (kept, why), rec = store.load(site, act), None
+    if kept:
+        for name, data in kept["files"]:
+            site.put(name, data)
+        lastmod, was = _redate(site, kept)
+        currency.UNKNOWN_REFS.update(kept["record"]["unknown"])
+    else:
+        recording, net, pinned = reuse.Recording(site, act), list(source.NET), dict(source.PINNED)
+        rec, result, was = _built(site, act, one, recording)
+        if not store.accept(act, result):  # a failed check, an older text in the new one's place: never because it was recorded
+            _undo(site, was, rec)
+            source.PINNED.clear()
+            source.PINNED.update(pinned)
+            rec, result, _ = _built(site, act, one, contextlib.nullcontext())
+            store.path(act).unlink(missing_ok=True)
+            return {**rec, "result": result, "why": why, "waits": ["failed or warned when built"]}
+        lastmod = rec.pop("lastmod")
+        rec["unknown"] = sorted(r[1] for r in recording.reads if r[0] == "unknown")
+        kept = store.keep(site, act, recording, rec, result, offline=net == source.NET)
+    more = {"why": why, "names": [name for name, _ in kept["files"]], "waits": kept.get("waits")}
+    if store.due(act):  # built anew, without anything of ltlaw.reuse, whatever was kept
+        _undo(site, was, rec)
+        plain = reuse.Recording(site, act, moving=False)
+        rec, result, _ = _built(site, act, one, plain)
+        return {**rec, **more, "result": result, "compared": True, "differs": _differs(kept, lastmod, rec, result, plain.files)}
+    return {**kept["record"], **more, "result": kept["result"], "lastmod": lastmod}
+
+
+def _worker(site, items: list, one: Callable, counter, path: str, tick: Callable, store=None) -> None:
     before, recs = _health(), []
     while True:
         with counter.get_lock():
@@ -133,16 +220,12 @@ def _worker(site, items: list, one: Callable, counter, path: str, tick: Callable
         k, act = items[i]
         if i and i % 25 == 0:
             tick(f"built {i} of {len(items)}")
-        mark = _mark(site)
-        result = one(act)
-        rec = _record(site, mark, act["abbr"])
-        rec["k"], rec["result"] = k, result
-        recs.append(rec)
+        recs.append({**_act(site, act, one, store), "k": k})
     with open(path, "wb") as f:
         pickle.dump((recs, _health_delta(before)), f, protocol=pickle.HIGHEST_PROTOCOL)
 
 
-def _fork(site, items: list, one: Callable, workers: int, tick: Callable, note: Callable) -> dict[int, dict]:
+def _fork(site, items: list, one: Callable, workers: int, tick: Callable, note: Callable, store=None) -> dict[int, dict]:
     """Build `items` [(scope index, act)] in `workers` forks; their records by scope index (a dead worker's: none)."""
     ctx = mp.get_context("fork")
     counter = ctx.Value("i", 0)
@@ -150,7 +233,7 @@ def _fork(site, items: list, one: Callable, workers: int, tick: Callable, note: 
     paths = [os.path.join(tmp, f"w{n}.pkl") for n in range(workers)]
     gc.collect()
     gc.freeze()  # the forks share the parent's objects; the collector would otherwise touch (copy) every page
-    procs = [ctx.Process(target=_worker, args=(site, items, one, counter, p, tick)) for p in paths]
+    procs = [ctx.Process(target=_worker, args=(site, items, one, counter, p, tick, store)) for p in paths]
     ru0, t0 = resource.getrusage(resource.RUSAGE_CHILDREN), time.time()
     for p in procs:
         p.start()
@@ -179,31 +262,46 @@ def _fork(site, items: list, one: Callable, workers: int, tick: Callable, note: 
     return recs
 
 
-def _run(site, items: list, one: Callable, workers: int, tick: Callable, note: Callable) -> dict[int, dict]:
+def _run(site, items: list, one: Callable, workers: int, tick: Callable, note: Callable, store=None) -> dict[int, dict]:
     if not items:
         return {}
-    recs = _fork(site, items, one, workers, tick, note)
+    recs = _fork(site, items, one, workers, tick, note, store)
     left = [x for x in items if x[0] not in recs]
     if left:  # a dead worker's acts (its finished ones too: they came back with it), once more in one worker
         note(f"{len(left)} acts built again in one worker")
         recs.update(_fork(site, left, one, 1, tick, note))
         if any(x[0] not in recs for x in left):
             raise SystemExit("a build worker died twice on the same acts: the build stopped")
+    if store and not store.off:
+        why = collections.Counter(r.get("why") or "same" for r in recs.values())
+        store.said.append({"acts": len(items), "as_kept": why.pop("same", 0), "compared": sum(r.get("compared", 0) for r in recs.values()),
+                           "built_for": dict(why.most_common())})
+        tick("{as_kept} of {acts} acts as they were kept, {compared} compared; built for: {built_for}".format(**store.said[-1]))
+        if waits := [f"{r['abbr']} ({r['waits'][0][:80]})" for r in recs.values() if r.get("waits")]:
+            tick(f"{len(waits)} acts not kept, to be built again next time: {waits[:8]}")
+        if bad := [f"{recs[k]['abbr']} ({recs[k]['differs']})" for k in sorted(recs) if recs[k].get("differs")]:
+            note(f"kept pages differ from the same acts built anew, so every act was built anew and none is kept (ltlaw.reuse): {bad[:5]}, {len(bad)} in all")
+            store.drop()
+            for r in recs.values():
+                for name in r.get("names", ()):
+                    (site.out / name).unlink(missing_ok=True)
+            recs = _run(site, items, one, workers, tick, note)
     return recs
 
 
 def build(site, scope: list[dict], one: Callable[[dict], dict], workers: int, tick: Callable = print,
-          note: Callable = print) -> list[dict]:
+          note: Callable = print, store: "reuse.Store | None" = None) -> list[dict]:
     """Every act of `scope` built with `one(act)` (which returns a picklable result); the results in scope order.
 
     Lithuanian acts first, then EU acts (with every Lithuanian act's EU links applied), each group spread over
-    `workers` forks; the Site's shared state is applied in scope order at the end."""
+    `workers` forks; the Site's shared state is applied in scope order at the end. `store`: the acts kept from earlier
+    nights (ltlaw.reuse)."""
     items = list(enumerate(scope))
     is_eu = {k for k, a in items if eurlex.is_eu(a["dokumento_id"])}
-    recs = _run(site, [x for x in items if x[0] not in is_eu], one, workers, tick, note)
+    recs = _run(site, [x for x in items if x[0] not in is_eu], one, workers, tick, note, store)
     for k in sorted(recs):
         _apply_eu(site, recs[k])
-    recs.update(_run(site, [x for x in items if x[0] in is_eu], one, workers, tick, note))
+    recs.update(_run(site, [x for x in items if x[0] in is_eu], one, workers, tick, note, store))
     uncarried = sorted({k for r in recs.values() for k in r["uncarried"]})
     if uncarried:  # the pages are right, the Site's shared state may not be: add them to pool.CARRIED and _record
         note(f"build workers: act() changed Site state the pool does not carry: {uncarried}")

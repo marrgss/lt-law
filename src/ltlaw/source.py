@@ -17,7 +17,7 @@ import urllib.parse
 import urllib.request
 import uuid
 
-from . import eurlex
+from . import eurlex, reuse
 
 # LTLAW_RELAY_URL / LTLAW_RELAY_KEY: fetch through the Cloudflare relay (worker/, D-019), set in CI only.
 RELAY = os.environ.get("LTLAW_RELAY_URL", "").rstrip("/")
@@ -864,16 +864,19 @@ def _suvestine_rows(doc: str) -> list[dict]:
     if not path.exists():
         return []
     key = (str(path), path.stat().st_mtime_ns)
+    reuse.saw("versions", doc)
     if _SCOPE_ROWS.get("key") != key:
         by: dict[str, list] = {}
-        for l in path.open():
-            r = json.loads(l)
-            by.setdefault(r["dokumento_id"], []).append(r)
+        with reuse.unseen():
+            for l in path.open():
+                r = json.loads(l)
+                by.setdefault(r["dokumento_id"], []).append(r)
         _SCOPE_ROWS.clear()
         _SCOPE_ROWS.update(key=key, by=by)
     return _SCOPE_ROWS["by"].get(doc, [])
 
 
+reuse.READ["versions"] = lambda site, act, doc: _suvestine_rows(doc)
 BUILD_DAY: str | None = None  # the day a build is made for (`--day`); None: today
 
 

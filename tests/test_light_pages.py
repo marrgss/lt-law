@@ -95,7 +95,7 @@ def test_the_notice_that_the_register_is_silent_is_no_change_of_a_page():
     from ltlaw.render import env, said_hash
     page = '<main id="turinys">{}<h1>Aktas</h1><p>Turinys</p></main>'
     src = env.loader.get_source(env, "base.html")[0]
-    box = src[src.index('<div class="box box-stale"'):].split("{% endif %}")[0]
+    box = src[src.index('<div class="box box-stale"'):].split("{{ box.end }}")[0]
     assert "Svetainė atnaujinta {{ day }}, bet registro duomenis" in box
     shown = box.replace("{{ day }}", "2026-12-30").replace("{{ stale }}", "2026-12-27")
     assert said_hash("act.html", page.format(shown), {}, []) == said_hash("act.html", page.format(""), {}, [])

@@ -466,3 +466,14 @@ def test_every_annex_has_its_own_number_in_its_address():
     assert annex_keys(["1", "3", "1", "2", "4"]) == ["1", "3", "5", "2", "4"]       # EPLSAFPT: the form's own annexes
     assert annex_keys(["1", "2", "3", "4", "1", "2"]) == ["1", "2", "3", "4", "5", "6"]  # VVSFOA: as before
     assert annex_keys(["", "1", "2", "", "I", "2-1"]) == ["3", "1", "2", "4", "I", "2-1"]
+
+
+def test_a_sub_points_old_wording_goes_though_the_new_ones_number_lacks_its_dot():
+    from ltlaw.parse import settle_part_variants
+    t = ("Suvestinė redakcija nuo 2027-01-01\n8. Komanda:\n8.1. gydytojas;\n8.2. bendrosios praktikos slaugytojas;\n\n"
+         "Papunkčio redakcija nuo 2027-01-01:\n8.2 psichikos sveikatos slaugytojas;\n8.3. psichologas;")  # PESGBKPA
+    got = settle_part_variants(t)
+    assert "bendrosios praktikos" not in got and "redakcija nuo 2027-01-01:" not in got
+    assert got.split("\n")[2:] == ["8.1. gydytojas;", "8.2 psichikos sveikatos slaugytojas;", "8.3. psichologas;"]
+    later = t.replace("redakcija nuo 2027-01-01:", "redakcija nuo 2027-03-01:")  # not yet: both stay as printed
+    assert settle_part_variants(later) == later

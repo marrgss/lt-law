@@ -264,6 +264,11 @@ def _inflected(a: str, b: str) -> bool:
     return n >= max(4, min(len(a), len(b)) - 3)
 
 
+def _head(w: str) -> str:
+    """What two words must share for `_inflected`: the first four letters; a shorter word, the whole of it."""
+    return w[:4]
+
+
 RE_TITLE_CLAUSE = re.compile(r"\b(?:kuriuo|kuria|kuriais|kuriomis)\b[^;]{0,40}?\bpapildom\w*|\b(?:keičiam|panaikinam|pakeičiam)\w*", re.I)
 # where such a clause ends: the next act the sentence names as a source (in the locative: "… reglamente", "… įstatyme"),
 # an alias, a date, "vartojam…" or the end of the item
@@ -293,6 +298,16 @@ class References:
             if words:
                 self.acts.append((words, a))
         self.acts.sort(key=lambda x: -len(x[0]))  # longest names first: "elektros energetikos" before "energetikos"
+        self._by_start: dict[tuple, list[int]] = {}  # the first two words' heads -> the acts whose names start so (D-113)
+        for n, (words, _) in enumerate(self.acts):
+            self._by_start.setdefault(tuple(_head(w) for w in words[:2]), []).append(n)
+
+    def _near(self, low: list[str]) -> list[tuple[list[str], dict]]:
+        """The acts whose names can stand in these words, longest names first: trying every act's name at every word was
+        40% of a full build with 3,249 acts and grew with the square of their number."""
+        heads = [_head(w) for w in low]
+        hits = {n for i in range(len(heads)) for k in (tuple(heads[i:i + 1]), tuple(heads[i:i + 2])) for n in self._by_start.get(k, ())}
+        return [self.acts[n] for n in sorted(hits)]
 
     def _matches(self, text: str, aliases: dict | None = None) -> list[tuple[int, int, dict]]:
         """(start, end, act) of each act named in `text`, longest names first, not overlapping."""
@@ -300,7 +315,7 @@ class References:
         low = [t[2].lower() for t in toks]
         taken: set[int] = set()
         out = []
-        cands = list(self.acts) + [([w.lower() for w in RE_WORDS.findall(k)], a, k) for k, a in (aliases or {}).items()]
+        cands = self._near(low) + [([w.lower() for w in RE_WORDS.findall(k)], a, k) for k, a in (aliases or {}).items()]
         for c in sorted(cands, key=lambda x: -len(x[0])):
             words, act = c[0], c[1]
             alias = c[2] if len(c) > 2 else None

@@ -18,6 +18,8 @@ import json
 import re
 import pathlib
 
+from . import reuse
+
 DIR = pathlib.Path(__file__).resolve().parents[2] / "explanations"
 
 
@@ -80,7 +82,12 @@ def second_checks(docs: list[dict]) -> dict[str, dict]:
 
 def published_records() -> dict[str, dict]:
     """Each writer's second checks over every act: what the 98% bar is judged by (D-090)."""
-    return second_checks([json.loads(p.read_text()) for p in sorted(DIR.glob("*.json"))] if DIR.exists() else [])
+    reuse.saw("writers")
+    with reuse.unseen():
+        return second_checks([json.loads(p.read_text()) for p in sorted(DIR.glob("*.json"))] if DIR.exists() else [])
+
+
+reuse.READ["writers"] = lambda site, act: published_records()
 
 
 def shown_audited(audit: dict | None, rec: dict | None) -> bool:
@@ -90,7 +97,7 @@ def shown_audited(audit: dict | None, rec: dict | None) -> bool:
 
 def load(act_key: str) -> dict | None:
     p = DIR / f"{act_key}.json"
-    return json.loads(p.read_text()) if p.exists() else None
+    return None if reuse.absent(p) else json.loads(p.read_text())
 
 
 _DATED = re.compile(r"redakcija(?:, įsigaliojanti| nuo) (\d{4}-\d\d-\d\d)")

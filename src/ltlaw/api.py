@@ -8,8 +8,8 @@ to answer one question.
   /api/v1/acts.txt                 the same and the acts' names, sorted, as the Worker's search reads it (acts_table)
   /api/v1/text/<alias>/<k>.json    the articles of one act, about 40 per file; article label L is in file
                                    fnv1a(L) % chunks (the Worker computes it, no index needed)
-  /api/v1/items/<k>.json           the search items (one per article page) in blocks of 500, in the order of
-                                   search-index.json, so the full-text shards' item numbers find them
+  /api/v1/items/<k>.json           the search items (one per article page) in blocks of 500, in the order the
+                                   full-text shards number them
   /api/v1/upcoming.json            label changes in the next 30 days
   /api/v1/refs/<alias>.json        per article: what it cites and what cites it (articles of other acts, points,
                                    regulator decisions), from the page's links (D-036)
@@ -188,7 +188,7 @@ def write_topics(write, acts: list[dict], path: pathlib.Path) -> list[str]:
 
 def write_site(write, acts: list[dict], search_items: list[list], upcoming: list[dict], meta: dict,
                search_acts: list[list] | None = None) -> None:
-    """`search_acts`: search-index.json's act list; an item's first field is an index into it."""
+    """`search_acts`: the search's act list; an item's first field is an index into it."""
     rows = [{
         "key": a["alias"].rstrip("/").rsplit("/", 1)[-1], "abbr": a["abbr"], "abbreviation": a.get("tag") or None, "cite": a["cite"],
         "name": a["name"], "unit": a["unit"], "url": a["url"], "official_url": a["official_url"], "n": a["n"],

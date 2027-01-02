@@ -8,6 +8,9 @@ split_site = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(split_site)
 
 
+ALL = "/es/:act/str/ /es/:act/ 301\n/ta/:act/str/ /ta/:act/ 301\n"
+
+
 def _site(tmp_path):
     s = tmp_path / "site"
     for rel in ["index.html", "404.html", "_headers", "app.js", "api/v1/acts.json", "ta/1001010ISTAIII-1864/index.html",
@@ -16,7 +19,7 @@ def _site(tmp_path):
         (s / rel).parent.mkdir(parents=True, exist_ok=True)
         (s / rel).write_text(rel)
     (s / "_redirects").write_text("/ta/1001010ISTAIII-1864/str/ /ta/1001010ISTAIII-1864/ 301\n"
-                                  "/ta/2016-23709/str/ /ta/2016-23709/ 301\n/ta/11/str/ /ta/11/ 301\n")
+                                  "/ta/2016-23709/str/ /ta/2016-23709/ 301\n/ta/11/str/ /ta/11/ 301\n" + ALL)
     return s
 
 
@@ -36,8 +39,9 @@ def test_split_by_routes_longest_prefix_wins(tmp_path):
     assert (s / "api/v1/acts.json").exists() and (s / "es/32016R0679/str/17/index.html").exists()  # the MCP Worker's files stay
     for d in (two, three):                                                                  # each part: its own 404 and headers
         assert (d / "404.html").read_text() == "404.html" and (d / "_headers").exists()
-    assert (s / "_redirects").read_text() == "/ta/2016-23709/str/ /ta/2016-23709/ 301\n"
+    assert (s / "_redirects").read_text() == "/ta/2016-23709/str/ /ta/2016-23709/ 301\n" + ALL
     assert (two / "_redirects").read_text().startswith("/ta/1001010ISTAIII-1864/str/") and "/ta/11/" in (three / "_redirects").read_text()
+    assert all((d / "_redirects").read_text().endswith("301\n/ta/:act/str/ /ta/:act/ 301\n") and "/es/" not in (d / "_redirects").read_text() for d in (two, three))  # a rule for all acts
 
 
 def test_limits_and_configs():

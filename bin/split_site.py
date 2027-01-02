@@ -9,7 +9,7 @@ script puts the files of those addresses into that Worker's `[assets] directory`
 MCP Worker reads (api/v1/), stays with the main Worker.
 
 Each part gets its own copy of 404.html and _headers (the security headers apply per Worker), and the `_redirects`
-rules whose source is in its paths.
+rules whose source is in its paths (a rule for all acts, "/ta/:act/str/": every part with acts).
 
 Usage:
   python3 bin/split_site.py out/site --count                 # files and redirect rules per Worker (JSON), moves nothing
@@ -21,6 +21,7 @@ Standard library only: the deploy job runs it with the runner's python3, without
 import argparse
 import json
 import pathlib
+import re
 import shutil
 import sys
 import time
@@ -75,6 +76,15 @@ def owner(rel: str, parts: list[dict]) -> int:
     return best
 
 
+def takers(src: str, parts: list[dict]) -> list[int]:
+    """The parts a redirect rule belongs to: the one that serves its address; a rule with a placeholder ("/ta/:act/str/"),
+    every part that serves some address of that form."""
+    fixed = re.split(r"[:*]", src, maxsplit=1)[0].lstrip("/")
+    if fixed == src.lstrip("/"):
+        return [owner(src, parts)]
+    return sorted({owner(fixed, parts), *(i for i, p in enumerate(parts, 1) if any(pre.startswith(fixed) for pre in p["prefixes"]))})
+
+
 def plan(site: pathlib.Path, parts: list[dict]) -> dict:
     """Files and redirect rules per part (0 = main)."""
     files = {i: [] for i in range(len(parts) + 1)}
@@ -89,7 +99,8 @@ def plan(site: pathlib.Path, parts: list[dict]) -> dict:
     red = site / "_redirects"
     for line in (red.read_text(encoding="utf-8").splitlines() if red.exists() else []):
         src = line.split()[0] if line.strip() and not line.lstrip().startswith("#") else ""
-        rules[owner(src, parts) if src.startswith("/") else 0].append(line)
+        for i in takers(src, parts) if src.startswith("/") else [0]:
+            rules[i].append(line)
     return {"files": files, "rules": rules}
 
 

@@ -34,7 +34,7 @@ import time
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
 import yaml  # noqa: E402
 
-from ltlaw import currency, pool, source, transposition  # noqa: E402
+from ltlaw import currency, pool, reuse, source, transposition  # noqa: E402
 from ltlaw.currency import Laws  # noqa: E402
 from ltlaw import feeds  # noqa: E402
 from ltlaw.ledger import Ledger  # noqa: E402
@@ -222,6 +222,9 @@ def main() -> None:
     ap.add_argument("--day", help="build as of this date (tests only; needs --no-fetch)")
     ap.add_argument("--workers", type=int, default=int(os.environ.get("BUILD_WORKERS") or min(2, os.cpu_count() or 1)),
                     help="processes rendering the acts (ltlaw.pool, D-070); default BUILD_WORKERS or 2")
+    ap.add_argument("--kept", type=pathlib.Path, default=os.environ.get("BUILD_KEPT") or None,
+                    help="folder of the acts built on earlier nights, used again where nothing they were made from has changed "
+                         "(ltlaw.reuse); default BUILD_KEPT, or every act built anew")
     ap.add_argument("--skip-if-done", action="store_true", help="exit if today's build already succeeded (scheduled runs)")
     a = ap.parse_args()
     accept = {x.strip() for x in a.accept.split(",") if x.strip()}
@@ -426,8 +429,12 @@ def main() -> None:
     paths = collections.Counter(source.act_path(x, source.latest_snapshot(x["dokumento_id"])["row"]["tar_kodas"]) for x in scope)
     if clash := sorted(p for p, n in paths.items() if n > 1):
         problems.append(f"acts sharing a URL path (set `docslug:` in the seed): {clash[:5]}")
+    store = reuse.Store(a.kept, site, scope, lambda act, r: r["b"] is not None and not (r["warnings"] or r["problems"] or r["fallbacks"])
+                        and check_act(r["b"], prev.get(act["abbr"]), accept) is None) if a.kept else None
     tick(f"build starts ({a.workers} workers)")
-    results = pool.build(site, scope, one, a.workers, tick=tick, note=warnings.append)
+    results = pool.build(site, scope, one, a.workers, tick=tick, note=warnings.append, store=store)
+    if store:
+        log["steps"]["reuse"] = store.said
     built = [r["b"] for r in results if r["b"] is not None]
     source.PINNED.update({act["dokumento_id"]: r["pinned"] for act, r in zip(scope, results) if r.get("pinned")})
     fallbacks = [f for r in results for f in r["fallbacks"]]
@@ -520,6 +527,12 @@ def main() -> None:
                     warnings.append(f"search benchmark {m.group(0)}: below {SEARCH_FLOOR} top-1 (bin/check_search_ranking.mjs)")
             else:
                 warnings.append(f"search benchmark not run: {(r.stderr or r.stdout).strip()[-150:]}")
+            # the search page without the service (D-115): an article by its number, and by two words of its title
+            if any(b["abbr"] == "DK" for b in built):
+                for q in ("DK 52", "DK nuotolinis darbas"):
+                    r = subprocess.run(["node", "bin/check_search.js", str(a.out), q], capture_output=True, text=True, timeout=60)
+                    if "DK 52 str." not in r.stdout:
+                        warnings.append(f"the search page finds nothing without the service: “{q}”: {(r.stdout or r.stderr).strip()[-150:]}")
         else:
             warnings.append("node not found: the agents' API check (bin/check_mcp.mjs) was skipped")
         xref_unlinked = broken[:20] + ([f"… {len(broken)} in all"] if len(broken) > 20 else [])
@@ -611,7 +624,11 @@ def main() -> None:
     # (D-032, D-051) per Worker, the site split as bin/split_site.py will split it; on Pages (free) 20,000 files in all
     n_files = sum(1 for f in a.out.rglob("*") if f.is_file()) + (0 if (a.out / "status.json").exists() else 1)
     log["files"] = n_files
-    big = [f"{f.relative_to(a.out)} ({f.stat().st_size // 2**20} MiB)" for f in a.out.rglob("*") if f.is_file() and f.stat().st_size > 25 * 2**20]
+    sizes = sorted(((f.stat().st_size, str(f.relative_to(a.out))) for f in a.out.rglob("*") if f.is_file()), reverse=True)[:20]
+    big = [f"{name} ({n // 2**20} MiB)" for n, name in sizes if n > 25 * 2**20]
+    if soon := [f"{name} ({n // 2**20} MiB)" for n, name in sizes if 20 * 2**20 < n <= 25 * 2**20]:
+        log["warnings"].append(f"files near the host's 25 MiB: {soon} (they have to be split, D-115)")
+        print("WARNING", log["warnings"][-1])
     if SITE_ON_WORKER:
         parts = split_site.counts(a.out)
         parts[0]["files"] += 0 if (a.out / "status.json").exists() else 1

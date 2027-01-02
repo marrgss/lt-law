@@ -19,7 +19,7 @@ import time
 import urllib.error
 from dataclasses import dataclass
 
-from . import source
+from . import reuse, source
 from .currency import AHEAD, RE_ADDED_WHOLE, ActStatus, Laws, _article_repealed, _candidate_laws, _pretty, _unit_word, assess
 from .parse import Act, Article, parse
 
@@ -57,7 +57,7 @@ def _later_law_targets(label: str, scope_act: dict, act: Act, prepared: str | No
     from .currency import _candidate_laws, _in_part, _matches
     if not prepared:
         return False
-    key = (scope_act.get("dokumento_id"), act.version_from, day, tuple(sorted(source.PINNED.items())))
+    key = (scope_act.get("dokumento_id"), act.version_from, reuse.real(day), tuple(sorted(source.PINNED.items())))
     if key not in _LATER:
         _LATER[key] = _candidate_laws(act, scope_act, laws, day)
     for law, d in _LATER[key]:
@@ -109,8 +109,7 @@ def _suvestine_valid_on(doc: str, day: str) -> dict | None:
     cached by version id (the table is frozen). Falls back to a direct API query without the list."""
     meta = source.STATE / "suvestine_scope.jsonl"
     if meta.exists():
-        rows = [json.loads(l) for l in meta.open()]
-        rows = [r for r in rows if r["dokumento_id"] == doc and (r["galioja_nuo"] or "")[:10] <= day
+        rows = [r for r in source._suvestine_rows(doc) if (r["galioja_nuo"] or "")[:10] <= day
                 and (not r.get("galioja_iki") or day <= r["galioja_iki"][:10]) and _faulty().get(r["suvestines_id"], ()) is not None]
         if not rows:
             return None
@@ -136,7 +135,7 @@ def _suvestine_before(doc: str, before: str) -> dict | None:
     meta = source.STATE / "suvestine_scope.jsonl"
     if not meta.exists():
         return None
-    rows = [r for l in meta.open() if (r := json.loads(l))["dokumento_id"] == doc and r.get("galioja_iki")
+    rows = [r for r in source._suvestine_rows(doc) if r.get("galioja_iki")
             and r["galioja_iki"][:10] < before and _faulty().get(r["suvestines_id"], ()) is not None]
     if not rows:
         return None
@@ -148,6 +147,7 @@ def _suvestine_text(doc: str, r: dict) -> dict | None:
     """Version row `r` with its text: fetched once and cached by version id (the table is frozen)."""
     path = source.DATA / "suvestine" / doc / f"{r['suvestines_id']}.json"
     if not path.exists():
+        reuse.waits(f"{doc}: version {r['suvestines_id']} not fetched")
         # texts are fetched once and kept (the state); a night with many new versions spends at most
         # FETCH_BUDGET_S on them, the rest stays flagged until the next night (the refreshed lists, B50)
         if _FETCH["spent"] > FETCH_BUDGET_S:
@@ -242,7 +242,7 @@ _FETCH = {"spent": 0.0, "skipped": 0}  # per process (one nightly run): seconds 
 
 def candidates_for(doc: str, scope_act: dict, laws: Laws, day: str) -> list[tuple[str, str, Act, ActStatus, str | None]]:
     """Other official consolidations to try, with their statuses for `day` (memoised per run)."""
-    key = (doc, scope_act.get("document"), day, tuple(sorted(source.PINNED.items())))
+    key = (doc, scope_act.get("document"), reuse.real(day), tuple(sorted(source.PINNED.items())))
     if key not in _CANDS:
         _CANDS[key] = _candidates_for(doc, scope_act, laws, day)
     return _CANDS[key]
@@ -261,7 +261,7 @@ def _new_wordings(doc: str, scope_act: dict, laws: Laws, day: str) -> list[tuple
             continue  # a stored future text: the new wording counts while no consolidation valid today is newer
             # (VŽPSVPTT: No. 962 from 2026-12-12, the open data's newest from 2025-01-01; VVPĮT: 2025-11-07 is newer)
         p = source.DATA / "amending" / (d.get("dokumento_id") or "?") / "fixed.json"
-        if not p.exists():
+        if reuse.absent(p):
             continue
         row = dict(json.loads(p.read_text())["row"], galioja_nuo=w, galioja_iki=None)
         if not scope_act.get("adopted"):  # a law: the new act is quoted inside the amending law's own article (B53)

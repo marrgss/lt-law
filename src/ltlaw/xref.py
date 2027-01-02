@@ -15,7 +15,7 @@ import re
 
 from markupsafe import Markup, escape
 
-from . import citerole, eu as eu_refs
+from . import citerole, eu as eu_refs, reuse
 from .numbers import SUPERSCRIPT, candidates, explicit, split_roman
 
 _SUP = rf"(?:-\d+|[{SUPERSCRIPT}]+)"  # "21-1" (amending acts' titles), "21¹" (as the source prints it, rarely)
@@ -93,6 +93,7 @@ class Others:
 
     def __init__(self, acts: list[dict]):
         # acts: {"genitive", "url" (the act's base URL), "seg", "labels"[, "eu_names"]}
+        self.labels = {a["url"]: a["labels"] for a in acts}
         # EU acts (D-037) by their numbered names in any case ("Reglamento (ES) 2016/679", "… Tarybos reglamento (ES)
         # 2016/679"): a number names one act, so no other act's name can hide inside it
         self.by_eu = {n.lower(): a for a in acts for n in a.get("eu_names") or []}
@@ -129,6 +130,7 @@ class Others:
         if self.re_eu is not None:
             for m in self.re_eu.finditer(text):
                 act = self.by_eu[m.group(1).lower()]
+                reuse.saw("labels", act["url"])
                 lab = resolve(m.group(2), act["labels"])
                 if lab:
                     yield m.start(), m.end(), f"{act['url']}str/{lab}/"
@@ -136,9 +138,14 @@ class Others:
             return
         for m in self.re.finditer(text):
             act = self.by_gen.get((m.group(1) or m.group(2)).lower())
+            if act:
+                reuse.saw("labels", act["url"])
             lab = resolve(m.group(3), act["labels"]) if act else None
             if lab and not RE_OLD_LAW.match(text, m.end()):
                 yield m.start(), m.end(), f"{act['url']}str/{lab}/"
+
+
+reuse.READ["labels"] = lambda site, act, url: site.others.labels.get(url)
 
 
 def _open(text: str) -> int:

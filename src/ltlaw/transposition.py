@@ -24,7 +24,7 @@ import time
 import urllib.parse
 import urllib.request
 
-from . import currency, eu, source
+from . import currency, eu, reuse, source
 
 FILE = "eu_transposition.json"  # in data/state
 SPARQL = "https://publications.europa.eu/webapi/rdf/sparql"
@@ -201,16 +201,16 @@ class Transposition:
 
     def __init__(self, rows: dict[str, dict], scope: list[dict], pages: dict[str, dict], laws, day: str):
         """`pages`: an act's abbreviation -> {tar, doc, title, name, number, url, adopted, since, until}."""
-        self.rows, self.day, self.pages = rows, day, pages
+        self.rows, self.day, self.pages = reuse.Watched("directive", rows), day, pages
         self.laws = copy.copy(laws) if laws is not None else None  # a reader of cached texts: it never fetches, and
         if self.laws is not None:                                 # leaves the build's own cache alone
-            self.laws.fetch, self.laws._cache = False, {}
+            self.laws.fetch, self.laws._cache, self.laws._read = False, {}, {}
         self.own: dict[str, str] = {}  # the register's code or document id -> the act's abbreviation, if it has a page
         for abbr, p in pages.items():
             for k in (p["tar"], p["doc"]):
                 self.own.setdefault(k, abbr)
         meta = laws.meta if laws is not None else {}
-        self.law: dict[str, str] = {}  # the same keys -> the key in the amending acts' metadata
+        self.law: dict[str, str] = reuse.Watched("law_key")  # the same keys -> the key in the amending acts' metadata
         for nr, d in meta.items():
             for k in (d.get("tar_kodas"), d.get("dokumento_id")):
                 if k:
@@ -219,7 +219,7 @@ class Transposition:
         self.by_number = {p["number"].upper(): sa["abbr"] for sa in scope if not sa.get("adopted") and (p := pages.get(sa["abbr"])) and p["number"]}
         self._texts: dict[str, str] = {}
         self.annexing = {nr: c for nr, d in meta.items() if "pried" in (d.get("pavadinimas") or "").lower() and (c := annex_entries(self._text(nr)))}
-        self.amends: dict[str, list[str]] = self._amended(scope, meta)
+        self.amends: dict[str, list[str]] = reuse.Watched("amends", self._amended(scope, meta))
 
     def _amended(self, scope: list[dict], meta: dict) -> dict[str, list[str]]:
         """Reported amending act -> our acts it names in its title. By number first, so a law isn't tried on every act."""
@@ -331,6 +331,7 @@ class Transposition:
 
     def _text(self, nr: str) -> str:
         """An amending act's text, when we hold it."""
+        reuse.saw("text", nr)
         if nr not in self._texts:
             d = self.laws.meta.get(nr) if self.laws is not None else None
             path = source.DATA / "amending" / ((d or {}).get("dokumento_id") or "?") / "fixed.json"
@@ -348,8 +349,12 @@ class Transposition:
     def adders(self, celex: str, abbr: str, noted: list[str] = ()) -> list[str]:
         """The acts that put a directive's entry into this act's annex: the ones the note under the entry names, if their
         text names the directive; and the ones whose own text adds the entry (a new version often has no notes yet)."""
-        return [nr for nr in dict.fromkeys([*(n for n in noted if self._names(n, celex)),
-                                            *(n for n, cs in self.annexing.items() if celex in cs and abbr in self.amends.get(n, ()))])]
+        return [nr for nr in dict.fromkeys([*(n for n in noted if self._names(n, celex)), *self._annexing(celex, abbr)])]
+
+    def _annexing(self, celex: str, abbr: str) -> list[str]:
+        reuse.saw("annexing", celex, abbr)
+        with reuse.unseen():
+            return [n for n, cs in self.annexing.items() if celex in cs and abbr in self.amends.get(n, ())]
 
     def annexed(self, abbr: str, entries: list[tuple[str, list[str]]]) -> dict[str, list[str]]:
         """Amending act -> the directives it put into this act's annex. `entries`: (CELEX, the acts its note names)."""
@@ -417,6 +422,8 @@ class Transposition:
         return out
 
 
+reuse.READ["text"] = lambda site, act, nr: site.transposition._text(nr)
+reuse.READ["annexing"] = lambda site, act, celex, abbr: site.transposition._annexing(celex, abbr)
 ADDED = re.compile(r"papildyta (?:nauju )?(?:straipsniu|punktu)|(?:įstatymas|kodeksas) papildyta?s? (?:nauju )?straipsniu", re.I)
 
 

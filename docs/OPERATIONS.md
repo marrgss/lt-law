@@ -4,7 +4,7 @@ For someone who wants to build the site, run a copy of it, or add acts. How it w
 
 ## Build it on your computer
 The commands are in the [README](../README.md#run-it-yourself). They need no account and no key.
-- `uv run bin/nightly.py scope/v1.yaml --no-fetch` rebuilds from the data you already have, with every check, into `out/site`. Pages are `noindex` unless you add `--indexable`.
+- `uv run bin/nightly.py scope/v1.yaml --no-fetch` rebuilds from the data you already have, with every check, into `out/site`. With `--kept <folder>` the acts are kept there, and the next build uses those nothing has changed for (D-113). Pages are `noindex` unless you add `--indexable`.
 - Instead of fetching every act, you can start from the data of the last nightly build: the file `state.tar.zst` of this repository's [`state` release](https://github.com/marrgss/lt-law/releases/tag/state), unpacked into `data/`.
 - `node bin/check_mcp.mjs out/site` runs the MCP and REST code against the build; `node bin/check_search_ranking.mjs out/site` scores the search on a fixed set of questions; `uv run bin/check_layout.py --help` explains the layout check.
 
@@ -29,6 +29,7 @@ In the repository's Settings → Secrets and variables → Actions. Without `DEP
 | `EVERY` | variable | build when the live site is this many days old (default 3; 1 here) |
 | `RELEASE_REF` | variable | the branch the nightly builds |
 | `BUILD_WORKERS` | variable | processes that render the pages (default 2) |
+| `REUSE` | variable | `false`: every act is built anew each night, none kept from the last build (D-113) |
 | `MCP` | variable | `true`: the `mcp` workflow may deploy |
 | `RELAY` | variable | `true`: fetch through the relay (GitHub's runners are outside Europe) |
 | `RELAY_URL`, `RELAY_KEY` | secrets | the relay's address (a secret, because a variable is printed in the log) and a random key shared with it |

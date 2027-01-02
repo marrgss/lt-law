@@ -99,6 +99,15 @@ def test_misprinted_citations_are_recognised():  # B120: as the register's title
     assert not names("Dėl Vyriausybės 2010 m. kovo 1 d. nutarimo Nr. 5 „…“ pakeitimo", "5", "2010-03-01", "Įsakymas")
 
 
+def test_the_title_index_keeps_misprinted_numbers():  # D-113's index leaves out only what _names_act refuses (B120)
+    from ltlaw.currency import laws_naming, _names_act
+    act = {"genitive": "medicinos praktikos licencijavimo taisyklių", "number": "V-396", "adopted": "2004-05-27", "kind": "Įsakymas", "name": "x"}
+    rows = {f"V-{i}/2017-01-18": {"rusis": "Įsakymas", "atv_dok_nr": f"V-{i}", "priimtas": "2017-01-18",
+                                  "pavadinimas": f"Dėl sveikatos apsaugos ministro 2004 m. gegužės 27 d. įsakymo {n} „Dėl kito“ pakeitimo"}
+            for i, n in enumerate(("Nr. V-396", "Nr. V- 396", "Nr.V-396", "Nr. v–396", "Nr. V-39"))}
+    assert [nr for nr, _ in laws_naming(rows, act)] == [nr for nr, d in rows.items() if _names_act(d, act)] == [f"V-{i}/2017-01-18" for i in range(4)]
+
+
 def test_an_order_that_only_carries_ours_out_is_not_its_amendment():  # B126
     names = source.names_points_act
     v962 = ("DĖL ŠVIETIMO, MOKSLO IR SPORTO MINISTRO 2023 M. GRUODŽIO 7 D. ĮSAKYMO NR. v-1547 „DĖL LIETUVOS RESPUBLIKOS VYRIAUSYBĖS 2017 M. "

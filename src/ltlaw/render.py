@@ -41,7 +41,7 @@ from .parse import Act, Article, Block, Note, parse
 from .points import RE_UNDOTTED
 from . import picked
 from .raising import Raiser, canonical, up
-from . import source
+from . import currency, reuse, source
 
 ETAR_ACT = "https://www.e-tar.lt/portal/lt/legalAct/{}/asr"
 ETAR_DOC = "https://www.e-tar.lt/portal/lt/legalAct/{}"
@@ -195,25 +195,34 @@ RE_LAG_BOX = re.compile(r'<div class="box box-unknown"><strong>Atviruose duomeny
 def said_hash(tpl: str, html: str, ctx: dict, moving: list[str]) -> str:
     """What a page says, as a hash: its day in the sitemap, and what IndexNow announces, change only with it. Until
     2026-12-23 it was the whole HTML, so each release that touched the design told search engines that all 164,000 pages
-    had changed. A provision's page: the law's words, its status and what is coming; not the lines around them. Any
-    other page: the words of its main part, without the tags."""
-    if tpl == "article.html":
-        def words(blocks) -> list:
-            return [[b["text"], b.get("cells")] if isinstance(b, dict) else [b.text, b.cells or None] for b in blocks or []]
-        st, f, fc, x = ctx.get("status"), ctx.get("future"), ctx.get("future_change"), ctx.get("explanation")
-        said = json.dumps([ctx["art"]["title"], words(ctx.get("blocks")), ctx.get("shown_state"), st and [st.state, st.applies_from, st.part_pending, st.note],
-                           f and [f.get("applies_from"), bool(f.get("repealed")), bool(f.get("other_article")), f.get("title"), words(f.get("blocks")),
-                                  [str(c["html"]) for c in f.get("changes") or []]],
-                           fc and list(fc[:2]), ctx.get("expires"), ctx.get("gone_from"), ctx.get("repeal_on"), x and x["sentences"]]
-                          + ([[[n["adopted"], n["title"]] for n in ctx["adopted_news"]]] if ctx.get("adopted_news") else []),
-                          ensure_ascii=False, default=str)
-    else:
-        m = RE_MAIN.search(html)
-        said = re.sub(r"<[^>]+>", " ", RE_LAG_BOX.sub("", m[0] if m else html))
-        for x in moving:
-            said = said.replace(x, "")
-        said = " ".join(said.split())
+    had changed."""
+    return hashed(article_said(ctx) if tpl == "article.html" else page_said(html, moving))
+
+
+def hashed(said: str) -> str:
     return SAID + hashlib.sha1(said.encode()).hexdigest()[:16]
+
+
+def article_said(ctx: dict) -> str:
+    """What a provision's page says: the law's words, its status and what is coming; not the lines around them."""
+    def words(blocks) -> list:
+        return [[b["text"], b.get("cells")] if isinstance(b, dict) else [b.text, b.cells or None] for b in blocks or []]
+    st, f, fc, x = ctx.get("status"), ctx.get("future"), ctx.get("future_change"), ctx.get("explanation")
+    return json.dumps([ctx["art"]["title"], words(ctx.get("blocks")), ctx.get("shown_state"), st and [st.state, st.applies_from, st.part_pending, st.note],
+                       f and [f.get("applies_from"), bool(f.get("repealed")), bool(f.get("other_article")), f.get("title"), words(f.get("blocks")),
+                              [str(c["html"]) for c in f.get("changes") or []]],
+                       fc and list(fc[:2]), ctx.get("expires"), ctx.get("gone_from"), ctx.get("repeal_on"), x and x["sentences"]]
+                      + ([[[n["adopted"], n["title"]] for n in ctx["adopted_news"]]] if ctx.get("adopted_news") else []),
+                      ensure_ascii=False, default=str)
+
+
+def page_said(html: str, moving: list[str]) -> str:
+    """What any other page says: the words of its main part, without the tags and the days that move every night."""
+    m = RE_MAIN.search(html)
+    said = re.sub(r"<[^>]+>", " ", RE_LAG_BOX.sub("", m[0] if m else html))
+    for x in moving:
+        said = said.replace(x, "")
+    return " ".join(said.split())
 
 
 def act_key_of(sa: dict) -> str:
@@ -318,8 +327,8 @@ def nr_text(s: str) -> str:
 
 
 env.filters["nrs"] = nr_text
-LAW_DOCS: dict[str, str] = {}  # amending act number or key -> dokumento_id (filled by Site), for links on pages
-ADOPTED: dict[str, dict] = {}  # law number -> the Seimas vote that adopted it (seimas.adopted_votes, filled by Site)
+LAW_DOCS: dict[str, str] = reuse.Watched("law_doc")  # amending act number or key -> dokumento_id (filled by Site), for links on pages
+ADOPTED: dict[str, dict] = reuse.Watched("vote")  # law number -> the Seimas vote that adopted it (seimas.adopted_votes, filled by Site)
 
 
 def law_links(text: str):
@@ -354,6 +363,7 @@ env.filters["ucfirst"] = lambda t: (t[:1].upper() + t[1:]) if t else t  # keeps 
 
 
 env.filters["when"] = transposition.when
+env.globals["box"] = {"stale": "", "lag": "", "end": ""}  # what stands around a warning that comes and goes with the night (ltlaw.reuse.BOX)
 env.filters["deadline_words"] = transposition.deadline_words
 env.filters["for_lt"] = lambda deadlines: transposition.deadlines_for_lt({"deadlines": deadlines})
 env.filters["short_title"] = lambda t: _short_title(t)
@@ -458,6 +468,7 @@ env.globals["code_url"] = CODE_URL
 
 AREAS = pathlib.Path(__file__).resolve().parents[2] / "scope" / "areas.yaml"
 STATIC_REDIRECTS = 2000  # the host's limit on a `_redirects` file's static rules
+BARE_ALIASES = 1890  # lines for "/dk": with ACT_RULES under the count from which the nightly warns (split_site.REDIRECT_LIMIT - 100)
 
 
 def _area_groups(acts: list[dict]) -> list[dict]:
@@ -526,18 +537,20 @@ def sitemap_files(urls: list[tuple[str, str]], base: str, day: str, limit: int =
     return [("sitemap.xml", index)] + [(f"sitemap-{n}.xml", urlset(part)) for n, part in enumerate(parts, 1)]
 
 
-def redirect_lines(rules: list[str], static_limit: int = STATIC_REDIRECTS) -> list[str]:
+def redirect_lines(rules: list[str], most_bare: int = BARE_ALIASES) -> list[str]:
     """The `_redirects` file within the host's limits: 100 dynamic rules ("/dk/:n"; beyond them the aliases are served
     only by the account's Bulk Redirects, bin/cf_redirects.py) and 2,000 static ones (2026-11-04: 2,022 at 1,011 acts,
-    the deploy refused). Bulk Redirects match "/dk/" and its subpaths, not "/dk": the bare aliases fill what is left,
-    shortest first ("/dk" is typed, a 150-letter name isn't). The acts' own lines stay: Bulk Redirects land on them."""
+    the deploy refused). Bulk Redirects match "/dk/" and its subpaths, not "/dk": the bare aliases, shortest first
+    ("/dk" is typed, a 150-letter name isn't). They land on an act's list of provisions, which has no page of its own:
+    ACT_RULES, the same few for all acts (a line for each was a limit on the acts: D-116). Static rules come first."""
     dynamic = [r for r in rules if ":n" in r]
-    if len(dynamic) <= 100 and len(rules) <= static_limit:
-        return rules
-    static = [r for r in rules if ":n" not in r]
-    bare = [r for r in static if re.match(r"/[^/ ]+ ", r)]
-    own = [r for r in static if not re.match(r"/[^/ ]+ ", r)]
-    return own + sorted(bare, key=len)[:max(0, static_limit - len(own))]
+    bare = sorted((r for r in rules if ":n" not in r), key=len)[:most_bare]
+    return bare + (dynamic if len(dynamic) + len(ACT_RULES) <= 100 else []) + ACT_RULES
+
+
+# "/ta/<act>/str/" -> the act's page; an act's own page is at most two names deep (source.act_path)
+ACT_RULES = [f"/{top}/{act}/{seg}/ /{top}/{act}/ 301" for top, act in (("ta", ":act"), ("ta", ":act/:doc"), ("es", ":act")) for seg in ("str", "p")]
+RE_ACT_RULE = re.compile(r"^/(?:ta/[^/]+(?:/[^/]+)?|es/[^/]+)/(?:str|p)/$")  # the addresses they take
 
 
 RE_ENDED_BY = re.compile(r"^\w+ (?:netenka|neteko) galios \d{4}-\d{2}-\d{2}:.*?\bi\. k\. ([\w-]+)", re.S)
@@ -845,6 +858,7 @@ CHANGES_DAYS = 14  # how far back the pages of what changed go; the Atom feeds k
 # names people use for an act besides its abbreviation (GDPR for BDAR): search, the API and MCP find it by them
 ACT_NAMES: dict[str, list[str]] = yaml.safe_load((SCOPE_DIR / "names.yaml").read_text())["names"]
 KEY_ACTS = ["Konstitucija", "DK", "CK", "BK", "ANK", "CPK", "BPK", "ABTĮ", "PVMĮ", "GPMĮ", "VPĮ", "VAĮ"]  # home page quick links
+DEFS_PER_FILE = 25_000  # /api/v1/definitions.json: ~680 bytes each, 17 MB
 RESERVED_PATHS = {"api", "ta", "es", "mcp", "apie", "paieska", "sritis", "vert", "skills", "kaip-buvo", "visi", "pakeitimai"}
 
 
@@ -1018,18 +1032,33 @@ def _icon_png(n: int = 512) -> bytes:
         chunk(b"IDAT", zlib.compress(bytes(raw), 9)) + chunk(b"IEND", b"")
 
 
+def stale_for(day: str, fetched: str) -> bool:
+    """Whether a page has to say that its data were last checked days ago."""
+    return (dt.date.fromisoformat(day) - dt.date.fromisoformat(fetched)).days > STALE_DAYS
+
+
+def fetched_of(doc: str, snap: dict | None = None) -> str:
+    """The day an act's text was last checked, not the day it last changed; a fallback's (PINNED), the day of its copy."""
+    snap = snap or source.latest_snapshot(doc)
+    return ((doc not in source.PINNED and source.last_checked(doc)) or snap["fetched"])[:10]
+
+
+reuse.READ["act:text"] = lambda site, act: source.act_text(act["dokumento_id"])
+reuse.READ["lagging"] = lambda site, act: site.lagging
+
+
 class UndoDict(dict):
     """A dict that remembers the values it overwrote since track(), so undo() can put them back: Site.checkpoint() for
     lastmod (~150,000 pages) without copying it for every act (that copy was ~8 minutes of a nightly, 2026-12-11)."""
     _log: dict | None = None
     _GONE = object()
-    journal: set | None = None  # every key written while set (ltlaw.pool: what one act changed, rollbacks included)
+    journal: dict | None = None  # every key written while set, with the value before (ltlaw.pool: what one act changed, rollbacks included)
 
     def __setitem__(self, k, v):
         if self._log is not None and k not in self._log:
             self._log[k] = self.get(k, self._GONE)
         if self.journal is not None:
-            self.journal.add(k)
+            self.journal.setdefault(k, self.get(k, self._GONE))
         super().__setitem__(k, v)
 
     def track(self) -> dict:
@@ -1039,7 +1068,8 @@ class UndoDict(dict):
     def undo(self, log: dict) -> None:
         self._log = None
         if self.journal is not None:
-            self.journal.update(log)
+            for k, v in log.items():
+                self.journal.setdefault(k, v)
         for k, v in log.items():
             if v is self._GONE:
                 self.pop(k, None)
@@ -1051,13 +1081,14 @@ class Site:
     def __init__(self, out: pathlib.Path, base_url: str, day: str, indexable: bool, laws: Laws):
         self.out, self.base, self.day, self.indexable, self.laws = out, base_url.rstrip("/"), day, indexable, laws
         self.watermark = source.register_watermark()  # the open data's newest TAR publication (A19)
-        self.third_source, self.third = thirdparty.load()  # others' open findings (D-081)
-        self.caselaw = caselaw.load(source.STATE / "caselaw.jsonl")  # rulings citing the articles (derived facts, VISION §4)
+        self.third_source, third = thirdparty.load()  # others' open findings (D-081)
+        self.third = reuse.Watched("third", third)
+        self.caselaw = reuse.Watched("caselaw", caselaw.load(source.STATE / "caselaw.jsonl"))  # rulings citing the articles (derived facts, VISION §4)
         if laws is not None:
             LAW_DOCS.update({k: v["dokumento_id"] for k, v in laws.meta.items() if v.get("dokumento_id")})
             if (source.DATA / "seimas").exists():  # the adoption vote next to an amending law in the notes (D-054 step 2)
                 ADOPTED.update(seimas.adopted_votes(source.DATA / "seimas", laws.meta))
-        self.unpublished: dict[str, list[dict]] = {}  # act -> laws the Seimas adopted that the open data lack (D-108; prepare)
+        self.unpublished: dict[str, list[dict]] = reuse.Watched("adopted_news")  # act -> laws the Seimas adopted that the open data lack (D-108; prepare)
         lag = working_days_between(self.watermark, day) if self.watermark else 0
         self.lagging = lag > REGISTER_LAG_DAYS
         self.built = dt.datetime.now().astimezone().strftime("%Y-%m-%d %H:%M")
@@ -1065,7 +1096,7 @@ class Site:
         self.refs: list[tuple[str, str]] = []  # (from URL, to URL): links between articles and from decisions (D-036)
         self.decision_info: dict[str, dict] = {}
         self.eu_on_site: dict[str, str] = {}  # CELEX -> this site's page of an EU act in the scope: links go there, not EUR-Lex
-        self.eu_implemented_by: dict[str, list[dict]] = {}  # CELEX -> the Lithuanian acts whose annex lists it (D-037)  # a regulator decision's page URL -> its number, date, title, label
+        self.eu_implemented_by: dict[str, list[dict]] = reuse.Watched("eu_by")  # CELEX -> the Lithuanian acts whose annex lists it (D-037)  # a regulator decision's page URL -> its number, date, title, label
         self.soft_warnings: list[str] = []  # problems the nightly reports without failing (decision pages, D-034)
         self.def_rows: list[dict] = []  # every definition made by an article shown today (definitions.definitions_in)
         self.def_refs: list[dict] = []
@@ -1079,7 +1110,7 @@ class Site:
         # the sidebar lists the areas, not every act: 897 acts on each page were 90 % of its bytes (2026-11-03), and
         # one added act changed every page of the site
         self.nav_areas: list[dict] = []
-        self.search_items: list[list] = []  # [act index, label, title, url, pretty, label] (/search-index.json: url as a path)
+        self.search_items: list[list] = []  # [act index, label, title, url, pretty, label] (/api/v1/items/)
         self.search_stems: list[set] = []   # the words of each item's page, for full-text search (fulltext.py)
         self.signs = signposts.load()  # who should read on, and why (signposts.py)
         self.sign_ends = signposts.wanted(self.signs)
@@ -1102,7 +1133,7 @@ class Site:
         the directives these acts are, implement or mention, before what is stored about them is read (transposition)."""
         import yaml
         if self.laws is not None and (source.DATA / "seimas").exists():
-            self.unpublished = unpublished.load(source.DATA / "seimas", self.laws, scope_acts, self.watermark)
+            self.unpublished = reuse.Watched("adopted_news", unpublished.load(source.DATA / "seimas", self.laws, scope_acts, self.watermark))
         targets = []
         pages, listed, mentioned = {}, [], []
         abbrs = {sa["abbr"] for sa in scope_acts}
@@ -1142,6 +1173,9 @@ class Site:
         if refresh:
             refresh(directives)
         self.transposition = transposition.Transposition(transposition.load(), scope_acts, pages, self.laws, self.day)
+        if self.laws is not None:  # read once here, not once in every build worker (they fork after this)
+            currency._titles(self.laws.meta)
+            applies.recent(self.laws, self.day)
         # every act by its name, for "sąvokos suprantamos taip, kaip jos apibrėžtos … įstatyme" (feedback P10)
         self.references = definitions.References([
             {"genitive": sa.get("genitive"), "act": act_key_of(sa), "name": sa["name"],
@@ -1154,31 +1188,54 @@ class Site:
         return {"here": here, "act": me, "areas": self.nav_areas, "act_abbr": abbr, "act_tag": tag, "arts": None, "contents": None, **extra}
 
     def write(self, path: str, html: str) -> None:
-        p = self.out / path.strip("/") / "index.html" if not path.endswith((".json", ".xml", ".txt", ".js", ".css", ".html", ".ico", ".svg", ".png", ".md")) and \
-            not path.endswith(("_redirects", "_headers")) else self.out / path.strip("/")
-        p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_bytes(html) if isinstance(html, bytes) else p.write_text(html)
+        self.put(path.strip("/") if path.endswith((".json", ".xml", ".txt", ".js", ".css", ".html", ".ico", ".svg", ".png", ".md", "_redirects", "_headers"))
+                 else f"{path.strip('/')}/index.html".lstrip("/"), html)
+
+    def put(self, name: str, content: str | bytes) -> None:
+        """One file of the site; while an act is recorded, kept as well (ltlaw.reuse)."""
+        data = content if isinstance(content, bytes) else content.encode()
+        if reuse.Recording.now:
+            reuse.Recording.now.files.append((name, data))
+            data = reuse.as_printed(data)
+        if reuse.MARK in data:
+            raise RuntimeError(f"{name}: a day that moves every night was not printed (ltlaw.reuse)")
+        p = self.out / name
+        with reuse.unseen():
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(data)
 
     def page(self, tpl: str, path: str, **ctx) -> None:
         ctx.setdefault("nav", self.nav("other"))
         canonical = self.base + path
         fetched = ctx.get("fetched")
-        stale = fetched if fetched and (dt.date.fromisoformat(self.day) - dt.date.fromisoformat(fetched)).days > STALE_DAYS else None
-        wm = self.watermark
-        lag = working_days_between(wm, self.day) if wm and not ctx.get("eu") else None
+        wm, rec = self.watermark, reuse.Recording.now
+        always = rec and rec.moving  # both warnings in the kept page, each between its marks
+        stale = fetched if fetched and (always or stale_for(self.day, fetched)) else None
         html = env.get_template(tpl).render(root=self.base, canonical=canonical, indexable=self.indexable,
                                             day=self.day, stale=stale, watermark=wm,
-                                            register_lag=wm if lag is not None and lag > REGISTER_LAG_DAYS else None, **ctx)
+                                            register_lag=wm if wm and not ctx.get("eu") and (always or self.lagging) else None,
+                                            **({"box": reuse.BOX} if always else {}), **ctx)
         self.write(path, html)
         # sitemap lastmod = the day what the page says last changed (D-100), ignoring dates that move every day
         eu_read = ctx.get("eu_checked") or (ctx.get("transposed") or {}).get("checked")  # re-read weekly (transposition)
-        h = said_hash(tpl, html, ctx, [x for x in (self.day, fetched, wm, eu_read) if x])
+        said = article_said(ctx) if tpl == "article.html" else None
+        if rec:
+            rec.pages.append((path, said and (said if any(m in said for m in reuse.MARKS.values()) else hashed(said)), eu_read))
+        self.dated(path, hashed(reuse.as_printed(said)) if said else
+                   said_hash(tpl, reuse.as_printed(html.encode()).decode(), ctx, [reuse.real(x) for x in (self.day, fetched, wm, eu_read) if x]))
+        self.sitemap.append(canonical)  # always produced; robots.txt + noindex decide indexing
+
+    def dated(self, path: str, h: str) -> None:
+        """The page's day in the sitemap: today's when it says something else than the last time."""
         old = self.lastmod.get(path)
         if old and not old[0].startswith(SAID):  # a hash of the whole HTML (until 2026-12-23): its day stays
             self.lastmod[path] = [h, old[1]]
         elif not old or old[0] != h:
-            self.lastmod[path] = [h, self.day]
-        self.sitemap.append(canonical)  # always produced; robots.txt + noindex decide indexing
+            self.lastmod[path] = [h, reuse.real(self.day)]
+
+    def _lags(self) -> bool:
+        reuse.saw("lagging")
+        return self.lagging
 
     def _adopted_list(self, acts: list[dict]) -> list[dict]:
         """/pakeitimai/numatomi/: the adopted laws the open data lack (D-108), newest day first, by act, with the
@@ -1245,14 +1302,15 @@ class Site:
     def act(self, scope_act: dict) -> dict:
         snap = source.latest_snapshot(scope_act["dokumento_id"])
         row = snap["row"]
-        fetched = (source.last_checked(scope_act["dokumento_id"]) or snap["fetched"])[:10]  # last check, not last change
-        if scope_act["dokumento_id"] in source.PINNED:  # nightly fallback: the text is that older snapshot's
-            fetched = snap["fetched"][:10]
+        with reuse.unseen():
+            fetched = reuse.moving("fetched", fetched_of(scope_act["dokumento_id"], snap))
         # [abbreviation typed to narrow ("" if none in use: a coined one could be an ordinary word), name, unit, cited as]
         self.search_acts.append(["" if scope_act.get("no_abbr") else scope_act["abbr"], scope_act["name"],
                                  UNITS[scope_act.get("unit", "straipsnis")]["short"], cite_of(scope_act)])
         self.act_index = len(self.search_acts) - 1
-        text, origin = source.act_text(scope_act["dokumento_id"])
+        reuse.saw("act:text")
+        with reuse.unseen():
+            text, origin = source.act_text(scope_act["dokumento_id"])
         srcs = self.sources_today[scope_act["abbr"]] = {
             "text": hashlib.sha1(text.encode()).hexdigest()[:12], "today": {},
             "eu_version": (row.get("eu_version") or row.get("tar_kodas")) if eurlex.is_eu(scope_act["dokumento_id"]) else None}
@@ -1318,9 +1376,7 @@ class Site:
         for n, uri in (row.get("eu_images") or {}).items():
             if m := re.match(r"data:image/(\w+);base64,(.*)", uri, re.S):
                 ext = {"jpeg": "jpg"}.get(m.group(1), m.group(1))
-                f = self.out / base_path.strip("/") / "img" / f"{n}.{ext}"
-                f.parent.mkdir(parents=True, exist_ok=True)
-                f.write_bytes(base64.b64decode(m.group(2)))
+                self.put(f"{base_path.strip('/')}/img/{n}.{ext}", base64.b64decode(m.group(2)))
                 IMAGES[n] = f"{base_path.rstrip('/')}/img/{n}.{ext}"
         version = version_words(act.version_from, act.version_to)
         common = dict(act=info, act_url=self.base + base_path, version=version, version_from=act.version_from or "", fetched=fetched, eu=is_eu,
@@ -1366,7 +1422,7 @@ class Site:
         adopted_news = [{**x, "what": unpublished.what(x, u["acc"])} for x in adopted_news]
         news_of = {k: hit for k in [*st.articles, *(x.article.label for x in today_only)] if (hit := unpublished.touching(adopted_news, k))}
         doubt = {k: why for k, hit in news_of.items()
-                 if (why := [unpublished.reason(x, u["acc"]) for x in hit if unpublished.doubtful(x, self.day, self.lagging)])}
+                 if (why := [unpublished.reason(x, u["acc"]) for x in hit if unpublished.doubtful(x, self.day, self._lags())])}
         st.notices += unpublished.notices(adopted_news)
         # how recent changes apply (old contracts, pending cases, rights that begin later): the amending laws' own rules (D-110)
         apply_rules = {} if is_eu or u["seg"] != "str" or not_yet else applies.for_act(
@@ -1473,11 +1529,12 @@ class Site:
         ref_aliases = self.references.aliases(b.text for a in arts for b in a.blocks[:3])
         self.terms_total = getattr(self, "terms_total", 0) + len(finder.terms)
         used: dict[str, list[str]] = {}  # a defined term's URL -> the articles that use it (the concept graph, S11)
-        explained, ex_records = explain.load(act_key), explain.published_records()  # plain-language explanations, labelled and audited (D-080)
+        explained = explain.load(act_key)
+        ex_records = explain.published_records() if explained else {}  # plain-language explanations, labelled and audited (D-080)
         third = self.third.get(scope_act["dokumento_id"], [])  # others' findings about this act (D-081)
         third_labels = {x.label for x in arts}
         third_gone = {x.label for x in arts if _article_repealed(x)[0]} if third else set()
-        cited = caselaw.by_label(self.caselaw.get(act_key, {}), third_labels) if self.caselaw else {}
+        cited = caselaw.by_label(self.caselaw.get(act_key, {}), third_labels)
         for i, a in enumerate(arts):
             s = st.articles[a.label]
             tt = today_map.get(a.label) if s.state != "repealed" else None
@@ -1917,8 +1974,7 @@ class Site:
         api_chunks = api.write_act(self.write, api_key(alias), art_json + annex_json)
         self.redirects.append(f"/{alias}/:n {base_path}{info.u['seg']}/:n/ 301")
         self.redirects.append(f"/{alias} {base_path} 301")
-        # the bare alias ("/dk/") lands here through the account's Bulk Redirects (bin/cf_redirects.py): no page there
-        self.redirects.append(f"{base_path}{info.u['seg']}/ {base_path} 301")
+        # the bare alias ("/dk/") lands on "<act>/str/" through the account's Bulk Redirects (bin/cf_redirects.py): ACT_RULES
         return {"url": self.base + base_path, "path": base_path.lstrip("/"), "name": info.name, "abbr": info.abbr, "eu": is_eu, "tag": info.tag, "cite": info.cite, "unit": info.u["nom"], "seg": info.u["seg"],
                 "n": len(arts), "counts": counts,
                 "data_json": self.base + base_path + "data.json", "articles_json": self.base + base_path + "articles.json",
@@ -1929,7 +1985,7 @@ class Site:
                 "eu_implemented": len(eu_list), "fetched": fetched, "alias": self.base + f"/{alias}/",
                 "expires": st.expires, **by_date, "unexplained": st.unexplained, "rewrites": [w for w, _ in act.rewrites], "restated": act.restated,
                 "labels": [x.label for x in arts], "pages": len(art_json), "api_chunks": api_chunks,
-                "origin": origin["origin"], "instead_of": origin.get("instead_of"), "pages_dir": str(self.out / base_path.strip("/")), "today_only": len(today_only),
+                "origin": origin["origin"], "instead_of": origin.get("instead_of"), "today_only": len(today_only),
                 "notices": st.notices, "tail_lines": sum(len(sg.tail) for sg in act.segments),
                 "dropped_lines": len(dropped_lines(text, act, excluded := [])),
                 "excluded_lines": len(excluded),  # signatures and old amendment histories, never shown
@@ -2293,12 +2349,18 @@ class Site:
                                                 + ("e-tar.lt ar EUR-Lex." if n_eu else "e-tar.lt.")),
                       group=g, n_arts=n_arts, n_eu=n_eu, acts_count=acts_count, fetched=checked, nav=self.nav("area", area=g["slug"]),
                       feed=f"{self.base}/sritis/{g['slug']}/atom.xml", feed_title=f"{g['name']}: pakeitimai", picked=self.picked_of(g["slug"]))
+        # in files the host takes (25 MiB): the further ones named in the first
+        parts = [self.def_rows[i:i + DEFS_PER_FILE] for i in range(0, len(self.def_rows), DEFS_PER_FILE)] or [[]]
+        names = [f"/api/v1/definitions-{n}.json" for n in range(2, len(parts) + 1)]
+        for name, rows in zip(names, parts[1:]):
+            self.write(name, json.dumps({"unofficial": True, "status_day": self.day, "definitions": rows},
+                                        ensure_ascii=False, separators=(",", ":")))
         self.write("/api/v1/definitions.json", json.dumps({
-            "unofficial": True, "status_day": self.day, "count": len(self.def_rows),
+            "unofficial": True, "status_day": self.day, "count": len(self.def_rows), **({"continued_in": names} if names else {}),
             "notice": "Definitions as the pages show them today. kind 'definition': a definitions article or point; kind 'title': "
                       "a concept named by an article's title and defined in its first part (a candidate). The same word can mean "
                       "different things in different acts.",
-            "definitions": self.def_rows,
+            "definitions": parts[0],
             "by_reference": self.def_refs}, ensure_ascii=False, separators=(",", ":")))
         self.write("/api/v1/concepts.json", json.dumps({
             "unofficial": True, "status_day": self.day, "count": len(self.concepts),
@@ -2399,17 +2461,9 @@ class Site:
         self.write("index.json", json.dumps(index, ensure_ascii=False, indent=1))
         assert len(self.search_stems) == len(self.search_roots) == len(self.search_items), "full-text index out of step with the search items"
         self.fulltext = fulltext.write(self.out, self.search_stems)
-        # URLs without the host (the page is on the same site): ~4 MiB of the file, which the host caps at 25 MiB
-        # (2026-12-15: 3,080 acts reached it); in memory, and in the API files, they stay whole
-        # and titles cut to 60 characters (a point's "title" is its first words; 3 MiB): this file is the search page's
-        # fallback when /api/search fails, the full-text shards still find the words
-        rel = [[*it[:2], it[2] if len(it[2]) <= 60 else it[2][:59].rstrip() + "…",
-                it[3][len(self.base):] if it[3].startswith(self.base + "/") else it[3], *it[4:]]
-               for it in self.search_items]
-        self.write("search-index.json", json.dumps({"acts": self.search_acts, "items": rel,
-                                                    "fulltext": {"stem": fulltext.STEM, "path": self.base + "/paieska/t/",
-                                                                 "common": self.fulltext["common"]}},
-                                                    ensure_ascii=False, separators=(",", ":")))
+        # what the search page needs when /api/search fails, beside the files the service itself reads (D-115): a line per act
+        self.write("/paieska/aktai.json", json.dumps(fulltext.acts_file(self.search_acts, self.search_items, self.fulltext["common"],
+                                                                        api.ITEMS_PER_FILE), ensure_ascii=False, separators=(",", ":")))
         self.write("app.js", (pathlib.Path(__file__).parent / "templates" / "app.js").read_text())
         self.write("css/site.css", SITE_CSS)
         # titles only, for the agents' search: a match in an article's title ranks first (D-028)
@@ -2547,6 +2601,8 @@ class Site:
         self.write("llms-full.txt", "\n".join(full))
         dynamic = [r for r in self.redirects if ":n" in r]
         lines = redirect_lines(self.redirects)
+        if taken := [u for u in self.sitemap if RE_ACT_RULE.match(u[len(self.base):])]:
+            raise SystemExit(f"pages that a redirect rule for all acts would hide: {taken[:3]}")
         if len(dynamic) > 100:
             print(f"_redirects: {len(dynamic)} aliases > 100: left to Bulk Redirects (run bin/cf_redirects.py --apply)")
         self.write("_redirects", "\n".join(lines) + "\n")

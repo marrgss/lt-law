@@ -99,15 +99,20 @@ def test_remove_from_areas_keeps_lines(tmp_path, monkeypatch):
 
 
 def test_redirects_stay_within_the_hosts_limits():
-    from ltlaw.render import redirect_lines
+    from ltlaw.render import ACT_RULES, RE_ACT_RULE, redirect_lines
     acts = [("dk", "2016-1"), ("a-very-long-alias-made-of-a-whole-name", "2016-2"), ("ket", "2016-3")]
-    rules = [x for al, t in acts for x in (f"/{al}/:n /ta/{t}/str/:n/ 301", f"/{al} /ta/{t}/ 301", f"/ta/{t}/str/ /ta/{t}/ 301")]
-    assert redirect_lines(rules, 100) == rules  # within the limits: untouched
-    out = redirect_lines(rules, 5)
-    assert not any(":n" in r for r in out) or len(out) == 5
-    out = redirect_lines([r for r in rules if ":n" not in r], 5)
-    assert out == ["/ta/2016-1/str/ /ta/2016-1/ 301", "/ta/2016-2/str/ /ta/2016-2/ 301", "/ta/2016-3/str/ /ta/2016-3/ 301",
-                   "/dk /ta/2016-1/ 301", "/ket /ta/2016-3/ 301"]  # the acts' own lines, then the shortest aliases
+    rules = [x for al, t in acts for x in (f"/{al}/:n /ta/{t}/str/:n/ 301", f"/{al} /ta/{t}/ 301")]
+    out = redirect_lines(rules, 100)
+    assert set(rules) < set(out) and out[-len(ACT_RULES):] == ACT_RULES and not any(":" in r for r in out[:3])  # static rules first
+    assert redirect_lines(rules, 2)[:2] == ["/dk /ta/2016-1/ 301", "/ket /ta/2016-3/ 301"]  # the shortest aliases
+    many = [f"/a{n}/:n /ta/{n}/str/:n/ 301" for n in range(3000)] + [f"/a{n} /ta/{n}/ 301" for n in range(3000)]
+    out = redirect_lines(many)
+    assert sum(":" in r for r in out) == len(ACT_RULES) <= 100
+    assert 1800 < len(out) <= 2000 - 100  # bin/split_site.py counts all of them against 2,000 (2026-12-29: 2,006 stopped a build), the nightly warns 100 before
+    # one rule for all acts takes the address of an act's list of provisions, never a page's
+    assert "/ta/:act/str/ /ta/:act/ 301" in ACT_RULES and "/ta/:act/:doc/p/ /ta/:act/:doc/ 301" in ACT_RULES
+    assert all(RE_ACT_RULE.match(u) for u in ("/ta/2016-1/str/", "/ta/2016-1/vas-8/p/", "/es/32016R0679/str/"))
+    assert not any(RE_ACT_RULE.match(u) for u in ("/ta/2016-1/", "/ta/2016-1/str/5/", "/ta/2016-1/vas-8/", "/ta/2016-1/vas-8/p/5/", "/vert/p/"))
 
 
 def test_a_formula_left_only_as_its_number_is_marked():

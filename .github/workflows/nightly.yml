@@ -3,6 +3,7 @@
 #   SITE_URL   e.g. https://atviri-teises-aktai.lt (used for canonical links; default below)
 #   DEPLOY     "true" to deploy to Cloudflare Pages (secrets CLOUDFLARE_PAGES_TOKEN: Pages Edit only, CLOUDFLARE_ACCOUNT_ID)
 #   INDEXABLE  "true" only at launch: removes noindex and opens robots.txt (D-012)
+#   REUSE      "false" to build every act anew each night (D-113); unset: acts nothing has changed for are used again
 #   RELAY      "true" to fetch data.gov.lt through the relay Worker (worker/, relay.yml; D-018, D-019);
 #              secret RELAY_KEY; RELAY_URL (a secret only, D-079): the Worker's https://…workers.dev address
 # Security: actions pinned by commit SHA; no job keeps credentials in .git; npm code (wrangler) runs
@@ -124,7 +125,7 @@ jobs:
     needs: plan
     if: ${{ needs.plan.outputs.build == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 120   # D-066; D-070 renders in 2 processes (the runner's cores); a run uses only the minutes it needs
+    timeout-minutes: 180   # our own stop for a hung run (GitHub's is 6 hours): a night that builds every act anew must fit (D-113)
     permissions:
       contents: write        # read/write the "state" release asset
     outputs:
@@ -168,6 +169,22 @@ jobs:
           fi
           du -sh data/* || true
 
+      - name: Restore the acts kept from the last build (D-113)
+        if: ${{ vars.REUSE != 'false' }}
+        continue-on-error: true   # without them every act is built anew: slower, the same site
+        timeout-minutes: 8
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          mkdir -p out/kept
+          if timeout -k 10 300 gh release download state --repo "$REPO" --pattern kept.tar --dir /tmp && tar -xf /tmp/kept.tar -C out/kept; then
+            du -sh out/kept
+          else
+            echo "no kept acts, or not whole: every act is built anew"; rm -rf out/kept; mkdir -p out/kept
+          fi
+          rm -f /tmp/kept.tar
+
       - name: Relay (Cloudflare Worker, D-019)
         if: ${{ vars.RELAY == 'true' }}
         continue-on-error: true   # without the relay the fetch is tried directly; failures are warnings
@@ -206,6 +223,7 @@ jobs:
           SCHEDULED_INPUT: ${{ github.event.inputs.scheduled || '' }}
           RETRY: ${{ needs.plan.outputs.retry }}  # today's site is live but without fresh data: build again
           SITE_ON_WORKER: ${{ vars.SITE_ON_WORKER }}  # the file limit: 100,000 on the Worker, 20,000 on Pages
+          BUILD_KEPT: ${{ vars.REUSE != 'false' && 'out/kept' || '' }}  # (code from before D-113 doesn't read it)
           BUILD_WORKERS: ${{ vars.BUILD_WORKERS || '' }}  # render processes; unset: 2. The public runners have 4 CPUs and 16 GB (~2 GB a process)
         run: |
           export LTLAW_RELAY_KEY=$(printf %s "$LTLAW_RELAY_KEY" | tr -d '[:space:]')
@@ -247,6 +265,13 @@ jobs:
               | sort -r | tail -n +13 | while read -r old; do gh release delete "$old" --repo "$REPO" --yes --cleanup-tag; done
           fi
 
+      - name: After a failed build, forget the kept acts (the next one builds every act anew)
+        if: ${{ failure() && steps.build.outcome == 'failure' && (github.event.inputs.code || 'release') == 'release' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: timeout -k 10 60 gh release delete-asset state kept.tar --repo "$REPO" --yes || echo "none"
+
       - name: Keep the built site for the deploy job
         if: ${{ env.SKIPPED != '1' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
@@ -257,11 +282,32 @@ jobs:
           retention-days: 1
           compression-level: 1  # the default 6 took ~6 of the job's 90 minutes; the artifact is deleted once deployed (D-065)
 
+      - name: Save the acts for the next build (D-113)
+        # last, when the state and the site are safe; whatever happens here costs the next build its kept acts, nothing else
+        if: ${{ vars.REUSE != 'false' && env.SKIPPED != '1' && (github.event.inputs.code || 'release') == 'release' }}
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          df -h . | tail -n 1; free -m | sed -n 2p   # what the built site leaves of the runner's disk and memory
+          [ -n "$(ls out/kept 2>/dev/null)" ] || { echo "nothing kept"; exit 0; }
+          # 435 MB for 3,249 acts: half a minute at the state's speed. Each act's file is compressed already.
+          # Not tried again: --clobber deletes the old asset first, and a build without one builds every act anew
+          if tar -cf /tmp/kept.tar -C out/kept . && ls -lh /tmp/kept.tar \
+            && timeout -k 10 300 gh release upload state /tmp/kept.tar --repo "$REPO" --clobber; then
+            echo "kept"
+          else
+            echo "::warning::the acts were not kept: the next build makes every act anew"
+          fi
+          rm -f /tmp/kept.tar
+
   deploy:
     needs: build
     if: ${{ vars.DEPLOY == 'true' && needs.build.outputs.skipped != '1' && (github.event.inputs.code || 'release') == 'release' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60   # 8 minutes for 191,000 files (2026-12-29)
     permissions:
       contents: read         # checkout only: no write rights next to npm code
     steps:

@@ -94,7 +94,7 @@ Checks:
 ## 4. Output (`render.py`, `templates/`)
 - `/ta/<tar_kodas>/` act contents (split into parts above 300 articles), with act-level notices (e.g. articles added by a law but not in the text yet); `/ta/<tar_kodas>/str/<n>/` one article (`52`, `21-1`, `6.228-1`), with anchors `#d2` (part) and `#d2-p3` (point); `/ta/<tar_kodas>/priedas/<n>/` annexes.
 - Short aliases `/dk/52/` and name aliases (`/vandens-istatymas/5/`) → canonical, as Cloudflare Bulk Redirects (one per act, `bin/cf_redirects.py`); `www` → the domain.
-- `/sritis/<area>/`: the acts of a topic (`scope/areas.yaml`); `/paieska/`: search.
+- `/sritis/<area>/`: the acts of a topic (`scope/areas.yaml`); `/paieska/`: search, by the service (`/api/search`) or, without it, in the page itself from the same small files and the list of acts, `/paieska/aktai.json` (D-115).
 - `/kaip-buvo/?u=<article>&data=<date>` (the Worker, D-030): the official consolidation of an article in force on a past day since 2020, with its periods and "Kas pakeista".
 - `/vert/` and `/vert/<TAR>/` (D-034, `decisions.py`): the regulator's electricity decisions, labelled from the period in their title and their series, with each decision's text and the e-tar link for its annexes; `/api/v1/vert.json`.
 - `/mcp`, `/api/search|article|acts|contents|upcoming` (the Worker, D-028): MCP and REST for agents over `/api/v1/`; `date=` answers from the R2 history; annexes as `priedas-<n>` (D-043). A label is for the day it was worked out: where a provision has changed since and the new build is not up yet, the answer says "Neaišku, ar galioja" and why.
@@ -105,7 +105,7 @@ Checks:
   - JSON-LD `Legislation`: identifier, `legislationDateVersion`, `legislationLegalForce`, licence;
   - `data-state` and `data-status-day` on `<main>`;
   - `/ta/<tar_kodas>/data.json`: the whole act, each article exactly as shown;
-  - `/index.json`, `/llms.txt`, `/search-index.json`, `/status.json`;
+  - `/index.json`, `/llms.txt`, `/status.json`;
   - `sitemap.xml` with `lastmod`: the day a page's words or status changed, not its design (D-100).
 - EU law: the act's own annex of implemented EU acts and EU acts named in an article, as CELEX numbers linked to EUR-Lex (D-014).
 - EU directives (D-096, `transposition.py`): the transposition deadlines and the acts Lithuania reported to the Commission, on the directive's page and in the list of an act that implements it; on an article, the directives that the act which added or last changed it put into the annex; the same in `data.json`, `articles.json` and the agents' `get_act_contents` and `related`.
@@ -134,8 +134,8 @@ Scheduled at 22:10 UTC (00:10 winter, 01:10 summer time in Vilnius) with backups
 1. Restore the state (the `state` release asset).
 2. Check the relay.
 3. Run the tests.
-4. Fetch, build, check.
-5. Save the state; hand the site to the deploy job.
+4. Fetch, build, check. An act is built anew when something its pages were made from has changed; the others' pages are used again with the new day in them (`reuse.py`, D-113). The kept acts are the release asset `kept.tar`; without it every act is built.
+5. Save the state; hand the site to the deploy job; save the kept acts.
 
 **Per-act checks:** articles parsed; no more than 2% lost unless the act was rewritten as a whole; the version not moving backwards. A failing act is rebuilt from its previous snapshot. If that fails too, the run fails and nothing is deployed.
 
@@ -174,7 +174,7 @@ Running it yourself: [OPERATIONS.md](OPERATIONS.md).
 
 All of `data/` is kept between builds in the `state` release asset, with weekly copies; it is not in git.
 
-- A Worker version holds 100,000 static files, 25 MiB each, and 2,000 redirect rules: hence several Workers (D-051). The build fails before the host would refuse it.
+- A Worker version holds 100,000 static files, 25 MiB each, and 2,000 redirect rules: hence several Workers (D-051), and one redirect rule for all acts (D-116). The build warns near a limit and fails before the host would refuse it.
 - Static files are served without running any code. The Worker's own requests (MCP, REST, dated pages) are rate-limited.
 - Crawlers are kept off `/kaip-buvo/` (D-030).
 
@@ -189,7 +189,7 @@ How the Seimas voted, from the Chancellery's open data on data.gov.lt.
 ## 9. Repository map
 ```
 src/ltlaw/      source, parse, points, numbers, currency, today, decisions, eu, eurlex (EUR-Lex), transposition, xref, definitions,
-                starts, pointed, moved, fulltext, ledger, feeds, render, api (the static API), scopecheck (a new act's name and document), crosscheck (its reading and labels),
+                starts, pointed, moved, fulltext, ledger, feeds, render, pool (parallel build), reuse (acts kept between builds), api (the static API), scopecheck (a new act's name and document), crosscheck (its reading and labels),
                 validate, etar (validation only)
 src/ltlaw/templates/   Jinja2 pages and app.js
 bin/            nightly.py, build_site.py, split_site.py (several Workers), add_acts.py (the procedure for new acts), check_new_acts.py,

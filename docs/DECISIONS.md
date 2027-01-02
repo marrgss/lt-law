@@ -10,11 +10,11 @@ Each rule as it is in force today (2026-12-29), and the reason you need to judge
 | Rules made of points, annexes | [D-025](#d-025), [D-027](#d-027), [D-033](#d-033), [D-043](#d-043), [D-052](#d-052), [D-053](#d-053), [D-069](#d-069), [D-103](#d-103), [D-104](#d-104) |
 | EU law | [D-014](#d-014), [D-037](#d-037), [D-047](#d-047), [D-096](#d-096) |
 | Past and coming versions | [D-029](#d-029), [D-030](#d-030), [D-040](#d-040), [D-078](#d-078), [D-085](#d-085), [D-105](#d-105), [D-110](#d-110) |
-| Search, links, assistants | [D-001](#d-001), [D-028](#d-028), [D-035](#d-035), [D-036](#d-036), [D-044](#d-044), [D-049](#d-049), [D-067](#d-067), [D-068](#d-068), [D-075](#d-075), [D-093](#d-093), [D-098](#d-098), [D-101](#d-101), [D-102](#d-102), [D-106](#d-106), [D-107](#d-107), [D-109](#d-109) |
+| Search, links, assistants | [D-001](#d-001), [D-028](#d-028), [D-035](#d-035), [D-036](#d-036), [D-044](#d-044), [D-049](#d-049), [D-067](#d-067), [D-068](#d-068), [D-075](#d-075), [D-093](#d-093), [D-098](#d-098), [D-101](#d-101), [D-102](#d-102), [D-106](#d-106), [D-107](#d-107), [D-109](#d-109), [D-115](#d-115) |
 | Explanations | [D-007](#d-007), [D-080](#d-080), [D-083](#d-083), [D-087](#d-087), [D-089](#d-089), [D-090](#d-090) |
 | Votes, other projects' findings | [D-054](#d-054), [D-059](#d-059), [D-077](#d-077), [D-081](#d-081) |
 | Sources and how they are used | [D-004](#d-004), [D-019](#d-019), [D-039](#d-039), [D-041](#d-041), [D-056](#d-056), [D-084](#d-084), [D-092](#d-092) |
-| Building, serving, publishing | [D-006](#d-006), [D-012](#d-012), [D-017](#d-017), [D-021](#d-021), [D-022](#d-022), [D-032](#d-032), [D-045](#d-045), [D-050](#d-050), [D-051](#d-051), [D-055](#d-055), [D-064](#d-064) to [D-066](#d-066), [D-070](#d-070), [D-079](#d-079), [D-094](#d-094), [D-095](#d-095), [D-112](#d-112) |
+| Building, serving, publishing | [D-006](#d-006), [D-012](#d-012), [D-017](#d-017), [D-021](#d-021), [D-022](#d-022), [D-032](#d-032), [D-045](#d-045), [D-050](#d-050), [D-051](#d-051), [D-055](#d-055), [D-064](#d-064) to [D-066](#d-066), [D-070](#d-070), [D-079](#d-079), [D-094](#d-094), [D-095](#d-095), [D-112](#d-112), [D-113](#d-113), [D-116](#d-116) |
 | Replaced | [D-018](#d-018), [D-062](#d-062), [D-091](#d-091) |
 
 ## Rules
@@ -236,7 +236,7 @@ Replaced by D-079.
 **Every fetching step has a time limit**, so a slow source can't cancel a build. What is left undone is fetched the next night.
 
 ### D-066
-**The build job may run 120 minutes**; it uses only the time it needs.
+**The build job may run 180 minutes**; it uses only the time it needs.
 
 ### D-067
 **What cites an article is in its page's HTML, up to a limit**, because assistants don't run the script that loads the longer list. An older wording of a part, printed next to the newer one, is dropped once the change has taken effect.
@@ -381,8 +381,17 @@ Replaced by D-092.
 ### D-112
 **Public texts say what a reader needs to use the site or to judge it**: the source, what a label means, how it is established and checked, current results and known limits. Figures are given with their date, or computed when the site is built.
 
+### D-113
+**An act's pages from an earlier night are used again only when building them anew would give the same bytes.** With each act's pages the build keeps the list of everything they were made from: the act's texts, the amending acts, the labels of the provisions they link to, the dates the day was compared with. Every night the whole list is checked. If nothing on it has changed, the pages are published with the new day in them; otherwise the act is built anew. Every night some of the acts are also built both ways and compared; one difference, and every act is built anew.
+
 ### D-114
 **An act is added only after it has been checked against the register's own open data.** Every line of its source text must be read, its numbering must go on without unexplained gaps, and its labels must agree with the register's list of amendments and its consolidations. An act that fails waits until a person has compared it with e-tar.lt; a sample of those that pass is compared by hand too.
+
+### D-115
+**The search page finds provisions without the search service too.** It then reads the service's own small files, a few for each query, so no file has to hold every provision. A number needs its act beside it ("DK 52").
+
+### D-116
+**One redirect rule serves every act.** An act's list of provisions (`/ta/<code>/str/`, `/ta/<code>/p/`) has no page of its own; its address leads to the act's page.
 
 ### D-118
 **The two cautious labels say different things.** "Gali būti pasenęs": a change that already applies was not found in the text, and the page names it. "Neaišku, ar galioja": it can't be established whether the text applies, and the page says why. The page of changes lists what changed in the law by day and area; corrections of the site's own reading of a text are listed apart, because the law did not change.

@@ -136,7 +136,7 @@ def touching(laws: list[dict], label: str) -> list[dict]:
 def doubtful(x: dict, day: str, lagging: bool) -> bool:
     """The law may be in force and nothing here can tell: the data lag and a week has passed since the vote. While the
     data keep up, a law that is not in them is not published, so it is not in force."""
-    return lagging and (dt.date.fromisoformat(day) - dt.date.fromisoformat(x["adopted"])).days >= DOUBT_AFTER
+    return lagging and day >= (dt.date.fromisoformat(x["adopted"]) + dt.timedelta(days=DOUBT_AFTER)).isoformat()
 
 
 def _name(x: dict) -> str:

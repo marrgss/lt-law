@@ -138,7 +138,7 @@
     }).catch(function () {});
   }
 
-  // 5. Search page: client-side search over the article index (numbers, titles, abbreviations).
+  // 5. Search page.
   var box = document.getElementById("search-results");
   if (!box) return;
   var fold = function (s) {
@@ -188,81 +188,106 @@
     });
     box.appendChild(ul);
   }
+  // The search in this page, without the service: it reads the same small files, a few for a query however many acts
+  // there are: the acts (/paieska/aktai.json), a word's provisions (/paieska/t/, titles: /api/v1/titles/) and the
+  // provisions themselves in blocks (/api/v1/items/).
   function localSearch() {
-  fetch(box.getAttribute("data-index")).then(function (r) { return r.json(); }).then(function (idx) {
+  var root = box.getAttribute("data-root"), SHOWN = 30, BLOCKS = 12;
+  var get = function (path, none) {
+    return fetch(root + path).then(function (r) {
+      if (r.ok) return r.json();
+      if (none && r.status === 404) return none;  // no word begins with these letters
+      throw new Error("status " + r.status);
+    });
+  };
+  get("/paieska/aktai.json").then(function (idx) {
     q = q.replace(/(\d)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, function (m, d, s) {  // "52¹" -> "52-1"
       return d + "-" + s.split("").map(function (c) { return "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c); }).join("");
     });
-    var words = fold(q).replace(/\bstr\.?\b|\bstraipsni\w*|\bp\.(?=\s|$)|\bpunkt\w*/g, " ").split(/\s+/).filter(Boolean);
-    var acts = {}; idx.acts.forEach(function (a, i) { acts[i] = a; });
-    var hits = [];
-    idx.items.forEach(function (it) {
-      var a = acts[it[0]], label = it[1], hay = fold(a[0] + " " + a[1] + " " + label + " " + it[2]);
-      var score = 0, ok = words.every(function (w) {
-        if (a[0] && w === fold(a[0])) { score += 5; return true; }          // abbreviation: "dk"
-        if (w === label || w === label.replace("-", "")) { score += 10; return true; } // "52", "6.228-1"
-        if (/^\d/.test(w)) {                                   // a number: only that article (and 52-1, 52-2 …)
-          if (label.indexOf(w + "-") === 0) { score += 4; return true; }
-          return false;
-        }
-        if (hay.indexOf(w) >= 0) { score += 1; return true; }
-        return false;
-      });
-      if (ok) hits.push([score, it, a]);
+    var words = fold(q).replace(/\bstr\.?(?=\s|$)|\bstraipsni\w*|\bp\.(?=\s|$)|\bpunkt\w*/g, " ").split(/\s+/)
+      .map(function (w) { return w.replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, ""); }).filter(Boolean);
+    var acts = idx.acts;  // [abbreviation, name, unit, cited as, its first provision's place, its last one's]
+    // the build's stem (fulltext.stem): 6 letters, or a short word without its ending; common stems are in no file
+    var stemOf = function (w) { return w.slice(0, Math.min(idx.stem, Math.max(4, w.length - 2))); };
+    var only = {}, scoped = false, numbers = [], named = [], plain = [];
+    words.forEach(function (w) {
+      if (/^\d/.test(w)) return numbers.push(w);          // "52", "6.228-1": that provision (and 52-1, 52-2 …)
+      var of = acts.filter(function (a) { return a[0] && fold(a[0]) === w; });
+      if (of.length) { scoped = true; of.forEach(function (a) { only[a[4]] = 1; }); return; }  // "dk": in that act alone
+      var stem = /^[a-z]{4,}$/.test(w) ? stemOf(w) : "";
+      (stem && idx.common.indexOf(stem) < 0 ? plain : named).push({ w: w, stem: stem });
     });
-    hits.sort(function (x, y) { return y[0] - x[0]; });
-    // full text: every ordinary word (4+ letters) must occur in the article; act abbreviations narrow the acts
-    var abbrs = {}; idx.acts.forEach(function (a, i) { if (a[0]) abbrs[fold(a[0])] = i; });
-    var only = words.filter(function (w) { return w in abbrs; }).map(function (w) { return abbrs[w]; });
-    // the build's stem (fulltext.stem): 6 letters, or a short word without its ending; common stems are skipped
-    var stemOf = function (w) { return w.slice(0, Math.min(6, Math.max(4, w.length - 2))); };
-    var common = {}; ((idx.fulltext || {}).common || []).forEach(function (c) { common[c] = 1; });
-    var terms = words.filter(function (w) { return !(w in abbrs) && /^[a-z]{4,}$/.test(w) && !common[stemOf(w)]; });
-    var hasNumber = words.some(function (w) { return /^\d/.test(w); });
-    var ft = idx.fulltext;
-    var more = (!ft || !terms.length || hasNumber) ? Promise.resolve([]) : Promise.all(terms.map(function (w) {
-      var stem = stemOf(w);
-      return fetch(ft.path + stem.slice(0, 2) + ".json").then(function (r) { return r.ok ? r.json() : {}; })
-        .then(function (shard) {
-          var ids = {};
-          Object.keys(shard).forEach(function (k) {
-            if (k === stem || (stem.length < ft.stem && k.indexOf(stem) === 0)) shard[k].forEach(function (i) { ids[i] = 1; });
-          });
-          return ids;
+    var names = acts.map(function (a) { return fold(a[0] + " " + a[1]); });
+    var inName = function (x, k) { return names[k].indexOf(x.w) >= 0; };
+    // a short or common word finds an act by its name; beside other words it is not asked for
+    var within = acts.map(function (a, k) {
+      return a[4] <= a[5] && (!scoped || only[a[4]]) && (scoped || plain.length || (named.length > 0 && named.every(function (x) { return inName(x, k); })));
+    });
+    if (!scoped && !plain.length && !named.length) {
+      return show([], 0, numbers.length ? "Prie numerio pridėkite akto santrumpą, pvz. „DK " + numbers[0] + "“." : "");
+    }
+    var shard = function (dir, x) {
+      return get(dir + x.stem.slice(0, 2) + ".json", {}).then(function (files) {
+        var ids = [];
+        Object.keys(files).forEach(function (k) {
+          if (k === x.stem || (x.stem.length < idx.stem && k.indexOf(x.stem) === 0)) ids = ids.concat(files[k]);
         });
-    })).then(function (sets) {
-      var first = sets[0], out = [];
-      Object.keys(first).forEach(function (i) {
-        if (sets.every(function (s) { return s[i]; })) out.push(+i);
+        return ids;
       });
-      return out;
-    });
-    more.then(function (ids) {
-      var seen = {}; hits.forEach(function (h) { seen[h[1][3]] = 1; });
-      var text = [];
-      ids.forEach(function (i) {
-        var it = idx.items[i];
-        if (!it || seen[it[3]] || (only.length && only.indexOf(it[0]) < 0)) return;
-        // rank: how many query stems also begin a word of the title ("kasmetinių atostogų" for "kasmetinės atostogos")
-        var tw = fold(it[2] || "").split(/[^a-z]+/);
-        var score = terms.filter(function (w) { var st = stemOf(w); return tw.some(function (x) { return x.indexOf(st) === 0; }); }).length;
-        text.push([score, it, acts[it[0]], "text"]);
+    };
+    return Promise.all(plain.map(function (x) { return Promise.all([shard("/paieska/t/", x), shard("/api/v1/titles/", x)]); })).then(function (found) {
+      // every word in the act's name, the provision's title or its text; first those with most words in name or title
+      var has = new Uint8Array(idx.items), score = new Uint8Array(idx.items);
+      found.forEach(function (f, n) {
+        var seen = new Uint8Array(idx.items), top = new Uint8Array(idx.items);
+        f[0].forEach(function (i) { seen[i] = 1; });
+        f[1].forEach(function (i) { seen[i] = top[i] = 1; });
+        acts.forEach(function (a, k) { if (within[k] && inName(plain[n], k)) for (var i = a[4]; i <= a[5]; i++) seen[i] = top[i] = 1; });
+        for (var i = 0; i < idx.items; i++) { has[i] += seen[i]; score[i] += top[i]; }
       });
-      text.sort(function (x, y) { return y[0] - x[0]; });  // stable: equal scores keep the act's order
-      show(hits.concat(text));
+      var hits = [];
+      acts.forEach(function (a, k) {
+        if (within[k]) for (var i = a[4]; i <= a[5]; i++) if (has[i] === plain.length) hits.push([score[i], i, a]);
+      });
+      hits.sort(function (x, y) { return y[0] - x[0] || x[1] - y[1]; });
+      var blocks = {}, count = 0;
+      var load = function (list, most) {  // the provisions' numbers, titles and labels
+        list.forEach(function (h) {
+          var b = Math.floor(h[1] / idx.per_file);
+          if (!(b in blocks) && count < most) { count++; blocks[b] = get("/api/v1/items/" + b + ".json"); }
+        });
+        var keys = Object.keys(blocks);
+        return Promise.all(keys.map(function (b) { return blocks[b]; })).then(function (got) {
+          var at = {}; keys.forEach(function (b, n) { at[b] = got[n]; });
+          return list.map(function (h) {
+            var b = Math.floor(h[1] / idx.per_file);
+            return at[b] ? [h[0], at[b][h[1] - b * idx.per_file], h[2]] : null;
+          }).filter(Boolean);
+        });
+      };
+      if (!numbers.length) return load(hits.slice(0, SHOWN), SHOWN).then(function (list) { show(list, hits.length); });
+      return load(hits, BLOCKS).then(function (list) {
+        list = list.filter(function (h) {
+          return numbers.every(function (n) {
+            if (n === h[1][1] || n === h[1][1].replace("-", "")) { h[0] += 10; return true; }
+            return h[1][1].indexOf(n + "-") === 0;
+          });
+        }).sort(function (x, y) { return y[0] - x[0]; });
+        show(list.slice(0, SHOWN), list.length);
+      });
     });
-  }).catch(function () { box.textContent = "Paieškos indeksas nepasiekiamas."; });
+  }).catch(function () { box.textContent = "Paieška nepasiekiama. Pabandykite vėliau arba atsiverskite teisės aktų sąrašą."; });
   }
-  function show(hits) {
+  function show(hits, n, advice) {
     box.textContent = "";
     var p = document.createElement("p"); p.className = "aka";
-    var inText = hits.filter(function (h) { return h[3] === "text"; }).length;
-    p.textContent = hits.length ? "Rasta: " + hits.length + (inText ? " (iš jų tekste: " + inText + ")" : "") + (hits.length > 50 ? "; rodomi 50" : "") : "Nieko nerasta.";
+    p.textContent = (n ? "Rasta: " + n + (n > hits.length ? "; rodomi " + hits.length : "") + "." : "Nieko nerasta.") + (advice ? " " + advice : "");
     box.appendChild(p);
     var ul = document.createElement("ul"); ul.className = "toc hits";
-    hits.slice(0, 50).forEach(function (h) {
+    hits.forEach(function (h) {
       var link = document.createElement("a");
-      link.href = h[1][3]; link.textContent = (h[2][3] || h[2][0]) + " " + h[1][4] + (h[1][1].indexOf("priedas") === 0 ? "" : " " + (h[2][2] || "str."));  // "6 priedas"
+      link.href = h[1][3].replace(/^https?:\/\/[^\/]+/, "");  // on this copy of the site
+      link.textContent = (h[2][3] || h[2][0]) + " " + h[1][4] + (h[1][1].indexOf("priedas") === 0 ? "" : " " + (h[2][2] || "str."));  // "6 priedas"
       var li = hit(link, h[1][2], h[2][1]);
       if (h[1][5] && h[1][5] !== "Galioja šiandien") {  // never show a result without its status
         var st = document.createElement("span"); st.className = "badge b-unknown"; st.textContent = h[1][5];
